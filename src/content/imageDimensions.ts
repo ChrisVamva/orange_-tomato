@@ -22,7 +22,7 @@ export const FRONTLINE_DIMS: Record<string, ImageDims> = {
   'what-the-agent-remembers': { width: 1536, height: 1024 },
   'what-did-the-score-mean': { width: 1920, height: 1280 },
   'who-authorized-the-agent': { width: 1248, height: 832 },
-  'october-2026-model-releases': { width: 1920, height: 1280 },
+  'october-2026-model-releases': { width: 688, height: 459 },
 };
 
 /** Standard-post home-card covers, keyed by article slug. */
@@ -44,8 +44,8 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/The%20New%20Datum.jpg': { width: 1280, height: 1920 },
   '/images/who-authorized-the-agent-comic-1.webp': { width: 1536, height: 1024 },
   '/images/who-authorized-the-agent-comic-2.webp': { width: 1536, height: 1024 },
-  '/images/The%20Loud%20Month.jpg': { width: 1120, height: 2240 },
-  '/images/The%20Receipts%20Desk.jpg': { width: 1120, height: 2240 },
+  '/images/artwork/october-2026-model-releases-comic-1.webp': { width: 1200, height: 800 },
+  '/images/artwork/october-2026-model-releases-comic-2.webp': { width: 1200, height: 800 },
   '/images/What%20Is%20Kept.jpg': { width: 1200, height: 896 },
   '/images/What%20Keeping%20Costs.jpg': { width: 768, height: 1376 },
 };

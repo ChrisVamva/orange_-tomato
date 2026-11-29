@@ -18,8 +18,10 @@ const DEEP_DIVES_DESCRIPTION = 'Deep Dives are the long pieces: connected storie
 const ABOUT_DESCRIPTION = 'I’m Chris. I report on AI tools and agentic systems — what they are, what they actually do, and where they break — so people can build with them on their own terms.';
 const ABOUT_IMAGE = '/ABOUT/Thoughtful-Orange-Tomato-Tech-Portrait-V2.webp';
 
-/** D3-A: social crawlers get the 1200×630 share crop, not the 688 px card. Kept empty: no current article overrides the brand image. */
-const SHARE_IMAGES: Record<string, string> = {};
+/** D2 (2026-11-29): social crawlers get the 1200×630 share derivative, not the 688 px card. */
+const SHARE_IMAGES: Record<string, string> = {
+  'october-2026-model-releases': '/images/artwork/october-2026-model-releases-share.webp',
+};
 
 function absoluteUrl(path: string): string {
   return new URL(path, SITE_ORIGIN).href;

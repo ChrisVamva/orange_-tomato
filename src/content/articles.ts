@@ -98,13 +98,13 @@ export const DEEP_DIVES: ArticleEntry[] = ARTICLES.filter((entry) => entry.meta.
  * against the approved deliveries — never guess it from titles.
  */
 export const FRONTLINE_SINGLES: Record<string, string> = {
-  'october-2026-model-releases': '/images/the%20market%20depth.jpg',
+  'october-2026-model-releases': '/images/artwork/october-2026-model-releases-cover.webp',
 };
 
 /** Alt text for the Frontline Singles, written from their prompt scenes. */
 export const FRONTLINE_ALT: Record<string, string> = {
   'october-2026-model-releases':
-    'A tomato-headed robot and a robed woman stand at a receipts desk before a market row at dawn.',
+    'Miri the Researcher and Orange Tomato sit at a desk covered with charts and reports beneath a row of pinned charts and cards.',
 };
 
 /** Approved artwork covers for current standard-post home cards. */

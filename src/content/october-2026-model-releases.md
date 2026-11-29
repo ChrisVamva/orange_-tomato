@@ -2,7 +2,7 @@
 
 **Short version.** Thirteen AI model launches in 26 days, re-read a month later against the primary documents. No model was run, queried, or tested: every figure is attributed to the party that measured it, and every moving figure is dated. What the month establishes is what shipped and what each vendor claimed; what it cannot establish is anything behind unauditable in-house benchmarks or unshipped weights.
 
-![Comic page: the Orange Tomato Mascot and the Huntress enter a shuttered month-market at dawn, passing blank sentence-boards, a catalog wall, and a flooded gallery.](/images/The%20Loud%20Month.jpg)
+![Six-panel comic: Miri the Researcher and Orange Tomato review a wall of vendor logos, launch timelines, bar charts, and a speed gauge; captions note 13 launches in 26 days, one-sentence launch claims bundling many claims, Kimi's 90.5-to-81.0 cut, a claimed 1,068 tokens per second against a live median of 241, two near-identical benchmark names scoring 62.8 and 72.5, and the question 'Who ran the test?'](/images/artwork/october-2026-model-releases-comic-1.webp)
 
 October did not ship one model. It shipped a month.
 
@@ -330,7 +330,7 @@ sentence. They are also, almost always, the vendor's own assessments.
 
 ## The pattern: who ran the test, with which instrument, at which version
 
-![Comic page: the pair push through drifts of receipt slips into a vast harbor of crates, cross a flooded ring of chairs, and face an open ledger with unwritten depths.](/images/The%20Receipts%20Desk.jpg)
+![Six-panel comic: Miri the Researcher and Orange Tomato inspect benchmark cards, price pages, file folders, a live-traffic gauge, and a checklist; captions ask who ran the test, pin the version and date, what's not in the price, that files aren't permissions, to trust the live median, and whether a model was promised or shipped.](/images/artwork/october-2026-model-releases-comic-2.webp)
 
 Put the three stories side by side and the same seven questions keep deciding what a claim is worth.
 

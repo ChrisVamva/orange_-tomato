@@ -35,7 +35,7 @@ test('articleMetadataUsesManifest', () => {
   assert.equal(metadata.indexable, true);
   assert.equal(
     metadata.imageUrl,
-    'https://orange-tomato.com/images/the%20market%20depth.jpg',
+    'https://orange-tomato.com/images/artwork/october-2026-model-releases-share.webp',
   );
 });
 
