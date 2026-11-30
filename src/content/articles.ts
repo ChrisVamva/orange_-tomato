@@ -2,6 +2,7 @@ import flintContent from './recursive-flint-laptop-coding-model.md?raw';
 import octoberContent from './october-2026-model-releases.md?raw';
 import auroraContent from './openai-aurora-image-models.md?raw';
 import deepseekContent from './deepseek-deepinfer-open-source.md?raw';
+import runtimeContent from './agent-runtime-state-and-recovery.md?raw';
 import manifest from './manifest.json';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
@@ -64,6 +65,7 @@ const contentBySlug: Record<string, string> = {
   'october-2026-model-releases': octoberContent,
   'openai-aurora-image-models': auroraContent,
   'deepseek-deepinfer-open-source': deepseekContent,
+  'agent-runtime-state-and-recovery': runtimeContent,
 };
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => ({
@@ -99,12 +101,15 @@ export const DEEP_DIVES: ArticleEntry[] = ARTICLES.filter((entry) => entry.meta.
  */
 export const FRONTLINE_SINGLES: Record<string, string> = {
   'october-2026-model-releases': '/images/artwork/october-2026-model-releases-cover.webp',
+  'agent-runtime-state-and-recovery': '/images/artwork/agent-runtime-state-and-recovery-cover.webp',
 };
 
 /** Alt text for the Frontline Singles, written from their prompt scenes. */
 export const FRONTLINE_ALT: Record<string, string> = {
   'october-2026-model-releases':
     'Miri the Researcher and Orange Tomato sit at a desk covered with charts and reports beneath a row of pinned charts and cards.',
+  'agent-runtime-state-and-recovery':
+    'Miri the Researcher and Orange Tomato study a recovery evidence board in a control room beneath the article title plaque.',
 };
 
 /** Approved artwork covers for current standard-post home cards. */

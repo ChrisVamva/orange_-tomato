@@ -78,6 +78,25 @@
         { "slug": "openai-aurora-image-models", "reason": "For what the aurora sightings actually establish" },
         { "slug": "what-did-the-score-mean", "reason": "For how to read the month's benchmark numbers" }
       ]
+    },
+    {
+      "slug": "agent-runtime-state-and-recovery",
+      "title": "Agent Crash Recovery: What a Crashed Agent Actually Remembers | Orange Tomato",
+      "seoTitle": "Agent Crash Recovery: What State Gets Lost | Orange Tomato",
+      "date": "2026-11-30",
+      "publishedAt": "2026-11-30T11:09:21Z",
+      "excerpt": "An agent that crashes mid-run resumes with its memory intact but no proof of what fired. What current tools restore, and the checks operators must build.",
+      "seoDescription": "When an AI agent crashes mid-run, GPU checkpoints restore model memory — but not whether an external API call already fired. Here's what breaks and why.",
+      "tags": [
+        "generative AI",
+        "evaluation"
+      ],
+      "kind": "deep-dive",
+      "keepReading": [
+        { "slug": "october-2026-model-releases", "reason": "For the sibling Deep Dive method: what a month of releases actually establishes" },
+        { "slug": "deepseek-deepinfer-open-source", "reason": "For how a vendor's open-source claim fares under inspection" },
+        { "slug": "openai-aurora-image-models", "reason": "For what public testing can and cannot establish" }
+      ]
     }
   ],
   "retired": [

@@ -23,6 +23,7 @@ export const FRONTLINE_DIMS: Record<string, ImageDims> = {
   'what-did-the-score-mean': { width: 1920, height: 1280 },
   'who-authorized-the-agent': { width: 1248, height: 832 },
   'october-2026-model-releases': { width: 688, height: 459 },
+  'agent-runtime-state-and-recovery': { width: 1536, height: 1024 },
 };
 
 /** Standard-post home-card covers, keyed by article slug. */
@@ -42,4 +43,6 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/openai-aurora-image-models-lead.webp': { width: 1000, height: 667 },
   '/images/artwork/october-2026-model-releases-comic-1.webp': { width: 1200, height: 800 },
   '/images/artwork/october-2026-model-releases-comic-2.webp': { width: 1200, height: 800 },
+  '/images/artwork/agent-runtime-state-and-recovery-comic-1.webp': { width: 1536, height: 1024 },
+  '/images/artwork/agent-runtime-state-and-recovery-comic-2.webp': { width: 1536, height: 1024 },
 };
