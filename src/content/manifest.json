@@ -97,6 +97,38 @@
         { "slug": "deepseek-deepinfer-open-source", "reason": "For how a vendor's open-source claim fares under inspection" },
         { "slug": "openai-aurora-image-models", "reason": "For what public testing can and cannot establish" }
       ]
+    },
+    {
+      "slug": "ai-yield-cost-per-verified-outcome",
+      "title": "The Token Is the Cheap Part: Why AI Bills Bleed on Review, Rework, and Failure | Orange Tomato",
+      "seoTitle": "AI Cost Per Outcome: Token Prices Mislead | Orange Tomato",
+      "date": "2026-11-30",
+      "publishedAt": "2026-11-30T21:10:50Z",
+      "excerpt": "Token prices sit at all-time lows while enterprise AI bills run 24% over budget. Cost per verified outcome is the number to approve against.",
+      "seoDescription": "59% of enterprise AI projects run over budget despite falling token prices. Here's how to calculate the real cost per verified outcome before you roll out.",
+      "tags": [
+        "generative AI",
+        "cost",
+        "evaluation"
+      ]
+    },
+    {
+      "slug": "mka-benchmark-graded-deliverables",
+      "title": "Agent Finished the Spreadsheet: What MKA Benchmark Scores Prove | Orange Tomato",
+      "seoTitle": "MKA Benchmark: AI Agent Scores Reviewed | Orange Tomato",
+      "date": "2026-11-30",
+      "publishedAt": "2026-11-30T21:13:42Z",
+      "excerpt": "MKA's 57% says less than it seems: its judge grades without the source files, and nearly identical scores differ 5x in cost.",
+      "seoDescription": "MKA scores AI agents on 8-hour deliverables — but the judge grades outputs without seeing the original task files. Here's what that means for buyers.",
+      "tags": [
+        "generative AI",
+        "cost",
+        "evaluation"
+      ],
+      "keepReading": [
+        { "slug": "deepseek-deepinfer-open-source", "reason": "For how a vendor claim fares when the evidence is inspected rather than repeated" },
+        { "slug": "october-2026-model-releases", "reason": "For the month that put benchmark scores and model prices on the same page" }
+      ]
     }
   ],
   "retired": [

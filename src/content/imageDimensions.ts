@@ -31,6 +31,8 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
   'recursive-flint-laptop-coding-model': { width: 688, height: 459 },
   'deepseek-deepinfer-open-source': { width: 688, height: 459 },
   'openai-aurora-image-models': { width: 688, height: 459 },
+  'ai-yield-cost-per-verified-outcome': { width: 688, height: 459 },
+  'mka-benchmark-graded-deliverables': { width: 688, height: 459 },
 };
 
 /** Article body images, keyed by exact markdown `src`. */
@@ -41,6 +43,8 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/recursive-flint-laptop-coding-model-lead.webp': { width: 1264, height: 846 },
   '/images/artwork/deepseek-deepinfer-open-source-lead.webp': { width: 1568, height: 1200 },
   '/images/artwork/openai-aurora-image-models-lead.webp': { width: 1000, height: 667 },
+  '/images/artwork/ai-yield-cost-per-verified-outcome-lead.webp': { width: 1400, height: 934 },
+  '/images/artwork/mka-benchmark-graded-deliverables-lead.webp': { width: 1200, height: 800 },
   '/images/artwork/october-2026-model-releases-comic-1.webp': { width: 1200, height: 800 },
   '/images/artwork/october-2026-model-releases-comic-2.webp': { width: 1200, height: 800 },
   '/images/artwork/agent-runtime-state-and-recovery-comic-1.webp': { width: 1536, height: 1024 },

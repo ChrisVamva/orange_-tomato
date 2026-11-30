@@ -3,6 +3,8 @@ import octoberContent from './october-2026-model-releases.md?raw';
 import auroraContent from './openai-aurora-image-models.md?raw';
 import deepseekContent from './deepseek-deepinfer-open-source.md?raw';
 import runtimeContent from './agent-runtime-state-and-recovery.md?raw';
+import yieldContent from './ai-yield-cost-per-verified-outcome.md?raw';
+import mkaContent from './mka-benchmark-graded-deliverables.md?raw';
 import manifest from './manifest.json';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
@@ -66,6 +68,8 @@ const contentBySlug: Record<string, string> = {
   'openai-aurora-image-models': auroraContent,
   'deepseek-deepinfer-open-source': deepseekContent,
   'agent-runtime-state-and-recovery': runtimeContent,
+  'ai-yield-cost-per-verified-outcome': yieldContent,
+  'mka-benchmark-graded-deliverables': mkaContent,
 };
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => ({
@@ -117,6 +121,8 @@ export const POST_COVERS: Record<string, string> = {
   'recursive-flint-laptop-coding-model': '/images/artwork/recursive-flint-laptop-coding-model-cover.webp',
   'deepseek-deepinfer-open-source': '/images/artwork/deepseek-deepinfer-open-source-cover.webp',
   'openai-aurora-image-models': '/images/artwork/openai-aurora-image-models-cover.webp',
+  'ai-yield-cost-per-verified-outcome': '/images/artwork/ai-yield-cost-per-verified-outcome-cover.webp',
+  'mka-benchmark-graded-deliverables': '/images/artwork/mka-benchmark-graded-deliverables-cover.webp',
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -127,6 +133,10 @@ export const POST_COVER_ALT: Record<string, string> = {
     'A tomato-headed robot presents a DeepInfer crate beside a ‘What’s Still Missing?’ board and a ‘Not Included’ stamp.',
   'openai-aurora-image-models':
     'A researcher and tomato-headed robot compare three image samples beneath a large question mark.',
+  'ai-yield-cost-per-verified-outcome':
+    'Orange Tomato and Miri the Researcher stand at a workbench of cost tokens — coin, rework loop, plug, server, and reviewed document — above a verified folder.',
+  'mka-benchmark-graded-deliverables':
+    'Orange Tomato and Miri the Researcher lean over a large floor-plan drawing with a magnifying glass in a drawing office.',
 };
 
 /**
