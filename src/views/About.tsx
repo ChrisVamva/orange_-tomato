@@ -16,7 +16,7 @@ import { SubscribeSection } from '../components/SubscribeSection';
  * `.about-page .subscribe-band` rules in index.css.
  *
  * Copy approved by Chris on 2026-11-19 (revision of the 2026-11-18 copy). Source:
- * Editorial Audits SEO and Personality/Plan/Done/About/2026-11-19 About Page Copy Revision.md
+ * 2026-11-19 About Page Copy Revision (archived by Chris; no live copy in the vault)
  */
 
 const PORTRAIT_SRC = '/ABOUT/Thoughtful-Orange-Tomato-Tech-Portrait-V2.webp';

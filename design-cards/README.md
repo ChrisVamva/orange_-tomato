@@ -16,7 +16,7 @@ how 4.3 MB of untracked artwork was riding into the build output until 2026-11-2
 SHA-256, in the vault:
 
 ```
-Editorial Audits SEO and Personality/Plan/Artwork/Source Originals/design-cards/
+Artwork/Source Originals/design-cards/
   Retro Character Design Sheet.jpg          sha256 431554874e116534d62f83e50cf9e326fe49f44b69393a42c4347b35646a33ce
   Retro-Futuristic Researcher Duo(1).png     sha256 ee467b89b9f649743107c5258337af28ad0232045b7ce96f452915a15a0ef0a5
 ```
@@ -29,7 +29,7 @@ section describes them.** Two characters exist and no other description is valid
 
 The exports were produced by the `orange-tomato-artwork-release` skill
 (`.agents/skills/orange-tomato-artwork-release/`) from the release config
-`Editorial Audits SEO and Personality/Plan/Artwork/Releases/design-cards/release-config.json`;
+`Artwork/Releases/design-cards/release-config.json`;
 the measurements are in that release's record.
 
 Re-derive, do not hand-edit: change the config, re-run the skill's scripts, and replace
