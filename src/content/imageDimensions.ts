@@ -40,12 +40,6 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/recursive-flint-laptop-coding-model-lead.webp': { width: 1264, height: 846 },
   '/images/artwork/deepseek-deepinfer-open-source-lead.webp': { width: 1568, height: 1200 },
   '/images/artwork/openai-aurora-image-models-lead.webp': { width: 1000, height: 667 },
-  '/images/The%20Sounding%20Line.jpg': { width: 1280, height: 1920 },
-  '/images/The%20New%20Datum.jpg': { width: 1280, height: 1920 },
-  '/images/who-authorized-the-agent-comic-1.webp': { width: 1536, height: 1024 },
-  '/images/who-authorized-the-agent-comic-2.webp': { width: 1536, height: 1024 },
   '/images/artwork/october-2026-model-releases-comic-1.webp': { width: 1200, height: 800 },
   '/images/artwork/october-2026-model-releases-comic-2.webp': { width: 1200, height: 800 },
-  '/images/What%20Is%20Kept.jpg': { width: 1200, height: 896 },
-  '/images/What%20Keeping%20Costs.jpg': { width: 768, height: 1376 },
 };
