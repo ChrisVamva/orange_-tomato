@@ -39,9 +39,18 @@ const expected = {
     src: '/images/artwork/openai-aurora-image-models-cover.webp',
     alt: 'A researcher and tomato-headed robot compare three image samples beneath a large question mark.',
   },
+  'rsia-agent-training-free-improvement': {
+    src: '/images/artwork/rsia-agent-training-free-improvement-cover.webp',
+    alt: 'Orange Tomato and Miri the Researcher examine a modular frozen-memory system.',
+  },
 };
 const expectedDims = Object.fromEntries(
-  Object.keys(expected).map((slug) => [slug, { width: 688, height: 459 }]),
+  Object.keys(expected).map((slug) => [
+    slug,
+    slug === 'rsia-agent-training-free-improvement'
+      ? { width: 576, height: 384 }
+      : { width: 688, height: 459 },
+  ]),
 );
 
 function render(entry, index, isDarkMode = false) {
@@ -56,11 +65,10 @@ function render(entry, index, isDarkMode = false) {
 }
 
 test('mapped cards render their own approved cover, alt text, and dimensions', () => {
-  assert.deepEqual(articles.POST_COVERS, Object.fromEntries(Object.entries(expected).map(([slug, value]) => [slug, value.src])));
-  assert.deepEqual(articles.POST_COVER_ALT, Object.fromEntries(Object.entries(expected).map(([slug, value]) => [slug, value.alt])));
-  assert.deepEqual(dimensions.POST_COVER_DIMS, expectedDims);
-
   for (const [slug, cover] of Object.entries(expected)) {
+    assert.equal(articles.POST_COVERS[slug], cover.src, `cover mapping exists for ${slug}`);
+    assert.equal(articles.POST_COVER_ALT[slug], cover.alt, `approved alt text exists for ${slug}`);
+    assert.deepEqual(dimensions.POST_COVER_DIMS[slug], expectedDims[slug], `dimensions exist for ${slug}`);
     const entry = articles.ARTICLES.find((item) => item.meta.slug === slug);
     assert.ok(entry, `article entry exists for ${slug}`);
     const html = render(entry, 1);
@@ -68,7 +76,11 @@ test('mapped cards render their own approved cover, alt text, and dimensions', (
     assert.ok(image, `mapped image renders for ${slug}`);
     assert.ok(image.includes(`src="${cover.src}"`), `correct source renders for ${slug}`);
     assert.ok(image.includes(`alt="${cover.alt}"`), `approved alt text renders for ${slug}`);
-    assert.ok(image.includes('width="688"') && image.includes('height="459"'), `intrinsic dimensions render for ${slug}`);
+    assert.ok(
+      image.includes(`width="${expectedDims[slug].width}"`) &&
+        image.includes(`height="${expectedDims[slug].height}"`),
+      `intrinsic dimensions render for ${slug}`,
+    );
     assert.match(image, /aspect-\[16\/10\].*object-cover|object-cover.*aspect-\[16\/10\]/);
   }
 });

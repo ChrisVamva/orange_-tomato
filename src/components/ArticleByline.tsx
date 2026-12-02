@@ -27,6 +27,7 @@ export const ArticleByline = ({ date, updatedAt }: ArticleBylineProps) => {
         className="article-byline-avatar"
         src={AUTHOR_AVATAR}
         alt=""
+        loading="lazy"
         width={44}
         height={44}
       />
