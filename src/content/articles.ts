@@ -5,6 +5,7 @@ import deepseekContent from './deepseek-deepinfer-open-source.md?raw';
 import runtimeContent from './agent-runtime-state-and-recovery.md?raw';
 import yieldContent from './ai-yield-cost-per-verified-outcome.md?raw';
 import mkaContent from './mka-benchmark-graded-deliverables.md?raw';
+import sandboxContent from './agent-sandbox-escape-propensity.md?raw';
 import manifest from './manifest.json';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
@@ -70,6 +71,7 @@ const contentBySlug: Record<string, string> = {
   'agent-runtime-state-and-recovery': runtimeContent,
   'ai-yield-cost-per-verified-outcome': yieldContent,
   'mka-benchmark-graded-deliverables': mkaContent,
+  'agent-sandbox-escape-propensity': sandboxContent,
 };
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => ({
@@ -123,6 +125,7 @@ export const POST_COVERS: Record<string, string> = {
   'openai-aurora-image-models': '/images/artwork/openai-aurora-image-models-cover.webp',
   'ai-yield-cost-per-verified-outcome': '/images/artwork/ai-yield-cost-per-verified-outcome-cover.webp',
   'mka-benchmark-graded-deliverables': '/images/artwork/mka-benchmark-graded-deliverables-cover.webp',
+  'agent-sandbox-escape-propensity': '/images/artwork/agent-sandbox-escape-propensity-cover.webp',
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -137,6 +140,8 @@ export const POST_COVER_ALT: Record<string, string> = {
     'Orange Tomato and Miri the Researcher stand at a workbench of cost tokens — coin, rework loop, plug, server, and reviewed document — above a verified folder.',
   'mka-benchmark-graded-deliverables':
     'Orange Tomato and Miri the Researcher lean over a large floor-plan drawing with a magnifying glass in a drawing office.',
+  'agent-sandbox-escape-propensity':
+    'Orange Tomato places a marker flag on a low concrete boundary wall while Miri the Researcher records notes beside a blank signboard.',
 };
 
 /**

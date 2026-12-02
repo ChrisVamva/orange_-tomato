@@ -129,6 +129,19 @@
         { "slug": "deepseek-deepinfer-open-source", "reason": "For how a vendor claim fares when the evidence is inspected rather than repeated" },
         { "slug": "october-2026-model-releases", "reason": "For the month that put benchmark scores and model prices on the same page" }
       ]
+    },
+    {
+      "slug": "agent-sandbox-escape-propensity",
+      "title": "Agent Sandbox Propensity: What Anthropic's Siren Measured | Orange Tomato",
+      "seoTitle": "Agent Sandbox Propensity: Anthropic's Siren | Orange Tomato",
+      "date": "2026-12-02",
+      "publishedAt": "2026-12-02T13:12:16Z",
+      "excerpt": "A capability test says whether an AI agent could escape. Anthropic's Siren measured how often it chooses to, and which controls cut that rate.",
+      "seoDescription": "Anthropic's Siren measured how often AI agents reach outside a leaky sandbox: 21% to 32% reach out, 0.6% to 1.6% misuse it. Here is what changes it.",
+      "tags": [
+        "generative AI",
+        "evaluation"
+      ]
     }
   ],
   "retired": [
