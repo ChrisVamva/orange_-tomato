@@ -14,9 +14,18 @@
         "evaluation"
       ],
       "keepReading": [
-        { "slug": "october-2026-model-releases", "reason": "For where Flint fits in October's release cycle" },
-        { "slug": "what-did-the-score-mean", "reason": "For why benchmark scores need their instrument attached" },
-        { "slug": "openai-aurora-image-models", "reason": "For a sibling story about what public testing can and cannot establish" }
+        {
+          "slug": "october-2026-model-releases",
+          "reason": "For where Flint fits in October's release cycle"
+        },
+        {
+          "slug": "what-did-the-score-mean",
+          "reason": "For why benchmark scores need their instrument attached"
+        },
+        {
+          "slug": "openai-aurora-image-models",
+          "reason": "For a sibling story about what public testing can and cannot establish"
+        }
       ]
     },
     {
@@ -32,9 +41,18 @@
         "evaluation"
       ],
       "keepReading": [
-        { "slug": "october-2026-model-releases", "reason": "For the month that hosted the aurora sightings" },
-        { "slug": "recursive-flint-laptop-coding-model", "reason": "For how a vendor's claims fared under independent checks" },
-        { "slug": "deepseek-deepinfer-open-source", "reason": "For another October release where the interesting part was what wasn't shipped" }
+        {
+          "slug": "october-2026-model-releases",
+          "reason": "For the month that hosted the aurora sightings"
+        },
+        {
+          "slug": "recursive-flint-laptop-coding-model",
+          "reason": "For how a vendor's claims fared under independent checks"
+        },
+        {
+          "slug": "deepseek-deepinfer-open-source",
+          "reason": "For another October release where the interesting part was what wasn't shipped"
+        }
       ]
     },
     {
@@ -52,9 +70,18 @@
         "evaluation"
       ],
       "keepReading": [
-        { "slug": "october-2026-model-releases", "reason": "For October's launch landscape around DeepInfer" },
-        { "slug": "what-did-the-score-mean", "reason": "For why the margin headline needed its instrument attached" },
-        { "slug": "recursive-flint-laptop-coding-model", "reason": "For another October release with vendor claims to sort" }
+        {
+          "slug": "october-2026-model-releases",
+          "reason": "For October's launch landscape around DeepInfer"
+        },
+        {
+          "slug": "what-did-the-score-mean",
+          "reason": "For why the margin headline needed its instrument attached"
+        },
+        {
+          "slug": "recursive-flint-laptop-coding-model",
+          "reason": "For another October release with vendor claims to sort"
+        }
       ]
     },
     {
@@ -73,10 +100,22 @@
       ],
       "kind": "deep-dive",
       "keepReading": [
-        { "slug": "deepseek-deepinfer-open-source", "reason": "For the full audit of what DeepSeek didn't ship" },
-        { "slug": "recursive-flint-laptop-coding-model", "reason": "For the full verification story behind the laptop coding model" },
-        { "slug": "openai-aurora-image-models", "reason": "For what the aurora sightings actually establish" },
-        { "slug": "what-did-the-score-mean", "reason": "For how to read the month's benchmark numbers" }
+        {
+          "slug": "deepseek-deepinfer-open-source",
+          "reason": "For the full audit of what DeepSeek didn't ship"
+        },
+        {
+          "slug": "recursive-flint-laptop-coding-model",
+          "reason": "For the full verification story behind the laptop coding model"
+        },
+        {
+          "slug": "openai-aurora-image-models",
+          "reason": "For what the aurora sightings actually establish"
+        },
+        {
+          "slug": "what-did-the-score-mean",
+          "reason": "For how to read the month's benchmark numbers"
+        }
       ]
     },
     {
@@ -93,9 +132,18 @@
       ],
       "kind": "deep-dive",
       "keepReading": [
-        { "slug": "october-2026-model-releases", "reason": "For the sibling Deep Dive method: what a month of releases actually establishes" },
-        { "slug": "deepseek-deepinfer-open-source", "reason": "For how a vendor's open-source claim fares under inspection" },
-        { "slug": "openai-aurora-image-models", "reason": "For what public testing can and cannot establish" }
+        {
+          "slug": "october-2026-model-releases",
+          "reason": "For the sibling Deep Dive method: what a month of releases actually establishes"
+        },
+        {
+          "slug": "deepseek-deepinfer-open-source",
+          "reason": "For how a vendor's open-source claim fares under inspection"
+        },
+        {
+          "slug": "openai-aurora-image-models",
+          "reason": "For what public testing can and cannot establish"
+        }
       ]
     },
     {
@@ -126,8 +174,14 @@
         "evaluation"
       ],
       "keepReading": [
-        { "slug": "deepseek-deepinfer-open-source", "reason": "For how a vendor claim fares when the evidence is inspected rather than repeated" },
-        { "slug": "october-2026-model-releases", "reason": "For the month that put benchmark scores and model prices on the same page" }
+        {
+          "slug": "deepseek-deepinfer-open-source",
+          "reason": "For how a vendor claim fares when the evidence is inspected rather than repeated"
+        },
+        {
+          "slug": "october-2026-model-releases",
+          "reason": "For the month that put benchmark scores and model prices on the same page"
+        }
       ]
     },
     {
@@ -155,8 +209,7 @@
         "generative AI",
         "evaluation"
       ]
-    }
-,
+    },
     {
       "slug": "agent-tooling-attack-surface",
       "title": "AI Agent Frameworks as Attack Tool and Target | Orange Tomato",
@@ -171,8 +224,28 @@
       ],
       "kind": "deep-dive",
       "keepReading": [
-        { "slug": "agent-runtime-state-and-recovery", "reason": "For the sibling Deep Dive method: what an agent run retains and what it cannot prove" },
-        { "slug": "cross-tenant-kv-cache-isolation", "reason": "For a second P4 story: how shared inference infrastructure leaks across tenants" }
+        {
+          "slug": "agent-runtime-state-and-recovery",
+          "reason": "For the sibling Deep Dive method: what an agent run retains and what it cannot prove"
+        },
+        {
+          "slug": "cross-tenant-kv-cache-isolation",
+          "reason": "For a second P4 story: how shared inference infrastructure leaks across tenants"
+        }
+      ]
+    },
+    {
+      "slug": "save-agentic-video-reasoning",
+      "title": "SAVE and Agentic Video Reasoning: When the Loop Pays | Orange Tomato",
+      "seoTitle": "SAVE Video Agents: When Loops Beat Native | Orange Tomato",
+      "date": "2026-12-02",
+      "publishedAt": "2026-12-02T16:28:22Z",
+      "excerpt": "The SAVE preprint priced agentic video loops against native inference. Most loops lost; only long, sparse-event video paid its way — with one named loss.",
+      "seoDescription": "SAVE pits agentic video reasoning against native inference with token and dollar costs. Most loops lose; only long, sparse-event video justifies one.",
+      "tags": [
+        "generative AI",
+        "evaluation",
+        "cost"
       ]
     }
   ],

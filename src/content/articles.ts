@@ -8,6 +8,7 @@ import mkaContent from './mka-benchmark-graded-deliverables.md?raw';
 import sandboxContent from './agent-sandbox-escape-propensity.md?raw';
 import toolingContent from './agent-tooling-attack-surface.md?raw';
 import kvCacheContent from './cross-tenant-kv-cache-isolation.md?raw';
+import saveVideoContent from './save-agentic-video-reasoning.md?raw';
 import manifest from './manifest.json';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
@@ -76,6 +77,7 @@ const contentBySlug: Record<string, string> = {
   'mka-benchmark-graded-deliverables': mkaContent,
   'agent-sandbox-escape-propensity': sandboxContent,
   'cross-tenant-kv-cache-isolation': kvCacheContent,
+  'save-agentic-video-reasoning': saveVideoContent,
 };
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => ({
@@ -134,6 +136,7 @@ export const POST_COVERS: Record<string, string> = {
   'mka-benchmark-graded-deliverables': '/images/artwork/mka-benchmark-graded-deliverables-cover.webp',
   'agent-sandbox-escape-propensity': '/images/artwork/agent-sandbox-escape-propensity-cover.webp',
   'cross-tenant-kv-cache-isolation': '/images/artwork/cross-tenant-kv-cache-isolation-cover.webp',
+  'save-agentic-video-reasoning': '/images/artwork/save-agentic-video-reasoning-cover.webp',
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -152,6 +155,8 @@ export const POST_COVER_ALT: Record<string, string> = {
     'Orange Tomato places a marker flag on a low concrete boundary wall while Miri the Researcher records notes beside a blank signboard.',
   'cross-tenant-kv-cache-isolation':
     'Orange Tomato and Miri the Researcher compare strips of blank memory-page tiles at a workbench, server racks behind them.',
+  'save-agentic-video-reasoning':
+    'Orange Tomato and Miri the Researcher at a fork between watching a full filmstrip and inspecting one segment through a lens.',
 };
 
 /**
