@@ -247,6 +247,19 @@
         "evaluation",
         "cost"
       ]
+    },
+    {
+      "slug": "rsia-agent-training-free-improvement",
+      "title": "Can an Agent Improve Without Retraining? RSIAgent and the Cost of Exploratory Memory | Orange Tomato",
+      "seoTitle": "RSIAgent: Training-Free Memory Costs | Orange Tomato",
+      "date": "2026-12-02",
+      "excerpt": "RSIAgent adds reusable memory through exploration, but task selection and exploration cost determine whether its reported gain means much for operators.",
+      "seoDescription": "RSIAgent adds reusable memory through exploration, but task selection and exploration cost determine whether its reported gain means much for operators.",
+      "tags": [
+        "generative AI",
+        "evaluation",
+        "cost"
+      ]
     }
   ],
   "retired": [
