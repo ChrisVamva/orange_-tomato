@@ -156,6 +156,25 @@
         "evaluation"
       ]
     }
+,
+    {
+      "slug": "agent-tooling-attack-surface",
+      "title": "AI Agent Frameworks as Attack Tool and Target | Orange Tomato",
+      "seoTitle": "AI Agent Frameworks: Attack Tool and Target | Orange Tomato",
+      "date": "2026-12-02",
+      "publishedAt": "2026-12-02T15:22:50Z",
+      "excerpt": "Agent frameworks are finding exploits while leaking the credentials they run on. What the reported evidence says about which defenses actually work.",
+      "seoDescription": "Attackers use agent frameworks to find exploits while those same frameworks leak credentials. Here's which controls address the actual attack surface.",
+      "tags": [
+        "generative AI",
+        "evaluation"
+      ],
+      "kind": "deep-dive",
+      "keepReading": [
+        { "slug": "agent-runtime-state-and-recovery", "reason": "For the sibling Deep Dive method: what an agent run retains and what it cannot prove" },
+        { "slug": "cross-tenant-kv-cache-isolation", "reason": "For a second P4 story: how shared inference infrastructure leaks across tenants" }
+      ]
+    }
   ],
   "retired": [
     {

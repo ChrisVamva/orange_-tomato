@@ -6,6 +6,7 @@ import runtimeContent from './agent-runtime-state-and-recovery.md?raw';
 import yieldContent from './ai-yield-cost-per-verified-outcome.md?raw';
 import mkaContent from './mka-benchmark-graded-deliverables.md?raw';
 import sandboxContent from './agent-sandbox-escape-propensity.md?raw';
+import toolingContent from './agent-tooling-attack-surface.md?raw';
 import kvCacheContent from './cross-tenant-kv-cache-isolation.md?raw';
 import manifest from './manifest.json';
 
@@ -70,6 +71,7 @@ const contentBySlug: Record<string, string> = {
   'openai-aurora-image-models': auroraContent,
   'deepseek-deepinfer-open-source': deepseekContent,
   'agent-runtime-state-and-recovery': runtimeContent,
+  'agent-tooling-attack-surface': toolingContent,
   'ai-yield-cost-per-verified-outcome': yieldContent,
   'mka-benchmark-graded-deliverables': mkaContent,
   'agent-sandbox-escape-propensity': sandboxContent,
@@ -110,6 +112,7 @@ export const DEEP_DIVES: ArticleEntry[] = ARTICLES.filter((entry) => entry.meta.
 export const FRONTLINE_SINGLES: Record<string, string> = {
   'october-2026-model-releases': '/images/artwork/october-2026-model-releases-cover.webp',
   'agent-runtime-state-and-recovery': '/images/artwork/agent-runtime-state-and-recovery-cover.webp',
+  'agent-tooling-attack-surface': '/images/artwork/agent-tooling-attack-surface-cover.webp',
 };
 
 /** Alt text for the Frontline Singles, written from their prompt scenes. */
@@ -118,6 +121,8 @@ export const FRONTLINE_ALT: Record<string, string> = {
     'Miri the Researcher and Orange Tomato sit at a desk covered with charts and reports beneath a row of pinned charts and cards.',
   'agent-runtime-state-and-recovery':
     'Miri the Researcher and Orange Tomato study a recovery evidence board in a control room beneath the article title plaque.',
+  'agent-tooling-attack-surface':
+    'Miri the Researcher hands a sealed parcel through a glass barrier to Orange Tomato at a depot counter lined with parcels.',
 };
 
 /** Approved artwork covers for current standard-post home cards. */
