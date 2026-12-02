@@ -33,7 +33,7 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
   'openai-aurora-image-models': { width: 688, height: 459 },
   'ai-yield-cost-per-verified-outcome': { width: 688, height: 459 },
   'mka-benchmark-graded-deliverables': { width: 688, height: 459 },
-  'agent-sandbox-escape-propensity': { width: 688, height: 459 },
+  'cross-tenant-kv-cache-isolation': { width: 688, height: 459 },
 };
 
 /** Article body images, keyed by exact markdown `src`. */
@@ -50,5 +50,5 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/october-2026-model-releases-comic-2.webp': { width: 1200, height: 800 },
   '/images/artwork/agent-runtime-state-and-recovery-comic-1.webp': { width: 1536, height: 1024 },
   '/images/artwork/agent-runtime-state-and-recovery-comic-2.webp': { width: 1536, height: 1024 },
-  '/images/artwork/agent-sandbox-escape-propensity-lead.webp': { width: 1536, height: 1024 },
+  '/images/artwork/cross-tenant-kv-cache-isolation-lead.webp': { width: 1400, height: 933 },
 };

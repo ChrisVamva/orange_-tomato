@@ -142,6 +142,19 @@
         "generative AI",
         "evaluation"
       ]
+    },
+    {
+      "slug": "cross-tenant-kv-cache-isolation",
+      "title": "Cloudflare's GLM-5.3 Leak: How a Shared KV Cache Returned Another Customer's Data | Orange Tomato",
+      "seoTitle": "Cloudflare KV Cache Leak: GLM-5.3 Cause | Orange Tomato",
+      "date": "2026-12-02",
+      "publishedAt": "2026-12-02T14:49:05Z",
+      "excerpt": "Cloudflare's GLM-5.3 served one customer's session data to another. How pooled inference caches fail — and what operators should verify.",
+      "seoDescription": "Cloudflare's GLM-5.3 incident returned customer session data across tenants. Here's how pooled inference caches fail and what operators need to ask.",
+      "tags": [
+        "generative AI",
+        "evaluation"
+      ]
     }
   ],
   "retired": [
