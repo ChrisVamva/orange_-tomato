@@ -35,6 +35,7 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
   'mka-benchmark-graded-deliverables': { width: 688, height: 459 },
   'cross-tenant-kv-cache-isolation': { width: 688, height: 459 },
   'rsia-agent-training-free-improvement': { width: 576, height: 384 },
+  'branching-brain-shared-gpu-state': { width: 1536, height: 1024 },
 };
 
 /** Article body images, keyed by exact markdown `src`. */
@@ -53,4 +54,5 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/agent-runtime-state-and-recovery-comic-2.webp': { width: 1536, height: 1024 },
   '/images/artwork/cross-tenant-kv-cache-isolation-lead.webp': { width: 1400, height: 933 },
   '/images/artwork/rsia-agent-training-free-improvement-lead.webp': { width: 1264, height: 848 },
+  '/images/artwork/branching-brain-shared-gpu-state-lead.webp': { width: 1535, height: 1024 },
 };

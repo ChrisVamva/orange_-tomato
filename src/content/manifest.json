@@ -260,6 +260,20 @@
         "evaluation",
         "cost"
       ]
+    },
+    {
+      "slug": "branching-brain-shared-gpu-state",
+      "title": "The Branching Brain: Shared GPU State Instead of Chatting | Orange Tomato",
+      "seoTitle": "Octopus: Shared GPU Memory for AI Agents | Orange Tomato",
+      "date": "2026-12-03",
+      "publishedAt": "2026-12-03T14:58:00Z",
+      "excerpt": "Three systems attack the fan-out bill: shared GPU memory, unified-memory inference, and one server-side skills copy — each with its cost.",
+      "seoDescription": "Octopus shares GPU memory across agents and FastMCP 4.2 serves skills centrally. What the speed claims assume — and the isolation cost.",
+      "tags": [
+        "generative AI",
+        "evaluation",
+        "cost"
+      ]
     }
   ],
   "retired": [
