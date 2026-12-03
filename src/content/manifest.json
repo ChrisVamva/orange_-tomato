@@ -317,6 +317,19 @@
         "evaluation",
         "cost"
       ]
+    },
+    {
+      "slug": "looped-transformers-inkling2",
+      "title": "Inkling 2 Mini: Do Looped Layers Reason More per Token? | Orange Tomato",
+      "seoTitle": "Inkling 2 Mini: Do Looped Layers Reason More | Orange Tomato",
+      "date": "2026-12-03",
+      "excerpt": "A 26.4B looped open-weight model runs on a 32GB Mac. I read the benchmark table, quarantined the 79.2% headline, and priced the token bill.",
+      "seoDescription": "Inkling 2 Mini loops its middle layers on a 32GB Mac. I check the benchmark table, the 79.2% claim, and the full token bill behind it.",
+      "tags": [
+        "generative AI",
+        "evaluation",
+        "cost"
+      ]
     }
   ],
   "retired": [

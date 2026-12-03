@@ -14,6 +14,7 @@ import branchingContent from './branching-brain-shared-gpu-state.md?raw';
 import controlPlaneContent from './openhands-agent-control-plane.md?raw';
 import lettaContent from './letta-persistent-agents-memory.md?raw';
 import benchleakingContent from './benchleaking-benchmark-contamination.md?raw';
+import inklingContent from './looped-transformers-inkling2.md?raw';
 import manifest from './manifest.json';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
@@ -88,6 +89,7 @@ const contentBySlug: Record<string, string> = {
   'openhands-agent-control-plane': controlPlaneContent,
   'letta-persistent-agents-memory': lettaContent,
   'benchleaking-benchmark-contamination': benchleakingContent,
+  'looped-transformers-inkling2': inklingContent,
 };
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => ({
@@ -152,6 +154,7 @@ export const POST_COVERS: Record<string, string> = {
   'openhands-agent-control-plane': '/images/artwork/openhands-agent-control-plane-cover.webp',
   'letta-persistent-agents-memory': '/images/artwork/letta-persistent-agents-memory-cover.webp',
   'benchleaking-benchmark-contamination': '/images/artwork/benchleaking-benchmark-contamination-cover.webp',
+  'looped-transformers-inkling2': '/images/artwork/looped-transformers-inkling2-cover.webp',
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -182,6 +185,8 @@ export const POST_COVER_ALT: Record<string, string> = {
     'Orange Tomato holding a paper folder beside Miri the Researcher at a small table with a wooden index-card cabinet, in a retro-futurist study.',
   'benchleaking-benchmark-contamination':
     'The Orange Tomato robot holding two colour-swatch cards beside Miri, in a two-page-book illustration.',
+  'looped-transformers-inkling2':
+    'Miri the Researcher and the Orange Tomato robot examining a laptop with a glowing loop over a paper stack, in a two-page-book illustration.',
 };
 
 /**
