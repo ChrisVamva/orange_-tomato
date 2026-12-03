@@ -275,6 +275,21 @@
         "cost"
       ]
     }
+    ,
+    {
+      "slug": "openhands-agent-control-plane",
+      "title": "The Control Plane, Not Another CLI: What OpenHands Index Actually Measures | Orange Tomato",
+      "seoTitle": "OpenHands Index: What Agent Rankings Hide | Orange Tomato",
+      "date": "2026-12-03",
+      "publishedAt": "2026-12-03T19:00:00Z",
+      "excerpt": "One workflow, swappable backends: what the OpenHands Index measures, what each solved task costs, and what to reproduce before buying.",
+      "seoDescription": "OpenHands Index mixes model, harness, and cost in one row. How to read price-per-solve and test backend swapping before standardizing.",
+      "tags": [
+        "generative AI",
+        "evaluation",
+        "cost"
+      ]
+    }
   ],
   "retired": [
     {

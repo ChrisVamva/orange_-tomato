@@ -11,6 +11,7 @@ import kvCacheContent from './cross-tenant-kv-cache-isolation.md?raw';
 import saveVideoContent from './save-agentic-video-reasoning.md?raw';
 import rsiaAgentContent from './rsia-agent-training-free-improvement.md?raw';
 import branchingContent from './branching-brain-shared-gpu-state.md?raw';
+import controlPlaneContent from './openhands-agent-control-plane.md?raw';
 import manifest from './manifest.json';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
@@ -82,6 +83,7 @@ const contentBySlug: Record<string, string> = {
   'save-agentic-video-reasoning': saveVideoContent,
   'rsia-agent-training-free-improvement': rsiaAgentContent,
   'branching-brain-shared-gpu-state': branchingContent,
+  'openhands-agent-control-plane': controlPlaneContent,
 };
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => ({
@@ -143,6 +145,7 @@ export const POST_COVERS: Record<string, string> = {
   'save-agentic-video-reasoning': '/images/artwork/save-agentic-video-reasoning-cover.webp',
   'rsia-agent-training-free-improvement': '/images/artwork/rsia-agent-training-free-improvement-cover.webp',
   'branching-brain-shared-gpu-state': '/images/artwork/branching-brain-shared-gpu-state-cover.webp',
+  'openhands-agent-control-plane': '/images/artwork/openhands-agent-control-plane-cover.webp',
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -167,6 +170,8 @@ export const POST_COVER_ALT: Record<string, string> = {
     'Orange Tomato and Miri the Researcher examine a modular frozen-memory system.',
   'branching-brain-shared-gpu-state':
     'Orange Tomato and Miri the Researcher inspect one branch of a shared-memory trunk splitting into workers.',
+  'openhands-agent-control-plane':
+    'Orange Tomato and Miri the Researcher examine six benchmark-component tokens laid out on a workbench.',
 };
 
 /**
