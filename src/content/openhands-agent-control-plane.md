@@ -50,9 +50,14 @@ I did not run that test, and I could not have run a faithful one here: a full re
 ## Sources and method
 
 All sources were opened and inspected on 2026-12-03. GitHub API and repository reads: OpenHands (94,818 stars), software-agent-sdk (1,442 stars; latest release v1.66.0, commit `8d806dc`; also on PyPI as 1.66.0), benchmarks harness (MIT; SDK submodule pinned at commit `43376f1`). Index API full snapshot: 33 rows with scores, costs, runtimes, and per-benchmark result links. OpenHands Index announcement, canonically at openhands.dev/blog/openhands-index. Paper: "The OpenHands Software Agent SDK: A Composable and Extensible Foundation for Production Agents," arXiv 2511.03690v2, 22 Apr 2026. Prior-claims trace: "SOTA on SWE-Bench Verified…," OpenHands blog, 17 Apr 2025; paper Table 4. Independent mirror: BenchLM openhandsindex page, snapshot 16 Nov 2026. Independent analyst: GILD Intelligence, "Reading OpenHands' Benchmark Results".
+
+Method: read-only inspection of public sources; no execution, no SDK install, no API calls to LLM providers, no eval containers. Computations follow the recorded formula in the run folder; the cost-field unit is inferred from the independent trace and labeled. Quotes are copied from the inspected source. The April 2025 SWE-bench Verified figures (60.6% single rollout, 66.4% with inference-time scaling and a critic model) carry no establishable harness version — they predate the V1 SDK — so they are not compared with index rows.
+
+Companion notebook: none published; the data snapshot and commands used are recorded in the run folder.
+
 ## What changes the judgment
 
-I recommend price-per-solved-task as the primary procurement lens when you read a control-plane benchmark: the leaderboard order is a model-harness-task composite, and the cost-per-solve table is the number a build-vs-buy decision needs.
+I recommend price-per-solved-task as the primary procurement lens when you read a control-plane benchmark: the leaderboard order is a model-harness-task composite, and the cost-per-solve table is the number a build-vs-buy decision actually needs.
 
 The warning here is Index-specific harness conflation — a row is a model-harness-task composite, not a model ranking, and I do not extend that lesson to benchmark-judge blindness, which is a different mechanism and stays out of this analysis.
 
