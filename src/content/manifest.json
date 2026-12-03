@@ -289,6 +289,20 @@
         "evaluation",
         "cost"
       ]
+    },
+    {
+      "slug": "letta-persistent-agents-memory",
+      "title": "Persistent Agents Are Not Just RAG: What Letta's Filesystem Bet Says About Memory | Orange Tomato",
+      "seoTitle": "Letta Memory vs Files: What 74% Proves | Orange Tomato",
+      "date": "2026-12-03",
+      "publishedAt": "2026-12-03T18:23:00Z",
+      "excerpt": "I read Letta's claim that a plain filesystem agent scored 74.0% on the LoCoMo memory benchmark with gpt-4o-mini, and I found the number is real as a vendor self-report but unpaired: no stated judge, run count, or matching baseline run.",
+      "seoDescription": "Letta claims files beat memory systems at 74% LoCoMo. Independent harnesses disagree. What the paired numbers actually show, and what to rerun.",
+      "tags": [
+        "generative AI",
+        "evaluation",
+        "cost"
+      ]
     }
   ],
   "retired": [
