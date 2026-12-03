@@ -38,6 +38,7 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
   'branching-brain-shared-gpu-state': { width: 1536, height: 1024 },
   'openhands-agent-control-plane': { width: 1264, height: 843 },
   'letta-persistent-agents-memory': { width: 928, height: 1152 },
+  'benchleaking-benchmark-contamination': { width: 928, height: 1152 },
 };
 
 /** Article body images, keyed by exact markdown `src`. */
@@ -59,4 +60,5 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/branching-brain-shared-gpu-state-lead.webp': { width: 1535, height: 1024 },
   '/images/artwork/openhands-agent-control-plane-lead.webp': { width: 1264, height: 843 },
   '/images/artwork/letta-persistent-agents-memory-lead.webp': { width: 1280, height: 853 },
+  '/images/artwork/benchleaking-benchmark-contamination-lead.webp': { width: 1264, height: 848 },
 };

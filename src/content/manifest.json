@@ -303,6 +303,20 @@
         "evaluation",
         "cost"
       ]
+    },
+    {
+      "slug": "benchleaking-benchmark-contamination",
+      "title": "When a Base Model Recites the Test: Benchleaking | Orange Tomato",
+      "seoTitle": "Benchmark Leaks: What Benchleaking Shows | Orange Tomato",
+      "date": "2026-12-03",
+      "publishedAt": "2026-12-03T19:30:00Z",
+      "excerpt": "A preprint says open base models recite benchmark answers they were never shown. I read the probe, the match rules, and the Anti-Hack recomputation.",
+      "seoDescription": "One preprint says base models recite benchmark answers. What the probe proves, what Anti-Hack corrects, and what to require before you trust a rank.",
+      "tags": [
+        "generative AI",
+        "evaluation",
+        "cost"
+      ]
     }
   ],
   "retired": [
