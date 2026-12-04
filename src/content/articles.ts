@@ -14,6 +14,8 @@ import branchingContent from './branching-brain-shared-gpu-state.md?raw';
 import controlPlaneContent from './openhands-agent-control-plane.md?raw';
 import lettaContent from './letta-persistent-agents-memory.md?raw';
 import benchleakingContent from './benchleaking-benchmark-contamination.md?raw';
+import jcodeContent from './jcode-cost-of-parallel-agents.md?raw';
+import primeAgentContent from './prime-agent-self-improving-rlm-harness.md?raw';
 import manifest from './manifest.json';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
@@ -88,6 +90,8 @@ const contentBySlug: Record<string, string> = {
   'openhands-agent-control-plane': controlPlaneContent,
   'letta-persistent-agents-memory': lettaContent,
   'benchleaking-benchmark-contamination': benchleakingContent,
+  'jcode-cost-of-parallel-agents': jcodeContent,
+  'prime-agent-self-improving-rlm-harness': primeAgentContent,
 };
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => ({
@@ -152,6 +156,8 @@ export const POST_COVERS: Record<string, string> = {
   'openhands-agent-control-plane': '/images/artwork/openhands-agent-control-plane-cover.webp',
   'letta-persistent-agents-memory': '/images/artwork/letta-persistent-agents-memory-cover.webp',
   'benchleaking-benchmark-contamination': '/images/artwork/benchleaking-benchmark-contamination-cover.webp',
+  'jcode-cost-of-parallel-agents': '/images/artwork/jcode-cost-of-parallel-agents-cover.webp',
+  'prime-agent-self-improving-rlm-harness': '/images/artwork/prime-agent-self-improving-rlm-harness-cover.webp',
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -182,6 +188,10 @@ export const POST_COVER_ALT: Record<string, string> = {
     'Orange Tomato holding a paper folder beside Miri the Researcher at a small table with a wooden index-card cabinet, in a retro-futurist study.',
   'benchleaking-benchmark-contamination':
     'The Orange Tomato robot holding two colour-swatch cards beside Miri, in a two-page-book illustration.',
+  'jcode-cost-of-parallel-agents':
+    'Orange Tomato and Miri the Researcher examine a glowing network hub with branching nodes.',
+  'prime-agent-self-improving-rlm-harness':
+    'Orange Tomato and Miri the Researcher examine a glowing network hub with branching nodes.',
 };
 
 /**

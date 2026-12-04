@@ -318,6 +318,34 @@
         "cost"
       ]
     }
+    ,
+    {
+      "slug": "jcode-cost-of-parallel-agents",
+      "title": "What a Fleet of Agents Costs per Session | Orange Tomato",
+      "seoTitle": "jcode Fleet Costs per Session | Orange Tomato",
+      "date": "2026-12-05",
+      "publishedAt": "2026-12-04T22:38:15Z",
+      "excerpt": "jcode claims 3.3 MB RAM per extra session. We audit the vendor table, what it omits, and the fleet budget it can and cannot support.",
+      "seoDescription": "jcode claims 3.3 MB RAM per extra session. We audit the vendor table, what it omits, and the fleet budget it can and cannot support.",
+      "tags": [
+        "generative AI",
+        "evaluation",
+        "cost"
+      ]
+    },
+    {
+      "slug": "prime-agent-self-improving-rlm-harness",
+      "title": "The Harness That Rewrites Its Own Memory | Orange Tomato",
+      "seoTitle": "Prime Agent Self-Improving Harness | Orange Tomato",
+      "date": "2026-12-05",
+      "publishedAt": "2026-12-04T22:38:15Z",
+      "excerpt": "Prime Agent persists refined prompts and memories. We examine the /refine loop, its rollback, and why it is not a sandbox for long-running work.",
+      "seoDescription": "Prime Agent persists refined prompts and memories. We examine the /refine loop, its rollback, and why it is not a sandbox for long-running work.",
+      "tags": [
+        "generative AI",
+        "evaluation"
+      ]
+    }
   ],
   "retired": [
     {
