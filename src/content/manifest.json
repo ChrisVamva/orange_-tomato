@@ -274,8 +274,7 @@
         "evaluation",
         "cost"
       ]
-    }
-    ,
+    },
     {
       "slug": "openhands-agent-control-plane",
       "title": "The Control Plane, Not Another CLI: What OpenHands Index Actually Measures | Orange Tomato",
@@ -317,8 +316,7 @@
         "evaluation",
         "cost"
       ]
-    }
-    ,
+    },
     {
       "slug": "jcode-cost-of-parallel-agents",
       "title": "What a Fleet of Agents Costs per Session | Orange Tomato",
@@ -343,6 +341,20 @@
       "seoDescription": "Prime Agent persists refined prompts and memories. We examine the /refine loop, its rollback, and why it is not a sandbox for long-running work.",
       "tags": [
         "generative AI",
+        "evaluation"
+      ]
+    },
+    {
+      "slug": "kitesurf-browser-without-a-container",
+      "title": "Kitesurf Is 10× Lighter and 3× Slower | Orange Tomato",
+      "seoTitle": "Kitesurf vs Browser Run: Cost per Agent Render | Orange Tomato",
+      "date": "2026-12-05",
+      "publishedAt": "2026-12-05T00:00:00Z",
+      "excerpt": "Kitesurf uses 10× less memory per page and takes 3× longer to render. We audit the vendor tables, the WPT score, and which meter your invoice actually uses.",
+      "seoDescription": "Kitesurf is 10× lighter and 3× slower than Browser Run. We decompose the WPT score and show which billing meter your agent renders actually hit.",
+      "tags": [
+        "cloudflare",
+        "ai agents",
         "evaluation"
       ]
     }
