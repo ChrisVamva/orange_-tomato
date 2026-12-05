@@ -41,6 +41,7 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
   'benchleaking-benchmark-contamination': { width: 928, height: 1152 },
   'jcode-cost-of-parallel-agents': { width: 448, height: 298 },
   'prime-agent-self-improving-rlm-harness': { width: 448, height: 298 },
+  'kitesurf-browser-without-a-container': { width: 1536, height: 1024 },
 };
 
 /** Article body images, keyed by exact markdown `src`. */
@@ -65,4 +66,5 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/benchleaking-benchmark-contamination-lead.webp': { width: 1264, height: 848 },
   '/images/artwork/jcode-cost-of-parallel-agents-lead.webp': { width: 1152, height: 768 },
   '/images/artwork/prime-agent-self-improving-rlm-harness-lead.webp': { width: 1152, height: 768 },
+  '/images/artwork/kitesurf-browser-without-a-container-lead.webp': { width: 1536, height: 1024 },
 };

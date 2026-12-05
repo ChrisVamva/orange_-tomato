@@ -16,6 +16,7 @@ import lettaContent from './letta-persistent-agents-memory.md?raw';
 import benchleakingContent from './benchleaking-benchmark-contamination.md?raw';
 import jcodeContent from './jcode-cost-of-parallel-agents.md?raw';
 import primeAgentContent from './prime-agent-self-improving-rlm-harness.md?raw';
+import kitesurfContent from './kitesurf-browser-without-a-container.md?raw';
 import manifest from './manifest.json';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
@@ -92,6 +93,7 @@ const contentBySlug: Record<string, string> = {
   'benchleaking-benchmark-contamination': benchleakingContent,
   'jcode-cost-of-parallel-agents': jcodeContent,
   'prime-agent-self-improving-rlm-harness': primeAgentContent,
+  'kitesurf-browser-without-a-container': kitesurfContent,
 };
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => ({
@@ -158,6 +160,7 @@ export const POST_COVERS: Record<string, string> = {
   'benchleaking-benchmark-contamination': '/images/artwork/benchleaking-benchmark-contamination-cover.webp',
   'jcode-cost-of-parallel-agents': '/images/artwork/jcode-cost-of-parallel-agents-cover.webp',
   'prime-agent-self-improving-rlm-harness': '/images/artwork/prime-agent-self-improving-rlm-harness-cover.webp',
+  'kitesurf-browser-without-a-container': '/images/artwork/kitesurf-browser-without-a-container-cover.webp',
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -192,6 +195,8 @@ export const POST_COVER_ALT: Record<string, string> = {
     'Orange Tomato and Miri the Researcher examine a central server hub wired to many session terminals.',
   'prime-agent-self-improving-rlm-harness':
     'Orange Tomato and Miri the Researcher examine a glowing network hub with branching nodes.',
+  'kitesurf-browser-without-a-container':
+    'Orange Tomato holding a slim featherweight browser card with a DOM diagram; Miri points at it; a heavy fridge stands behind them.',
 };
 
 /**
