@@ -189,7 +189,7 @@ export const POST_COVER_ALT: Record<string, string> = {
   'benchleaking-benchmark-contamination':
     'The Orange Tomato robot holding two colour-swatch cards beside Miri, in a two-page-book illustration.',
   'jcode-cost-of-parallel-agents':
-    'Orange Tomato and Miri the Researcher examine a glowing network hub with branching nodes.',
+    'Orange Tomato and Miri the Researcher examine a central server hub wired to many session terminals.',
   'prime-agent-self-improving-rlm-harness':
     'Orange Tomato and Miri the Researcher examine a glowing network hub with branching nodes.',
 };
