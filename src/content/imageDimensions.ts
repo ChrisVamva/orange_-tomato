@@ -67,4 +67,6 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/jcode-cost-of-parallel-agents-lead.webp': { width: 1152, height: 768 },
   '/images/artwork/prime-agent-self-improving-rlm-harness-lead.webp': { width: 1152, height: 768 },
   '/images/artwork/kitesurf-browser-without-a-container-lead.webp': { width: 1536, height: 1024 },
+  '/images/artwork/shell-decides-approval-screens-comic-1.webp': { width: 1536, height: 1024 },
+  '/images/artwork/shell-decides-approval-screens-comic-2.webp': { width: 1536, height: 1024 },
 };

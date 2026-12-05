@@ -357,6 +357,20 @@
         "ai agents",
         "evaluation"
       ]
+    },
+    {
+      "slug": "shell-decides-approval-screens",
+      "title": "The Shell Decides | Orange Tomato",
+      "seoTitle": "Agent Approval Bypass: Shell Flaws | Orange Tomato",
+      "date": "2026-12-01",
+      "excerpt": "Approval gates checked one word, one line, or one URL while the shell parsed the whole string. What each gate missed, and which fixes exist.",
+      "seoDescription": "Four AI agent shell advisories show approval gates parsing one string while the shell runs another. What each gate missed, and the fix versions to check.",
+      "tags": [
+        "security",
+        "evaluation",
+        "ai agents"
+      ],
+      "kind": "deep-dive"
     }
   ],
   "retired": [

@@ -17,6 +17,7 @@ import benchleakingContent from './benchleaking-benchmark-contamination.md?raw';
 import jcodeContent from './jcode-cost-of-parallel-agents.md?raw';
 import primeAgentContent from './prime-agent-self-improving-rlm-harness.md?raw';
 import kitesurfContent from './kitesurf-browser-without-a-container.md?raw';
+import shellDecidesContent from './shell-decides-approval-screens.md?raw';
 import manifest from './manifest.json';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
@@ -94,6 +95,7 @@ const contentBySlug: Record<string, string> = {
   'jcode-cost-of-parallel-agents': jcodeContent,
   'prime-agent-self-improving-rlm-harness': primeAgentContent,
   'kitesurf-browser-without-a-container': kitesurfContent,
+  'shell-decides-approval-screens': shellDecidesContent,
 };
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => ({
