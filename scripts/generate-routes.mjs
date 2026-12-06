@@ -68,6 +68,47 @@ try {
     vite.ssrLoadModule('/src/content/topics.ts'),
   ]);
   routes.push(...TOPIC_HUBS.map((hub) => `/topics/${hub.slug}/`));
+
+  // Rank-1 link-integrity gate (EVAL F1/T8): every live article carries a
+  // hand-curated Keep reading block pointing at live articles, and every
+  // live article is reachable by at least one inbound editorial link (a Keep
+  // reading reference from another article, or a topic-hub spoke). Dead
+  // entries render silently short, so validate here and refuse loudly.
+  {
+    const liveSlugs = new Set(articleSlugs);
+    const retiredSlugs = new Set((manifest.retired ?? []).map((entry) => entry.slug));
+    const problems = [];
+    const inbound = new Map(articleSlugs.map((slug) => [slug, []]));
+    for (const article of manifest.articles) {
+      const block = article.keepReading ?? [];
+      if (block.length === 0) {
+        problems.push(`${article.slug}: has no keepReading block (rank-1 gate: every live article needs one)`);
+        continue;
+      }
+      const seen = new Set();
+      for (const { slug } of block) {
+        if (slug === article.slug) problems.push(`${article.slug}: keepReading points at itself`);
+        else if (!liveSlugs.has(slug)) problems.push(`${article.slug}: keepReading points at non-live slug "${slug}"${retiredSlugs.has(slug) ? ' (retired)' : ''}`);
+        else if (seen.has(slug)) problems.push(`${article.slug}: keepReading repeats "${slug}"`);
+        else inbound.get(slug).push(`keepReading:${article.slug}`);
+        seen.add(slug);
+      }
+    }
+    for (const hub of TOPIC_HUBS) {
+      for (const spoke of hub.spokes) {
+        if (!liveSlugs.has(spoke.slug)) problems.push(`hub ${hub.slug}: spoke "${spoke.slug}" is not a live article`);
+        else inbound.get(spoke.slug).push(`hub:${hub.slug}`);
+      }
+    }
+    for (const [slug, from] of inbound) {
+      if (from.length === 0) problems.push(`${slug}: no inbound editorial link (no keepReading reference, no hub spoke)`);
+    }
+    if (problems.length > 0) {
+      for (const problem of problems) console.error(`link-gate: ${problem}`);
+      console.error(`link-gate: ${problems.length} problem(s) — refusing to prerender`);
+      process.exit(1);
+    }
+  }
   const template = readFileSync(index, 'utf8');
 
   function renderRoute(pathname) {
