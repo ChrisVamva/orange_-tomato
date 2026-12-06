@@ -161,7 +161,7 @@ export const TOPIC_HUBS: TopicHub[] = [
     slug: 'operating-costs',
     title: 'Cost and operating economics: the meter, not the model',
     intro:
-      'I priced a different line of the same ledger in each piece: review-and-rework dominance over token price, per-session RAM, wall-time versus CPU billing meters, loop-vs-native inference cost, and fan-out memory plus skill drift. The method anchor is cost per verified outcome, computed on your hardware and your acceptance rate — not per token. Every spoke below is read through that meter; where a spoke is half architecture explainer or half negative result, the hub links it only for its priced line.',
+      'I priced a different line of the same ledger in each piece: review-and-rework dominance over token price, per-session RAM, wall-time versus CPU billing meters, loop-vs-native inference cost, fan-out memory plus skill drift, and harness choice as its own priced line. The method anchor is cost per verified outcome, computed on your hardware and your acceptance rate — not per token. Every spoke below is read through that meter; where a spoke is half architecture explainer or half negative result, the hub links it only for its priced line.',
     spokes: [
       {
         slug: 'ai-yield-cost-per-verified-outcome',
@@ -182,6 +182,10 @@ export const TOPIC_HUBS: TopicHub[] = [
       {
         slug: 'branching-brain-shared-gpu-state',
         note: 'three attacks on the fan-out bill (shared GPU memory, unified-memory inference, one server-side skills copy), each with its cost — and its isolation hazard.',
+      },
+      {
+        slug: 'harness-tax-audit',
+        note: 'the harness as its own priced line: same model, same tasks, same score at up to 2× the API bill, with first-call context as the meter (September pins; desk audit, no workload replication).',
       },
     ],
     crossLinks:
