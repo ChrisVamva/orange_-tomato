@@ -1,20 +1,25 @@
 import { Link, useParams } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { getArticle } from '../content/articles';
-import { HUB_CODE_TO_SLUG, TOPIC_HUBS, getHub } from '../content/topics';
+import { HUB_NAME_TO_SLUG, TOPIC_HUBS, getHub } from '../content/topics';
 
 interface TopicsProps {
   isDarkMode: boolean;
 }
 
 /**
- * Render hub cross-link text verbatim, linkifying only the H1–H5 hub codes
+ * Render hub cross-link text verbatim, linkifying only the hub names
  * to their hub routes. No wording is added, removed, or reordered here.
  */
+const HUB_NAME_PATTERN = new RegExp(
+  `(${HUB_NAME_TO_SLUG.map(([name]) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`,
+  'g',
+);
+
 function renderCrossLinks(text: string): ReactNode[] {
-  const parts = text.split(/(\bH[1-5]\b)/g);
+  const parts = text.split(HUB_NAME_PATTERN);
   return parts.map((part, index) => {
-    const target = HUB_CODE_TO_SLUG[part];
+    const target = HUB_NAME_TO_SLUG.find(([name]) => name === part)?.[1];
     if (target) {
       return (
         <Link

@@ -31,14 +31,18 @@ export interface TopicHub {
   asOf: string;
 }
 
-/** Hub-code (H1–H5) to hub slug, for render-time linkification of crossLinks. */
-export const HUB_CODE_TO_SLUG: Record<string, string> = {
-  H1: 'release-audits',
-  H2: 'benchmark-trust',
-  H3: 'agent-security',
-  H4: 'agent-memory',
-  H5: 'operating-costs',
-};
+/**
+ * Hub name to hub slug, for render-time linkification of crossLinks.
+ * Entries are ordered longest-first so alternation prefers full titles
+ * ("Agent memory, state and self-improvement") over the short form.
+ */
+export const HUB_NAME_TO_SLUG: [string, string][] = [
+  ['Agent security, isolation and approval boundaries', 'agent-security'],
+  ['Agent memory, state and self-improvement', 'agent-memory'],
+  ['Benchmarks and evaluation method', 'benchmark-trust'],
+  ['Cost and operating economics', 'operating-costs'],
+  ['Agent memory', 'agent-memory'],
+];
 
 export const TOPIC_HUBS: TopicHub[] = [
   {
@@ -65,7 +69,7 @@ export const TOPIC_HUBS: TopicHub[] = [
       },
     ],
     crossLinks:
-      'DeepInfer → H5 (revenue-rate thread); Flint → H2 (benchmark-footnote thread) and H4 (Eureka/RSI thread).',
+      'DeepInfer connects to Cost and operating economics (the revenue-rate thread); Flint connects to Benchmarks and evaluation method (the benchmark-footnote thread) and to Agent memory, state and self-improvement (the Eureka/RSI thread).',
     asOf:
       'Framing drafted 2026-12-06 from the four spokes as read that day; launch figures inside the spokes carry their own dates.',
   },
@@ -89,9 +93,9 @@ export const TOPIC_HUBS: TopicHub[] = [
       },
     ],
     crossLinks:
-      'MKA ↔ Benchleaking already reference each other in-body (blind judge vs recited test — both directions kept); OpenHands → H5 (price-per-solve table); Letta (`letta-persistent-agents-memory`, primary H4) → here, for its benchmark-forensics half (unpaired judge, frozen-protocol mismatch).',
+      'MKA and Benchleaking reference each other in-body — the blind judge against the recited test. OpenHands connects to Cost and operating economics through its price-per-solve table. The Letta piece on persistent agents (an Agent memory hub article) matters here for its benchmark-forensics half: an unpaired judge and a frozen-protocol mismatch.',
     scopeNote:
-      'narrow charter only — "what to require before a rank changes a decision." If Chris rejects that charter, park H2 and distribute the spokes (see open questions).',
+      'This hub is read through one requirement: what to require before a rank changes a decision — paired runs, disclosed judges, price-per-solve. The three pieces below are different ways a rank misleads, not three reviews of the same leaderboard.',
     asOf:
       "Framing drafted 2026-12-06; the Benchleaking preprint is v1 (submitted 16 Nov 2026, fifth model since added outside the article's paper-four scope) and the MKA leaderboard snapshot (10 Nov 2026) is already superseded on the live page.",
   },
@@ -119,7 +123,7 @@ export const TOPIC_HUBS: TopicHub[] = [
       },
     ],
     crossLinks:
-      'tooling Deep Dive ↔ sandbox corpus (formalize as spoke↔hub links); shell piece cites the tooling piece in-body; KV-cache → H5 (pool sizing as operating cost) and H4 (shared-state isolation hazard in Branching Brain); sandbox → H4 (eval-awareness thread).',
+      'The tooling Deep Dive and the sandbox corpus cite each other; the shell piece cites the tooling piece in-body. The KV-cache piece connects to Cost and operating economics (pool sizing as operating cost) and to Agent memory, state and self-improvement (the shared-state isolation hazard in Branching Brain); the sandbox piece connects to Agent memory (the eval-awareness thread).',
     asOf:
       'Framing drafted 2026-12-06 from the four spokes as read that day; advisory fix versions inside the spokes carry their own dates.',
   },
@@ -147,9 +151,9 @@ export const TOPIC_HUBS: TopicHub[] = [
       },
     ],
     crossLinks:
-      'RSIA and Prime already reference the runtime/memory neighbours in-body (formalize as hub links); Prime → H3 (user-permission containment boundary); Branching Brain (primary H5) is the related infrastructure-sharing neighbour, not a member.',
+      'RSIA and Prime reference the runtime and memory neighbours in-body. Prime connects to Agent security, isolation and approval boundaries (the user-permission containment boundary). Branching Brain — a Cost and operating economics article — is the related infrastructure-sharing neighbour, not a member.',
     scopeNote:
-      'the runtime piece explicitly scopes out knowledge persistence ([What the Agent Remembers] → Magazine) — this hub page carries that scope note and does not re-litigate it. Fallback if Chris judges the charter too wide: H4a memory/state (runtime + letta) and H4b harness refinement (rsia + prime).',
+      'The crash-recovery piece scopes out knowledge persistence — that question lives in the Magazine. This hub stays on memory quality and refinement persistence: what to verify before a resumed or "improved" agent acts.',
     asOf:
       'Framing drafted 2026-12-06; the RSIAgent preprint is v2 and the Prime paper is dated 2026-08-05 — figures inside the spokes carry their own dates.',
   },
@@ -181,9 +185,9 @@ export const TOPIC_HUBS: TopicHub[] = [
       },
     ],
     crossLinks:
-      'DeepInfer (revenue-rate thread), OpenHands (price-per-solve table), MKA (5× price gap), KV-cache (pool sizing); Branching Brain → H4 (crash-recovery taxonomy) and H3 (shared-memory isolation hazard).',
+      'DeepInfer (the revenue-rate thread), OpenHands (the price-per-solve table), MKA (the 5× price gap), KV-cache (pool sizing as operating cost); Branching Brain connects to Agent memory, state and self-improvement (the crash-recovery taxonomy) and to Agent security, isolation and approval boundaries (the shared-memory isolation hazard).',
     scopeNote:
-      'charter stays "the meter, not the model" — otherwise narrow to enterprise/fleet budgeting (ai-yield + jcode) and park the rest (see open questions).',
+      'Every spoke below is read for its priced line — the meter, not the model. Where a piece is half architecture explainer or half negative result, the hub links it only for what it bills.',
     asOf:
       'Framing drafted 2026-12-06; SAVE dollar figures are run-time API rates (preprint v1, 11 Nov 2026), the jcode changelog moves at v1.4.1 with releases every few days (pin any reused figure), the Kitesurf WPT snapshot is 4 Dec 2026 with no post-beta price table (open meter question).',
   },
