@@ -44,6 +44,7 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
   'kitesurf-browser-without-a-container': { width: 1536, height: 1024 },
   'harness-tax-audit': { width: 1536, height: 1024 },
   'amazon-ergo-open-weights-audit': { width: 1264, height: 848 },
+  'minimax-m4-pre-release-audit': { width: 1264, height: 848 },
 };
 
 /** Article body images, keyed by exact markdown `src`. */
@@ -71,6 +72,7 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/kitesurf-browser-without-a-container-lead.webp': { width: 1536, height: 1024 },
   '/images/artwork/harness-tax-audit-lead.webp': { width: 1535, height: 1024 },
   '/images/artwork/amazon-ergo-open-weights-audit-lead.webp': { width: 1536, height: 1024 },
+  '/images/artwork/minimax-m4-pre-release-audit-lead.webp': { width: 1264, height: 848 },
   '/images/artwork/shell-decides-approval-screens-comic-1.webp': { width: 1536, height: 1024 },
   '/images/artwork/shell-decides-approval-screens-comic-2.webp': { width: 1536, height: 1024 },
 };
