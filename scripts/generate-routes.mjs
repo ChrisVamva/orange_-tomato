@@ -23,7 +23,7 @@ if (!existsSync(manifestPath)) {
 
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 const articleSlugs = manifest.articles.map((article) => article.slug);
-const topLevelRoutes = ['deep-dives', 'archive', 'search', 'tags', 'topics', 'about'];
+const topLevelRoutes = ['deep-dives', 'archive', 'search', 'tags', 'topics', 'about', 'method'];
 const tagLabels = [...new Set(manifest.articles.flatMap((article) => article.tags))];
 
 function tagSlug(tag) {
@@ -62,12 +62,13 @@ const vite = await createServer({
 
 let renderedCount = 0;
 try {
-  const [{ RouteTree }, { resolveSeoMetadata, serializeSeoMetadata }, { TOPIC_HUBS }] = await Promise.all([
+  const [{ RouteTree }, { resolveSeoMetadata, serializeSeoMetadata, POSTS_DESCRIPTION }, { TOPIC_HUBS }] = await Promise.all([
     vite.ssrLoadModule('/src/App.tsx'),
     vite.ssrLoadModule('/src/seo/metadata.ts'),
     vite.ssrLoadModule('/src/content/topics.ts'),
   ]);
   routes.push(...TOPIC_HUBS.map((hub) => `/topics/${hub.slug}/`));
+  routes.push('/about/disclosure/');
 
   // Rank-1 link-integrity gate (EVAL F1/T8): every live article carries a
   // hand-curated Keep reading block pointing at live articles, and every
@@ -234,8 +235,9 @@ ${metadata}
       loc: `${siteOrigin}/articles/${article.slug}/`,
       lastmod: article.updatedAt ?? article.publishedAt ?? article.date,
     })),
-    ...['deep-dives', 'archive', 'tags', 'topics', 'about'].map((route) => ({ loc: `${siteOrigin}/${route}/` })),
+    ...['deep-dives', 'archive', 'tags', 'topics', 'about', 'method'].map((route) => ({ loc: `${siteOrigin}/${route}/` })),
     { loc: `${siteOrigin}/magazine/volume-1/` },
+    { loc: `${siteOrigin}/about/disclosure/` },
     ...TOPIC_HUBS.map((hub) => ({ loc: `${siteOrigin}/topics/${hub.slug}/` })),
     ...tagLabels
       .filter((tag) => (tagCounts.get(tag) ?? 0) >= 2)
@@ -248,10 +250,35 @@ ${metadata}
     .join('\n')}\n</urlset>\n`;
   writeFileSync(join(dist, 'sitemap.xml'), sitemap);
 
+  // RSS 2.0 feed (Q-COM4): every live article, newest first, generated from
+  // the manifest — mirrors the sitemap path above.
+  function escapeXml(value) {
+    return value
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+  }
+  const rssDate = (article) => new Date(article.publishedAt ?? `${article.date}T00:00:00Z`).toUTCString();
+  const rssItems = [...manifest.articles]
+    .sort((a, b) => {
+      const at = Date.parse(a.publishedAt ?? `${a.date}T00:00:00Z`);
+      const bt = Date.parse(b.publishedAt ?? `${b.date}T00:00:00Z`);
+      if (at !== bt) return bt - at;
+      return a.title.localeCompare(b.title);
+    })
+    .map(
+      (article) => `    <item>\n      <title>${escapeXml(article.title.replace(' | Orange Tomato', ''))}</title>\n      <link>${siteOrigin}/articles/${article.slug}/</link>\n      <guid>${siteOrigin}/articles/${article.slug}/</guid>\n      <description>${escapeXml(article.seoDescription ?? article.excerpt)}</description>\n      <pubDate>${rssDate(article)}</pubDate>\n    </item>`,
+    )
+    .join('\n');
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>Orange Tomato</title>\n    <link>${siteOrigin}/</link>\n    <description>${escapeXml(POSTS_DESCRIPTION)}</description>\n    <language>en-us</language>\n    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n${rssItems}\n  </channel>\n</rss>\n`;
+  writeFileSync(join(dist, 'rss.xml'), rss);
+
   writeFileSync(join(dist, '404.html'), renderRoute('/not-a-route/'));
   console.log(
     `Prerendered ${renderedCount} route pages, ${retired.length} retired-route stubs, ` +
-      `${removedStubs} removed-section stubs, and a noindex 404 page`,
+      `${removedStubs} removed-section stubs, a noindex 404 page, and an RSS feed (${manifest.articles.length} items)`,
   );
 } finally {
   await vite.close();

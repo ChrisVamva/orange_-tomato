@@ -6,6 +6,7 @@ import { ARTICLE_IMAGE_DIMS } from '../content/imageDimensions';
 import { rehypeTableStyle } from '../rehypeTableStyle';
 import { rehypeDiagramStyle } from '../rehypeDiagramStyle';
 import { KeepReading } from '../components/KeepReading';
+import { SubscribeSection } from '../components/SubscribeSection';
 import { ArticleByline } from '../components/ArticleByline';
 
 interface ArticleProps {
@@ -72,6 +73,7 @@ export const Article = ({ isDarkMode }: ArticleProps) => {
           </ReactMarkdown>
         </article>
         <KeepReading entry={entry} isDarkMode={isDarkMode} />
+        <SubscribeSection />
       </div>
     </div>
   );

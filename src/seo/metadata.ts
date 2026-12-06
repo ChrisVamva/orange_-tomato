@@ -13,7 +13,7 @@ export interface SeoMetadata {
 
 const SITE_ORIGIN = 'https://orange-tomato.com';
 const BRAND_IMAGE = '/Logo/retro-sci-fi-tomato-thinkers-og.webp';
-const POSTS_DESCRIPTION =
+export const POSTS_DESCRIPTION =
   "Orange Tomato publishes finished, evidence-grounded deep-dives about AI and agent systems. Every number traceable. What can't be verified, said so.";
 const DEEP_DIVES_DESCRIPTION = 'Deep Dives are the long pieces: connected stories, expanded research, and a companion notebook.';
 const ABOUT_DESCRIPTION = 'I’m Chris. I report on AI tools and agentic systems — what they are, what they actually do, and where they break — so people can build with them on their own terms.';
@@ -151,6 +151,12 @@ export function resolveSeoMetadata(pathname: string): SeoMetadata {
   if (path === '/about') {
     return metadata(path, 'About | Orange Tomato', ABOUT_DESCRIPTION, true, ABOUT_IMAGE);
   }
+  if (path === '/about/disclosure') {
+    return metadata(path, 'Reader Disclosure & Editorial Independence | Orange Tomato', 'This page explains how that works, what you can expect from me, and the strict rules that keep the reporting honest.');
+  }
+  if (path === '/method') {
+    return metadata(path, 'Method | Orange Tomato', 'This page describes how I do that work, how I fix it when I get something wrong, and how commercial relationships fit in.');
+  }
 
   return metadata(
     path,
@@ -185,6 +191,7 @@ export function serializeSeoMetadata(metadata: SeoMetadata): string {
   const imageTags = metadata.imageUrl
     ? `\n    <meta property="og:image" content="${escapeHtml(metadata.imageUrl)}" />\n    <meta name="twitter:image" content="${escapeHtml(metadata.imageUrl)}" />`
     : '';
+  const rssLink = `\n    <link rel="alternate" type="application/rss+xml" title="Orange Tomato" href="${SITE_ORIGIN}/rss.xml" />`;
   const jsonLd = metadata.jsonLd
     ? `\n    <script type="application/ld+json" data-ot-jsonld>${escapeJsonLd(JSON.stringify(metadata.jsonLd))}</script>`
     : '';
@@ -192,7 +199,7 @@ export function serializeSeoMetadata(metadata: SeoMetadata): string {
   return `    <title>${title}</title>
     <meta name="description" content="${description}" />
     <link rel="canonical" href="${canonicalUrl}" />
-    <meta name="robots" content="${metadata.indexable ? 'index,follow' : 'noindex,follow'}" />
+    <meta name="robots" content="${metadata.indexable ? 'index,follow' : 'noindex,follow'}" />${rssLink}
     <meta property="og:type" content="website" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />

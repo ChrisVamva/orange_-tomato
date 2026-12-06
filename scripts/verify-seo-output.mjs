@@ -52,6 +52,12 @@ const routes = [
   ['/magazine/volume-1/', {
     title: 'Orange Tomato Magazine — Volume 1: October–November 2026', description: 'Four October–November 2026 Deep Dives in one issue: scores, memory, authority, failure. Free 47-page PDF with companion notebooks.', robots: 'index,follow', content: '>Orange Tomato Magazine — Volume 1</h1>',
   }],
+  ['/about/disclosure/', {
+    title: 'Reader Disclosure & Editorial Independence | Orange Tomato', description: 'This page explains how that works, what you can expect from me, and the strict rules that keep the reporting honest.', robots: 'index,follow', content: '>Reader Disclosure &amp; Editorial Independence</h1>',
+  }],
+  ['/method/', {
+    title: 'Method | Orange Tomato', description: 'This page describes how I do that work, how I fix it when I get something wrong, and how commercial relationships fit in.', robots: 'index,follow', content: '>Method</h1>',
+  }],
   ['/deep-dives/', {
     title: 'Deep Dives | Orange Tomato',
     description: 'Deep Dives are the long pieces: connected stories, expanded research, and a companion notebook.',
@@ -138,6 +144,8 @@ const expectedLocs = [
   'https://orange-tomato.com/topics/',
   'https://orange-tomato.com/about/',
   'https://orange-tomato.com/magazine/volume-1/',
+  'https://orange-tomato.com/about/disclosure/',
+  'https://orange-tomato.com/method/',
   'https://orange-tomato.com/topics/release-audits/',
   'https://orange-tomato.com/topics/benchmark-trust/',
   'https://orange-tomato.com/topics/agent-security/',
@@ -171,4 +179,15 @@ assert.match(robots, /^Allow: \/$/m, 'robots Allow');
 assert.match(robots, /^Sitemap: https:\/\/orange-tomato\.com\/sitemap\.xml$/m, 'robots Sitemap');
 
 console.log(`Verified sitemap (${locs.length} URLs) and robots.txt.`);
+
+const rss = readFileSync(join(dist, 'rss.xml'), 'utf8');
+assert.match(rss, /^<\?xml version="1.0" encoding="UTF-8"\?>/, 'rss declaration');
+assert.match(rss, /<rss version="2.0">/, 'rss version');
+assert.match(rss, /<link>https:\/\/orange-tomato\.com\/<\/link>/, 'rss channel link');
+assert.equal([...rss.matchAll(/<item>/g)].length, manifest.articles.length, 'rss must list every live article');
+for (const entry of manifest.articles) {
+  assert.ok(rss.includes(`<link>https://orange-tomato.com/articles/${entry.slug}/</link>`), `rss must link ${entry.slug}`);
+}
+
+console.log(`Verified RSS feed (${manifest.articles.length} items).`);
 

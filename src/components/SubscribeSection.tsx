@@ -48,7 +48,7 @@ export const SubscribeSection = () => {
     // Valid: let the native POST proceed to the hidden iframe. The address is
     // deliberately NOT cleared — React state updates race the browser's form
     // serialization, and clearing could submit an empty field.
-    setStatus({ kind: 'success', message: "You're on the list! Welcome to Orange Tomato." });
+    setStatus({ kind: 'success', message: 'Check your inbox to confirm — one click and you\'re on the list.' });
   };
 
   return (

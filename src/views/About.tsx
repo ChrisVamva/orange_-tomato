@@ -92,6 +92,12 @@ export const About = () => {
           method in the work itself.
         </p>
 
+        <p>
+          <Link to="/method/" className="about-start-here-link">
+            Method
+          </Link>
+        </p>
+
         {/* ── Why it matters ── */}
         <p className="about-accent">
           But the reporting is not the destination. It&rsquo;s the foundation.
