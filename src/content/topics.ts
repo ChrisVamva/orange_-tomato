@@ -191,6 +191,10 @@ export const TOPIC_HUBS: TopicHub[] = [
         slug: 'amazon-ergo-open-weights-audit',
         note: 'open-weights license terms as a priced gate: a $20M hosted-service sign-off plus verified-vs-vendor scores, read against the Bedrock $/task meter (December pins; release audit, no independent rerun).',
       },
+      {
+        slug: 'minimax-m4-pre-release-audit',
+        note: 'a priced API with an unopened weights story: triple-read $0.80/$3.10 meter and two within-a-point coding rows, with self-host economics held open until the weights land (December pins; pre-release audit, no live testing).',
+      },
     ],
     crossLinks:
       'DeepInfer (the revenue-rate thread), OpenHands (the price-per-solve table), MKA (the 5× price gap), KV-cache (pool sizing as operating cost); Branching Brain connects to Agent memory, state and self-improvement (the crash-recovery taxonomy) and to Agent security, isolation and approval boundaries (the shared-memory isolation hazard).',
