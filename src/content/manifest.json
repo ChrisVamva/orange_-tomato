@@ -578,6 +578,33 @@
           "reason": "For a sibling audit of what parallel agents cost"
         }
       ]
+    },
+    {
+      "slug": "amazon-ergo-open-weights-audit",
+      "title": "Amazon Ergo: the Open-Weights Release With a $20M Clause | Orange Tomato",
+      "seoTitle": "Amazon Ergo: Open Model, $20M Catch | Orange Tomato",
+      "date": "2026-12-06",
+      "publishedAt": "2026-12-06T21:12:51Z",
+      "excerpt": "Amazon's 1.1T open-weights coder runs $1/$3 per million tokens — but hosted services over $20M need Amazon's sign-off first.",
+      "seoDescription": "Amazon's 1.1T open-weights coder costs $1/$3 per million tokens — but hosted services over $20M need Amazon sign-off, and Kimi leads most rows.",
+      "tags": [
+        "evaluation",
+        "cost"
+      ],
+      "keepReading": [
+        {
+          "slug": "ai-yield-cost-per-verified-outcome",
+          "reason": "For cost-per-task thinking applied to measured agent work"
+        },
+        {
+          "slug": "jcode-cost-of-parallel-agents",
+          "reason": "For the sibling audit of what agent fleets cost to run"
+        },
+        {
+          "slug": "mka-benchmark-graded-deliverables",
+          "reason": "For the benchmark-audit bar this piece is held to"
+        }
+      ]
     }
   ],
   "retired": [

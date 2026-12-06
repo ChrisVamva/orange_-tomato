@@ -19,6 +19,7 @@ import primeAgentContent from './prime-agent-self-improving-rlm-harness.md?raw';
 import kitesurfContent from './kitesurf-browser-without-a-container.md?raw';
 import shellDecidesContent from './shell-decides-approval-screens.md?raw';
 import harnessTaxContent from './harness-tax-audit.md?raw';
+import ergoContent from './amazon-ergo-open-weights-audit.md?raw';
 import manifest from './manifest.json';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
@@ -98,6 +99,7 @@ const contentBySlug: Record<string, string> = {
   'kitesurf-browser-without-a-container': kitesurfContent,
   'shell-decides-approval-screens': shellDecidesContent,
   'harness-tax-audit': harnessTaxContent,
+  'amazon-ergo-open-weights-audit': ergoContent,
 };
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => ({
@@ -166,6 +168,7 @@ export const POST_COVERS: Record<string, string> = {
   'prime-agent-self-improving-rlm-harness': '/images/artwork/prime-agent-self-improving-rlm-harness-cover.webp',
   'kitesurf-browser-without-a-container': '/images/artwork/kitesurf-browser-without-a-container-cover.webp',
   'harness-tax-audit': '/images/artwork/harness-tax-audit-cover.webp',
+  'amazon-ergo-open-weights-audit': '/images/artwork/amazon-ergo-open-weights-audit-cover.webp',
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -204,6 +207,8 @@ export const POST_COVER_ALT: Record<string, string> = {
     'Orange Tomato holding a slim featherweight browser card with a DOM diagram; Miri points at it; a heavy fridge stands behind them.',
   'harness-tax-audit':
     'Orange Tomato and Miri the Researcher study an overhead conveyor ring carrying a toolbox, a bundle of scrolls, and a glass-cylinder device.',
+  'amazon-ergo-open-weights-audit':
+    'Orange Tomato lifts a glowing core from an open transit case holding three, while Miri the Researcher reads a blank tag tied to the handle.',
 };
 
 /**
