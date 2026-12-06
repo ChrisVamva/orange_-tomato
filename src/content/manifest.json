@@ -551,6 +551,33 @@
           "reason": "For the tenant-isolation sibling: the layer below the shell where pooled state already leaked once"
         }
       ]
+    },
+    {
+      "slug": "harness-tax-audit",
+      "title": "The Harness Is the Price Tag | Orange Tomato",
+      "seoTitle": "The Harness Is the Price Tag | Orange Tomato",
+      "date": "2026-12-06",
+      "publishedAt": "2026-12-06T20:23:51Z",
+      "excerpt": "The same model can cost twice as much in a different harness at nearly the same success rate. Arena's HarnessTax audit makes the harness a priced line item.",
+      "seoDescription": "Same model, same tasks, same score — up to 2× the API bill. Arena's HarnessTax audit shows the harness, not the model, sets what coding agents cost.",
+      "tags": [
+        "evaluation",
+        "cost"
+      ],
+      "keepReading": [
+        {
+          "slug": "ai-yield-cost-per-verified-outcome",
+          "reason": "For cost-per-verified-outcome thinking applied to agent benchmarks"
+        },
+        {
+          "slug": "mka-benchmark-graded-deliverables",
+          "reason": "For the benchmark-audit bar this piece is held to"
+        },
+        {
+          "slug": "jcode-cost-of-parallel-agents",
+          "reason": "For a sibling audit of what parallel agents cost"
+        }
+      ]
     }
   ],
   "retired": [
