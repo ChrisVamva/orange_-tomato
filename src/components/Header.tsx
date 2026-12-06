@@ -14,6 +14,7 @@ const navItems = [
   { to: '/archive', label: 'Archive', end: false },
   { to: '/search', label: 'Search', end: false },
   { to: '/tags', label: 'Tags', end: false },
+  { to: '/topics', label: 'Topics', end: false },
 ];
 
 export const Header = ({ isDarkMode, toggleDarkMode }: HeaderProps) => {

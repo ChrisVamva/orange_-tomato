@@ -23,7 +23,7 @@ if (!existsSync(manifestPath)) {
 
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 const articleSlugs = manifest.articles.map((article) => article.slug);
-const topLevelRoutes = ['deep-dives', 'archive', 'search', 'tags', 'about'];
+const topLevelRoutes = ['deep-dives', 'archive', 'search', 'tags', 'topics', 'about'];
 const tagLabels = [...new Set(manifest.articles.flatMap((article) => article.tags))];
 
 function tagSlug(tag) {
@@ -41,6 +41,9 @@ const routes = [
   ...tagLabels.map((tag) => `/tags/${tagSlug(tag)}/`),
 ];
 
+// Topic-hub routes are derived from the approved hub data (src/content/topics.ts),
+// mirroring how article routes derive from the manifest. Loaded via vite so the
+// source of truth stays in one place.
 function escapeHtml(value) {
   return value
     .replace(/&/g, '&amp;')
@@ -59,10 +62,12 @@ const vite = await createServer({
 
 let renderedCount = 0;
 try {
-  const [{ RouteTree }, { resolveSeoMetadata, serializeSeoMetadata }] = await Promise.all([
+  const [{ RouteTree }, { resolveSeoMetadata, serializeSeoMetadata }, { TOPIC_HUBS }] = await Promise.all([
     vite.ssrLoadModule('/src/App.tsx'),
     vite.ssrLoadModule('/src/seo/metadata.ts'),
+    vite.ssrLoadModule('/src/content/topics.ts'),
   ]);
+  routes.push(...TOPIC_HUBS.map((hub) => `/topics/${hub.slug}/`));
   const template = readFileSync(index, 'utf8');
 
   function renderRoute(pathname) {
@@ -188,8 +193,9 @@ ${metadata}
       loc: `${siteOrigin}/articles/${article.slug}/`,
       lastmod: article.updatedAt ?? article.publishedAt ?? article.date,
     })),
-    ...['deep-dives', 'archive', 'tags', 'about'].map((route) => ({ loc: `${siteOrigin}/${route}/` })),
+    ...['deep-dives', 'archive', 'tags', 'topics', 'about'].map((route) => ({ loc: `${siteOrigin}/${route}/` })),
     { loc: `${siteOrigin}/magazine/volume-1/` },
+    ...TOPIC_HUBS.map((hub) => ({ loc: `${siteOrigin}/topics/${hub.slug}/` })),
     ...tagLabels
       .filter((tag) => (tagCounts.get(tag) ?? 0) >= 2)
       .map((tag) => ({ loc: `${siteOrigin}/tags/${tagSlug(tag)}/` })),

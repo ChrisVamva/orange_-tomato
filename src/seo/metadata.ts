@@ -1,4 +1,5 @@
 import { FRONTLINE_SINGLES, getArticle, getTags, tagSlug, AUTHOR_NAME } from '../content/articles';
+import { getHub } from '../content/topics';
 
 export interface SeoMetadata {
   title: string;
@@ -132,6 +133,17 @@ export function resolveSeoMetadata(pathname: string): SeoMetadata {
       count ? `Read Orange Tomato articles tagged ${tag}.` : `No published Orange Tomato articles currently use the “${tag}” tag.`,
       count >= 2,
     );
+  }
+  if (path === '/topics') {
+    return metadata(path, 'Topics | Orange Tomato', 'Browse the Orange Tomato topic hubs.');
+  }
+  if (path.startsWith('/topics/')) {
+    const hubPath = decodeSegment(path.slice('/topics/'.length));
+    const hub = getHub(hubPath);
+    if (hub) {
+      return metadata(path, `${hub.title} | Orange Tomato`, hub.intro, true);
+    }
+    return metadata(path, 'Topic not found | Orange Tomato', 'The topic hub you are looking for does not exist or has moved.', false);
   }
   if (path === '/magazine/volume-1') {
     return metadata(path, 'Orange Tomato Magazine — Volume 1: October–November 2026', 'Four October–November 2026 Deep Dives in one issue: scores, memory, authority, failure. Free 47-page PDF with companion notebooks.');

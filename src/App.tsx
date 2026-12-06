@@ -10,6 +10,7 @@ import { Archive } from './views/Archive';
 import { Search } from './views/Search';
 import { Magazine } from './views/Magazine';
 import { Tags } from './views/Tags';
+import { Topics } from './views/Topics';
 import { About } from './views/About';
 
 // Theme lives in a tiny external store so the first render is deterministic:
@@ -72,6 +73,8 @@ export function RouteTree() {
             <Route path="/search" element={<Search isDarkMode={isDarkMode} />} />
             <Route path="/tags" element={<Tags isDarkMode={isDarkMode} />} />
             <Route path="/tags/:tag" element={<Tags isDarkMode={isDarkMode} />} />
+            <Route path="/topics" element={<Topics isDarkMode={isDarkMode} />} />
+            <Route path="/topics/:hub" element={<Topics isDarkMode={isDarkMode} />} />
             <Route path="/magazine/volume-1" element={<Magazine isDarkMode={isDarkMode} />} />
             <Route path="/about" element={<About />} />
             <Route path="*" element={<ArticleNotFound />} />

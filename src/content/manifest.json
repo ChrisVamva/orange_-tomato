@@ -10,7 +10,6 @@
       "excerpt": "Recursive claims its Eureka Machine built Flint, an open-weight local coding model. What benchmark claims verify, and how close is AI-built AI?",
       "seoDescription": "Recursive claims its Eureka Machine built Flint, an open-weight local coding model. What benchmark claims verify, and how close is AI-built AI?",
       "tags": [
-        "generative AI",
         "evaluation"
       ],
       "keepReading": [
@@ -19,12 +18,12 @@
           "reason": "For where Flint fits in October's release cycle"
         },
         {
-          "slug": "what-did-the-score-mean",
-          "reason": "For why benchmark scores need their instrument attached"
-        },
-        {
           "slug": "openai-aurora-image-models",
           "reason": "For a sibling story about what public testing can and cannot establish"
+        },
+        {
+          "slug": "mka-benchmark-graded-deliverables",
+          "reason": "For what Flint's benchmark footnotes would need before they change a decision"
         }
       ]
     },
@@ -37,7 +36,6 @@
       "excerpt": "OpenAI's API briefly listed three Aurora image models in October 2026. What benchmark and community tests verify — and what remains unconfirmed.",
       "seoDescription": "OpenAI's API briefly listed three Aurora image models in October 2026. What benchmark and community tests verify — and what remains unconfirmed.",
       "tags": [
-        "generative AI",
         "evaluation"
       ],
       "keepReading": [
@@ -65,7 +63,6 @@
       "excerpt": "DeepSeek open-sourced its DeepInfer engine, but withheld the caching and routing behind its revenue figures. Here is what the code confirms.",
       "seoDescription": "DeepSeek open-sourced its DeepInfer engine, but withheld the caching and routing behind its revenue figures. Here is what the code confirms.",
       "tags": [
-        "generative AI",
         "cost",
         "evaluation"
       ],
@@ -75,12 +72,12 @@
           "reason": "For October's launch landscape around DeepInfer"
         },
         {
-          "slug": "what-did-the-score-mean",
-          "reason": "For why the margin headline needed its instrument attached"
-        },
-        {
           "slug": "recursive-flint-laptop-coding-model",
           "reason": "For another October release with vendor claims to sort"
+        },
+        {
+          "slug": "ai-yield-cost-per-verified-outcome",
+          "reason": "For the revenue figures DeepInfer withheld, priced as cost per verified outcome"
         }
       ]
     },
@@ -94,7 +91,6 @@
       "excerpt": "Thirteen AI model launches in 26 days. What October 2026 releases actually established — and the checklist for what you can verify a month on.",
       "seoDescription": "Thirteen AI model launches in 26 days. What October 2026 releases actually established — and the checklist for what you can verify a month on.",
       "tags": [
-        "generative AI",
         "evaluation",
         "cost"
       ],
@@ -113,8 +109,8 @@
           "reason": "For what the aurora sightings actually establish"
         },
         {
-          "slug": "what-did-the-score-mean",
-          "reason": "For how to read the month's benchmark numbers"
+          "slug": "mka-benchmark-graded-deliverables",
+          "reason": "For how to read the month's benchmark numbers once the launches settle"
         }
       ]
     },
@@ -127,22 +123,25 @@
       "excerpt": "An agent that crashes mid-run resumes with its memory intact but no proof of what fired. What current tools restore, and the checks operators must build.",
       "seoDescription": "When an AI agent crashes mid-run, GPU checkpoints restore model memory — but not whether an external API call already fired. Here's what breaks and why.",
       "tags": [
-        "generative AI",
         "evaluation"
       ],
       "kind": "deep-dive",
       "keepReading": [
         {
+          "slug": "letta-persistent-agents-memory",
+          "reason": "For the memory-quality neighbour: file-backed memory against specialized stores, and what an unpaired 74.0% establishes"
+        },
+        {
+          "slug": "rsia-agent-training-free-improvement",
+          "reason": "For what frozen exploratory memory costs once it persists across runs"
+        },
+        {
+          "slug": "prime-agent-self-improving-rlm-harness",
+          "reason": "For the refinement-persisted neighbour: the /refine loop, its rollback, and its containment limit"
+        },
+        {
           "slug": "october-2026-model-releases",
           "reason": "For the sibling Deep Dive method: what a month of releases actually establishes"
-        },
-        {
-          "slug": "deepseek-deepinfer-open-source",
-          "reason": "For how a vendor's open-source claim fares under inspection"
-        },
-        {
-          "slug": "openai-aurora-image-models",
-          "reason": "For what public testing can and cannot establish"
         }
       ]
     },
@@ -155,9 +154,22 @@
       "excerpt": "Token prices sit at all-time lows while enterprise AI bills run 24% over budget. Cost per verified outcome is the number to approve against.",
       "seoDescription": "59% of enterprise AI projects run over budget despite falling token prices. Here's how to calculate the real cost per verified outcome before you roll out.",
       "tags": [
-        "generative AI",
         "cost",
         "evaluation"
+      ],
+      "keepReading": [
+        {
+          "slug": "jcode-cost-of-parallel-agents",
+          "reason": "For the fleet instantiation: per-session RAM audited line by line, and the budget it can and cannot support"
+        },
+        {
+          "slug": "save-agentic-video-reasoning",
+          "reason": "For the loop-vs-native instantiation: agentic video loops priced against native inference"
+        },
+        {
+          "slug": "branching-brain-shared-gpu-state",
+          "reason": "For the fan-out instantiation: three attacks on the shared-state bill, each with its cost"
+        }
       ]
     },
     {
@@ -169,11 +181,18 @@
       "excerpt": "MKA's 57% says less than it seems: its judge grades without the source files, and nearly identical scores differ 5x in cost.",
       "seoDescription": "MKA scores AI agents on 8-hour deliverables — but the judge grades outputs without seeing the original task files. Here's what that means for buyers.",
       "tags": [
-        "generative AI",
         "cost",
         "evaluation"
       ],
       "keepReading": [
+        {
+          "slug": "benchleaking-benchmark-contamination",
+          "reason": "For the other direction a rank misleads: the model that may have seen the test"
+        },
+        {
+          "slug": "openhands-agent-control-plane",
+          "reason": "For a second composite row: what each solved task costs once model, harness, and price share one number"
+        },
         {
           "slug": "deepseek-deepinfer-open-source",
           "reason": "For how a vendor claim fares when the evidence is inspected rather than repeated"
@@ -193,8 +212,21 @@
       "excerpt": "A capability test says whether an AI agent could escape. Anthropic's Siren measured how often it chooses to, and which controls cut that rate.",
       "seoDescription": "Anthropic's Siren measured how often AI agents reach outside a leaky sandbox: 21% to 32% reach out, 0.6% to 1.6% misuse it. Here is what changes it.",
       "tags": [
-        "generative AI",
         "evaluation"
+      ],
+      "keepReading": [
+        {
+          "slug": "agent-tooling-attack-surface",
+          "reason": "For the sibling Deep Dive that cites this sandbox corpus: where the tooling supply chain attacks and leaks at once"
+        },
+        {
+          "slug": "shell-decides-approval-screens",
+          "reason": "For the sibling approval boundary: what gates that parse one string miss when the shell runs another"
+        },
+        {
+          "slug": "cross-tenant-kv-cache-isolation",
+          "reason": "For the boundary failure at the cache layer: pooled inference serving one customer's session data to another"
+        }
       ]
     },
     {
@@ -206,8 +238,21 @@
       "excerpt": "Cloudflare's GLM-5.3 served one customer's session data to another. How pooled inference caches fail — and what operators should verify.",
       "seoDescription": "Cloudflare's GLM-5.3 incident returned customer session data across tenants. Here's how pooled inference caches fail and what operators need to ask.",
       "tags": [
-        "generative AI",
         "evaluation"
+      ],
+      "keepReading": [
+        {
+          "slug": "agent-tooling-attack-surface",
+          "reason": "For the Deep Dive on the tooling layer above this cache failure"
+        },
+        {
+          "slug": "shell-decides-approval-screens",
+          "reason": "For the approval-layer sibling: gates that checked one word while execution parsed the whole string"
+        },
+        {
+          "slug": "branching-brain-shared-gpu-state",
+          "reason": "For the shared-state design that makes isolation a cost line, not an assumption"
+        }
       ]
     },
     {
@@ -219,7 +264,6 @@
       "excerpt": "Agent frameworks are finding exploits while leaking the credentials they run on. What the reported evidence says about which defenses actually work.",
       "seoDescription": "Attackers use agent frameworks to find exploits while those same frameworks leak credentials. Here's which controls address the actual attack surface.",
       "tags": [
-        "generative AI",
         "evaluation"
       ],
       "kind": "deep-dive",
@@ -231,6 +275,10 @@
         {
           "slug": "cross-tenant-kv-cache-isolation",
           "reason": "For a second P4 story: how shared inference infrastructure leaks across tenants"
+        },
+        {
+          "slug": "shell-decides-approval-screens",
+          "reason": "For the advisory-level version of the same parse gap: the shell deciding while the gate watches one string"
         }
       ]
     },
@@ -243,9 +291,22 @@
       "excerpt": "The SAVE preprint priced agentic video loops against native inference. Most loops lost; only long, sparse-event video paid its way — with one named loss.",
       "seoDescription": "SAVE pits agentic video reasoning against native inference with token and dollar costs. Most loops lose; only long, sparse-event video justifies one.",
       "tags": [
-        "generative AI",
         "evaluation",
         "cost"
+      ],
+      "keepReading": [
+        {
+          "slug": "ai-yield-cost-per-verified-outcome",
+          "reason": "For the method behind the verdict: cost per verified outcome as the number to approve against"
+        },
+        {
+          "slug": "branching-brain-shared-gpu-state",
+          "reason": "For the second loop-vs-shared question: when sharing state beats looping, and what isolation costs"
+        },
+        {
+          "slug": "jcode-cost-of-parallel-agents",
+          "reason": "For the session-level counterpart: what parallel agents bill per session once the loop is only part of the cost"
+        }
       ]
     },
     {
@@ -256,9 +317,22 @@
       "excerpt": "RSIAgent adds reusable memory through exploration, but task selection and exploration cost determine whether its reported gain means much for operators.",
       "seoDescription": "RSIAgent adds reusable memory through exploration, but task selection and exploration cost determine whether its reported gain means much for operators.",
       "tags": [
-        "generative AI",
         "evaluation",
         "cost"
+      ],
+      "keepReading": [
+        {
+          "slug": "prime-agent-self-improving-rlm-harness",
+          "reason": "For the sibling training-free improvement claim: refinement persisted with rollback, and why it is not a long-running sandbox"
+        },
+        {
+          "slug": "agent-runtime-state-and-recovery",
+          "reason": "For what the resumed agent cannot prove: execution state vs conversation memory after a crash"
+        },
+        {
+          "slug": "letta-persistent-agents-memory",
+          "reason": "For the memory-quality comparator: file-backed memory and what an unpaired vendor number establishes"
+        }
       ]
     },
     {
@@ -270,9 +344,22 @@
       "excerpt": "Three systems attack the fan-out bill: shared GPU memory, unified-memory inference, and one server-side skills copy — each with its cost.",
       "seoDescription": "Octopus shares GPU memory across agents and FastMCP 4.2 serves skills centrally. What the speed claims assume — and the isolation cost.",
       "tags": [
-        "generative AI",
         "evaluation",
         "cost"
+      ],
+      "keepReading": [
+        {
+          "slug": "ai-yield-cost-per-verified-outcome",
+          "reason": "For the formula this fan-out bill plugs into: cost per verified outcome on your hardware and acceptance rate"
+        },
+        {
+          "slug": "agent-runtime-state-and-recovery",
+          "reason": "For the crash-recovery taxonomy this shared state inherits: what a resumed agent cannot prove fired"
+        },
+        {
+          "slug": "cross-tenant-kv-cache-isolation",
+          "reason": "For the isolation hazard priced alongside the speed: pooled shared state serving one tenant's data to another"
+        }
       ]
     },
     {
@@ -284,9 +371,22 @@
       "excerpt": "One workflow, swappable backends: what the OpenHands Index measures, what each solved task costs, and what to reproduce before buying.",
       "seoDescription": "OpenHands Index mixes model, harness, and cost in one row. How to read price-per-solve and test backend swapping before standardizing.",
       "tags": [
-        "generative AI",
         "evaluation",
         "cost"
+      ],
+      "keepReading": [
+        {
+          "slug": "mka-benchmark-graded-deliverables",
+          "reason": "For the other composite row: near-identical scores with a ~5× cost gap"
+        },
+        {
+          "slug": "benchleaking-benchmark-contamination",
+          "reason": "For the contamination question to ask of any row before you buy off it"
+        },
+        {
+          "slug": "ai-yield-cost-per-verified-outcome",
+          "reason": "For the price-per-solve method behind the table: cost per verified outcome, not per token"
+        }
       ]
     },
     {
@@ -298,9 +398,22 @@
       "excerpt": "I read Letta's claim that a plain filesystem agent scored 74.0% on the LoCoMo memory benchmark with gpt-4o-mini, and I found the number is real as a vendor self-report but unpaired: no stated judge, run count, or matching baseline run.",
       "seoDescription": "Letta claims files beat memory systems at 74% LoCoMo. Independent harnesses disagree. What the paired numbers actually show, and what to rerun.",
       "tags": [
-        "generative AI",
         "evaluation",
         "cost"
+      ],
+      "keepReading": [
+        {
+          "slug": "agent-runtime-state-and-recovery",
+          "reason": "For the crash-recovery baseline: what persists across runs and what no restore can prove"
+        },
+        {
+          "slug": "rsia-agent-training-free-improvement",
+          "reason": "For the exploration-cost neighbour: reusable memory whose reported gain depends on task selection"
+        },
+        {
+          "slug": "benchleaking-benchmark-contamination",
+          "reason": "For the benchmark-forensics half of this article: what an unpaired judge and a frozen-protocol mismatch require before the number moves a decision"
+        }
       ]
     },
     {
@@ -312,9 +425,22 @@
       "excerpt": "A preprint says open base models recite benchmark answers they were never shown. I read the probe, the match rules, and the Anti-Hack recomputation.",
       "seoDescription": "One preprint says base models recite benchmark answers. What the probe proves, what Anti-Hack corrects, and what to require before you trust a rank.",
       "tags": [
-        "generative AI",
         "evaluation",
         "cost"
+      ],
+      "keepReading": [
+        {
+          "slug": "mka-benchmark-graded-deliverables",
+          "reason": "For the sibling failure mode: the judge that never saw the task inputs"
+        },
+        {
+          "slug": "openhands-agent-control-plane",
+          "reason": "For what to reproduce — backend, harness, and price-per-solve — before standardizing on a ranked agent"
+        },
+        {
+          "slug": "letta-persistent-agents-memory",
+          "reason": "For a second unpaired number: what a 74.0% vendor self-report establishes and what a paired run would still need"
+        }
       ]
     },
     {
@@ -326,9 +452,22 @@
       "excerpt": "jcode claims 3.3 MB RAM per extra session. We audit the vendor table, what it omits, and the fleet budget it can and cannot support.",
       "seoDescription": "jcode claims 3.3 MB RAM per extra session. We audit the vendor table, what it omits, and the fleet budget it can and cannot support.",
       "tags": [
-        "generative AI",
         "evaluation",
         "cost"
+      ],
+      "keepReading": [
+        {
+          "slug": "ai-yield-cost-per-verified-outcome",
+          "reason": "For machine-cost vs total-cost: the cost-per-verified-outcome method this fleet table plugs into"
+        },
+        {
+          "slug": "branching-brain-shared-gpu-state",
+          "reason": "For the other fan-out bill: shared GPU memory and one server-side skills copy"
+        },
+        {
+          "slug": "kitesurf-browser-without-a-container",
+          "reason": "For the per-page counterpart: memory per render against time per render, and which meter the invoice uses"
+        }
       ]
     },
     {
@@ -340,8 +479,21 @@
       "excerpt": "Prime Agent persists refined prompts and memories. We examine the /refine loop, its rollback, and why it is not a sandbox for long-running work.",
       "seoDescription": "Prime Agent persists refined prompts and memories. We examine the /refine loop, its rollback, and why it is not a sandbox for long-running work.",
       "tags": [
-        "generative AI",
         "evaluation"
+      ],
+      "keepReading": [
+        {
+          "slug": "rsia-agent-training-free-improvement",
+          "reason": "For the sibling training-free claim: exploratory memory and the task-selection cost behind its gain"
+        },
+        {
+          "slug": "agent-runtime-state-and-recovery",
+          "reason": "For the crash baseline this harness assumes away: what state recovery restores and what it cannot"
+        },
+        {
+          "slug": "shell-decides-approval-screens",
+          "reason": "For the containment boundary this harness needs: what approval gates miss when the shell parses a different string"
+        }
       ]
     },
     {
@@ -356,6 +508,20 @@
         "cloudflare",
         "ai agents",
         "evaluation"
+      ],
+      "keepReading": [
+        {
+          "slug": "ai-yield-cost-per-verified-outcome",
+          "reason": "For the meter behind the comparison: cost per verified outcome, not per token or per render"
+        },
+        {
+          "slug": "jcode-cost-of-parallel-agents",
+          "reason": "For the per-session counterpart: what a fleet of agents costs once sessions pile up"
+        },
+        {
+          "slug": "branching-brain-shared-gpu-state",
+          "reason": "For the shared-state counterpart: what fan-out memory costs when agents stop chatting and share state"
+        }
       ]
     },
     {
@@ -370,7 +536,21 @@
         "evaluation",
         "ai agents"
       ],
-      "kind": "deep-dive"
+      "kind": "deep-dive",
+      "keepReading": [
+        {
+          "slug": "agent-tooling-attack-surface",
+          "reason": "For the framework layer this advisory sits inside: the piece this investigation cites on attack tool and target"
+        },
+        {
+          "slug": "agent-sandbox-escape-propensity",
+          "reason": "For the propensity baseline: how often agents reach outside a leaky sandbox when no gate stops them"
+        },
+        {
+          "slug": "cross-tenant-kv-cache-isolation",
+          "reason": "For the tenant-isolation sibling: the layer below the shell where pooled state already leaked once"
+        }
+      ]
     }
   ],
   "retired": [

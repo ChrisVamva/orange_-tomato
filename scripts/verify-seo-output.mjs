@@ -135,8 +135,14 @@ const expectedLocs = [
   'https://orange-tomato.com/deep-dives/',
   'https://orange-tomato.com/archive/',
   'https://orange-tomato.com/tags/',
+  'https://orange-tomato.com/topics/',
   'https://orange-tomato.com/about/',
   'https://orange-tomato.com/magazine/volume-1/',
+  'https://orange-tomato.com/topics/release-audits/',
+  'https://orange-tomato.com/topics/benchmark-trust/',
+  'https://orange-tomato.com/topics/agent-security/',
+  'https://orange-tomato.com/topics/agent-memory/',
+  'https://orange-tomato.com/topics/operating-costs/',
   ...[...tagCounts.entries()]
     .filter(([, count]) => count >= 2)
     .map(([tag]) => `https://orange-tomato.com/tags/${slugify(tag)}/`),
