@@ -33,8 +33,8 @@
       "seoTitle": "OpenAI Aurora Image Models: What Tests Show | Orange Tomato",
       "date": "2026-10-27",
       "updatedAt": "2026-11-23T16:04:33Z",
-      "excerpt": "OpenAI's API briefly listed three Aurora image models in October 2026. What benchmark and community tests verify â€” and what remains unconfirmed.",
-      "seoDescription": "OpenAI's API briefly listed three Aurora image models in October 2026. What benchmark and community tests verify â€” and what remains unconfirmed.",
+      "excerpt": "OpenAI's API briefly listed three Aurora image models in October 2026. What benchmark and community tests verify — and what remains unconfirmed.",
+      "seoDescription": "OpenAI's API briefly listed three Aurora image models in October 2026. What benchmark and community tests verify — and what remains unconfirmed.",
       "tags": [
         "evaluation"
       ],
@@ -83,13 +83,13 @@
     },
     {
       "slug": "october-2026-model-releases",
-      "title": "October Deep Dive: AI Models â€” Promises & Breakthroughs | Orange Tomato",
+      "title": "October Deep Dive: AI Models — Promises & Breakthroughs | Orange Tomato",
       "seoTitle": "October 2026 AI Models: 13 Launches Reviewed | Orange Tomato",
       "date": "2026-10-28",
       "publishedAt": "2026-10-28T18:35:04Z",
       "updatedAt": "2026-11-23T16:04:33Z",
-      "excerpt": "Thirteen AI model launches in 26 days. What October 2026 releases actually established â€” and the checklist for what you can verify a month on.",
-      "seoDescription": "Thirteen AI model launches in 26 days. What October 2026 releases actually established â€” and the checklist for what you can verify a month on.",
+      "excerpt": "Thirteen AI model launches in 26 days. What October 2026 releases actually established — and the checklist for what you can verify a month on.",
+      "seoDescription": "Thirteen AI model launches in 26 days. What October 2026 releases actually established — and the checklist for what you can verify a month on.",
       "tags": [
         "evaluation",
         "cost"
@@ -121,7 +121,7 @@
       "date": "2026-11-30",
       "publishedAt": "2026-11-30T11:09:21Z",
       "excerpt": "An agent that crashes mid-run resumes with its memory intact but no proof of what fired. What current tools restore, and the checks operators must build.",
-      "seoDescription": "When an AI agent crashes mid-run, GPU checkpoints restore model memory â€” but not whether an external API call already fired. Here's what breaks and why.",
+      "seoDescription": "When an AI agent crashes mid-run, GPU checkpoints restore model memory — but not whether an external API call already fired. Here's what breaks and why.",
       "tags": [
         "evaluation"
       ],
@@ -179,7 +179,7 @@
       "date": "2026-11-30",
       "publishedAt": "2026-11-30T21:13:42Z",
       "excerpt": "MKA's 57% says less than it seems: its judge grades without the source files, and nearly identical scores differ 5x in cost.",
-      "seoDescription": "MKA scores AI agents on 8-hour deliverables â€” but the judge grades outputs without seeing the original task files. Here's what that means for buyers.",
+      "seoDescription": "MKA scores AI agents on 8-hour deliverables — but the judge grades outputs without seeing the original task files. Here's what that means for buyers.",
       "tags": [
         "cost",
         "evaluation"
@@ -235,7 +235,7 @@
       "seoTitle": "Cloudflare KV Cache Leak: GLM-5.3 Cause | Orange Tomato",
       "date": "2026-12-02",
       "publishedAt": "2026-12-02T14:49:05Z",
-      "excerpt": "Cloudflare's GLM-5.3 served one customer's session data to another. How pooled inference caches fail â€” and what operators should verify.",
+      "excerpt": "Cloudflare's GLM-5.3 served one customer's session data to another. How pooled inference caches fail — and what operators should verify.",
       "seoDescription": "Cloudflare's GLM-5.3 incident returned customer session data across tenants. Here's how pooled inference caches fail and what operators need to ask.",
       "tags": [
         "evaluation"
@@ -288,7 +288,7 @@
       "seoTitle": "SAVE Video Agents: When Loops Beat Native | Orange Tomato",
       "date": "2026-12-02",
       "publishedAt": "2026-12-02T16:28:22Z",
-      "excerpt": "The SAVE preprint priced agentic video loops against native inference. Most loops lost; only long, sparse-event video paid its way â€” with one named loss.",
+      "excerpt": "The SAVE preprint priced agentic video loops against native inference. Most loops lost; only long, sparse-event video paid its way — with one named loss.",
       "seoDescription": "SAVE pits agentic video reasoning against native inference with token and dollar costs. Most loops lose; only long, sparse-event video justifies one.",
       "tags": [
         "evaluation",
@@ -341,8 +341,8 @@
       "seoTitle": "Octopus: Shared GPU Memory for AI Agents | Orange Tomato",
       "date": "2026-12-03",
       "publishedAt": "2026-12-03T14:58:00Z",
-      "excerpt": "Three systems attack the fan-out bill: shared GPU memory, unified-memory inference, and one server-side skills copy â€” each with its cost.",
-      "seoDescription": "Octopus shares GPU memory across agents and FastMCP 4.2 serves skills centrally. What the speed claims assume â€” and the isolation cost.",
+      "excerpt": "Three systems attack the fan-out bill: shared GPU memory, unified-memory inference, and one server-side skills copy — each with its cost.",
+      "seoDescription": "Octopus shares GPU memory across agents and FastMCP 4.2 serves skills centrally. What the speed claims assume — and the isolation cost.",
       "tags": [
         "evaluation",
         "cost"
@@ -377,7 +377,7 @@
       "keepReading": [
         {
           "slug": "mka-benchmark-graded-deliverables",
-          "reason": "For the other composite row: near-identical scores with a ~5Ã— cost gap"
+          "reason": "For the other composite row: near-identical scores with a ~5× cost gap"
         },
         {
           "slug": "benchleaking-benchmark-contamination",
@@ -435,7 +435,7 @@
         },
         {
           "slug": "openhands-agent-control-plane",
-          "reason": "For what to reproduce â€” backend, harness, and price-per-solve â€” before standardizing on a ranked agent"
+          "reason": "For what to reproduce — backend, harness, and price-per-solve — before standardizing on a ranked agent"
         },
         {
           "slug": "letta-persistent-agents-memory",
@@ -498,12 +498,12 @@
     },
     {
       "slug": "kitesurf-browser-without-a-container",
-      "title": "Kitesurf Is 10Ã— Lighter and 3Ã— Slower | Orange Tomato",
+      "title": "Kitesurf Is 10× Lighter and 3× Slower | Orange Tomato",
       "seoTitle": "Kitesurf vs Browser Run: Cost per Agent Render | Orange Tomato",
       "date": "2026-12-05",
       "publishedAt": "2026-12-05T00:00:00Z",
-      "excerpt": "Kitesurf uses 10Ã— less memory per page and takes 3Ã— longer to render. We audit the vendor tables, the WPT score, and which meter your invoice actually uses.",
-      "seoDescription": "Kitesurf is 10Ã— lighter and 3Ã— slower than Browser Run. We decompose the WPT score and show which billing meter your agent renders actually hit.",
+      "excerpt": "Kitesurf uses 10× less memory per page and takes 3× longer to render. We audit the vendor tables, the WPT score, and which meter your invoice actually uses.",
+      "seoDescription": "Kitesurf is 10× lighter and 3× slower than Browser Run. We decompose the WPT score and show which billing meter your agent renders actually hit.",
       "tags": [
         "cloudflare",
         "ai agents",
@@ -559,7 +559,7 @@
       "date": "2026-12-06",
       "publishedAt": "2026-12-06T20:23:51Z",
       "excerpt": "The same model can cost twice as much in a different harness at nearly the same success rate. Arena's HarnessTax audit makes the harness a priced line item.",
-      "seoDescription": "Same model, same tasks, same score â€” up to 2Ã— the API bill. Arena's HarnessTax audit shows the harness, not the model, sets what coding agents cost.",
+      "seoDescription": "Same model, same tasks, same score — up to 2× the API bill. Arena's HarnessTax audit shows the harness, not the model, sets what coding agents cost.",
       "tags": [
         "evaluation",
         "cost"
@@ -585,8 +585,8 @@
       "seoTitle": "Amazon Ergo: Open Model, $20M Catch | Orange Tomato",
       "date": "2026-12-06",
       "publishedAt": "2026-12-06T21:12:51Z",
-      "excerpt": "Amazon's 1.1T open-weights coder runs $1/$3 per million tokens â€” but hosted services over $20M need Amazon's sign-off first.",
-      "seoDescription": "Amazon's 1.1T open-weights coder costs $1/$3 per million tokens â€” but hosted services over $20M need Amazon sign-off, and Kimi leads most rows.",
+      "excerpt": "Amazon's 1.1T open-weights coder runs $1/$3 per million tokens — but hosted services over $20M need Amazon's sign-off first.",
+      "seoDescription": "Amazon's 1.1T open-weights coder costs $1/$3 per million tokens — but hosted services over $20M need Amazon sign-off, and Kimi leads most rows.",
       "tags": [
         "evaluation",
         "cost"
