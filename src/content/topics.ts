@@ -161,7 +161,7 @@ export const TOPIC_HUBS: TopicHub[] = [
     slug: 'operating-costs',
     title: 'Cost and operating economics: the meter, not the model',
     intro:
-      'I priced a different line of the same ledger in each piece: review-and-rework dominance over token price, per-session RAM, wall-time versus CPU billing meters, loop-vs-native inference cost, fan-out memory plus skill drift, harness choice as its own priced line, and open-weights license terms as a priced gate. The method anchor is cost per verified outcome, computed on your hardware and your acceptance rate — not per token. Every spoke below is read through that meter; where a spoke is half architecture explainer or half negative result, the hub links it only for its priced line.',
+      'I priced a different line of the same ledger in each piece: review-and-rework dominance over token price, per-session RAM, wall-time versus CPU billing meters, loop-vs-native inference cost, fan-out memory plus skill drift, harness choice as its own priced line, open-weights license terms as a priced gate, and mid-tier dominance as a priced map. The method anchor is cost per verified outcome, computed on your hardware and your acceptance rate — not per token. Every spoke below is read through that meter; where a spoke is half architecture explainer or half negative result, the hub links it only for its priced line.',
     spokes: [
       {
         slug: 'ai-yield-cost-per-verified-outcome',
@@ -194,6 +194,10 @@ export const TOPIC_HUBS: TopicHub[] = [
       {
         slug: 'minimax-m4-pre-release-audit',
         note: 'a priced API with an unopened weights story: triple-read $0.80/$3.10 meter and two within-a-point coding rows, with self-host economics held open until the weights land (December pins; pre-release audit, no live testing).',
+      },
+      {
+        slug: 'mid-tier-value-map',
+        note: 'the mid-tier as a dominance map: MiniMax-M4 over two pricier rivals on both axes and the $0.10 budget pocket, with contributor discounts scoped out (December pins; price-performance audit, no independent rerun).',
       },
     ],
     crossLinks:

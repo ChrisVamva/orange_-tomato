@@ -632,6 +632,33 @@
           "reason": "For vendor-vs-independent score discipline applied to launch tables"
         }
       ]
+    },
+    {
+      "slug": "mid-tier-value-map",
+      "title": "The Middle of the Leaderboard Is Lying to You | Orange Tomato",
+      "seoTitle": "The Mid-Tier Model Price Ladder Is Broken | Orange Tomato",
+      "date": "2026-12-07",
+      "publishedAt": "2026-12-07T18:27:22Z",
+      "excerpt": "One model beats two pricier rivals on both price axes; two $0.10 models outscore their peers by 7+ points. The mid-tier is a map, not a ladder.",
+      "seoDescription": "MiniMax-M4 beats two pricier rivals on both price axes \u2014 while two $0.10 models outscore their peers by 7+ points. The mid-tier value map, from AA data.",
+      "tags": [
+        "evaluation",
+        "cost"
+      ],
+      "keepReading": [
+        {
+          "slug": "minimax-m4-pre-release-audit",
+          "reason": "For the dominance leader up close: M4's priced API and missing weights"
+        },
+        {
+          "slug": "harness-tax-audit",
+          "reason": "For the other priced line: the harness taxed separately from the model"
+        },
+        {
+          "slug": "amazon-ergo-open-weights-audit",
+          "reason": "For open-weights value discipline: priced API against license-gated weights"
+        }
+      ]
     }
   ],
   "retired": [
