@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const dist = join(process.cwd(), 'dist');
@@ -50,7 +50,7 @@ const routes = [
     title: article.seoTitle ?? article.title, description: article.seoDescription ?? article.excerpt, robots: 'index,follow', content: '<h1>October Deep Dive: AI Models — Promises &amp; Breakthroughs</h1>',
   }],
   ['/magazine/volume-1/', {
-    title: 'Orange Tomato Magazine — Volume 1: October–November 2026', description: 'Four October–November 2026 Deep Dives in one issue: scores, memory, authority, failure. Free 47-page PDF with companion notebooks.', robots: 'index,follow', content: '>Orange Tomato Magazine — Volume 1</h1>',
+    title: 'Orange Tomato Magazine — Volume 1: October–November 2026', description: 'Four October–November 2026 Deep Dives in one issue: scores, memory, authority, failure. Read the full Notebook Edition online, with companion notebooks.', robots: 'index,follow', content: '>Orange Tomato Magazine — Volume 1</h1>',
   }],
   ['/about/disclosure/', {
     title: 'Reader Disclosure & Editorial Independence | Orange Tomato', description: 'This page explains how that works, what you can expect from me, and the strict rules that keep the reporting honest.', robots: 'index,follow', content: '>Reader Disclosure &amp; Editorial Independence</h1>',
@@ -144,6 +144,7 @@ const expectedLocs = [
   'https://orange-tomato.com/topics/',
   'https://orange-tomato.com/about/',
   'https://orange-tomato.com/magazine/volume-1/',
+  'https://orange-tomato.com/magazine/volume-1/issue/',
   'https://orange-tomato.com/about/disclosure/',
   'https://orange-tomato.com/method/',
   'https://orange-tomato.com/topics/release-audits/',
@@ -191,3 +192,29 @@ for (const entry of manifest.articles) {
 
 console.log(`Verified RSS feed (${manifest.articles.length} items).`);
 
+// --- Magazine Notebook Edition (Volume 1) ---
+const issueHtml = readFileSync(join(dist, 'magazine', 'volume-1', 'issue', 'index.html'), 'utf8');
+assert.match(issueHtml, /<meta name="viewport" content="width=device-width, initial-scale=1">/, 'issue page viewport');
+assert.match(issueHtml, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/magazine\/volume-1\/issue\/">/, 'issue page canonical');
+assert.match(issueHtml, /<meta name="description" content="[^"]+"/, 'issue page description');
+assert.match(issueHtml, /<title>Orange Tomato Magazine — Volume 1: October–November 2026<\/title>/, 'issue page title');
+assert.match(issueHtml, /Read the Notebook Edition|Volume 1 issue home/, 'issue page links back to the volume landing page');
+assert.doesNotMatch(issueHtml, /volume-1-october-november-2026\.pdf/, 'issue page must not link the removed PDF');
+assert.match(issueHtml, /<img[^>]*width="\d+"[^>]*height="\d+"/, 'issue images carry explicit dimensions');
+
+// The PDF is an archival artifact: it must not ship in the site build.
+assert.ok(!existsSync(join(dist, 'magazine', 'volume-1-october-november-2026.pdf')), 'the magazine PDF must not be in dist');
+assert.ok(!existsSync(join(process.cwd(), 'public', 'magazine', 'volume-1-october-november-2026.pdf')), 'the magazine PDF must not be in public');
+assert.ok(!locs.some((loc) => loc.endsWith('.pdf')), 'the sitemap must not list any PDF');
+assert.ok(!existsSync(join(dist, 'magazine', 'volume-1-october-november-2026.pdf')), 'no magazine PDF in the build');
+
+// Every image the issue references must exist in the build.
+for (const [, rawSrc] of issueHtml.matchAll(/<img[^>]*src="([^"]+)"/g)) {
+  const src = decodeURIComponent(rawSrc);
+  const target = src.startsWith('http')
+    ? src
+    : join(dist, src.startsWith('/') ? src.slice(1) : `magazine/volume-1/issue/${src}`);
+  assert.ok(existsSync(target), `issue image missing from the build: ${rawSrc}`);
+}
+
+console.log('Verified the Magazine Notebook Edition issue page and its assets.');

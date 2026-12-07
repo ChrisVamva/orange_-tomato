@@ -28,7 +28,7 @@ const START_HERE: { to: string; title: string; description: string }[] = [
     to: '/magazine/volume-1',
     title: 'Orange Tomato Magazine — Volume 1',
     description:
-      'The four Deep Dives in one curated issue, in reader-journey order — how a cited score is judged, what a system carries forward, who authorized it to act, and who must act when it fails. Free 47-page PDF included.',
+      'The four Deep Dives in one curated issue, in reader-journey order — how a cited score is judged, what a system carries forward, who authorized it to act, and who must act when it fails. Read the full issue in the Notebook Edition.',
   },
   {
     to: '/articles/deepseek-deepinfer-open-source',

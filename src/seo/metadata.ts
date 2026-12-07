@@ -146,7 +146,7 @@ export function resolveSeoMetadata(pathname: string): SeoMetadata {
     return metadata(path, 'Topic not found | Orange Tomato', 'The topic hub you are looking for does not exist or has moved.', false);
   }
   if (path === '/magazine/volume-1') {
-    return metadata(path, 'Orange Tomato Magazine — Volume 1: October–November 2026', 'Four October–November 2026 Deep Dives in one issue: scores, memory, authority, failure. Free 47-page PDF with companion notebooks.');
+    return metadata(path, 'Orange Tomato Magazine — Volume 1: October–November 2026', 'Four October–November 2026 Deep Dives in one issue: scores, memory, authority, failure. Read the full Notebook Edition online, with companion notebooks.');
   }
   if (path === '/about') {
     return metadata(path, 'About | Orange Tomato', ABOUT_DESCRIPTION, true, ABOUT_IMAGE);
