@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Machine-local opencode telemetry commands (never site content)
+src/content/.opencode/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
