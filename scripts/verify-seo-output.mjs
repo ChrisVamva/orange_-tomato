@@ -49,9 +49,6 @@ const routes = [
   ['/articles/october-2026-model-releases/', {
     title: article.seoTitle ?? article.title, description: article.seoDescription ?? article.excerpt, robots: 'index,follow', content: '<h1>October Deep Dive: AI Models — Promises &amp; Breakthroughs</h1>',
   }],
-  ['/magazine/volume-1/', {
-    title: 'Orange Tomato Magazine — Volume 1: October–November 2026', description: 'Four October–November 2026 Deep Dives in one issue: scores, memory, authority, failure. Read the full Notebook Edition online, with companion notebooks.', robots: 'index,follow', content: '>Orange Tomato Magazine — Volume 1</h1>',
-  }],
   ['/about/disclosure/', {
     title: 'Reader Disclosure & Editorial Independence | Orange Tomato', description: 'This page explains how that works, what you can expect from me, and the strict rules that keep the reporting honest.', robots: 'index,follow', content: '>Reader Disclosure &amp; Editorial Independence</h1>',
   }],
@@ -121,6 +118,12 @@ assert.match(retiredMagazineHtml, /<meta name="robots" content="noindex,follow"/
 assert.match(retiredMagazineHtml, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/magazine\/volume-1\/"/);
 assert.match(retiredMagazineHtml, /<meta http-equiv="refresh" content="0; url=\/magazine\/volume-1\/"/);
 assert.match(retiredMagazineHtml, /<a href="\/magazine\/volume-1\/">Read the magazine issue<\/a>/);
+const retiredIssuePath = '/magazine/volume-1/issue/';
+const retiredIssueHtml = htmlAt(retiredIssuePath);
+assert.match(retiredIssueHtml, /<meta name="robots" content="noindex,follow"/);
+assert.match(retiredIssueHtml, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/magazine\/volume-1\/"/);
+assert.match(retiredIssueHtml, /<meta http-equiv="refresh" content="0; url=\/magazine\/volume-1\/"/);
+assert.match(retiredIssueHtml, /<a href="\/magazine\/volume-1\/">Read the magazine issue<\/a>/);
 
 console.log(`Verified ${routes.length} prerendered routes and two retired article routes.`);
 
@@ -144,7 +147,6 @@ const expectedLocs = [
   'https://orange-tomato.com/topics/',
   'https://orange-tomato.com/about/',
   'https://orange-tomato.com/magazine/volume-1/',
-  'https://orange-tomato.com/magazine/volume-1/issue/',
   'https://orange-tomato.com/about/disclosure/',
   'https://orange-tomato.com/method/',
   'https://orange-tomato.com/topics/release-audits/',
@@ -193,12 +195,13 @@ for (const entry of manifest.articles) {
 console.log(`Verified RSS feed (${manifest.articles.length} items).`);
 
 // --- Magazine Notebook Edition (Volume 1) ---
-const issueHtml = readFileSync(join(dist, 'magazine', 'volume-1', 'issue', 'index.html'), 'utf8');
-assert.match(issueHtml, /<meta name="viewport" content="width=device-width, initial-scale=1">/, 'issue page viewport');
-assert.match(issueHtml, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/magazine\/volume-1\/issue\/">/, 'issue page canonical');
-assert.match(issueHtml, /<meta name="description" content="[^"]+"/, 'issue page description');
+const issueHtml = readFileSync(join(dist, 'magazine', 'volume-1', 'index.html'), 'utf8');
 assert.match(issueHtml, /<title>Orange Tomato Magazine — Volume 1: October–November 2026<\/title>/, 'issue page title');
-assert.match(issueHtml, /Read the Notebook Edition|Volume 1 issue home/, 'issue page links back to the volume landing page');
+assert.match(issueHtml, /<meta name="description" content="The full Orange Tomato Magazine, Volume 1: four October–November 2026 Deep Dives on measurement, memory, delegation and failure, read as a web issue with companion notebooks\.">/, 'issue page description');
+assert.match(issueHtml, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/magazine\/volume-1\/">/, 'issue page canonical');
+assert.match(issueHtml, /<meta name="viewport" content="width=device-width, initial-scale=1">/, 'issue page viewport');
+assert.match(issueHtml, /What the Agent Remembers/, 'issue page content probe');
+assert.match(issueHtml, /href="\/">Orange Tomato home/, 'issue page links back to the site home');
 assert.doesNotMatch(issueHtml, /volume-1-october-november-2026\.pdf/, 'issue page must not link the removed PDF');
 assert.match(issueHtml, /<img[^>]*width="\d+"[^>]*height="\d+"/, 'issue images carry explicit dimensions');
 
@@ -213,7 +216,7 @@ for (const [, rawSrc] of issueHtml.matchAll(/<img[^>]*src="([^"]+)"/g)) {
   const src = decodeURIComponent(rawSrc);
   const target = src.startsWith('http')
     ? src
-    : join(dist, src.startsWith('/') ? src.slice(1) : `magazine/volume-1/issue/${src}`);
+    : join(dist, src.startsWith('/') ? src.slice(1) : `magazine/volume-1/${src}`);
   assert.ok(existsSync(target), `issue image missing from the build: ${rawSrc}`);
 }
 
