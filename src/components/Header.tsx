@@ -1,4 +1,4 @@
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Logo } from './Logo';
 
 interface HeaderProps {
@@ -18,6 +18,8 @@ const navItems = [
 ];
 
 export const Header = ({ isDarkMode, toggleDarkMode }: HeaderProps) => {
+  const { pathname } = useLocation();
+  const magazineActive = pathname.startsWith('/magazine/volume-1');
   return (
     <header className="header-brutalist">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 py-5">
@@ -45,7 +47,9 @@ export const Header = ({ isDarkMode, toggleDarkMode }: HeaderProps) => {
                 <a
                   key={item.to}
                   href="/magazine/volume-1/"
-                  className="nav-link-brutalist px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs whitespace-nowrap"
+                  className={`nav-link-brutalist px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs whitespace-nowrap ${
+                    magazineActive ? 'text-orange-500 dark:text-orange-400 border-orange-500' : ''
+                  }`}
                 >
                   {item.label}
                 </a>
