@@ -37,7 +37,6 @@ const routes = [
   '/',
   ...articleSlugs.map((slug) => `/articles/${slug}/`),
   ...topLevelRoutes.map((route) => `/${route}/`),
-  '/magazine/volume-1/',
   ...tagLabels.map((tag) => `/tags/${tagSlug(tag)}/`),
 ];
 
@@ -197,6 +196,12 @@ ${metadata}
       note: 'The Video Gallery section has been removed from Orange Tomato.',
       linkLabel: 'Browse the latest posts',
     },
+    {
+      path: 'magazine/volume-1/issue',
+      redirectTo: '/magazine/volume-1/',
+      note: 'The Volume 1 issue has moved to the magazine home page.',
+      linkLabel: 'Read the magazine issue',
+    },
   ];
   let removedStubs = 0;
   for (const entry of removedSections) {
@@ -237,7 +242,6 @@ ${metadata}
     })),
     ...['deep-dives', 'archive', 'tags', 'topics', 'about', 'method'].map((route) => ({ loc: `${siteOrigin}/${route}/` })),
     { loc: `${siteOrigin}/magazine/volume-1/` },
-    { loc: `${siteOrigin}/magazine/volume-1/issue/` },
     { loc: `${siteOrigin}/about/disclosure/` },
     ...TOPIC_HUBS.map((hub) => ({ loc: `${siteOrigin}/topics/${hub.slug}/` })),
     ...tagLabels
