@@ -58,6 +58,28 @@ export interface ArticleMeta {
    * layer skips retired, missing, duplicate, or self references defensively.
    */
   keepReading?: { slug: string; reason: string }[];
+  /**
+   * Evidence-backed "Earlier coverage" timeline, oldest-first by date
+   * (source order wins for same-day events). Add only events supported by
+   * dated public updates, corrections, or earlier related coverage named in
+   * the article body — never infer history from `updatedAt` alone. Omit
+   * entirely when nothing qualifies; the rendering layer shows no block.
+   */
+  coverageHistory?: CoverageEvent[];
+}
+
+/**
+ * One entry in an article's "Earlier coverage" timeline: a dated public
+ * update, correction, or earlier related piece. Provenance lives in the
+ * release packet, not here — this stays reader-facing data only.
+ */
+export interface CoverageEvent {
+  /** Event date, ISO format (yyyy-mm-dd). */
+  date: string;
+  /** Short reader-facing label naming the update, correction, or coverage. */
+  label: string;
+  /** Canonical root-relative link to the earlier page; plain text when omitted. */
+  href?: string;
 }
 
 export interface ArticleEntry {
@@ -106,10 +128,25 @@ const contentBySlug: Record<string, string> = {
   'mid-tier-value-map': midTierContent,
 };
 
-const entries = (manifest.articles as ArticleMeta[]).map((meta) => ({
-  meta,
-  content: contentBySlug[meta.slug] ?? '',
-}));
+const entries = (manifest.articles as ArticleMeta[]).map((meta) => {
+  const content = contentBySlug[meta.slug] ?? '';
+  // Build-time invariant (canonical gate: scripts/content-integrity.mjs):
+  // article bodies must never start with YAML frontmatter — the manifest
+  // owns reader-facing metadata. Reject loudly with the slug rather than
+  // silently stripping a future content mistake.
+  const [firstLine, ...rest] = content.replace(/^\uFEFF/, '').split('\n');
+  const closing = rest.slice(0, 50).findIndex((line) => line.trim() === '---');
+  if (
+    firstLine.trim() === '---' &&
+    closing !== -1 &&
+    rest.slice(0, closing).some((line) => /^[A-Za-z0-9_-]+\s*:/.test(line.trim()))
+  ) {
+    throw new Error(
+      `Article body for slug "${meta.slug}" starts with YAML frontmatter; remove the header from src/content/${meta.slug}.md (manifest owns metadata).`,
+    );
+  }
+  return { meta, content };
+});
 
 export const ARTICLES: ArticleEntry[] = entries
   .map((entry) => ({

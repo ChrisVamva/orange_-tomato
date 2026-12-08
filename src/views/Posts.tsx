@@ -41,7 +41,7 @@ export const Posts = ({ isDarkMode }: PostsProps) => {
 
   return (
     <>
-      {currentPage === 1 && <SubscribeSection />}
+      {currentPage === 1 && <SubscribeSection id="subscribe" />}
       <div className="posts-page relative isolate mx-auto px-6 sm:px-8 py-16">
       <h1 className="sr-only">Home</h1>
       <ul className="posts-article-list max-w-6xl mx-auto grid gap-6 sm:grid-cols-3">

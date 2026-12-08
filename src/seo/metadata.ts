@@ -19,9 +19,30 @@ const DEEP_DIVES_DESCRIPTION = 'Deep Dives are the long pieces: connected storie
 const ABOUT_DESCRIPTION = 'I’m Chris. I report on AI tools and agentic systems — what they are, what they actually do, and where they break — so people can build with them on their own terms.';
 const ABOUT_IMAGE = '/ABOUT/Thoughtful-Orange-Tomato-Tech-Portrait-V2.webp';
 
-/** D2 (2026-11-29): social crawlers get the 1200×630 share derivative, not the 688 px card. */
+/** D2 (2026-11-28): social crawlers get the 1200×630 share derivative, not the 688 px card. */
+/** Task 2.2 (2026-12-08): every approved C1 export wired under its ledger SHA; flint/aurora/deepseek keep the FRONTLINE_SINGLES → BRAND_IMAGE fallback. */
 const SHARE_IMAGES: Record<string, string> = {
   'october-2026-model-releases': '/images/artwork/october-2026-model-releases-share.webp',
+  'mka-benchmark-graded-deliverables': '/images/artwork/mka-benchmark-graded-deliverables-share.webp',
+  'agent-sandbox-escape-propensity': '/images/artwork/agent-sandbox-escape-propensity-share.webp',
+  'cross-tenant-kv-cache-isolation': '/images/artwork/cross-tenant-kv-cache-isolation-share.webp',
+  'ai-yield-cost-per-verified-outcome': '/images/artwork/ai-yield-cost-per-verified-outcome-share.webp',
+  'agent-runtime-state-and-recovery': '/images/artwork/agent-runtime-state-and-recovery-share.webp',
+  'openhands-agent-control-plane': '/images/artwork/openhands-agent-control-plane-share.webp',
+  'kitesurf-browser-without-a-container': '/images/artwork/kitesurf-browser-without-a-container-share.webp',
+  'jcode-cost-of-parallel-agents': '/images/artwork/jcode-cost-of-parallel-agents-share.webp',
+  'prime-agent-self-improving-rlm-harness': '/images/artwork/prime-agent-self-improving-rlm-harness-share.webp',
+  'rsia-agent-training-free-improvement': '/images/artwork/rsia-agent-training-free-improvement-share.webp',
+  'harness-tax-audit': '/images/artwork/harness-tax-audit-share.webp',
+  'agent-tooling-attack-surface': '/images/artwork/agent-tooling-attack-surface-share.webp',
+  'minimax-m4-pre-release-audit': '/images/artwork/minimax-m4-pre-release-audit-share.webp',
+  'mid-tier-value-map': '/images/artwork/mid-tier-value-map-share.webp',
+  'amazon-ergo-open-weights-audit': '/images/artwork/amazon-ergo-open-weights-audit-share.webp',
+  'letta-persistent-agents-memory': '/images/artwork/letta-persistent-agents-memory-share.webp',
+  'benchleaking-benchmark-contamination': '/images/artwork/benchleaking-benchmark-contamination-share.webp',
+  'save-agentic-video-reasoning': '/images/artwork/save-agentic-video-reasoning-share.webp',
+  'branching-brain-shared-gpu-state': '/images/artwork/branching-brain-shared-gpu-state-share.webp',
+  'shell-decides-approval-screens': '/images/artwork/shell-decides-approval-screens-share.webp',
 };
 
 function absoluteUrl(path: string): string {
@@ -58,6 +79,30 @@ function decodeSegment(segment: string): string {
 }
 
 /**
+ * Schema.org `WebSite` + `Organization` structured data for the homepage,
+ * emitted as a single `@graph` through the existing `SeoMetadata.jsonLd`
+ * serializer path. `sameAs` lists only the official social URL the site
+ * itself publishes (the Method page's "me on X" contact link).
+ */
+function buildHomepageJsonLd(): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        name: 'Orange Tomato',
+        url: SITE_ORIGIN,
+      },
+      {
+        '@type': 'Organization',
+        name: 'Orange Tomato',
+        url: SITE_ORIGIN,
+        sameAs: ['https://x.com/infosted'],
+      },
+    ],
+  };
+}
+/**
  * Schema.org `Article` structured data for an article page. Uses the same
  * byline author name and the manifest's publication timestamp (falls back to
  * the date-only field), so the structured data and the visible page agree.
@@ -88,7 +133,10 @@ export function resolveSeoMetadata(pathname: string): SeoMetadata {
   const path = parsedUrl.pathname.replace(/\/+$/, '') || '/';
 
   if (path === '/') {
-    return metadata(path, 'Orange Tomato — AI Agent Roadmap', POSTS_DESCRIPTION);
+    return {
+      ...metadata(path, 'Orange Tomato — AI Agent Roadmap', POSTS_DESCRIPTION),
+      jsonLd: buildHomepageJsonLd(),
+    };
   }
   if (path === '/articles' || path.startsWith('/articles/')) {
     const slug = path.startsWith('/articles/') ? decodeSegment(path.slice('/articles/'.length)) : '';

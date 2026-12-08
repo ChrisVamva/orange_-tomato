@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && node scripts/generate-routes.mjs",
+    "build": "tsc && vite build && node scripts/generate-routes.mjs && npm run verify:content",
     "lint": "eslint .",
     "preview": "vite preview",
+    "test:content-integrity": "node scripts/content-integrity.test.mjs",
+    "verify:content": "node scripts/verify-content-output.mjs",
     "verify:seo": "node scripts/verify-seo-output.mjs"
   },
   "dependencies": {

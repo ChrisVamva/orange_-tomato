@@ -1,16 +1,3 @@
----
-title: Kitesurf Is 10× Lighter and 3× Slower — What an Agent's Browser Should Cost, and What It Costs to Wait
-slug: kitesurf-browser-without-a-container
-excerpt: Kitesurf uses 10× less memory per page and takes 3× longer to render. We audit the vendor tables, the WPT score, and which meter your invoice actually uses.
-seoTitle: Kitesurf vs Browser Run: Cost per Agent Render | Orange Tomato
-seoDescription: Kitesurf is 10× lighter and 3× slower than Browser Run. We decompose the WPT score and show which billing meter your agent renders actually hit.
-date: 2026-12-05
-status: final — Gate 2 approved 2026-12-05 (Chris, chat: "I approve"); exact-output approvals recorded in visual-handoff.md
-format: Claim-Led Feature / Deep Dive
-pillar: [2, 3, 5]
-source_dates: [2026-08-06, 2026-08-07, 2026-09-28, 2026-11-13, 2026-11-20, 2026-11-28, 2026-12-04, 2026-12-05]
----
-
 # Kitesurf Is 10× Lighter and 3× Slower — What an Agent's Browser Should Cost, and What It Costs to Wait
 
 **Short version.** In Cloudflare's own benchmark of 5 December, Kitesurf renders a page with roughly a tenth of Chromium's memory and roughly three times its wall time — 1.89 seconds against 0.6. That memory saving is real, but Browser Run bills by the second, so today the slower browser costs more per render. Every figure below is vendor-reported and date-stamped; an editor's note after this section flags the one question the docs leave open.

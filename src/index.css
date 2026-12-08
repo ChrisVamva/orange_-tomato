@@ -1,5 +1,61 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap');
 @import "tailwindcss";
+
+/* Task 1.4: self-hosted OFL fonts (see public/fonts/FONTS.md for licenses).
+   Only weights the browser actually renders: Inter 400/500/700/900,
+   Space Grotesk 700 (the 600 request on .article-byline-name resolves to it),
+   IBM Plex Mono 500/700. Space Grotesk 400/900 were in the old Google URL but
+   never downloaded — dropped. Google serves all four Inter weights from one
+   byte-identical file, so all four rules share inter-latin.woff2 (verified by
+   hash) — the browser downloads it once, exactly as before. font-display:swap keeps text visible during load. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-700-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-500-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-700-latin.woff2') format('woff2');
+}
 
 body {
   background-color: #F5F5F1;
@@ -221,6 +277,54 @@ html.dark body {
   color: #4ADE80; /* green-400 */
 }
 
+/* Inline subscribe moment (Task 2.3): one compact form inside the article
+   column on long articles. Hand-written `.dark` rules like the band — the
+   toggle flips `dark` on <html>. Scoped under .article-prose (the aside only
+   renders there) with prose `p` margins reset: the label and status lines
+   keep form spacing, not paragraph spacing. */
+.article-prose .subscribe-inline {
+  border: 2px solid black;
+  background-color: #F5F5F1;
+  padding: 1.25rem;
+  margin-block: 2rem;
+}
+
+.dark .article-prose .subscribe-inline {
+  border-color: #FF9B70;
+  background-color: #0D0D0D;
+}
+
+.article-prose .subscribe-inline p {
+  margin: 0;
+}
+
+.article-prose .subscribe-inline-label {
+  color: #EA580C; /* orange-600, same token as the band label */
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.75rem;
+}
+
+.dark .article-prose .subscribe-inline-label {
+  color: #FB923C; /* orange-400 */
+}
+
+.article-prose .subscribe-inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.article-prose .subscribe-inline-input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+}
+
 /* About page (/about) — hand-written `.dark` rules, same reason as the
    subscribe band: the toggle flips the `dark` class, Tailwind's `dark:`
    variant tracks the OS instead. */
@@ -365,6 +469,12 @@ html.dark body {
 }
 
 .score-medium {
+  color: #b45309;
+}
+
+/* Amber-400 carries the medium-score intent on dark surfaces (9.05:1);
+   amber-700 does the same job on light surfaces (4.59:1). */
+.article-page-dark .score-medium {
   color: #F59E0B;
 }
 
@@ -413,7 +523,8 @@ html.dark body {
 
 .article-prose {
   font-family: 'Inter', system-ui, sans-serif;
-  font-size: clamp(1rem, 1.1vw, 1.1rem);
+  font-size: 1.05rem;
+  font-weight: 400;
   line-height: 1.8;
 }
 
@@ -437,10 +548,159 @@ html.dark body {
   font-size: clamp(1.7rem, 4vw, 2.3rem);
 }
 
+/* Anchored H2s must land below the sticky reading nav, not under it. The
+   value clears the tallest sticky state (progress + label + capped list). */
+.article-prose h2[id] {
+  scroll-margin-top: 15rem;
+}
+
+/* Reading nav ("On this page" + progress). Theme follows the
+   `.article-page-dark` ancestor: Tailwind `dark:` tracks the OS preference,
+   the wrong signal (see About.tsx). */
+.article-progress {
+  background-color: #e4e4e7;
+}
+
+.article-toc-link {
+  color: inherit;
+}
+
+.article-toc-link:hover {
+  color: #e8602b;
+}
+
+.article-page-dark .article-reading-nav {
+  border-color: #e8602b;
+  background-color: #000;
+}
+
+.article-page-dark .article-progress {
+  background-color: #27272a;
+}
+
+.article-page-dark .article-toc-link:hover {
+  color: #ffa25e;
+}
+
+.section-copy-link {
+  color: #71717a;
+}
+
+.section-copy-link:hover {
+  color: #e8602b;
+}
+
+.article-page-dark .section-copy-link {
+  color: #a1a1aa;
+}
+
+.article-page-dark .section-copy-link:hover {
+  color: #ffa25e;
+}
+
+@media (min-width: 40rem) {
+  /* The sticky box stays compact on sm+: overflow scrolls inside the list,
+     and keyboard focus moves it naturally. Narrow screens use the
+     user-controlled disclosure instead, so no cap applies there. */
+  .article-toc-list {
+    max-height: 9rem;
+    overflow-y: auto;
+  }
+}
+
+/* Earlier-coverage timeline (dated updates, corrections, earlier related
+   pieces). Sits between the article body and Keep Reading in the full shell
+   width, in the Keep Reading visual language. Theme follows the
+   `.article-page-dark` ancestor: Tailwind `dark:` tracks the OS preference,
+   the wrong signal (see About.tsx). */
+.earlier-coverage {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 2px solid #000;
+}
+
+.earlier-coverage-title {
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  font-style: italic;
+  color: #e8602b;
+}
+
+.earlier-coverage ol {
+  margin-top: 1rem;
+}
+
+.earlier-coverage li {
+  padding: 1rem 0;
+  border-top: 2px solid #000;
+  font-size: 0.875rem;
+  line-height: 1.625;
+}
+
+.earlier-coverage li:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.earlier-coverage time {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+  color: #52525b;
+}
+
+.earlier-coverage a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.earlier-coverage a:hover {
+  color: #e8602b;
+}
+
+.article-page-dark .earlier-coverage {
+  border-color: #e8602b;
+}
+
+.article-page-dark .earlier-coverage-title {
+  color: #ffa25e;
+}
+
+.article-page-dark .earlier-coverage li {
+  border-color: #e8602b;
+}
+
+.article-page-dark .earlier-coverage time {
+  color: #a1a1aa;
+}
+
+.article-page-dark .earlier-coverage a:hover {
+  color: #ffa25e;
+}
+
 .article-prose p,
 .article-prose ul,
 .article-prose ol {
   margin: 0 0 1.35rem;
+}
+
+/* Reading measure: ordinary prose holds to approximately 42rem while wide
+   tables, diagrams, and code keep the full 52rem shell. Only the existing
+   wide-content wrappers (.ot-table-wrap, .ot-diagram-wrap, pre) escape it. */
+.article-prose > h1,
+.article-prose > h2,
+.article-prose > h3,
+.article-prose > p,
+.article-prose > ul,
+.article-prose > ol,
+.article-prose > blockquote,
+.article-prose > section.footnotes,
+.article-prose > .article-byline {
+  max-width: 42rem;
+  margin-inline: auto;
 }
 
 .article-prose li {
@@ -464,6 +724,9 @@ html.dark body {
   color: #a33d16;
   text-decoration: underline;
   text-underline-offset: 0.18em;
+  /* Long bare URLs (footnotes, references) must wrap instead of pushing
+     the page past the viewport. Presentation only: source text unchanged. */
+  overflow-wrap: anywhere;
 }
 
 .article-page-dark .article-prose a {
@@ -471,6 +734,27 @@ html.dark body {
 }
 
 .article-prose a:hover {
+  text-decoration-thickness: 0.15em;
+}
+
+/* Verification footnotes (Task 1.3): part of the reading layer. Notes
+   stay fully visible — never collapsed. Theme follows the existing table
+   tokens scoped to .article-prose, so both themes work with no extra
+   dark rules. Source numbering is the renderer's own; only restyled. */
+.article-prose > section.footnotes {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 4px solid var(--ot-acc);
+  font-size: 0.9rem;
+}
+
+.article-prose a[data-footnote-ref] {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.article-prose a[data-footnote-ref]:hover {
+  text-decoration: underline;
   text-decoration-thickness: 0.15em;
 }
 

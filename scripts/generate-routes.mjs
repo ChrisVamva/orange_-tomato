@@ -61,10 +61,11 @@ const vite = await createServer({
 
 let renderedCount = 0;
 try {
-  const [{ RouteTree }, { resolveSeoMetadata, serializeSeoMetadata, POSTS_DESCRIPTION }, { TOPIC_HUBS }] = await Promise.all([
+  const [{ RouteTree }, { resolveSeoMetadata, serializeSeoMetadata, POSTS_DESCRIPTION }, { TOPIC_HUBS }, { ARTICLES }] = await Promise.all([
     vite.ssrLoadModule('/src/App.tsx'),
     vite.ssrLoadModule('/src/seo/metadata.ts'),
     vite.ssrLoadModule('/src/content/topics.ts'),
+    vite.ssrLoadModule('/src/content/articles.ts'),
   ]);
   routes.push(...TOPIC_HUBS.map((hub) => `/topics/${hub.slug}/`));
   routes.push('/about/disclosure/');
@@ -280,10 +281,115 @@ ${metadata}
   const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>Orange Tomato</title>\n    <link>${siteOrigin}/</link>\n    <description>${escapeXml(POSTS_DESCRIPTION)}</description>\n    <language>en-us</language>\n    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n${rssItems}\n  </channel>\n</rss>\n`;
   writeFileSync(join(dist, 'rss.xml'), rss);
 
+  // llms.txt: deterministic public-URL index built from the manifest and
+  // topic-hub data already in the build. Public links and existing summaries
+  // only — no internal notes, local paths, or GEO promises.
+  const oneLine = (value) => value.replace(/\s+/g, ' ').trim();
+  const llmsEntry = (title, url, summary) => `- [${oneLine(title)}](${url})${summary ? `: ${oneLine(summary)}` : ''}`;
+  const shortTitle = (title) => oneLine(title).replace(' | Orange Tomato', '');
+  const deepDiveMeta = resolveSeoMetadata('/deep-dives/');
+  const methodMeta = resolveSeoMetadata('/method/');
+  const llms = [
+    '# Orange Tomato',
+    '',
+    `> ${POSTS_DESCRIPTION}`,
+    '',
+    '## Articles',
+    '',
+    ...manifest.articles.map((article) =>
+      llmsEntry(
+        shortTitle(article.seoTitle ?? article.title),
+        `${siteOrigin}/articles/${article.slug}/`,
+        article.seoDescription ?? article.excerpt,
+      ),
+    ),
+    '',
+    '## Deep Dives',
+    '',
+    llmsEntry(shortTitle(deepDiveMeta.title), `${siteOrigin}/deep-dives/`, deepDiveMeta.description),
+    ...manifest.articles
+      .filter((article) => article.kind === 'deep-dive')
+      .map((article) =>
+        llmsEntry(
+          shortTitle(article.seoTitle ?? article.title),
+          `${siteOrigin}/articles/${article.slug}/`,
+          article.seoDescription ?? article.excerpt,
+        ),
+      ),
+    '',
+    '## Topics',
+    '',
+    ...TOPIC_HUBS.map((hub) =>
+      llmsEntry(hub.title, `${siteOrigin}/topics/${hub.slug}/`, hub.intro.split(/(?<=\.)\s+/)[0]),
+    ),
+    '',
+    '## Method',
+    '',
+    llmsEntry(shortTitle(methodMeta.title), `${siteOrigin}/method/`, methodMeta.description),
+    '',
+  ].join('\n');
+  writeFileSync(join(dist, 'llms.txt'), llms);
+
+  // llms-full.txt: full public-text companion to llms.txt (Task 2.4).
+  // Allowed content: public article Markdown bodies, canonical URLs, and
+  // public Method/Deep Dives/topic links only. Excluded: frontmatter
+  // (rejected upstream by the articles.ts build-time invariant), internal
+  // approval notes, drafts, private data, non-public run records.
+  // Deterministic: manifest order, CRLF normalized to LF, BOM stripped, no
+  // timestamps — the same bytes for the same source tree.
+  const bodyBySlug = new Map(ARTICLES.map((entry) => [entry.meta.slug, entry.content]));
+  const normalizeBody = (value) => value.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').trim();
+  const llmsFull = [
+    '# Orange Tomato',
+    '',
+    `> ${POSTS_DESCRIPTION} This file is the full public-text companion to llms.txt: every live article in full, plus the public index links.`,
+    '',
+    '## Articles',
+    '',
+    ...manifest.articles.flatMap((article) => {
+      const body = bodyBySlug.get(article.slug);
+      if (body === undefined) {
+        throw new Error(`llms-full.txt: no public body for slug "${article.slug}" — refusing to emit a partial file`);
+      }
+      return [
+        `### ${shortTitle(article.seoTitle ?? article.title)}`,
+        '',
+        `${siteOrigin}/articles/${article.slug}/`,
+        '',
+        normalizeBody(body),
+        '',
+      ];
+    }),
+    '## Deep Dives',
+    '',
+    llmsEntry(shortTitle(deepDiveMeta.title), `${siteOrigin}/deep-dives/`, deepDiveMeta.description),
+    ...manifest.articles
+      .filter((article) => article.kind === 'deep-dive')
+      .map((article) =>
+        llmsEntry(
+          shortTitle(article.seoTitle ?? article.title),
+          `${siteOrigin}/articles/${article.slug}/`,
+          article.seoDescription ?? article.excerpt,
+        ),
+      ),
+    '',
+    '## Topics',
+    '',
+    ...TOPIC_HUBS.map((hub) =>
+      llmsEntry(hub.title, `${siteOrigin}/topics/${hub.slug}/`, hub.intro.split(/(?<=\.)\s+/)[0]),
+    ),
+    '',
+    '## Method',
+    '',
+    llmsEntry(shortTitle(methodMeta.title), `${siteOrigin}/method/`, methodMeta.description),
+    '',
+  ].join('\n');
+  writeFileSync(join(dist, 'llms-full.txt'), llmsFull);
+
   writeFileSync(join(dist, '404.html'), renderRoute('/not-a-route/'));
   console.log(
     `Prerendered ${renderedCount} route pages, ${retired.length} retired-route stubs, ` +
-      `${removedStubs} removed-section stubs, a noindex 404 page, and an RSS feed (${manifest.articles.length} items)`,
+      `${removedStubs} removed-section stubs, a noindex 404 page, an RSS feed (${manifest.articles.length} items), and llms-full.txt`,
   );
 } finally {
   await vite.close();

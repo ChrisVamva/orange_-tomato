@@ -32,7 +32,32 @@ export const Footer = ({ isDarkMode }: FooterProps) => {
               About
             </Link>
           </nav>
-          <p className={`text-[10px] font-bold uppercase tracking-widest ${isDarkMode ? 'text-zinc-500' : 'text-zinc-400'}`}>
+          <nav aria-label="Discover" className="flex items-center gap-5">
+            <a
+              href="/rss.xml"
+              className={`text-[10px] font-bold uppercase tracking-widest hover:underline focus-visible:outline-3 focus-visible:outline-orange-500 focus-visible:outline-offset-2 ${isDarkMode ? 'text-zinc-400 hover:text-orange-400' : 'text-zinc-600 hover:text-orange-600'}`}
+            >
+              RSS
+            </a>
+            <Link
+              to="/#subscribe"
+              className={`text-[10px] font-bold uppercase tracking-widest hover:underline focus-visible:outline-3 focus-visible:outline-orange-500 focus-visible:outline-offset-2 ${isDarkMode ? 'text-zinc-400 hover:text-orange-400' : 'text-zinc-600 hover:text-orange-600'}`}
+            >
+              Subscribe
+            </Link>
+            <a
+              href="https://x.com/infosted"
+              target="_blank"
+              rel="me noopener"
+              className={`text-[10px] font-bold uppercase tracking-widest hover:underline focus-visible:outline-3 focus-visible:outline-orange-500 focus-visible:outline-offset-2 ${isDarkMode ? 'text-zinc-400 hover:text-orange-400' : 'text-zinc-600 hover:text-orange-600'}`}
+            >
+              X
+            </a>
+          </nav>
+          {/* Copyright line: zinc-400 on white fails AA (2.56:1), and zinc-500 on
+              zinc-900 fails too (3.67:1). Swapped branches keep the zinc
+              intent and pass in both themes (4.83 / 6.91). */}
+          <p className={`text-[10px] font-bold uppercase tracking-widest ${isDarkMode ? 'text-zinc-400' : 'text-zinc-500'}`}>
             © 2026 Orange Tomato — Honest numbers about the future
           </p>
         </div>

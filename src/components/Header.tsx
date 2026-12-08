@@ -6,16 +6,53 @@ interface HeaderProps {
   toggleDarkMode: () => void;
 }
 
-const navItems = [
-  { to: '/about', label: 'About', end: true },
+const primaryNavItems = [
   { to: '/', label: 'Home', end: true },
   { to: '/deep-dives', label: 'Deep Dives', end: true },
   { to: '/magazine/volume-1', label: 'Magazine', end: true },
-  { to: '/archive', label: 'Archive', end: false },
-  { to: '/search', label: 'Search', end: false },
-  { to: '/tags', label: 'Tags', end: false },
   { to: '/topics', label: 'Topics', end: false },
+  { to: '/search', label: 'Search', end: false },
 ];
+
+const moreNavItems = [
+  { to: '/archive', label: 'Archive', end: false },
+  { to: '/tags', label: 'Tags', end: false },
+  { to: '/about', label: 'About', end: true },
+];
+
+// Desktop order: Home first, content sections next, About after those sections.
+const desktopNavItems = [
+  ...primaryNavItems.slice(0, 4),
+  moreNavItems[0],
+  primaryNavItems[4],
+  ...moreNavItems.slice(1),
+];
+
+const renderNavItem = (item: { to: string; label: string; end: boolean }, magazineActive: boolean) =>
+  item.to === '/magazine/volume-1' ? (
+    <a
+      key={item.to}
+      href="/magazine/volume-1/"
+      className={`nav-link-brutalist px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs whitespace-nowrap ${
+        magazineActive ? 'text-orange-500 dark:text-orange-400 border-orange-500' : ''
+      }`}
+    >
+      {item.label}
+    </a>
+  ) : (
+    <NavLink
+      key={item.to}
+      to={item.to}
+      end={item.end}
+      className={({ isActive }) =>
+        `nav-link-brutalist px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs whitespace-nowrap ${
+          isActive ? 'text-orange-500 dark:text-orange-400 border-orange-500' : ''
+        }`
+      }
+    >
+      {item.label}
+    </NavLink>
+  );
 
 export const Header = ({ isDarkMode, toggleDarkMode }: HeaderProps) => {
   const { pathname } = useLocation();
@@ -39,35 +76,26 @@ export const Header = ({ isDarkMode, toggleDarkMode }: HeaderProps) => {
           </Link>
           </div>
 
-          <div className="flex flex-wrap items-center justify-end gap-1 sm:gap-3 ml-auto">
+          <div className="flex flex-wrap items-center justify-end gap-1 sm:gap-3 ml-auto min-w-0">
           {/* Primary navigation */}
-          <nav aria-label="Site" className="flex flex-wrap items-center gap-1 sm:gap-3">
-            {navItems.map((item) =>
-              item.to === '/magazine/volume-1' ? (
-                <a
-                  key={item.to}
-                  href="/magazine/volume-1/"
-                  className={`nav-link-brutalist px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs whitespace-nowrap ${
-                    magazineActive ? 'text-orange-500 dark:text-orange-400 border-orange-500' : ''
-                  }`}
-                >
-                  {item.label}
-                </a>
-              ) : (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.end}
-                  className={({ isActive }) =>
-                    `nav-link-brutalist px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs whitespace-nowrap ${
-                      isActive ? 'text-orange-500 dark:text-orange-400 border-orange-500' : ''
-                    }`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ),
-            )}
+          <nav aria-label="Site" className="flex items-center min-w-0">
+            {/* Compact row: narrow viewports keep the five primary
+                destinations visible; Archive, Tags, and About live in a
+                native keyboard-operable More disclosure. */}
+            <div data-nav="compact" className="flex sm:hidden flex-wrap items-center gap-1 min-w-0 max-w-full">
+              {primaryNavItems.map((item) => renderNavItem(item, magazineActive))}
+              <details>
+                <summary className="nav-link-brutalist px-1.5 py-1 text-[11px] whitespace-nowrap cursor-pointer">
+                  More
+                </summary>
+                {moreNavItems.map((item) => renderNavItem(item, magazineActive))}
+              </details>
+            </div>
+            {/* Full row: sm and up shows every destination, Home first
+                and About after the content sections. */}
+            <div data-nav="full" className="hidden sm:flex flex-wrap items-center gap-1 sm:gap-3">
+              {desktopNavItems.map((item) => renderNavItem(item, magazineActive))}
+            </div>
           </nav>
 
           {/* Theme Toggle */}

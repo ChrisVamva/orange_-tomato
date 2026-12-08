@@ -79,6 +79,13 @@
           "slug": "ai-yield-cost-per-verified-outcome",
           "reason": "For the revenue figures DeepInfer withheld, priced as cost per verified outcome"
         }
+      ],
+      "coverageHistory": [
+        {
+          "date": "2026-10-26",
+          "label": "October 2026 model releases",
+          "href": "/articles/october-2026-model-releases/"
+        }
       ]
     },
     {

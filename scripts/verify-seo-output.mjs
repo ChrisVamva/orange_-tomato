@@ -94,6 +94,155 @@ const routes = [
 
 for (const [path, expected] of routes) assertRoute(path, expected);
 
+// --- Homepage JSON-LD (Task 0.4) ---
+const homeHtml = htmlAt('/');
+const homeJsonLd = [...homeHtml.matchAll(/<script type="application\/ld\+json" data-ot-jsonld>(.*?)<\/script>/gs)].map((m) => m[1]);
+assert.equal(homeJsonLd.length, 1, 'the homepage must emit exactly one JSON-LD script');
+const homeSchema = homeJsonLd[0];
+assert.ok(homeSchema.includes('"@type":"WebSite"'), 'homepage JSON-LD must include a WebSite node');
+assert.ok(homeSchema.includes('"@type":"Organization"'), 'homepage JSON-LD must include an Organization node');
+assert.ok(homeSchema.includes('"url":"https://orange-tomato.com"'), 'homepage JSON-LD must carry the canonical site URL');
+assert.ok(homeSchema.includes('https://x.com/infosted'), 'homepage JSON-LD sameAs must use only the verified official social URL');
+assert.doesNotMatch(homeSchema, /"@type":"Article"/, 'homepage JSON-LD must not claim Article type');
+
+// Article structured data must be unchanged by the homepage work.
+const fixtureHtml = htmlAt('/articles/october-2026-model-releases/');
+const fixtureJsonLd = [...fixtureHtml.matchAll(/<script type="application\/ld\+json" data-ot-jsonld>(.*?)<\/script>/gs)].map((m) => m[1]);
+assert.equal(fixtureJsonLd.length, 1, 'the fixture article must still emit exactly one JSON-LD script');
+assert.ok(fixtureJsonLd[0].includes('"@type":"Article"'), 'fixture article JSON-LD must remain an Article');
+assert.doesNotMatch(fixtureJsonLd[0], /"@type":"WebSite"/, 'fixture article JSON-LD must not gain a WebSite node');
+
+// --- Trust and discovery navigation (Task 0.5) ---
+const fullNav = (homeHtml.match(/data-nav="full"[^>]*>([\s\S]*?)<\/div>/) ?? [])[1] ?? '';
+const compactNav = (homeHtml.match(/data-nav="compact"[^>]*>([\s\S]*?)<\/div>/) ?? [])[1] ?? '';
+assert.ok(fullNav.length > 0, 'header must render a full desktop nav');
+assert.ok(compactNav.length > 0, 'header must render a compact narrow nav');
+const desktopOrder = ['Home', 'Deep Dives', 'Magazine', 'Topics', 'Archive', 'Search', 'Tags', 'About'];
+let lastIndex = -1;
+for (const label of desktopOrder) {
+  const at = fullNav.indexOf(`>${label}<`);
+  assert.ok(at > lastIndex, `desktop nav must order ${label} after earlier destinations (Home first, About last)`);
+  lastIndex = at;
+}
+for (const label of ['Home', 'Deep Dives', 'Magazine', 'Topics', 'Search']) {
+  assert.ok(compactNav.includes(`>${label}<`), `compact nav must keep ${label} visible`);
+}
+for (const label of ['Archive', 'Tags', 'About']) {
+  assert.ok(!compactNav.split('<details')[0].includes(`>${label}<`), `${label} must not sit in the compact row outside More`);
+}
+const moreBlock = (compactNav.match(/<details[\s\S]*?<\/details>/) ?? [])[0] ?? '';
+assert.ok(moreBlock.length > 0, 'compact nav must expose a native More disclosure');
+assert.ok(moreBlock.includes('<summary'), 'the More disclosure must be a native keyboard-operable summary');
+for (const label of ['Archive', 'Tags', 'About']) {
+  assert.ok(moreBlock.includes(`>${label}<`), `More disclosure must contain ${label}`);
+}
+assert.ok(homeHtml.includes('href="/magazine/volume-1/"'), 'header must link the Magazine issue');
+assert.ok(homeHtml.includes('href="/rss.xml"'), 'footer must link the RSS feed');
+assert.ok(homeHtml.includes('href="/#subscribe"'), 'footer must link the homepage subscribe band');
+assert.ok(homeHtml.includes('https://x.com/infosted'), 'footer must link the verified X profile');
+for (const trust of ['href="/method/"', 'href="/about/disclosure/"', 'href="/about/"']) {
+  assert.ok(homeHtml.includes(trust), `footer must preserve the trust link ${trust}`);
+}
+assert.equal([...homeHtml.matchAll(/id="subscribe"/g)].length, 1, 'exactly one subscribe anchor, on the homepage band');
+assert.ok(!fixtureHtml.includes('id="subscribe"'), 'article pages must not carry the subscribe id');
+
+// --- Section anchors, TOC, and reading progress (Task 1.2) ---
+function estimateReadTimeMinutes(markdown) {
+  const words = markdown.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
+}
+
+function assertReadingNav(slug, { expectProgress }) {
+  const html = htmlAt(`/articles/${slug}/`);
+  const h2Ids = [...html.matchAll(/<h2\b[^>]*\bid="([^"]+)"[^>]*>/g)].map((match) => match[1]);
+  assert.ok(h2Ids.length > 0, `${slug} must anchor its h2 sections`);
+  assert.equal(new Set(h2Ids).size, h2Ids.length, `${slug} section ids must be unique`);
+  const toc = (html.match(/<nav\b[^>]*aria-label="On this page"[^>]*>([\s\S]*?)<\/nav>/) ?? [])[1] ?? '';
+  assert.ok(toc.length > 0, `${slug} must render an On-this-page nav`);
+  const tocTargets = [...toc.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
+  assert.ok(tocTargets.length > 0, `${slug} TOC must link its sections`);
+  for (const target of tocTargets) {
+    assert.ok(h2Ids.includes(target), `${slug} TOC link #${target} must match a section id`);
+    assert.ok(
+      html.includes(`aria-label="Copy link to section ${target}"`),
+      `${slug} section ${target} must expose a copy-link control`,
+    );
+  }
+  const markdown = readFileSync(join(process.cwd(), 'src', 'content', `${slug}.md`), 'utf8');
+  assert.equal(estimateReadTimeMinutes(markdown) >= 8, expectProgress, `${slug} read-time/expectProgress fixture`);
+  assert.equal(html.includes('role="progressbar"'), expectProgress, `${slug} progress bar gated on 8+ minutes`);
+  assert.ok(html.includes('id="article-body"'), `${slug} must expose the progress target`);
+}
+
+// 13-minute article: progress shown. 5-minute article: nav without progress.
+assertReadingNav('kitesurf-browser-without-a-container', { expectProgress: true });
+assertReadingNav('mid-tier-value-map', { expectProgress: false });
+
+// --- Earlier coverage timeline (Task 2.1) ---
+const liveSlugs = new Set(manifest.articles.map(({ slug }) => slug));
+for (const { slug, coverageHistory } of manifest.articles) {
+  const html = htmlAt(`/articles/${slug}/`);
+  const timeline = (html.match(/<section\b[^>]*aria-label="Earlier coverage"[^>]*>([\s\S]*?)<\/section>/) ?? [])[1] ?? '';
+  if (!coverageHistory || coverageHistory.length === 0) {
+    assert.ok(timeline.length === 0, `${slug} without recorded history must render no timeline`);
+    continue;
+  }
+  assert.ok(timeline.length > 0, `${slug} with recorded history must render a timeline`);
+  const shownDates = [...timeline.matchAll(/<time[^>]*dateTime="([^"]+)"[^>]*>/g)].map((match) => match[1]);
+  const oldestFirst = [...coverageHistory].map((event) => event.date).sort();
+  assert.deepEqual(shownDates, oldestFirst, `${slug} timeline must display oldest-first in prerender output`);
+  for (const event of coverageHistory) {
+    assert.ok(timeline.includes(event.label), `${slug} timeline must name ${event.label}`);
+    if (!event.href) continue;
+    assert.ok(timeline.includes(`href="${event.href}"`), `${slug} timeline must link ${event.href}`);
+    const target = event.href.match(/^\/articles\/([^/]+)\/$/);
+    assert.ok(target && liveSlugs.has(target[1]), `${slug} timeline link ${event.href} must resolve to a live article`);
+  }
+}
+
+// --- Inline subscribe moment (Task 2.3) ---
+for (const { slug } of manifest.articles) {
+  const html = htmlAt(`/articles/${slug}/`);
+  const markdown = readFileSync(join(process.cwd(), 'src', 'content', `${slug}.md`), 'utf8');
+  const long = estimateReadTimeMinutes(markdown) >= 8;
+  const inlineBlocks = [...html.matchAll(/<aside\b[^>]*subscribe-inline[^>]*>([\s\S]*?)<\/aside>/g)];
+  assert.equal(inlineBlocks.length, long ? 1 : 0, `${slug} renders one inline subscribe iff 8+ minutes`);
+  // The end-of-article form keeps the plain input id; the inline moment must
+  // use its own, so label/input references stay unique on long articles.
+  assert.equal((html.match(/id="subscribe-email"/g) ?? []).length, 1, `${slug} keeps one end-of-article input id`);
+  if (!long) continue;
+  assert.equal((html.match(/id="subscribe-inline-email"/g) ?? []).length, 1, `${slug} inline input id is unique`);
+  assert.ok(
+    inlineBlocks[0][1].includes('action="https://app.kit.com/forms/10169839/subscriptions"'),
+    `${slug} inline form posts to the Kit endpoint`,
+  );
+  assert.ok(inlineBlocks[0][1].includes('role="status"'), `${slug} inline form keeps its status line`);
+}
+
+// --- Verification footnotes (Task 1.3) ---
+const kitesurfHtml = htmlAt('/articles/kitesurf-browser-without-a-container/');
+const footnoteSection = (kitesurfHtml.match(/<section\b[^>]*data-footnotes[^>]*>([\s\S]*?)<\/section>/) ?? [])[1] ?? '';
+assert.ok(footnoteSection.length > 0, 'kitesurf article must render a footnotes section');
+// Every reference describes the shared label, so the label id must survive rendering.
+assert.ok(kitesurfHtml.includes('id="footnote-label"'), 'footnote label id must survive rendering (references describe it)');
+const refTags = [...kitesurfHtml.matchAll(/<a\b[^>]*data-footnote-ref="true"[^>]*>/g)].map((match) => match[0]);
+assert.ok(refTags.length > 1, 'kitesurf article must render multiple footnote references');
+const refIds = new Set();
+for (const tag of refTags) {
+  const href = (tag.match(/href="#([^"]+)"/) ?? [])[1];
+  const id = (tag.match(/\sid="([^"]+)"/) ?? [])[1];
+  assert.ok(href, 'every footnote reference must point at a footnote');
+  assert.ok(id, 'every footnote reference must carry its own id');
+  assert.ok(kitesurfHtml.includes(`id="${href}"`), `footnote reference must resolve to one footnote #${href}`);
+  refIds.add(id);
+}
+const backTags = [...footnoteSection.matchAll(/<a\b[^>]*data-footnote-backref[^>]*>/g)].map((match) => match[0]);
+assert.ok(backTags.length > 0, 'footnotes must expose return links');
+for (const tag of backTags) {
+  const href = (tag.match(/href="#([^"]+)"/) ?? [])[1];
+  assert.ok(href && refIds.has(href), `footnote back-link #${href} must return to its reference`);
+}
+
 const rsiaArticleHtml = htmlAt('/articles/rsia-agent-training-free-improvement/');
 const rsiaImagePreloads = [...rsiaArticleHtml.matchAll(/<link\b[^>]*rel="preload"[^>]*as="image"[^>]*>/g)]
   .map(([tag]) => tag);
@@ -221,3 +370,119 @@ for (const [, rawSrc] of issueHtml.matchAll(/<img[^>]*src="([^"]+)"/g)) {
 }
 
 console.log('Verified the Magazine Notebook Edition issue page and its assets.');
+
+// --- llms.txt (Task 0.3) ---
+const llms = readFileSync(join(dist, 'llms.txt'), 'utf8');
+assert.equal([...llms.matchAll(/^# /gm)].length, 1, 'llms.txt must have exactly one H1');
+assert.match(llms, /^# Orange Tomato$/m, 'llms.txt H1 names the site');
+assert.match(llms, /^> .+/m, 'llms.txt must open with a concise blockquote summary');
+for (const section of ['Articles', 'Deep Dives', 'Topics', 'Method']) {
+  assert.match(llms, new RegExp(`^## ${section}$`, 'm'), `llms.txt must have a ${section} section`);
+}
+for (const entry of manifest.articles) {
+  assert.ok(
+    llms.includes(`https://orange-tomato.com/articles/${entry.slug}/`),
+    `llms.txt must link article ${entry.slug} with its canonical HTTPS URL`,
+  );
+}
+for (const slug of ['release-audits', 'benchmark-trust', 'agent-security', 'agent-memory', 'operating-costs']) {
+  assert.ok(
+    llms.includes(`https://orange-tomato.com/topics/${slug}/`),
+    `llms.txt must link topic hub ${slug} with its canonical HTTPS URL`,
+  );
+}
+assert.ok(llms.includes('https://orange-tomato.com/deep-dives/'), 'llms.txt must link the Deep Dives page');
+assert.ok(llms.includes('https://orange-tomato.com/method/'), 'llms.txt must link the Method page');
+assert.doesNotMatch(llms, /C:\\|C:\/|\/Users\/|\.md\b/i, 'llms.txt must not leak local paths or source filenames');
+
+console.log('Verified llms.txt.');
+
+// --- llms-full.txt (Task 2.4) ---
+const llmsFullPath = join(dist, 'llms-full.txt');
+assert.ok(existsSync(llmsFullPath), 'dist/llms-full.txt must exist (Task 2.4 full-text companion)');
+const llmsFull = readFileSync(llmsFullPath, 'utf8');
+assert.ok(llmsFull.startsWith('# Orange Tomato\n\n> '), 'llms-full.txt must open with a single H1 naming the site followed by the companion summary');
+for (const section of ['Articles', 'Deep Dives', 'Topics', 'Method']) {
+  assert.match(llmsFull, new RegExp(`^## ${section}$`, 'm'), `llms-full.txt must have a ${section} section`);
+}
+const shortTitleOf = (title) => title.replace(/\s+/g, ' ').trim().replace(' | Orange Tomato', '');
+for (const entry of manifest.articles) {
+  assert.ok(
+    llmsFull.includes(`https://orange-tomato.com/articles/${entry.slug}/`),
+    `llms-full.txt must carry the canonical URL for ${entry.slug}`,
+  );
+  assert.ok(
+    llmsFull.includes(shortTitleOf(entry.seoTitle ?? entry.title)),
+    `llms-full.txt must carry the title for ${entry.slug}`,
+  );
+  const source = readFileSync(join(process.cwd(), 'src', 'content', `${entry.slug}.md`), 'utf8')
+    .replace(/^\uFEFF/, '')
+    .replace(/\r\n/g, '\n');
+  const shortVersion = source
+    .split('\n')
+    .map((line) => line.trim())
+    .find((line) => line.startsWith('**Short version.**'));
+  assert.ok(shortVersion, `source body for ${entry.slug} must open with a Short version paragraph`);
+  assert.ok(
+    llmsFull.includes(shortVersion),
+    `llms-full.txt must carry the public body text for ${entry.slug}`,
+  );
+}
+assert.ok(llmsFull.includes('https://orange-tomato.com/deep-dives/'), 'llms-full.txt must link the Deep Dives page');
+assert.ok(llmsFull.includes('https://orange-tomato.com/method/'), 'llms-full.txt must link the Method page');
+for (const slug of ['release-audits', 'benchmark-trust', 'agent-security', 'agent-memory', 'operating-costs']) {
+  assert.ok(
+    llmsFull.includes(`https://orange-tomato.com/topics/${slug}/`),
+    `llms-full.txt must link topic hub ${slug} with its canonical HTTPS URL`,
+  );
+}
+for (const forbidden of ['reviewedBy', 'trigger phrase', 'Release Packet', 'merge marker', 'Tier 0 Release', 'Tier 1 Release', 'Tier 2 Release', 'Gate 2 package', 'Gate 3 package', 'Gate-2', 'Gate-3', 'manifest.json', 'src/content/', 'C:\\', 'C:/', '/Users/']) {
+  assert.ok(!llmsFull.includes(forbidden), `llms-full.txt must not leak internal release strings or local paths: ${forbidden}`);
+}
+assert.doesNotMatch(
+  llmsFull,
+  /^(status|reviewedby|reviewed|gate|tier|trigger|merge)\s*:/im,
+  'llms-full.txt must not contain frontmatter-style metadata lines',
+);
+
+console.log('Verified llms-full.txt.');
+
+// --- Share images (Task 2.2) ---
+const SHARE_SLUGS = [
+  'october-2026-model-releases',
+  'mka-benchmark-graded-deliverables',
+  'agent-sandbox-escape-propensity',
+  'cross-tenant-kv-cache-isolation',
+  'ai-yield-cost-per-verified-outcome',
+  'agent-runtime-state-and-recovery',
+  'openhands-agent-control-plane',
+  'kitesurf-browser-without-a-container',
+  'jcode-cost-of-parallel-agents',
+  'prime-agent-self-improving-rlm-harness',
+  'rsia-agent-training-free-improvement',
+  'harness-tax-audit',
+  'agent-tooling-attack-surface',
+  'minimax-m4-pre-release-audit',
+  'mid-tier-value-map',
+  'amazon-ergo-open-weights-audit',
+  'letta-persistent-agents-memory',
+  'benchleaking-benchmark-contamination',
+  'save-agentic-video-reasoning',
+  'branching-brain-shared-gpu-state',
+  'shell-decides-approval-screens',
+];
+for (const slug of SHARE_SLUGS) {
+  const sharePath = `/images/artwork/${slug}-share.webp`;
+  assert.ok(existsSync(join(dist, sharePath.slice(1))), `${slug} share derivative must exist in dist`);
+  const html = htmlAt(`/articles/${slug}/`);
+  assert.ok(html.includes(`<meta property="og:image" content="https://orange-tomato.com${sharePath}"`), `${slug} og:image must be the canonical share URL`);
+  assert.ok(html.includes(`<meta name="twitter:image" content="https://orange-tomato.com${sharePath}"`), `${slug} twitter:image must be the canonical share URL`);
+}
+// Slugs with no approved source keep the FRONTLINE_SINGLES → BRAND_IMAGE fallback.
+for (const slug of ['recursive-flint-laptop-coding-model', 'openai-aurora-image-models', 'deepseek-deepinfer-open-source']) {
+  const html = htmlAt(`/articles/${slug}/`);
+  assert.doesNotMatch(html, /-share\.webp/, `${slug} must keep the fallback image, not a share derivative`);
+  assert.match(html, /<meta property="og:image" content="https:\/\/orange-tomato\.com\//, `${slug} fallback og:image must be a canonical absolute URL`);
+}
+
+console.log(`Verified Task 2.2 share images (${SHARE_SLUGS.length} mapped, 3 fallbacks).`);

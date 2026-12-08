@@ -1,17 +1,58 @@
 import { Link, useParams } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { getArticle } from '../content/articles';
+import { getArticleSections, getInlineSubscribeSourceLine, shouldShowReadingProgress } from '../content/articleSections';
 import { ARTICLE_IMAGE_DIMS } from '../content/imageDimensions';
 import { rehypeTableStyle } from '../rehypeTableStyle';
 import { rehypeDiagramStyle } from '../rehypeDiagramStyle';
 import { KeepReading } from '../components/KeepReading';
+import { EarlierCoverage } from '../components/EarlierCoverage';
 import { SubscribeSection } from '../components/SubscribeSection';
 import { ArticleByline } from '../components/ArticleByline';
+import { ArticleReadingNav } from '../components/ArticleReadingNav';
 
 interface ArticleProps {
   isDarkMode: boolean;
 }
+
+// Accessible copy-link control for one H2 section: copies the absolute
+// section URL and reports copied/failed visibly (and to assistive tech via
+// role="status"). The heading itself keeps its id, so it stays navigable.
+const SectionCopyLink = ({ id }: { id: string }) => {
+  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const timer = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timer.current !== null) window.clearTimeout(timer.current);
+    };
+  }, []);
+
+  const copy = async () => {
+    const url = `${window.location.origin}${window.location.pathname}#${id}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setState('copied');
+    } catch {
+      setState('failed');
+    }
+    if (timer.current !== null) window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setState('idle'), 2000);
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={() => void copy()}
+      aria-label={`Copy link to section ${id}`}
+      className="section-copy-link ml-3 align-middle text-xs font-bold uppercase tracking-widest focus-visible:outline-3 focus-visible:outline-orange-500 focus-visible:outline-offset-2"
+    >
+      <span role="status">{state === 'copied' ? 'Copied' : state === 'failed' ? 'Copy failed' : 'Copy link'}</span>
+    </button>
+  );
+};
 
 export const Article = ({ isDarkMode }: ArticleProps) => {
   const { slug } = useParams<{ slug?: string }>();
@@ -33,10 +74,27 @@ export const Article = ({ isDarkMode }: ArticleProps) => {
   // "seen" flag would trip the react-hooks/immutability lint rule).
   const titleLine = content.split('\n').findIndex((line) => line.startsWith('# ')) + 1;
 
+  // Sections are built once from the same Markdown the renderer sees; H2
+  // elements resolve their anchor id by 1-based source line, so prerender
+  // and hydration agree without render-order-dependent counters.
+  const sections = getArticleSections(content);
+  const sectionIdByLine = new Map(sections.map((section) => [section.sourceLine, section.id]));
+
+  // One inline subscribe moment near the midpoint of the H2 sections on
+  // articles at 8 minutes and above (Task 2.3); null keeps shorter articles
+  // to the end-of-article form only. The h2 override renders it directly
+  // above the midpoint heading, so prerender and hydration agree.
+  const inlineSubscribeLine = getInlineSubscribeSourceLine(sections, entry.readTimeMinutes);
+
   return (
     <div className={`article-page ${isDarkMode ? 'article-page-dark' : ''}`}>
       <div className="article-shell">
-        <article className="article-prose">
+        <ArticleReadingNav
+          sections={sections}
+          isDarkMode={isDarkMode}
+          showProgress={shouldShowReadingProgress(entry.readTimeMinutes)}
+        />
+        <article className="article-prose" id="article-body">
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             rehypePlugins={[rehypeTableStyle, rehypeDiagramStyle]}
@@ -51,6 +109,25 @@ export const Article = ({ isDarkMode }: ArticleProps) => {
                   <>
                     <h1>{children}</h1>
                     {isTitle && <ArticleByline date={entry.meta.date} updatedAt={entry.meta.updatedAt} />}
+                  </>
+                );
+              },
+              h2: ({ children, node, ...rest }) => {
+                const line = node?.position?.start.line;
+                const id = line ? sectionIdByLine.get(line) : undefined;
+                // Only article sections gain ids and copy links; renderer
+                // headings (e.g. the footnotes label) pass through untouched
+                // so their ids and classes survive (refs describe them).
+                if (!id) {
+                  return <h2 {...rest}>{children}</h2>;
+                }
+                return (
+                  <>
+                    {line === inlineSubscribeLine && <SubscribeSection variant="inline" />}
+                    <h2 id={id}>
+                      {children}
+                      <SectionCopyLink id={id} />
+                    </h2>
                   </>
                 );
               },
@@ -72,6 +149,7 @@ export const Article = ({ isDarkMode }: ArticleProps) => {
             {content}
           </ReactMarkdown>
         </article>
+        <EarlierCoverage events={entry.meta.coverageHistory ?? []} />
         <KeepReading entry={entry} isDarkMode={isDarkMode} />
         <SubscribeSection />
       </div>

@@ -29,9 +29,15 @@ const STATUS_MODIFIER: Record<Status['kind'], string> = {
   success: ' subscribe-status--success',
 };
 
-export const SubscribeSection = () => {
+export const SubscribeSection = ({ id, variant = 'band' }: { id?: string; variant?: 'band' | 'inline' }) => {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<Status>(IDLE);
+
+  // The id prefix keeps every label/input/frame reference unique when the
+  // band and an inline moment share one page (duplicate ids are invalid;
+  // the two hidden frames may share a target name pattern but each form
+  // posts to its own frame).
+  const prefix = variant === 'inline' ? 'subscribe-inline' : 'subscribe';
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     const value = email.trim();
@@ -51,57 +57,78 @@ export const SubscribeSection = () => {
     setStatus({ kind: 'success', message: 'Check your inbox to confirm — one click and you\'re on the list.' });
   };
 
+  const formId = `${prefix}-email`;
+  const frameName = `ot-kit-${prefix}`;
+
+  const form = (
+    <>
+      <form
+        action={SUBSCRIBE_ENDPOINT}
+        method="post"
+        target={frameName}
+        onSubmit={handleSubmit}
+        className={variant === 'inline' ? 'subscribe-inline-form' : 'mt-3 flex flex-col sm:flex-row gap-3'}
+        noValidate
+      >
+        <label htmlFor={formId} className="sr-only">
+          Email address
+        </label>
+        <input
+          id={formId}
+          type="email"
+          name="email_address"
+          value={email}
+          onChange={(event) => {
+            setEmail(event.target.value);
+            if (status.kind !== 'idle') setStatus(IDLE);
+          }}
+          placeholder="Enter your email"
+          autoComplete="email"
+          className={variant === 'inline' ? 'input-brutalist subscribe-inline-input' : 'input-brutalist w-full px-4 py-3 text-base'}
+        />
+        <button type="submit" className="btn-brutalist shrink-0">
+          Subscribe
+        </button>
+      </form>
+      {/* Kit's response (302 → success page) lands here so the reader stays
+          on the page; the endpoint's ALLOWALL framing header was verified. */}
+      <iframe
+        name={frameName}
+        title="Subscription confirmation"
+        className="hidden"
+        aria-hidden="true"
+        tabIndex={-1}
+      />
+      <p
+        role="status"
+        aria-live="polite"
+        className={`subscribe-status${STATUS_MODIFIER[status.kind]} mt-3 min-h-4 text-xs font-bold uppercase tracking-widest`}
+      >
+        {status.message}
+      </p>
+    </>
+  );
+
+  // Inline moment (Task 2.3): one compact form near the midpoint of long
+  // articles. Cadence-neutral copy — no schedule is promised (Step 1: no
+  // fixed Kit cadence). No id: anchors stay unique to the homepage band.
+  if (variant === 'inline') {
+    return (
+      <aside aria-label="Subscribe" className="subscribe-inline">
+        <p className="subscribe-inline-label">Deep dives, by email</p>
+        {form}
+      </aside>
+    );
+  }
+
   return (
-    <section aria-label="Subscribe" className="subscribe-band">
+    <section aria-label="Subscribe" className="subscribe-band" id={id}>
       <div className="max-w-7xl mx-auto px-6 sm:px-8 py-6">
         <div className="max-w-3xl mx-auto text-center">
           <p className="subscribe-band-label text-xs font-bold uppercase tracking-widest">
             New deep dives, by email
           </p>
-          <form
-            action={SUBSCRIBE_ENDPOINT}
-            method="post"
-            target="ot-kit-subscribe"
-            onSubmit={handleSubmit}
-            className="mt-3 flex flex-col sm:flex-row gap-3"
-            noValidate
-          >
-            <label htmlFor="subscribe-email" className="sr-only">
-              Email address
-            </label>
-            <input
-              id="subscribe-email"
-              type="email"
-              name="email_address"
-              value={email}
-              onChange={(event) => {
-                setEmail(event.target.value);
-                if (status.kind !== 'idle') setStatus(IDLE);
-              }}
-              placeholder="Enter your email"
-              autoComplete="email"
-              className="input-brutalist w-full px-4 py-3 text-base"
-            />
-            <button type="submit" className="btn-brutalist shrink-0">
-              Subscribe
-            </button>
-          </form>
-          {/* Kit's response (302 → success page) lands here so the reader stays
-              on the page; the endpoint's ALLOWALL framing header was verified. */}
-          <iframe
-            name="ot-kit-subscribe"
-            title="Subscription confirmation"
-            className="hidden"
-            aria-hidden="true"
-            tabIndex={-1}
-          />
-          <p
-            role="status"
-            aria-live="polite"
-            className={`subscribe-status${STATUS_MODIFIER[status.kind]} mt-3 min-h-4 text-xs font-bold uppercase tracking-widest`}
-          >
-            {status.message}
-          </p>
+          {form}
         </div>
       </div>
     </section>

@@ -20,6 +20,8 @@ If I get something wrong, I correct it on the page and note what changed, with t
 
 If you spot an error, tell me — [me on X](https://x.com/infosted) or [orangetomato27@gmail.com](mailto:orangetomato27@gmail.com). If something is missing or unclear, I will fix it on the record.
 
+**Correction chains.** When a later article revisits a story we already covered, the article carries a short "Earlier coverage" line between the body and Keep Reading, oldest first, each entry dated and linked to the earlier piece. We currently maintain one live chain — the October roundup → the DeepSeek follow-up. Same-day follow-ups are excluded because reader-visible dates can't establish which came first; silent timestamp bumps don't count unless the change of substance is stated.
+
 ## How commercial relationships work
 
 My rule is simple: money cannot buy a verdict. A commercial or affiliate relationship never decides what I cover, never softens a critique, and never prevents an unfavourable finding. If a partner's latency spikes, pricing increases, or harness fails, I document the failure in full.
