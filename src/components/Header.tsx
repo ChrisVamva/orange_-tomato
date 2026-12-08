@@ -40,20 +40,30 @@ export const Header = ({ isDarkMode, toggleDarkMode }: HeaderProps) => {
           <div className="flex flex-wrap items-center justify-end gap-1 sm:gap-3 ml-auto">
           {/* Primary navigation */}
           <nav aria-label="Site" className="flex flex-wrap items-center gap-1 sm:gap-3">
-            {navItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                className={({ isActive }) =>
-                  `nav-link-brutalist px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs whitespace-nowrap ${
-                    isActive ? 'text-orange-500 dark:text-orange-400 border-orange-500' : ''
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
+            {navItems.map((item) =>
+              item.to === '/magazine/volume-1' ? (
+                <a
+                  key={item.to}
+                  href="/magazine/volume-1/"
+                  className="nav-link-brutalist px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs whitespace-nowrap"
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    `nav-link-brutalist px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs whitespace-nowrap ${
+                      isActive ? 'text-orange-500 dark:text-orange-400 border-orange-500' : ''
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ),
+            )}
           </nav>
 
           {/* Theme Toggle */}

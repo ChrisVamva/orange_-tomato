@@ -25,7 +25,7 @@ const PORTRAIT_ALT =
 
 const START_HERE: { to: string; title: string; description: string }[] = [
   {
-    to: '/magazine/volume-1',
+    to: '/magazine/volume-1/',
     title: 'Orange Tomato Magazine — Volume 1',
     description:
       'The four Deep Dives in one curated issue, in reader-journey order — how a cited score is judged, what a system carries forward, who authorized it to act, and who must act when it fails. Read the full issue in the Notebook Edition.',
@@ -142,9 +142,15 @@ export const About = () => {
         <ul className="about-start-here">
           {START_HERE.map(({ to, title, description }) => (
             <li key={to}>
-              <Link to={to} className="about-start-here-link">
-                {title}
-              </Link>
+              {to === '/magazine/volume-1/' ? (
+                <a href={to} className="about-start-here-link">
+                  {title}
+                </a>
+              ) : (
+                <Link to={to} className="about-start-here-link">
+                  {title}
+                </Link>
+              )}
               <span className="about-start-here-desc">
                 &thinsp;&mdash;&thinsp;{description}
               </span>
