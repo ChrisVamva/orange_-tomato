@@ -1,12 +1,9 @@
 import flintContent from './recursive-flint-laptop-coding-model.md?raw';
-import octoberContent from './october-2026-model-releases.md?raw';
 import auroraContent from './openai-aurora-image-models.md?raw';
 import deepseekContent from './deepseek-deepinfer-open-source.md?raw';
-import runtimeContent from './agent-runtime-state-and-recovery.md?raw';
 import yieldContent from './ai-yield-cost-per-verified-outcome.md?raw';
 import mkaContent from './mka-benchmark-graded-deliverables.md?raw';
 import sandboxContent from './agent-sandbox-escape-propensity.md?raw';
-import toolingContent from './agent-tooling-attack-surface.md?raw';
 import kvCacheContent from './cross-tenant-kv-cache-isolation.md?raw';
 import saveVideoContent from './save-agentic-video-reasoning.md?raw';
 import rsiaAgentContent from './rsia-agent-training-free-improvement.md?raw';
@@ -17,7 +14,6 @@ import benchleakingContent from './benchleaking-benchmark-contamination.md?raw';
 import jcodeContent from './jcode-cost-of-parallel-agents.md?raw';
 import primeAgentContent from './prime-agent-self-improving-rlm-harness.md?raw';
 import kitesurfContent from './kitesurf-browser-without-a-container.md?raw';
-import shellDecidesContent from './shell-decides-approval-screens.md?raw';
 import harnessTaxContent from './harness-tax-audit.md?raw';
 import ergoContent from './amazon-ergo-open-weights-audit.md?raw';
 import m4Content from './minimax-m4-pre-release-audit.md?raw';
@@ -103,11 +99,8 @@ function estimateReadTime(content: string): number {
  */
 const contentBySlug: Record<string, string> = {
   'recursive-flint-laptop-coding-model': flintContent,
-  'october-2026-model-releases': octoberContent,
   'openai-aurora-image-models': auroraContent,
   'deepseek-deepinfer-open-source': deepseekContent,
-  'agent-runtime-state-and-recovery': runtimeContent,
-  'agent-tooling-attack-surface': toolingContent,
   'ai-yield-cost-per-verified-outcome': yieldContent,
   'mka-benchmark-graded-deliverables': mkaContent,
   'agent-sandbox-escape-propensity': sandboxContent,
@@ -121,7 +114,6 @@ const contentBySlug: Record<string, string> = {
   'jcode-cost-of-parallel-agents': jcodeContent,
   'prime-agent-self-improving-rlm-harness': primeAgentContent,
   'kitesurf-browser-without-a-container': kitesurfContent,
-  'shell-decides-approval-screens': shellDecidesContent,
   'harness-tax-audit': harnessTaxContent,
   'amazon-ergo-open-weights-audit': ergoContent,
   'minimax-m4-pre-release-audit': m4Content,
@@ -165,30 +157,19 @@ export function getArticle(slug: string | undefined): ArticleEntry | undefined {
   return ARTICLES.find((entry) => entry.meta.slug === slug);
 }
 
-/** Deep Dives (`kind: "deep-dive"`), newest first — the DEEP DIVES stream. */
+/** Entries tagged `kind: "deep-dive"`, newest first (no dedicated section). */
 export const DEEP_DIVES: ArticleEntry[] = ARTICLES.filter((entry) => entry.meta.kind === 'deep-dive');
 
 /**
- * Card images for the Deep Dives section (kept under their original
- * "Frontline Singles" name): the dominant single image per Deep Dive. Files
- * live in `public/images/`; paths are URL-encoded. The mapping is verified
- * against the approved deliveries — never guess it from titles.
+ * Card images (kept under their original "Frontline Singles" name): the
+ * dominant single image per deep-dive entry. Files live in `public/images/`;
+ * paths are URL-encoded. The mapping is verified against the approved
+ * deliveries — never guess it from titles.
  */
-export const FRONTLINE_SINGLES: Record<string, string> = {
-  'october-2026-model-releases': '/images/artwork/october-2026-model-releases-cover.webp',
-  'agent-runtime-state-and-recovery': '/images/artwork/agent-runtime-state-and-recovery-cover.webp',
-  'agent-tooling-attack-surface': '/images/artwork/agent-tooling-attack-surface-cover.webp',
-};
+export const FRONTLINE_SINGLES: Record<string, string> = {};
 
 /** Alt text for the Frontline Singles, written from their prompt scenes. */
-export const FRONTLINE_ALT: Record<string, string> = {
-  'october-2026-model-releases':
-    'Miri the Researcher and Orange Tomato sit at a desk covered with charts and reports beneath a row of pinned charts and cards.',
-  'agent-runtime-state-and-recovery':
-    'Miri the Researcher and Orange Tomato study a recovery evidence board in a control room beneath the article title plaque.',
-  'agent-tooling-attack-surface':
-    'Miri the Researcher hands a sealed parcel through a glass barrier to Orange Tomato at a depot counter lined with parcels.',
-};
+export const FRONTLINE_ALT: Record<string, string> = {};
 
 /** Approved artwork covers for current standard-post home cards. */
 export const POST_COVERS: Record<string, string> = {
@@ -260,8 +241,7 @@ export const POST_COVER_ALT: Record<string, string> = {
 
 /**
  * Posts: the front-page stream — every published piece that is not a Deep
- * Dive, newest first. The two streams are separate products: Deep Dives
- * appear only in the DEEP DIVES section, Posts carry the front page.
+ * Dive, newest first.
  */
 export const POSTS: ArticleEntry[] = ARTICLES.filter((entry) => entry.meta.kind !== 'deep-dive');
 

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 const dist = join(process.cwd(), 'dist');
 const manifest = JSON.parse(readFileSync(join(process.cwd(), 'src', 'content', 'manifest.json'), 'utf8'));
-const article = manifest.articles.find(({ slug }) => slug === 'october-2026-model-releases');
+const article = manifest.articles.find(({ slug }) => slug === 'recursive-flint-laptop-coding-model');
 assert.ok(article, 'the SEO fixture article must exist in the manifest');
 
 function htmlAt(path) {
@@ -46,19 +46,14 @@ const routes = [
     description: "Orange Tomato publishes finished, evidence-grounded deep-dives about AI and agent systems. Every number traceable. What can't be verified, said so.",
     robots: 'index,follow', content: '<h1 class="sr-only">Home</h1>',
   }],
-  ['/articles/october-2026-model-releases/', {
-    title: article.seoTitle ?? article.title, description: article.seoDescription ?? article.excerpt, robots: 'index,follow', content: '<h1>October Deep Dive: AI Models — Promises &amp; Breakthroughs</h1>',
+  ['/articles/recursive-flint-laptop-coding-model/', {
+    title: article.seoTitle ?? article.title, description: article.seoDescription ?? article.excerpt, robots: 'index,follow', content: '<h1>Flint: a Laptop Coding Model Built by AI</h1>',
   }],
   ['/about/disclosure/', {
     title: 'Reader Disclosure & Editorial Independence | Orange Tomato', description: 'This page explains how that works, what you can expect from me, and the strict rules that keep the reporting honest.', robots: 'index,follow', content: '>Reader Disclosure &amp; Editorial Independence</h1>',
   }],
   ['/method/', {
     title: 'Method | Orange Tomato', description: 'This page describes how I do that work, how I fix it when I get something wrong, and how commercial relationships fit in.', robots: 'index,follow', content: '>Method</h1>',
-  }],
-  ['/deep-dives/', {
-    title: 'Deep Dives | Orange Tomato',
-    description: 'Deep Dives are the long pieces: connected stories, expanded research, and a companion notebook.',
-    robots: 'index,follow', content: '>Deep Dives</h1>',
   }],
   ['/about/', {
     title: 'About | Orange Tomato',
@@ -106,7 +101,7 @@ assert.ok(homeSchema.includes('https://x.com/infosted'), 'homepage JSON-LD sameA
 assert.doesNotMatch(homeSchema, /"@type":"Article"/, 'homepage JSON-LD must not claim Article type');
 
 // Article structured data must be unchanged by the homepage work.
-const fixtureHtml = htmlAt('/articles/october-2026-model-releases/');
+const fixtureHtml = htmlAt('/articles/recursive-flint-laptop-coding-model/');
 const fixtureJsonLd = [...fixtureHtml.matchAll(/<script type="application\/ld\+json" data-ot-jsonld>(.*?)<\/script>/gs)].map((m) => m[1]);
 assert.equal(fixtureJsonLd.length, 1, 'the fixture article must still emit exactly one JSON-LD script');
 assert.ok(fixtureJsonLd[0].includes('"@type":"Article"'), 'fixture article JSON-LD must remain an Article');
@@ -117,14 +112,14 @@ const fullNav = (homeHtml.match(/data-nav="full"[^>]*>([\s\S]*?)<\/div>/) ?? [])
 const compactNav = (homeHtml.match(/data-nav="compact"[^>]*>([\s\S]*?)<\/div>/) ?? [])[1] ?? '';
 assert.ok(fullNav.length > 0, 'header must render a full desktop nav');
 assert.ok(compactNav.length > 0, 'header must render a compact narrow nav');
-const desktopOrder = ['Home', 'Deep Dives', 'Magazine', 'Topics', 'Archive', 'Search', 'Tags', 'About'];
+const desktopOrder = ['Home', 'Magazine', 'Topics', 'Archive', 'Search', 'Tags', 'About'];
 let lastIndex = -1;
 for (const label of desktopOrder) {
   const at = fullNav.indexOf(`>${label}<`);
   assert.ok(at > lastIndex, `desktop nav must order ${label} after earlier destinations (Home first, About last)`);
   lastIndex = at;
 }
-for (const label of ['Home', 'Deep Dives', 'Magazine', 'Topics', 'Search']) {
+for (const label of ['Home', 'Magazine', 'Topics', 'Search']) {
   assert.ok(compactNav.includes(`>${label}<`), `compact nav must keep ${label} visible`);
 }
 for (const label of ['Archive', 'Tags', 'About']) {
@@ -273,8 +268,27 @@ assert.match(retiredIssueHtml, /<meta name="robots" content="noindex,follow"/);
 assert.match(retiredIssueHtml, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/magazine\/volume-1\/"/);
 assert.match(retiredIssueHtml, /<meta http-equiv="refresh" content="0; url=\/magazine\/volume-1\/"/);
 assert.match(retiredIssueHtml, /<a href="\/magazine\/volume-1\/">Read the magazine issue<\/a>/);
+// Task 3 cutover: 3 absorbed Dives retire to the magazine issue, October to the site home.
+for (const slug of ['agent-runtime-state-and-recovery', 'shell-decides-approval-screens', 'agent-tooling-attack-surface']) {
+  const stub = htmlAt(`/articles/${slug}/`);
+  assert.match(stub, /<meta name="robots" content="noindex,follow"/, `${slug} stub robots`);
+  assert.match(stub, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/magazine\/volume-1\/"/, `${slug} stub canonical`);
+  assert.match(stub, /<meta http-equiv="refresh" content="0; url=\/magazine\/volume-1\/"/, `${slug} stub refresh`);
+  assert.match(stub, /<a href="\/magazine\/volume-1\/">Read the magazine issue<\/a>/, `${slug} stub anchor`);
+}
+// October retires in place to a section-free target (the site home).
+const octoberStub = htmlAt('/articles/october-2026-model-releases/');
+assert.match(octoberStub, /<meta name="robots" content="noindex,follow"/, 'october stub robots');
+assert.match(octoberStub, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/"/, 'october stub canonical');
+assert.match(octoberStub, /<meta http-equiv="refresh" content="0; url=\/"/, 'october stub refresh');
+assert.match(octoberStub, /<a href="\/">Read the piece that replaces it<\/a>/, 'october stub anchor');
+// The removed /deep-dives/ section keeps a static redirect stub for old links.
+const divesStub = htmlAt('/deep-dives/');
+assert.match(divesStub, /<meta name="robots" content="noindex,follow"/, 'deep-dives stub robots');
+assert.match(divesStub, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/"/, 'deep-dives stub canonical');
+assert.match(divesStub, /<meta http-equiv="refresh" content="0; url=\/"/, 'deep-dives stub refresh');
 
-console.log(`Verified ${routes.length} prerendered routes and two retired article routes.`);
+console.log(`Verified ${routes.length} prerendered routes plus the retired and removed-section stubs.`);
 
 const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
 const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
@@ -290,7 +304,6 @@ const slugify = (tag) => tag.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/
 const expectedLocs = [
   'https://orange-tomato.com/',
   ...manifest.articles.map(({ slug }) => `https://orange-tomato.com/articles/${slug}/`),
-  'https://orange-tomato.com/deep-dives/',
   'https://orange-tomato.com/archive/',
   'https://orange-tomato.com/tags/',
   'https://orange-tomato.com/topics/',
@@ -314,6 +327,7 @@ for (const entry of manifest.articles) {
 const excludedPaths = [
   '/search/',
   '/not-a-route/',
+  '/deep-dives/',
   '/series/',
   '/video-gallery/',
   ...[...tagCounts.entries()]
@@ -345,8 +359,8 @@ console.log(`Verified RSS feed (${manifest.articles.length} items).`);
 
 // --- Magazine Notebook Edition (Volume 1) ---
 const issueHtml = readFileSync(join(dist, 'magazine', 'volume-1', 'index.html'), 'utf8');
-assert.match(issueHtml, /<title>Orange Tomato Magazine — Volume 1: October–November 2026<\/title>/, 'issue page title');
-assert.match(issueHtml, /<meta name="description" content="The full Orange Tomato Magazine, Volume 1: four October–November 2026 Deep Dives on measurement, memory, delegation and failure, read as a web issue with companion notebooks\.">/, 'issue page description');
+assert.match(issueHtml, /<title>Orange Tomato Magazine — Volume 1: October–December 2026<\/title>/, 'issue page title');
+assert.match(issueHtml, /<meta name="description" content="The full Orange Tomato Magazine, Volume 1: seven October–December 2026 chapters on measurement, memory, delegation, failure, crash recovery, approval screens and the agent attack surface, read as a web issue with companion notebooks\.">/, 'issue page description');
 assert.match(issueHtml, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/magazine\/volume-1\/">/, 'issue page canonical');
 assert.match(issueHtml, /<meta name="viewport" content="width=device-width, initial-scale=1">/, 'issue page viewport');
 assert.match(issueHtml, /What the Agent Remembers/, 'issue page content probe');
@@ -376,7 +390,7 @@ const llms = readFileSync(join(dist, 'llms.txt'), 'utf8');
 assert.equal([...llms.matchAll(/^# /gm)].length, 1, 'llms.txt must have exactly one H1');
 assert.match(llms, /^# Orange Tomato$/m, 'llms.txt H1 names the site');
 assert.match(llms, /^> .+/m, 'llms.txt must open with a concise blockquote summary');
-for (const section of ['Articles', 'Deep Dives', 'Topics', 'Method']) {
+for (const section of ['Articles', 'Topics', 'Method']) {
   assert.match(llms, new RegExp(`^## ${section}$`, 'm'), `llms.txt must have a ${section} section`);
 }
 for (const entry of manifest.articles) {
@@ -391,7 +405,7 @@ for (const slug of ['release-audits', 'benchmark-trust', 'agent-security', 'agen
     `llms.txt must link topic hub ${slug} with its canonical HTTPS URL`,
   );
 }
-assert.ok(llms.includes('https://orange-tomato.com/deep-dives/'), 'llms.txt must link the Deep Dives page');
+assert.ok(!llms.includes('https://orange-tomato.com/deep-dives/'), 'llms.txt must not link the removed Deep Dives section');
 assert.ok(llms.includes('https://orange-tomato.com/method/'), 'llms.txt must link the Method page');
 assert.doesNotMatch(llms, /C:\\|C:\/|\/Users\/|\.md\b/i, 'llms.txt must not leak local paths or source filenames');
 
@@ -402,7 +416,7 @@ const llmsFullPath = join(dist, 'llms-full.txt');
 assert.ok(existsSync(llmsFullPath), 'dist/llms-full.txt must exist (Task 2.4 full-text companion)');
 const llmsFull = readFileSync(llmsFullPath, 'utf8');
 assert.ok(llmsFull.startsWith('# Orange Tomato\n\n> '), 'llms-full.txt must open with a single H1 naming the site followed by the companion summary');
-for (const section of ['Articles', 'Deep Dives', 'Topics', 'Method']) {
+for (const section of ['Articles', 'Topics', 'Method']) {
   assert.match(llmsFull, new RegExp(`^## ${section}$`, 'm'), `llms-full.txt must have a ${section} section`);
 }
 const shortTitleOf = (title) => title.replace(/\s+/g, ' ').trim().replace(' | Orange Tomato', '');
@@ -428,7 +442,7 @@ for (const entry of manifest.articles) {
     `llms-full.txt must carry the public body text for ${entry.slug}`,
   );
 }
-assert.ok(llmsFull.includes('https://orange-tomato.com/deep-dives/'), 'llms-full.txt must link the Deep Dives page');
+assert.ok(!llmsFull.includes('https://orange-tomato.com/deep-dives/'), 'llms-full.txt must not link the removed Deep Dives section');
 assert.ok(llmsFull.includes('https://orange-tomato.com/method/'), 'llms-full.txt must link the Method page');
 for (const slug of ['release-audits', 'benchmark-trust', 'agent-security', 'agent-memory', 'operating-costs']) {
   assert.ok(
@@ -449,19 +463,16 @@ console.log('Verified llms-full.txt.');
 
 // --- Share images (Task 2.2) ---
 const SHARE_SLUGS = [
-  'october-2026-model-releases',
   'mka-benchmark-graded-deliverables',
   'agent-sandbox-escape-propensity',
   'cross-tenant-kv-cache-isolation',
   'ai-yield-cost-per-verified-outcome',
-  'agent-runtime-state-and-recovery',
   'openhands-agent-control-plane',
   'kitesurf-browser-without-a-container',
   'jcode-cost-of-parallel-agents',
   'prime-agent-self-improving-rlm-harness',
   'rsia-agent-training-free-improvement',
   'harness-tax-audit',
-  'agent-tooling-attack-surface',
   'minimax-m4-pre-release-audit',
   'mid-tier-value-map',
   'amazon-ergo-open-weights-audit',
@@ -469,7 +480,6 @@ const SHARE_SLUGS = [
   'benchleaking-benchmark-contamination',
   'save-agentic-video-reasoning',
   'branching-brain-shared-gpu-state',
-  'shell-decides-approval-screens',
 ];
 for (const slug of SHARE_SLUGS) {
   const sharePath = `/images/artwork/${slug}-share.webp`;

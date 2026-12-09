@@ -28,7 +28,7 @@ const START_HERE: { to: string; title: string; description: string }[] = [
     to: '/magazine/volume-1/',
     title: 'Orange Tomato Magazine — Volume 1',
     description:
-      'The four Deep Dives in one curated issue, in reader-journey order — how a cited score is judged, what a system carries forward, who authorized it to act, and who must act when it fails. Read the full issue in the Notebook Edition.',
+      'The seven chapters in one curated issue, in reader-journey order — how a cited score is judged, what a system carries forward, who authorized it to act, and who must act when it fails. Read the full issue in the Notebook Edition.',
   },
   {
     to: '/articles/deepseek-deepinfer-open-source',
@@ -162,7 +162,7 @@ export const About = () => {
         <h2 className="about-section-heading">Go deeper</h2>
 
         <p>
-          The Deep Dives are where the longer investigations
+          The magazine is where the longer investigations
           live&thinsp;&mdash;&thinsp;source-traced, dated, and revisited when the
           evidence moves. Subscribe to the newsletter and they come to you.
         </p>

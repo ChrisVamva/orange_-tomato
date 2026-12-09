@@ -23,7 +23,7 @@ if (!existsSync(manifestPath)) {
 
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 const articleSlugs = manifest.articles.map((article) => article.slug);
-const topLevelRoutes = ['deep-dives', 'archive', 'search', 'tags', 'topics', 'about', 'method'];
+const topLevelRoutes = ['archive', 'search', 'tags', 'topics', 'about', 'method'];
 const tagLabels = [...new Set(manifest.articles.flatMap((article) => article.tags))];
 
 function tagSlug(tag) {
@@ -155,11 +155,9 @@ try {
     const target = entry.redirectTo;
     const absoluteTarget = new URL(`${target.replace(/\/+$/, '')}/`, siteOrigin).href;
     const safeTarget = escapeHtml(target);
-    const linkLabel = target.startsWith('/deep-dives')
-      ? 'Browse the Deep Dives'
-      : target.startsWith('/magazine/')
-        ? 'Read the magazine issue'
-        : 'Read the piece that replaces it';
+    const linkLabel = target.startsWith('/magazine/')
+      ? 'Read the magazine issue'
+      : 'Read the piece that replaces it';
     const description = 'This story is no longer published by Orange Tomato.';
     const metadata = serializeSeoMetadata({
       title: 'This story is no longer published | Orange Tomato',
@@ -203,6 +201,12 @@ ${metadata}
       note: 'The Volume 1 issue has moved to the magazine home page.',
       linkLabel: 'Read the magazine issue',
     },
+    {
+      path: 'deep-dives',
+      redirectTo: '/',
+      note: 'The Deep Dives section has been removed from Orange Tomato.',
+      linkLabel: 'Browse the latest posts',
+    },
   ];
   let removedStubs = 0;
   for (const entry of removedSections) {
@@ -241,7 +245,7 @@ ${metadata}
       loc: `${siteOrigin}/articles/${article.slug}/`,
       lastmod: article.updatedAt ?? article.publishedAt ?? article.date,
     })),
-    ...['deep-dives', 'archive', 'tags', 'topics', 'about', 'method'].map((route) => ({ loc: `${siteOrigin}/${route}/` })),
+    ...['archive', 'tags', 'topics', 'about', 'method'].map((route) => ({ loc: `${siteOrigin}/${route}/` })),
     { loc: `${siteOrigin}/magazine/volume-1/` },
     { loc: `${siteOrigin}/about/disclosure/` },
     ...TOPIC_HUBS.map((hub) => ({ loc: `${siteOrigin}/topics/${hub.slug}/` })),
@@ -287,7 +291,6 @@ ${metadata}
   const oneLine = (value) => value.replace(/\s+/g, ' ').trim();
   const llmsEntry = (title, url, summary) => `- [${oneLine(title)}](${url})${summary ? `: ${oneLine(summary)}` : ''}`;
   const shortTitle = (title) => oneLine(title).replace(' | Orange Tomato', '');
-  const deepDiveMeta = resolveSeoMetadata('/deep-dives/');
   const methodMeta = resolveSeoMetadata('/method/');
   const llms = [
     '# Orange Tomato',
@@ -304,19 +307,6 @@ ${metadata}
       ),
     ),
     '',
-    '## Deep Dives',
-    '',
-    llmsEntry(shortTitle(deepDiveMeta.title), `${siteOrigin}/deep-dives/`, deepDiveMeta.description),
-    ...manifest.articles
-      .filter((article) => article.kind === 'deep-dive')
-      .map((article) =>
-        llmsEntry(
-          shortTitle(article.seoTitle ?? article.title),
-          `${siteOrigin}/articles/${article.slug}/`,
-          article.seoDescription ?? article.excerpt,
-        ),
-      ),
-    '',
     '## Topics',
     '',
     ...TOPIC_HUBS.map((hub) =>
@@ -332,7 +322,7 @@ ${metadata}
 
   // llms-full.txt: full public-text companion to llms.txt (Task 2.4).
   // Allowed content: public article Markdown bodies, canonical URLs, and
-  // public Method/Deep Dives/topic links only. Excluded: frontmatter
+  // public Method/topic links only. Excluded: frontmatter
   // (rejected upstream by the articles.ts build-time invariant), internal
   // approval notes, drafts, private data, non-public run records.
   // Deterministic: manifest order, CRLF normalized to LF, BOM stripped, no
@@ -360,19 +350,6 @@ ${metadata}
         '',
       ];
     }),
-    '## Deep Dives',
-    '',
-    llmsEntry(shortTitle(deepDiveMeta.title), `${siteOrigin}/deep-dives/`, deepDiveMeta.description),
-    ...manifest.articles
-      .filter((article) => article.kind === 'deep-dive')
-      .map((article) =>
-        llmsEntry(
-          shortTitle(article.seoTitle ?? article.title),
-          `${siteOrigin}/articles/${article.slug}/`,
-          article.seoDescription ?? article.excerpt,
-        ),
-      ),
-    '',
     '## Topics',
     '',
     ...TOPIC_HUBS.map((hub) =>

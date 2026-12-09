@@ -52,10 +52,6 @@ export const TOPIC_HUBS: TopicHub[] = [
       'I audited four October 2026 releases claim by claim: a laptop coding model said to be built by AI, three image models that appeared in a public API, an open-sourced inference engine, and the full month of thirteen launches they belong to. Each piece separates what was documented, downloadable, or priced from the story told about it. What follows is what you can build on today, and what is still story.',
     spokes: [
       {
-        slug: 'october-2026-model-releases',
-        note: 'the month-synthesis anchor; sets the thirteen-launch landscape the three audits sit inside.',
-      },
-      {
         slug: 'recursive-flint-laptop-coding-model',
         note: 'tests the "built by AI" story against what the benchmark claims actually verify.',
       },
@@ -106,14 +102,6 @@ export const TOPIC_HUBS: TopicHub[] = [
       "I traced where the boundary fails at four different layers: how often an agent chooses to reach outside a leaky sandbox, how a pooled inference cache served one customer's session data to another, how the tooling supply chain attacks and leaks at once, and how approval gates checked one string while the shell parsed another. Each piece answers the same operator question from its own layer: which safeguard covers which failure, and what no safeguard layer covers. The mix of vendor-evaluation audit and incident postmortem is deliberate — the bodies share that one actionable question.",
     spokes: [
       {
-        slug: 'agent-tooling-attack-surface',
-        note: 'Deep Dive anchor; the tooling supply chain as attack tool and target, citing the sandbox corpus in-body.',
-      },
-      {
-        slug: 'shell-decides-approval-screens',
-        note: 'Deep Dive anchor; the approver-vs-executor parse gap across four shell advisories, citing the tooling piece in-body.',
-      },
-      {
         slug: 'agent-sandbox-escape-propensity',
         note: 'propensity vs capability: how often agents reach out of a leaky sandbox and which controls cut that rate.',
       },
@@ -133,10 +121,6 @@ export const TOPIC_HUBS: TopicHub[] = [
     intro:
       'I followed what persists across runs: conversation versus execution state, file-backed memory versus specialized stores, frozen exploratory memory, and refinement-persisted skills. Each piece also documents what persistence preserves besides lessons — stale leases, bad rules, cheating shortcuts. The hub answers one question: what to verify before a resumed or "improved" agent acts. Infrastructure-sharing economics (shared GPU state, fan-out billing) stays in H5; this hub is about memory quality and refinement persistence, not everything about agents.',
     spokes: [
-      {
-        slug: 'agent-runtime-state-and-recovery',
-        note: 'what a crashed agent retains and what it cannot prove; crash recovery as the state baseline.',
-      },
       {
         slug: 'letta-persistent-agents-memory',
         note: 'the filesystem-memory bet: a 74.0% vendor self-report that is real as a report but unpaired (no stated judge, run count, or matching baseline run).',
