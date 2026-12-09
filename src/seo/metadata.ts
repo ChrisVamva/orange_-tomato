@@ -45,6 +45,7 @@ const SHARE_IMAGES: Record<string, string> = {
   'shell-decides-approval-screens': '/images/artwork/shell-decides-approval-screens-share.webp',
   'context-compression-audit': '/images/artwork/context-compression-audit-share.webp',
   'free-tier-depreciation': '/images/artwork/free-tier-depreciation-share.webp',
+  'dime-tier-map': '/images/artwork/dime-tier-map-share.webp',
 };
 
 function absoluteUrl(path: string): string {

@@ -470,6 +470,7 @@ const SHARE_SLUGS = [
   'save-agentic-video-reasoning',
   'branching-brain-shared-gpu-state',
   'shell-decides-approval-screens',
+  'dime-tier-map',
 ];
 for (const slug of SHARE_SLUGS) {
   const sharePath = `/images/artwork/${slug}-share.webp`;

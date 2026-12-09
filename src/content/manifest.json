@@ -672,6 +672,33 @@
         {
           "slug": "amazon-ergo-open-weights-audit",
           "reason": "For open-weights value discipline: priced API against license-gated weights"
+        },
+        {
+          "slug": "dime-tier-map",
+          "reason": "For the budget-tier sequel: the $0.07-vs-$0.10 remap after Ember's retirement"
+        }
+      ]
+    },
+    {
+      "slug": "dime-tier-map",
+      "title": "Dime Tier Map: Ember 1.1 vs Haiku at $0.07–$0.10 | Orange Tomato",
+      "seoTitle": "Ember 1.1 vs Haiku: the $0.07 dime tier | Orange Tomato",
+      "date": "2026-12-09",
+      "publishedAt": "2026-12-09T12:00:00Z",
+      "excerpt": "Ember 1.1 Max scores ~41 at $0.07/$0.35, beating Haiku 5.5 Max's 37 at $0.10/$0.50. A map of the new dime tier, the $0.14 swarm, and Haiku's over-100k tier.",
+      "seoDescription": "Ember 1.1 Max scores 41 at $0.07/$0.35, beating Haiku 5.5 Max's 37 at $0.10/$0.50. Mapping the dime tier, the $0.14 swarm, and Haiku's over-100k tier.",
+      "tags": [
+        "evaluation",
+        "cost"
+      ],
+      "keepReading": [
+        {
+          "slug": "mid-tier-value-map",
+          "reason": "For the mid-tier dominance map this budget sequel cites as precedent"
+        },
+        {
+          "slug": "harness-tax-audit",
+          "reason": "For harness-side overhead economics alongside model prices"
         }
       ]
     },
