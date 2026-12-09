@@ -587,6 +587,10 @@
         {
           "slug": "context-compression-audit",
           "reason": "For the payload-scoped compression audit: which workloads repay fixed overhead"
+        },
+        {
+          "slug": "free-tier-depreciation",
+          "reason": "For which starter-stack free tiers survive into 2027 — the decay map behind these cost caps"
         }
       ]
     },
@@ -691,6 +695,29 @@
         {
           "slug": "ai-yield-cost-per-verified-outcome",
           "reason": "For cost-per-verified-outcome framing"
+        }
+      ]
+    },
+    {
+      "slug": "free-tier-depreciation",
+      "title": "Which Free Tiers Survive Into 2027? | Orange Tomato",
+      "seoTitle": "Which Free Tiers Survive Into 2027? | Orange Tomato",
+      "date": "2026-12-09",
+      "publishedAt": "2026-12-09T16:37:39Z",
+      "excerpt": "Val Town shuts down Jan 10, Koyeb and CockroachDB free plans exit — see which starter-stack free tiers survive 2027 and what caps force migration.",
+      "seoDescription": "Val Town shuts down Jan 10, Koyeb and CockroachDB free plans exit — see which starter-stack free tiers survive 2027 and what caps force migration.",
+      "tags": [
+        "evaluation",
+        "cost"
+      ],
+      "keepReading": [
+        {
+          "slug": "harness-tax-audit",
+          "reason": "For what the same model costs through different harnesses — the other half of the starter-stack bill"
+        },
+        {
+          "slug": "mid-tier-value-map",
+          "reason": "For the adjacent score-per-dollar dominance map to these free-tier caps"
         }
       ]
     }
