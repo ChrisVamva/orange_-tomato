@@ -8,7 +8,6 @@ interface HeaderProps {
 
 const primaryNavItems = [
   { to: '/', label: 'Home', end: true },
-  { to: '/deep-dives', label: 'Deep Dives', end: true },
   { to: '/magazine/volume-1', label: 'Magazine', end: true },
   { to: '/topics', label: 'Topics', end: false },
   { to: '/search', label: 'Search', end: false },
@@ -22,9 +21,9 @@ const moreNavItems = [
 
 // Desktop order: Home first, content sections next, About after those sections.
 const desktopNavItems = [
-  ...primaryNavItems.slice(0, 4),
+  ...primaryNavItems.slice(0, 3),
   moreNavItems[0],
-  primaryNavItems[4],
+  primaryNavItems[3],
   ...moreNavItems.slice(1),
 ];
 

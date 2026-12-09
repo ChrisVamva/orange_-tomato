@@ -14,7 +14,7 @@
       ],
       "keepReading": [
         {
-          "slug": "october-2026-model-releases",
+          "slug": "deepseek-deepinfer-open-source",
           "reason": "For where Flint fits in October's release cycle"
         },
         {
@@ -40,7 +40,7 @@
       ],
       "keepReading": [
         {
-          "slug": "october-2026-model-releases",
+          "slug": "mka-benchmark-graded-deliverables",
           "reason": "For the month that hosted the aurora sightings"
         },
         {
@@ -68,7 +68,7 @@
       ],
       "keepReading": [
         {
-          "slug": "october-2026-model-releases",
+          "slug": "openai-aurora-image-models",
           "reason": "For October's launch landscape around DeepInfer"
         },
         {
@@ -84,71 +84,7 @@
         {
           "date": "2026-10-26",
           "label": "October 2026 model releases",
-          "href": "/articles/october-2026-model-releases/"
-        }
-      ]
-    },
-    {
-      "slug": "october-2026-model-releases",
-      "title": "October Deep Dive: AI Models — Promises & Breakthroughs | Orange Tomato",
-      "seoTitle": "October 2026 AI Models: 13 Launches Reviewed | Orange Tomato",
-      "date": "2026-10-28",
-      "publishedAt": "2026-10-28T18:35:04Z",
-      "updatedAt": "2026-11-23T16:04:33Z",
-      "excerpt": "Thirteen AI model launches in 26 days. What October 2026 releases actually established — and the checklist for what you can verify a month on.",
-      "seoDescription": "Thirteen AI model launches in 26 days. What October 2026 releases actually established — and the checklist for what you can verify a month on.",
-      "tags": [
-        "evaluation",
-        "cost"
-      ],
-      "kind": "deep-dive",
-      "keepReading": [
-        {
-          "slug": "deepseek-deepinfer-open-source",
-          "reason": "For the full audit of what DeepSeek didn't ship"
-        },
-        {
-          "slug": "recursive-flint-laptop-coding-model",
-          "reason": "For the full verification story behind the laptop coding model"
-        },
-        {
-          "slug": "openai-aurora-image-models",
-          "reason": "For what the aurora sightings actually establish"
-        },
-        {
-          "slug": "mka-benchmark-graded-deliverables",
-          "reason": "For how to read the month's benchmark numbers once the launches settle"
-        }
-      ]
-    },
-    {
-      "slug": "agent-runtime-state-and-recovery",
-      "title": "Agent Crash Recovery: What a Crashed Agent Actually Remembers | Orange Tomato",
-      "seoTitle": "Agent Crash Recovery: What State Gets Lost | Orange Tomato",
-      "date": "2026-11-30",
-      "publishedAt": "2026-11-30T11:09:21Z",
-      "excerpt": "An agent that crashes mid-run resumes with its memory intact but no proof of what fired. What current tools restore, and the checks operators must build.",
-      "seoDescription": "When an AI agent crashes mid-run, GPU checkpoints restore model memory — but not whether an external API call already fired. Here's what breaks and why.",
-      "tags": [
-        "evaluation"
-      ],
-      "kind": "deep-dive",
-      "keepReading": [
-        {
-          "slug": "letta-persistent-agents-memory",
-          "reason": "For the memory-quality neighbour: file-backed memory against specialized stores, and what an unpaired 74.0% establishes"
-        },
-        {
-          "slug": "rsia-agent-training-free-improvement",
-          "reason": "For what frozen exploratory memory costs once it persists across runs"
-        },
-        {
-          "slug": "prime-agent-self-improving-rlm-harness",
-          "reason": "For the refinement-persisted neighbour: the /refine loop, its rollback, and its containment limit"
-        },
-        {
-          "slug": "october-2026-model-releases",
-          "reason": "For the sibling Deep Dive method: what a month of releases actually establishes"
+          "href": "/articles/openai-aurora-image-models/"
         }
       ]
     },
@@ -205,7 +141,7 @@
           "reason": "For how a vendor claim fares when the evidence is inspected rather than repeated"
         },
         {
-          "slug": "october-2026-model-releases",
+          "slug": "recursive-flint-laptop-coding-model",
           "reason": "For the month that put benchmark scores and model prices on the same page"
         }
       ]
@@ -222,14 +158,6 @@
         "evaluation"
       ],
       "keepReading": [
-        {
-          "slug": "agent-tooling-attack-surface",
-          "reason": "For the sibling Deep Dive that cites this sandbox corpus: where the tooling supply chain attacks and leaks at once"
-        },
-        {
-          "slug": "shell-decides-approval-screens",
-          "reason": "For the sibling approval boundary: what gates that parse one string miss when the shell runs another"
-        },
         {
           "slug": "cross-tenant-kv-cache-isolation",
           "reason": "For the boundary failure at the cache layer: pooled inference serving one customer's session data to another"
@@ -249,43 +177,12 @@
       ],
       "keepReading": [
         {
-          "slug": "agent-tooling-attack-surface",
-          "reason": "For the Deep Dive on the tooling layer above this cache failure"
-        },
-        {
-          "slug": "shell-decides-approval-screens",
-          "reason": "For the approval-layer sibling: gates that checked one word while execution parsed the whole string"
+          "slug": "agent-sandbox-escape-propensity",
+          "reason": "For the propensity baseline above this cache failure: how often agents reach outside a leaky sandbox when no boundary stops them"
         },
         {
           "slug": "branching-brain-shared-gpu-state",
           "reason": "For the shared-state design that makes isolation a cost line, not an assumption"
-        }
-      ]
-    },
-    {
-      "slug": "agent-tooling-attack-surface",
-      "title": "AI Agent Frameworks as Attack Tool and Target | Orange Tomato",
-      "seoTitle": "AI Agent Frameworks: Attack Tool and Target | Orange Tomato",
-      "date": "2026-12-02",
-      "publishedAt": "2026-12-02T15:22:50Z",
-      "excerpt": "Agent frameworks are finding exploits while leaking the credentials they run on. What the reported evidence says about which defenses actually work.",
-      "seoDescription": "Attackers use agent frameworks to find exploits while those same frameworks leak credentials. Here's which controls address the actual attack surface.",
-      "tags": [
-        "evaluation"
-      ],
-      "kind": "deep-dive",
-      "keepReading": [
-        {
-          "slug": "agent-runtime-state-and-recovery",
-          "reason": "For the sibling Deep Dive method: what an agent run retains and what it cannot prove"
-        },
-        {
-          "slug": "cross-tenant-kv-cache-isolation",
-          "reason": "For a second P4 story: how shared inference infrastructure leaks across tenants"
-        },
-        {
-          "slug": "shell-decides-approval-screens",
-          "reason": "For the advisory-level version of the same parse gap: the shell deciding while the gate watches one string"
         }
       ]
     },
@@ -333,10 +230,6 @@
           "reason": "For the sibling training-free improvement claim: refinement persisted with rollback, and why it is not a long-running sandbox"
         },
         {
-          "slug": "agent-runtime-state-and-recovery",
-          "reason": "For what the resumed agent cannot prove: execution state vs conversation memory after a crash"
-        },
-        {
           "slug": "letta-persistent-agents-memory",
           "reason": "For the memory-quality comparator: file-backed memory and what an unpaired vendor number establishes"
         }
@@ -358,10 +251,6 @@
         {
           "slug": "ai-yield-cost-per-verified-outcome",
           "reason": "For the formula this fan-out bill plugs into: cost per verified outcome on your hardware and acceptance rate"
-        },
-        {
-          "slug": "agent-runtime-state-and-recovery",
-          "reason": "For the crash-recovery taxonomy this shared state inherits: what a resumed agent cannot prove fired"
         },
         {
           "slug": "cross-tenant-kv-cache-isolation",
@@ -409,10 +298,6 @@
         "cost"
       ],
       "keepReading": [
-        {
-          "slug": "agent-runtime-state-and-recovery",
-          "reason": "For the crash-recovery baseline: what persists across runs and what no restore can prove"
-        },
         {
           "slug": "rsia-agent-training-free-improvement",
           "reason": "For the exploration-cost neighbour: reusable memory whose reported gain depends on task selection"
@@ -492,14 +377,6 @@
         {
           "slug": "rsia-agent-training-free-improvement",
           "reason": "For the sibling training-free claim: exploratory memory and the task-selection cost behind its gain"
-        },
-        {
-          "slug": "agent-runtime-state-and-recovery",
-          "reason": "For the crash baseline this harness assumes away: what state recovery restores and what it cannot"
-        },
-        {
-          "slug": "shell-decides-approval-screens",
-          "reason": "For the containment boundary this harness needs: what approval gates miss when the shell parses a different string"
         }
       ]
     },
@@ -528,34 +405,6 @@
         {
           "slug": "branching-brain-shared-gpu-state",
           "reason": "For the shared-state counterpart: what fan-out memory costs when agents stop chatting and share state"
-        }
-      ]
-    },
-    {
-      "slug": "shell-decides-approval-screens",
-      "title": "The Shell Decides | Orange Tomato",
-      "seoTitle": "Agent Approval Bypass: Shell Flaws | Orange Tomato",
-      "date": "2026-12-01",
-      "excerpt": "Approval gates checked one word, one line, or one URL while the shell parsed the whole string. What each gate missed, and which fixes exist.",
-      "seoDescription": "Four AI agent shell advisories show approval gates parsing one string while the shell runs another. What each gate missed, and the fix versions to check.",
-      "tags": [
-        "security",
-        "evaluation",
-        "ai agents"
-      ],
-      "kind": "deep-dive",
-      "keepReading": [
-        {
-          "slug": "agent-tooling-attack-surface",
-          "reason": "For the framework layer this advisory sits inside: the piece this investigation cites on attack tool and target"
-        },
-        {
-          "slug": "agent-sandbox-escape-propensity",
-          "reason": "For the propensity baseline: how often agents reach outside a leaky sandbox when no gate stops them"
-        },
-        {
-          "slug": "cross-tenant-kv-cache-isolation",
-          "reason": "For the tenant-isolation sibling: the layer below the shell where pooled state already leaked once"
         }
       ]
     },
@@ -853,6 +702,22 @@
     {
       "slug": "when-systems-fail",
       "redirectTo": "/magazine/volume-1/"
+    },
+    {
+      "slug": "agent-runtime-state-and-recovery",
+      "redirectTo": "/magazine/volume-1/"
+    },
+    {
+      "slug": "shell-decides-approval-screens",
+      "redirectTo": "/magazine/volume-1/"
+    },
+    {
+      "slug": "agent-tooling-attack-surface",
+      "redirectTo": "/magazine/volume-1/"
+    },
+    {
+      "slug": "october-2026-model-releases",
+      "redirectTo": "/"
     }
   ]
 }

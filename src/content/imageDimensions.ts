@@ -22,8 +22,6 @@ export const FRONTLINE_DIMS: Record<string, ImageDims> = {
   'what-the-agent-remembers': { width: 1536, height: 1024 },
   'what-did-the-score-mean': { width: 1920, height: 1280 },
   'who-authorized-the-agent': { width: 1248, height: 832 },
-  'october-2026-model-releases': { width: 688, height: 459 },
-  'agent-runtime-state-and-recovery': { width: 1536, height: 1024 },
 };
 
 /** Standard-post home-card covers, keyed by article slug. */

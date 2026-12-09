@@ -15,7 +15,6 @@ const SITE_ORIGIN = 'https://orange-tomato.com';
 const BRAND_IMAGE = '/Logo/retro-sci-fi-tomato-thinkers-og.webp';
 export const POSTS_DESCRIPTION =
   "Orange Tomato publishes finished, evidence-grounded deep-dives about AI and agent systems. Every number traceable. What can't be verified, said so.";
-const DEEP_DIVES_DESCRIPTION = 'Deep Dives are the long pieces: connected stories, expanded research, and a companion notebook.';
 const ABOUT_DESCRIPTION = 'I’m Chris. I report on AI tools and agentic systems — what they are, what they actually do, and where they break — so people can build with them on their own terms.';
 const ABOUT_IMAGE = '/ABOUT/Thoughtful-Orange-Tomato-Tech-Portrait-V2.webp';
 
@@ -161,9 +160,7 @@ export function resolveSeoMetadata(pathname: string): SeoMetadata {
     }
     return metadata(path, 'Article not found | Orange Tomato', 'The article you are looking for does not exist or has moved.', false);
   }
-  if (path === '/deep-dives') {
-    return metadata(path, 'Deep Dives | Orange Tomato', DEEP_DIVES_DESCRIPTION);
-  }
+
   if (path === '/archive') {
     return metadata(path, 'Archive | Orange Tomato', 'Browse every Orange Tomato article in chronological order.');
   }

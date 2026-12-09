@@ -15,7 +15,7 @@ interface PostCardProps {
   isDarkMode: boolean;
 }
 
-/** Standard-post card, matching the image-first Deep Dives card treatment. */
+/** Standard-post card, image-first card treatment. */
 export const PostCard = ({ entry, index, isDarkMode }: PostCardProps) => {
   const slug = entry.meta.slug;
   const cover = POST_COVERS[slug];
