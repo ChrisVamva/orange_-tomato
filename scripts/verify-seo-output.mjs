@@ -360,7 +360,7 @@ console.log(`Verified RSS feed (${manifest.articles.length} items).`);
 // --- Magazine Notebook Edition (Volume 1) ---
 const issueHtml = readFileSync(join(dist, 'magazine', 'volume-1', 'index.html'), 'utf8');
 assert.match(issueHtml, /<title>Orange Tomato Magazine — Volume 1: October–December 2026<\/title>/, 'issue page title');
-assert.match(issueHtml, /<meta name="description" content="The full Orange Tomato Magazine, Volume 1: seven October–December 2026 chapters on measurement, memory, delegation, failure, crash recovery, approval screens and the agent attack surface, read as a web issue with companion notebooks\.">/, 'issue page description');
+assert.match(issueHtml, /<meta name="description" content="The full Orange Tomato Magazine, Volume 1: seven October–December 2026 features on measurement, memory, delegation, failure, recovery, approval, and attack surface, read as a web issue with companion notebooks\.">/, 'issue page description');
 assert.match(issueHtml, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/magazine\/volume-1\/">/, 'issue page canonical');
 assert.match(issueHtml, /<meta name="viewport" content="width=device-width, initial-scale=1">/, 'issue page viewport');
 assert.match(issueHtml, /What the Agent Remembers/, 'issue page content probe');
