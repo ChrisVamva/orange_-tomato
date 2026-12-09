@@ -46,6 +46,7 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
   'amazon-ergo-open-weights-audit': { width: 1264, height: 848 },
   'minimax-m4-pre-release-audit': { width: 1264, height: 848 },
   'mid-tier-value-map': { width: 1264, height: 848 },
+  'context-compression-audit': { width: 1536, height: 1024 },
 };
 
 /** Article body images, keyed by exact markdown `src`. */
@@ -75,6 +76,7 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/amazon-ergo-open-weights-audit-lead.webp': { width: 1536, height: 1024 },
   '/images/artwork/minimax-m4-pre-release-audit-lead.webp': { width: 1264, height: 848 },
   '/images/artwork/mid-tier-value-map-lead.webp': { width: 1264, height: 848 },
+  '/images/artwork/context-compression-audit-lead.webp': { width: 1536, height: 1024 },
   '/images/artwork/shell-decides-approval-screens-comic-1.webp': { width: 1536, height: 1024 },
   '/images/artwork/shell-decides-approval-screens-comic-2.webp': { width: 1536, height: 1024 },
 };

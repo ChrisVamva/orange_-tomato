@@ -22,6 +22,7 @@ import harnessTaxContent from './harness-tax-audit.md?raw';
 import ergoContent from './amazon-ergo-open-weights-audit.md?raw';
 import m4Content from './minimax-m4-pre-release-audit.md?raw';
 import midTierContent from './mid-tier-value-map.md?raw';
+import compressContent from './context-compression-audit.md?raw';
 import manifest from './manifest.json';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
@@ -126,6 +127,7 @@ const contentBySlug: Record<string, string> = {
   'amazon-ergo-open-weights-audit': ergoContent,
   'minimax-m4-pre-release-audit': m4Content,
   'mid-tier-value-map': midTierContent,
+  'context-compression-audit': compressContent,
 };
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => {
@@ -212,6 +214,7 @@ export const POST_COVERS: Record<string, string> = {
   'amazon-ergo-open-weights-audit': '/images/artwork/amazon-ergo-open-weights-audit-cover.webp',
   'minimax-m4-pre-release-audit': '/images/artwork/minimax-m4-pre-release-audit-cover.webp',
   'mid-tier-value-map': '/images/artwork/mid-tier-value-map-cover.webp',
+  'context-compression-audit': '/images/artwork/context-compression-audit-cover.webp',
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -255,7 +258,9 @@ export const POST_COVER_ALT: Record<string, string> = {
   'minimax-m4-pre-release-audit':
     'Retro halftone illustration: a tomato-headed robot fills a glass jug from a pump with a blank display while a woman with a clipboard looks on.',
   'mid-tier-value-map':
-    'Orange Tomato and Miri the Researcher beside a three-step podium with the largest orb on the middle step.'
+    'Orange Tomato and Miri the Researcher beside a three-step podium with the largest orb on the middle step.',
+  'context-compression-audit':
+    'Orange Tomato and Miri face three filter columns with differently positioned blank gauge needles fed by different parcel types.',
 };
 
 /**

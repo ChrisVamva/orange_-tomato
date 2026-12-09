@@ -43,6 +43,7 @@ const SHARE_IMAGES: Record<string, string> = {
   'save-agentic-video-reasoning': '/images/artwork/save-agentic-video-reasoning-share.webp',
   'branching-brain-shared-gpu-state': '/images/artwork/branching-brain-shared-gpu-state-share.webp',
   'shell-decides-approval-screens': '/images/artwork/shell-decides-approval-screens-share.webp',
+  'context-compression-audit': '/images/artwork/context-compression-audit-share.webp',
 };
 
 function absoluteUrl(path: string): string {

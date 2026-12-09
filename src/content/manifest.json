@@ -583,6 +583,10 @@
         {
           "slug": "jcode-cost-of-parallel-agents",
           "reason": "For a sibling audit of what parallel agents cost"
+        },
+        {
+          "slug": "context-compression-audit",
+          "reason": "For the payload-scoped compression audit: which workloads repay fixed overhead"
         }
       ]
     },
@@ -664,6 +668,29 @@
         {
           "slug": "amazon-ergo-open-weights-audit",
           "reason": "For open-weights value discipline: priced API against license-gated weights"
+        }
+      ]
+    },
+    {
+      "slug": "context-compression-audit",
+      "title": "Do Compression Layers Save Tokens or Just Bytes? | Orange Tomato",
+      "seoTitle": "Do Compression Layers Save Tokens? | Orange Tomato",
+      "date": "2026-12-09",
+      "publishedAt": "2026-12-09T16:46:01Z",
+      "excerpt": "Byte savings on repetitive payloads are real, but session tokens move only where the payload is compressible enough to cover the layer's fixed overhead.",
+      "seoDescription": "Two compression layers promise smaller context. Their own tests show byte savings are real, but token savings depend on payload — fixed overhead decides.",
+      "tags": [
+        "evaluation",
+        "cost"
+      ],
+      "keepReading": [
+        {
+          "slug": "harness-tax-audit",
+          "reason": "For the harness-overhead audit this compression piece extends"
+        },
+        {
+          "slug": "ai-yield-cost-per-verified-outcome",
+          "reason": "For cost-per-verified-outcome framing"
         }
       ]
     }
