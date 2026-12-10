@@ -3,6 +3,7 @@
 
 **Short version.** I read Arena's HarnessTax audit and found the same model can cost up to twice as much in a different harness at nearly the same success rate — so I now price the harness separately from the model. The tax starts with the first call's context, but the result holds only for the two tested benchmarks and pinned September versions.
 
+![Two-panel graphic: Claude Code costs about 2.0 times as much as Pi on SWE-bench Lite at equal quality with success within ±2%, illustrated by Claude Fable 5 at $1.33 versus $0.67 per attempt for 97.8% versus 96.7% solved — a 1.1-point gap at roughly double the spend.](/images/artwork/harness-tax-audit-lead-infographic.webp)
 
 ## Opening
 

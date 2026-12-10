@@ -2,6 +2,7 @@
 
 **Short version.** I read Google's Gemini 4 Carbon migration guide and pricing page and found `gemini-4-argon` requests automatically route to Carbon at identical rates from December 15, 2026 — but Carbon spends more thinking tokens per turn on complex tasks. I found no promotional Argon rate anywhere in the vendor docs, so the documented cost lever is thinking-token volume, not the rate card. What I did not verify: how many callers are still on Argon, and whether the reroute completes on schedule.
 
+![Two-panel graphic: Argon auto-reroutes to Carbon on December 15 at identical $4.00/$20.00 rates, while Carbon spends more unquantified thinking tokens per turn — Neon exit at $3.00/$15.00.](/images/artwork/gemini-argon-reroute-lead-infographic.webp)
 
 ## Opening
 

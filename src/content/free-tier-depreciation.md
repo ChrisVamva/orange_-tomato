@@ -2,7 +2,7 @@
 
 **Short version.** Val Town shuts down January 10, 2027 and Deno Deploy sunsets in April 2027, while Koyeb and CockroachDB free plans are gone for new users and Mistral and Hugging Face free tiers narrow to gated or credit-less forms ([Val Town](https://www.val.town/), [Deno](https://deno.com/deploy/pricing), [Koyeb](https://www.koyeb.com/pricing), [CockroachDB](https://www.cockroachlabs.com/pricing/), [Mistral](https://mistral.ai/pricing), [Hugging Face](https://huggingface.co/docs/inference-providers/en/pricing)). Supabase, Neon, Vercel Hobby, and Gemini free tiers remain usable with stated caps and conditions ([Supabase](https://supabase.com/pricing), [Neon](https://neon.com/pricing), [Vercel](https://vercel.com/legal/terms), [Google AI Studio](https://aistudio.google.com/docs/pricing)). I re-checked these vendor pages on 2026-12-09, and several dates and contradictions remain unresolved at the page level.
 
-
+![Two-panel graphic: six free tiers leaving — Val Town shuts down January 10, 2027 and Deno Deploy sunsets in April 2027, with Koyeb and CockroachDB exiting and Mistral and Hugging Face narrowing — against four surviving with conditions: Supabase, Neon, Vercel Hobby, and Gemini.](/images/artwork/free-tier-depreciation-lead-infographic.webp)
 
 ## The question
 

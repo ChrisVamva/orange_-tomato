@@ -7,6 +7,7 @@ both score and price — but Haiku bills five times base above 100,000 tokens,
 so its claim holds only for sub-100k work. The old $0.10 Ember row is retired
 and appears below as dated context only, never as a live option.
 
+![Two-panel graphic: Muse Ember 1.1 Max scores about 41 at $0.07 in and $0.35 out, against Claude Haiku 5.5 Max at about 37 at $0.10 and $0.50 — with Haiku's price rising five times above 100,000 tokens, so its claim holds only for sub-100k work.](/images/artwork/dime-tier-map-lead-infographic.webp)
 
 ## The $0.10 shootout is dead
 
