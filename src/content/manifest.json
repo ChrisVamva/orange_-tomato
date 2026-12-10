@@ -682,6 +682,34 @@
         "cost"
       ],
       "title": "Gemini 4 Argon Reroutes to Carbon on December 15 | Orange Tomato"
+    },
+    {
+      "date": "2026-12-11",
+      "excerpt": "Twenty-eight named 2026 releases in one ranked table — what shipped, verified price, and the eval behind each verdict.",
+      "keepReading": [
+        {
+          "reason": "For the December mid-tier leader behind one catalogue row",
+          "slug": "minimax-m4-pre-release-audit"
+        },
+        {
+          "reason": "For the open-weights entry behind one catalogue row",
+          "slug": "amazon-ergo-open-weights-audit"
+        },
+        {
+          "reason": "For the mid-tier price context behind several catalogue rows",
+          "slug": "mid-tier-value-map"
+        }
+      ],
+      "publishedAt": "2026-12-11T00:00:00Z",
+      "seoDescription": "Every major 2026 model release in one ranked table: what shipped, verified price, the eval behind each verdict, sources pinned, gaps named.",
+      "seoTitle": "2026 Model Releases That Mattered for Agents | Orange Tomato",
+      "slug": "2026-model-releases-year-end",
+      "tags": [
+        "evaluation",
+        "cost",
+        "ai agents"
+      ],
+      "title": "2026 Model Releases That Mattered for Agents | Orange Tomato"
     }
   ],
   "retired": [

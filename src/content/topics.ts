@@ -187,6 +187,10 @@ export const TOPIC_HUBS: TopicHub[] = [
         slug: 'mid-tier-value-map',
         note: 'the mid-tier as a dominance map: MiniMax-M4 over two pricier rivals on both axes and the $0.10 budget pocket, with contributor discounts scoped out (December pins; price-performance audit, no independent rerun).',
       },
+      {
+        slug: '2026-model-releases-year-end',
+        note: 'the year-end catalogue: twenty-eight 2026 releases in one ranked table with verified prices and the eval behind each verdict, read here for which rows earn budget (December pins; desk audit, no model runs).',
+      },
     ],
     crossLinks:
       'DeepInfer (the revenue-rate thread), OpenHands (the price-per-solve table), MKA (the 5× price gap), KV-cache (pool sizing as operating cost); Branching Brain connects to Agent memory, state and self-improvement (the crash-recovery taxonomy) and to Agent security, isolation and approval boundaries (the shared-memory isolation hazard).',

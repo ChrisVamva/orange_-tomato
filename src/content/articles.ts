@@ -24,6 +24,7 @@ import unhobblingContent from './anthropic-unhobbling.md?raw';
 import dimeContent from './dime-tier-map.md?raw';
 import argonRerouteContent from './gemini-argon-reroute.md?raw';
 import m365Content from './m365-connector-write-defaults.md?raw';
+import modelReleasesContent from './2026-model-releases-year-end.md?raw';
 import manifest from './manifest.json';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
@@ -130,6 +131,7 @@ const contentBySlug: Record<string, string> = {
   'dime-tier-map': dimeContent,
   'gemini-argon-reroute': argonRerouteContent,
   'm365-connector-write-defaults': m365Content,
+  '2026-model-releases-year-end': modelReleasesContent,
 };
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => {
