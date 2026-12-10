@@ -112,14 +112,14 @@ const fullNav = (homeHtml.match(/data-nav="full"[^>]*>([\s\S]*?)<\/div>/) ?? [])
 const compactNav = (homeHtml.match(/data-nav="compact"[^>]*>([\s\S]*?)<\/div>/) ?? [])[1] ?? '';
 assert.ok(fullNav.length > 0, 'header must render a full desktop nav');
 assert.ok(compactNav.length > 0, 'header must render a compact narrow nav');
-const desktopOrder = ['Home', 'Magazine', 'Topics', 'Archive', 'Search', 'Tags', 'About'];
+const desktopOrder = ['Home', 'Topics', 'Archive', 'Search', 'Tags', 'About'];
 let lastIndex = -1;
 for (const label of desktopOrder) {
   const at = fullNav.indexOf(`>${label}<`);
   assert.ok(at > lastIndex, `desktop nav must order ${label} after earlier destinations (Home first, About last)`);
   lastIndex = at;
 }
-for (const label of ['Home', 'Magazine', 'Topics', 'Search']) {
+for (const label of ['Home', 'Topics', 'Search']) {
   assert.ok(compactNav.includes(`>${label}<`), `compact nav must keep ${label} visible`);
 }
 for (const label of ['Archive', 'Tags', 'About']) {
@@ -131,7 +131,7 @@ assert.ok(moreBlock.includes('<summary'), 'the More disclosure must be a native 
 for (const label of ['Archive', 'Tags', 'About']) {
   assert.ok(moreBlock.includes(`>${label}<`), `More disclosure must contain ${label}`);
 }
-assert.ok(homeHtml.includes('href="/magazine/volume-1/"'), 'header must link the Magazine issue');
+assert.ok(!homeHtml.includes('href="/magazine/volume-1/"'), 'header must not link the retired Magazine issue');
 assert.ok(homeHtml.includes('href="/rss.xml"'), 'footer must link the RSS feed');
 assert.ok(homeHtml.includes('href="/#subscribe"'), 'footer must link the homepage subscribe band');
 assert.ok(homeHtml.includes('https://x.com/infosted'), 'footer must link the verified X profile');
@@ -259,22 +259,22 @@ assert.match(retiredHtml, /<meta property="og:title" content=/, 'retired route s
 const retiredMagazinePath = '/articles/when-systems-fail/';
 const retiredMagazineHtml = htmlAt(retiredMagazinePath);
 assert.match(retiredMagazineHtml, /<meta name="robots" content="noindex,follow"/);
-assert.match(retiredMagazineHtml, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/magazine\/volume-1\/"/);
-assert.match(retiredMagazineHtml, /<meta http-equiv="refresh" content="0; url=\/magazine\/volume-1\/"/);
-assert.match(retiredMagazineHtml, /<a href="\/magazine\/volume-1\/">Read the magazine issue<\/a>/);
+assert.match(retiredMagazineHtml, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/"/);
+assert.match(retiredMagazineHtml, /<meta http-equiv="refresh" content="0; url=\/"/);
+assert.match(retiredMagazineHtml, /<a href="\/">Read the piece that replaces it<\/a>/);
 const retiredIssuePath = '/magazine/volume-1/issue/';
 const retiredIssueHtml = htmlAt(retiredIssuePath);
 assert.match(retiredIssueHtml, /<meta name="robots" content="noindex,follow"/);
-assert.match(retiredIssueHtml, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/magazine\/volume-1\/"/);
-assert.match(retiredIssueHtml, /<meta http-equiv="refresh" content="0; url=\/magazine\/volume-1\/"/);
-assert.match(retiredIssueHtml, /<a href="\/magazine\/volume-1\/">Read the magazine issue<\/a>/);
-// Task 3 cutover: 3 absorbed Dives retire to the magazine issue, October to the site home.
+assert.match(retiredIssueHtml, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/"/);
+assert.match(retiredIssueHtml, /<meta http-equiv="refresh" content="0; url=\/"/);
+assert.match(retiredIssueHtml, /<a href="\/">Browse the latest posts<\/a>/);
+// Task 3 cutover: 3 absorbed Dives retire to the site home, October to the site home.
 for (const slug of ['agent-runtime-state-and-recovery', 'shell-decides-approval-screens', 'agent-tooling-attack-surface']) {
   const stub = htmlAt(`/articles/${slug}/`);
   assert.match(stub, /<meta name="robots" content="noindex,follow"/, `${slug} stub robots`);
-  assert.match(stub, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/magazine\/volume-1\/"/, `${slug} stub canonical`);
-  assert.match(stub, /<meta http-equiv="refresh" content="0; url=\/magazine\/volume-1\/"/, `${slug} stub refresh`);
-  assert.match(stub, /<a href="\/magazine\/volume-1\/">Read the magazine issue<\/a>/, `${slug} stub anchor`);
+  assert.match(stub, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/"/, `${slug} stub canonical`);
+  assert.match(stub, /<meta http-equiv="refresh" content="0; url=\/"/, `${slug} stub refresh`);
+  assert.match(stub, /<a href="\/">Read the piece that replaces it<\/a>/, `${slug} stub anchor`);
 }
 // October retires in place to a section-free target (the site home).
 const octoberStub = htmlAt('/articles/october-2026-model-releases/');
@@ -308,7 +308,6 @@ const expectedLocs = [
   'https://orange-tomato.com/tags/',
   'https://orange-tomato.com/topics/',
   'https://orange-tomato.com/about/',
-  'https://orange-tomato.com/magazine/volume-1/',
   'https://orange-tomato.com/about/disclosure/',
   'https://orange-tomato.com/method/',
   'https://orange-tomato.com/topics/release-audits/',
@@ -357,33 +356,13 @@ for (const entry of manifest.articles) {
 
 console.log(`Verified RSS feed (${manifest.articles.length} items).`);
 
-// --- Magazine Notebook Edition (Volume 1) ---
-const issueHtml = readFileSync(join(dist, 'magazine', 'volume-1', 'index.html'), 'utf8');
-assert.match(issueHtml, /<title>Orange Tomato Magazine — Volume 1: October–December 2026<\/title>/, 'issue page title');
-assert.match(issueHtml, /<meta name="description" content="The full Orange Tomato Magazine, Volume 1: seven October–December 2026 features on measurement, memory, delegation, failure, recovery, approval, and attack surface, read as a web issue with companion notebooks\.">/, 'issue page description');
-assert.match(issueHtml, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/magazine\/volume-1\/">/, 'issue page canonical');
-assert.match(issueHtml, /<meta name="viewport" content="width=device-width, initial-scale=1">/, 'issue page viewport');
-assert.match(issueHtml, /What the Agent Remembers/, 'issue page content probe');
-assert.match(issueHtml, /href="\/">Orange Tomato home/, 'issue page links back to the site home');
-assert.doesNotMatch(issueHtml, /volume-1-october-november-2026\.pdf/, 'issue page must not link the removed PDF');
-assert.match(issueHtml, /<img[^>]*width="\d+"[^>]*height="\d+"/, 'issue images carry explicit dimensions');
-
-// The PDF is an archival artifact: it must not ship in the site build.
-assert.ok(!existsSync(join(dist, 'magazine', 'volume-1-october-november-2026.pdf')), 'the magazine PDF must not be in dist');
-assert.ok(!existsSync(join(process.cwd(), 'public', 'magazine', 'volume-1-october-november-2026.pdf')), 'the magazine PDF must not be in public');
+// --- Magazine Volume 1 retired (Structure Updates Phase 5) ---
+assert.ok(!existsSync(join(dist, 'magazine', 'volume-1', 'index.html')), 'no live magazine issue page in the build');
+assert.ok(!existsSync(join(dist, 'magazine', 'volume-1', 'volume-1-october-november-2026.pdf')), 'no magazine PDF in the build');
+assert.ok(!locs.some((loc) => loc.includes('/magazine/')), 'the sitemap must not list any magazine URL');
 assert.ok(!locs.some((loc) => loc.endsWith('.pdf')), 'the sitemap must not list any PDF');
-assert.ok(!existsSync(join(dist, 'magazine', 'volume-1-october-november-2026.pdf')), 'no magazine PDF in the build');
 
-// Every image the issue references must exist in the build.
-for (const [, rawSrc] of issueHtml.matchAll(/<img[^>]*src="([^"]+)"/g)) {
-  const src = decodeURIComponent(rawSrc);
-  const target = src.startsWith('http')
-    ? src
-    : join(dist, src.startsWith('/') ? src.slice(1) : `magazine/volume-1/${src}`);
-  assert.ok(existsSync(target), `issue image missing from the build: ${rawSrc}`);
-}
-
-console.log('Verified the Magazine Notebook Edition issue page and its assets.');
+console.log('Verified the Magazine Volume 1 retirement (no live page, no sitemap URL).');
 
 // --- llms.txt (Task 0.3) ---
 const llms = readFileSync(join(dist, 'llms.txt'), 'utf8');
@@ -480,6 +459,7 @@ const SHARE_SLUGS = [
   'benchleaking-benchmark-contamination',
   'save-agentic-video-reasoning',
   'branching-brain-shared-gpu-state',
+  'dime-tier-map',
 ];
 for (const slug of SHARE_SLUGS) {
   const sharePath = `/images/artwork/${slug}-share.webp`;

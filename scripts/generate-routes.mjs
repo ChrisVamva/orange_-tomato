@@ -155,9 +155,7 @@ try {
     const target = entry.redirectTo;
     const absoluteTarget = new URL(`${target.replace(/\/+$/, '')}/`, siteOrigin).href;
     const safeTarget = escapeHtml(target);
-    const linkLabel = target.startsWith('/magazine/')
-      ? 'Read the magazine issue'
-      : 'Read the piece that replaces it';
+    const linkLabel = 'Read the piece that replaces it';
     const description = 'This story is no longer published by Orange Tomato.';
     const metadata = serializeSeoMetadata({
       title: 'This story is no longer published | Orange Tomato',
@@ -197,9 +195,9 @@ ${metadata}
     },
     {
       path: 'magazine/volume-1/issue',
-      redirectTo: '/magazine/volume-1/',
-      note: 'The Volume 1 issue has moved to the magazine home page.',
-      linkLabel: 'Read the magazine issue',
+      redirectTo: '/',
+      note: 'The Volume 1 magazine has been retired from Orange Tomato.',
+      linkLabel: 'Browse the latest posts',
     },
     {
       path: 'deep-dives',
@@ -246,7 +244,6 @@ ${metadata}
       lastmod: article.updatedAt ?? article.publishedAt ?? article.date,
     })),
     ...['archive', 'tags', 'topics', 'about', 'method'].map((route) => ({ loc: `${siteOrigin}/${route}/` })),
-    { loc: `${siteOrigin}/magazine/volume-1/` },
     { loc: `${siteOrigin}/about/disclosure/` },
     ...TOPIC_HUBS.map((hub) => ({ loc: `${siteOrigin}/topics/${hub.slug}/` })),
     ...tagLabels

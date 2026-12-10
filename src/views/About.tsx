@@ -25,12 +25,6 @@ const PORTRAIT_ALT =
 
 const START_HERE: { to: string; title: string; description: string }[] = [
   {
-    to: '/magazine/volume-1/',
-    title: 'Orange Tomato Magazine — Volume 1',
-    description:
-      'The seven chapters in one curated issue, in reader-journey order — how a cited score is judged, what a system carries forward, who authorized it to act, and who must act when it fails. Read the full issue in the Notebook Edition.',
-  },
-  {
     to: '/articles/deepseek-deepinfer-open-source',
     title: 'What Did DeepSeek Actually Open-Source?',
     description:
@@ -142,15 +136,9 @@ export const About = () => {
         <ul className="about-start-here">
           {START_HERE.map(({ to, title, description }) => (
             <li key={to}>
-              {to === '/magazine/volume-1/' ? (
-                <a href={to} className="about-start-here-link">
-                  {title}
-                </a>
-              ) : (
-                <Link to={to} className="about-start-here-link">
-                  {title}
-                </Link>
-              )}
+              <Link to={to} className="about-start-here-link">
+                {title}
+              </Link>
               <span className="about-start-here-desc">
                 &thinsp;&mdash;&thinsp;{description}
               </span>
@@ -162,8 +150,8 @@ export const About = () => {
         <h2 className="about-section-heading">Go deeper</h2>
 
         <p>
-          The magazine is where the longer investigations
-          live&thinsp;&mdash;&thinsp;source-traced, dated, and revisited when the
+          The longer investigations live
+          here&thinsp;&mdash;&thinsp;source-traced, dated, and revisited when the
           evidence moves. Subscribe to the newsletter and they come to you.
         </p>
 

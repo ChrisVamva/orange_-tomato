@@ -90,7 +90,7 @@ I worked from the [RSIAgent arXiv preprint](https://arxiv.org/html/2609.15364) (
 
 The sources are author-reported preprint and repository evidence. Counterevidence and reporting limits come from the paper's own task-selection and aggregation appendices and failure analysis. OpenAlex metadata confirmed that the arXiv work is a preprint. A targeted search found no independent matched headline rerun, but that negative finding is not a comprehensive absence claim.
 
-This distinction connects to [What the Agent Remembers](/magazine/volume-1/) and [Agent Runtime State and Recovery](/magazine/volume-1/), but it does not extend those articles' conclusions. I would keep this piece focused on fixed-weight exploration, freezing, benchmark reporting, and the cost of producing reusable memory.
+This distinction connects to [What the Agent Remembers](/) and [Agent Runtime State and Recovery](/), but it does not extend those articles' conclusions. I would keep this piece focused on fixed-weight exploration, freezing, benchmark reporting, and the cost of producing reusable memory.
 
 *Notebook companion line: the run's claim ledger at `02-evidence.md` holds source IDs C1–C15 and the exact reporting limitations used in this draft.*
 

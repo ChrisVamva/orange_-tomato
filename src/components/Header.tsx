@@ -1,4 +1,4 @@
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { Logo } from './Logo';
 
 interface HeaderProps {
@@ -8,7 +8,6 @@ interface HeaderProps {
 
 const primaryNavItems = [
   { to: '/', label: 'Home', end: true },
-  { to: '/magazine/volume-1', label: 'Magazine', end: true },
   { to: '/topics', label: 'Topics', end: false },
   { to: '/search', label: 'Search', end: false },
 ];
@@ -21,41 +20,28 @@ const moreNavItems = [
 
 // Desktop order: Home first, content sections next, About after those sections.
 const desktopNavItems = [
-  ...primaryNavItems.slice(0, 3),
+  ...primaryNavItems.slice(0, 2),
   moreNavItems[0],
-  primaryNavItems[3],
+  primaryNavItems[2],
   ...moreNavItems.slice(1),
 ];
 
-const renderNavItem = (item: { to: string; label: string; end: boolean }, magazineActive: boolean) =>
-  item.to === '/magazine/volume-1' ? (
-    <a
-      key={item.to}
-      href="/magazine/volume-1/"
-      className={`nav-link-brutalist px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs whitespace-nowrap ${
-        magazineActive ? 'text-orange-500 dark:text-orange-400 border-orange-500' : ''
-      }`}
-    >
-      {item.label}
-    </a>
-  ) : (
-    <NavLink
-      key={item.to}
-      to={item.to}
-      end={item.end}
-      className={({ isActive }) =>
-        `nav-link-brutalist px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs whitespace-nowrap ${
-          isActive ? 'text-orange-500 dark:text-orange-400 border-orange-500' : ''
-        }`
-      }
-    >
-      {item.label}
-    </NavLink>
-  );
+const renderNavItem = (item: { to: string; label: string; end: boolean }) => (
+  <NavLink
+    key={item.to}
+    to={item.to}
+    end={item.end}
+    className={({ isActive }) =>
+      `nav-link-brutalist px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs whitespace-nowrap ${
+        isActive ? 'text-orange-500 dark:text-orange-400 border-orange-500' : ''
+      }`
+    }
+  >
+    {item.label}
+  </NavLink>
+);
 
 export const Header = ({ isDarkMode, toggleDarkMode }: HeaderProps) => {
-  const { pathname } = useLocation();
-  const magazineActive = pathname.startsWith('/magazine/volume-1');
   return (
     <header className="header-brutalist">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 py-5">
@@ -82,18 +68,18 @@ export const Header = ({ isDarkMode, toggleDarkMode }: HeaderProps) => {
                 destinations visible; Archive, Tags, and About live in a
                 native keyboard-operable More disclosure. */}
             <div data-nav="compact" className="flex sm:hidden flex-wrap items-center gap-1 min-w-0 max-w-full">
-              {primaryNavItems.map((item) => renderNavItem(item, magazineActive))}
+              {primaryNavItems.map((item) => renderNavItem(item))}
               <details>
                 <summary className="nav-link-brutalist px-1.5 py-1 text-[11px] whitespace-nowrap cursor-pointer">
                   More
                 </summary>
-                {moreNavItems.map((item) => renderNavItem(item, magazineActive))}
+                {moreNavItems.map((item) => renderNavItem(item))}
               </details>
             </div>
             {/* Full row: sm and up shows every destination, Home first
                 and About after the content sections. */}
             <div data-nav="full" className="hidden sm:flex flex-wrap items-center gap-1 sm:gap-3">
-              {desktopNavItems.map((item) => renderNavItem(item, magazineActive))}
+              {desktopNavItems.map((item) => renderNavItem(item))}
             </div>
           </nav>
 
