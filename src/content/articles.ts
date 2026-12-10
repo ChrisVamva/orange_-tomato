@@ -18,12 +18,12 @@ import harnessTaxContent from './harness-tax-audit.md?raw';
 import ergoContent from './amazon-ergo-open-weights-audit.md?raw';
 import m4Content from './minimax-m4-pre-release-audit.md?raw';
 import midTierContent from './mid-tier-value-map.md?raw';
-import manifest from './manifest.json';
+import dimeContent from './dime-tier-map.md?raw';
+import freeTierContent from './free-tier-depreciation.md?raw';
+import argonRerouteContent from './gemini-argon-reroute.md?raw';
 import unhobblingContent from './anthropic-unhobbling.md?raw';
-  'anthropic-unhobbling': unhobblingContent,
-  'anthropic-unhobbling': '/images/artwork/anthropic-unhobbling-cover.webp',
-  'anthropic-unhobbling':
-    'Miri examining a ring-shaped agent loop with a magnifier while Orange Tomato holds a blank audit checklist beside a workbench.',
+import manifest from './manifest.json';
+import compressContent from './context-compression-audit.md?raw';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';
@@ -120,9 +120,14 @@ const contentBySlug: Record<string, string> = {
   'prime-agent-self-improving-rlm-harness': primeAgentContent,
   'kitesurf-browser-without-a-container': kitesurfContent,
   'harness-tax-audit': harnessTaxContent,
+  'context-compression-audit': compressContent,
   'amazon-ergo-open-weights-audit': ergoContent,
   'minimax-m4-pre-release-audit': m4Content,
   'mid-tier-value-map': midTierContent,
+  'dime-tier-map': dimeContent,
+  'free-tier-depreciation': freeTierContent,
+  'gemini-argon-reroute': argonRerouteContent,
+  'anthropic-unhobbling': unhobblingContent,
 };
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => {
@@ -198,6 +203,11 @@ export const POST_COVERS: Record<string, string> = {
   'amazon-ergo-open-weights-audit': '/images/artwork/amazon-ergo-open-weights-audit-cover.webp',
   'minimax-m4-pre-release-audit': '/images/artwork/minimax-m4-pre-release-audit-cover.webp',
   'mid-tier-value-map': '/images/artwork/mid-tier-value-map-cover.webp',
+  'context-compression-audit': '/images/artwork/context-compression-audit-cover.webp',
+  'free-tier-depreciation': '/images/artwork/free-tier-depreciation-cover.webp',
+  'dime-tier-map': '/images/artwork/dime-tier-map-cover.webp',
+  'anthropic-unhobbling': '/images/artwork/anthropic-unhobbling-cover.webp',
+  'gemini-argon-reroute': '/images/artwork/gemini-argon-reroute-cover.webp',
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -241,7 +251,17 @@ export const POST_COVER_ALT: Record<string, string> = {
   'minimax-m4-pre-release-audit':
     'Retro halftone illustration: a tomato-headed robot fills a glass jug from a pump with a blank display while a woman with a clipboard looks on.',
   'mid-tier-value-map':
-    'Orange Tomato and Miri the Researcher beside a three-step podium with the largest orb on the middle step.'
+    'Orange Tomato and Miri the Researcher beside a three-step podium with the largest orb on the middle step.',
+  'context-compression-audit':
+    'Orange Tomato and Miri face three filter columns with differently positioned blank gauge needles fed by different parcel types.',
+  'free-tier-depreciation':
+    'Orange Tomato waters seedlings in a greenhouse cold-frame while Miri the Researcher reads a blank sheet beside two empty pots.',
+  'dime-tier-map':
+    'Orange Tomato and Miri the Researcher before a shelf wall of small drawers and cubbies holding identical blank tokens, two drawers open.',
+  'anthropic-unhobbling':
+    'Miri examining a ring-shaped agent loop with a magnifier while Orange Tomato holds a blank audit checklist beside a workbench.',
+  'gemini-argon-reroute':
+    'Orange Tomato working a track-switch lever while Miri the Researcher observes with a notebook, where one rail line splits toward three blank signposts.',
 };
 
 /**
