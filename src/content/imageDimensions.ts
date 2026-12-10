@@ -53,6 +53,7 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
 
 /** Article body images, keyed by exact markdown `src`. */
 export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
+  '/images/artwork/context-compression-audit-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/when-systems-fail-comic-1.webp': { width: 1200, height: 800 },
   '/images/artwork/when-systems-fail-comic-2.webp': { width: 1200, height: 800 },
   '/images/artwork/when-systems-fail-notebook-overview.webp': { width: 375, height: 4578 },
