@@ -597,7 +597,33 @@
         }
       ]
     }
+  ,
+
+
+{
+  "date": "2026-12-10",
+  "excerpt": "M365 write tools flipped from Blocked to Needs approval on Dec 9. Four tenant checks verify what you assumed still holds.",
+  "keepReading": [
+    {
+      "reason": "For the adjacent approval-surface question — what a coding agent may do outside a container",
+      "slug": "kitesurf-browser-without-a-container"
+    },
+    {
+      "reason": "For the execution boundary these permission defaults sit inside",
+      "slug": "agent-sandbox-escape-propensity"
+    }
   ],
+  "publishedAt": "2026-12-10T12:00:00Z",
+  "seoDescription": "Claude's M365 connector flipped write tools from Blocked to Needs approval on Dec 9. I list what changed and the admin checks to run.",
+  "seoTitle": "M365 Write Tools Need Approval | Orange Tomato",
+  "slug": "m365-connector-write-defaults",
+  "tags": [
+    "ai agents",
+    "evaluation"
+  ],
+  "title": "M365 Write Tools Flipped to Needs Approval | Orange Tomato"
+}
+],
   "retired": [
     {
       "slug": "kimi-k31-pro-capability-removal",

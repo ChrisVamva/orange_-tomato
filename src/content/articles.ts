@@ -21,6 +21,7 @@ import midTierContent from './mid-tier-value-map.md?raw';
 import compressContent from './context-compression-audit.md?raw';
 import freeTierContent from './free-tier-depreciation.md?raw';
 import dimeContent from './dime-tier-map.md?raw';
+import m365Content from './m365-connector-write-defaults.md?raw';
 import manifest from './manifest.json';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
@@ -124,6 +125,7 @@ const contentBySlug: Record<string, string> = {
   'context-compression-audit': compressContent,
   'free-tier-depreciation': freeTierContent,
   'dime-tier-map': dimeContent,
+  'm365-connector-write-defaults': m365Content,
 };
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => {
