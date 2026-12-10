@@ -2,6 +2,7 @@
 
 **Short version.** Recursive says its automated Eureka Machine built Flint, an open-weight coding model that runs on a laptop; the model is genuinely out there to download and test. The benchmark and speed figures are Recursive-reported unless labeled otherwise. What can be verified is the model; what cannot yet be verified is the story of how it was made. I did not run Flint — no suitable local hardware at the time of writing; the evidence is desk research, labeled vendor-reported, independent, or unverified.
 
+![Two-panel graphic: Flint's 40-billion-parameter model with 2.5 billion active per token, beside Recursive-reported scores of 89.7%, 54.9% and 74.2% on three coding benchmarks and speeds over 125 tokens per second on an M4 Pro.](/images/artwork/recursive-flint-laptop-coding-model-lead-infographic.webp)
 
 On October 21, 2026, a startup called Recursive released [Flint](https://recursive.com/updates/introducing-recursive-flint), an [open-weight coding model that runs on a laptop](/articles/october-2026-model-releases/). Two claims came with it. First: Flint is the best local coding model in its class — fast enough to finish long coding tasks on a MacBook, and free to download. Second, and stranger: a machine largely built it.
 

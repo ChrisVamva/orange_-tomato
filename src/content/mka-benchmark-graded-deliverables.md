@@ -2,6 +2,7 @@
 
 **Short version.** I inspected two of the ten public tasks behind the MKA agent benchmark and confirmed in Artificial Analysis's own methodology that its judge grades deliverables without seeing the original input files. The top two models sit within statistical noise of each other while differing about fivefold in cost per task for nearly identical benchmark scores. I see no threshold in this evidence that would let these scores reduce human verification of professional deliverables.
 
+![Infographic comparing the top two MKA benchmark models: 57% versus 54% Climb WSR on the left against a 5.1× cost gap of $31.97 versus $6.29 per task on the right, noting the judge never sees the input files.](/images/artwork/mka-benchmark-graded-deliverables-lead-infographic.webp)
 
 ## The Finished Deliverable
 

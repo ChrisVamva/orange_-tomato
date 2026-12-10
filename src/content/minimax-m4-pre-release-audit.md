@@ -3,6 +3,7 @@
 
 **Short version.** I checked MiniMax's M4 launch against its pricing page, its repo, and Artificial Analysis's independent runs: the $0.80/$3.10 API price is real and triple-read, but the open weights and license are still promised, not published. AA scores M4 47 with a $1.74 per-task cost and slower-than-median speed, and its two headline coding rows land within a point of the vendor's numbers. Everything past the API — self-host economics, chip-throughput claims, the Cyber edition — stays open until the weights land.
 
+![Two-panel infographic: Artificial Analysis scores MiniMax M4 47 at $1.74 per task with coding 56.1% versus the vendor's 56.6%; API price $0.80/$3.10 per million tokens while open weights remain promised, not published.](/images/artwork/minimax-m4-pre-release-audit-lead-infographic.webp)
 
 MiniMax calls M4 its most intelligent model ever: a natively multimodal mixture-of-experts with 2.74 trillion total parameters, 66 billion active per token, and a 1-million-token context window, released on December 3, 2026 according to Artificial Analysis; the announcement itself carries no visible date, and launch coverage spans December 2–3. I read the announcement, the repo, the pricing page, and the independent runs, and the package splits cleanly in two. One half is checkable today through the API. The other half — the "open-weight" half — is a promise with a weeks-long horizon and no license text attached.
 

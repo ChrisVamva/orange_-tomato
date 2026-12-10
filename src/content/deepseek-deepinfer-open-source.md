@@ -2,6 +2,7 @@
 
 **Short version.** DeepSeek open-sourced DeepInfer, the inference framework behind its production service, but withheld the caching and routing machinery behind its reported revenue figures — the KV cache system, prefill/decode disaggregation, and load balancing, which arrive in the release only as empty stubs. The engine runs; you cannot clone the service from it. The comparative speed figures are self-reports by competing engine teams, disclosed as such, and the headline $38 per GPU-hour is a revenue rate, not a margin. I read the source and documentation; I did not run the code.
 
+![Two-panel graphic: left lists the 3 withheld DeepInfer service components (KV cache, disaggregation, load balancing) as code stubs with a 64+64 GPU floor; right labels the $38/hour figure as revenue not margin on 155 trillion tokens a day, cached tokens billed at one-fiftieth, rivals within 6–7.4% in four days.](/images/artwork/deepseek-deepinfer-open-source-lead-infographic.webp)
 
 On October 20, 2026, DeepSeek announced that it would [open-source DeepInfer](/articles/october-2026-model-releases/), the inference framework behind its production AI service. Chinese coverage of the announcement used the phrase 全面开源 — fully, comprehensively open-source — and the story traveled fast: the engine that runs DeepSeek's fastest and cheapest model, given away.
 
