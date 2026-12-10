@@ -2,6 +2,7 @@
 
 **Short version.** In Cloudflare's own benchmark of 5 December, Kitesurf renders a page with roughly a tenth of Chromium's memory and roughly three times its wall time — 1.89 seconds against 0.6. That memory saving is real, but Browser Run bills by the second, so today the slower browser costs more per render. Every figure below is vendor-reported and date-stamped; an editor's note after this section flags the one question the docs leave open.
 
+![Infographic: Kitesurf uses about a tenth of Chromium's memory per page (52 vs 511 MiB) but takes about three times longer per screenshot (1.89 s vs 602 ms); the Guardian heavy-page tail hits 11.0 vs 1.18 s, while light Hacker News is even at 559 vs 570 ms.](/images/artwork/kitesurf-browser-without-a-container-lead-infographic.webp)
 
 *For builders running fleets of AI agents, the browser is not a window. It is a budget line. Cloudflare rebuilt the browser as Workers to cut that budget. The benchmark tables show it did — and the invoice, today, reads the other way.*
 

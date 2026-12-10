@@ -2,6 +2,8 @@
 
 **Short version.** jcode's published table puts a first headless session at 71.3 MB of RAM and each additional session at about 3.3 MB, with 19.1 ms to first input — vendor-measured figures from an inspectable method, not independently reproduced. The table measures resident memory under five fixed turns, and it says nothing about tokens, wall-clock per merged change, or review burden. I found no independent rerun in the sources I checked, so the numbers are a fleet-planning input to verify on your own hardware, not a total-cost verdict.
 
+![Infographic: jcode's vendor table puts a first headless session at 71.3 MB of RAM and each additional session at about 3.3 MB — versus 169.3 MB for Claude Code and 194.1 MB for Codex CLI — with 19.1 ms to first input; vendor-measured figures with no independent rerun found.](/images/artwork/jcode-cost-of-parallel-agents-lead-infographic.webp)
+
 I read the vendor table as a machine-budget claim. The number that scales in a parallel workflow is not the first session; it is every session after it. A coordinator that fans out twenty workers pays the per-additional-session figure nineteen times over, plus the first. That is the figure worth auditing, and jcode is unusually willing to show its working: the reproduce script sits in the repository next to the claim [J-03].
 
 ## The claim, with its attribution attached

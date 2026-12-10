@@ -3,6 +3,7 @@
 
 **Short version.** I mapped 22 mid-tier models on Artificial Analysis data and found one model that beats two pricier rivals on both price axes — while two $0.10 models outscore every price peer by 7+ points. My buying rule is now dominance first, price second, budget tier before the middle. The map holds only for the December pins and standard tiers; contributor discounts and prompt-length tiers sit outside it.
 
+![Infographic: MiniMax-M4 (index 47 at $0.80/$3.10) beats Muse Spark 1.3 (37) and Qwen4 Max (43) while charging less on both price axes; a $0.10 budget pocket (Haiku 37, Ember 36) sits 7+ points above all sub-$0.15 peers.](/images/artwork/mid-tier-value-map-lead-infographic.webp)
 
 ## Opening
 

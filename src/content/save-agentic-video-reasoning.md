@@ -2,6 +2,8 @@
 
 **Short version.** I read the SAVE preprint (arXiv 2611.15079v1, 11 November 2026), which priced agentic video-reasoning loops against native inference on two Google-family backbones with token and dollar accounting. Most of the evaluated loops failed to beat native inference and often cost more; the paper's minimal SAVE method won five of six backbone–benchmark settings and lost the sixth — Gemma 4 on EgoSchema — to A.I.R., 72.4% to 74.3%. The advantage concentrated where a fixed frame budget would sample answer-relevant events too sparsely: long video, temporally concentrated evidence. All of it is single-preprint and author-reported — no independent reproduction as of 2 December 2026, and every dollar figure is dated to the paper's run.
 
+![Infographic: SAVE won 5 of 6 backbone–benchmark settings, beating VideoLucy by 9.9 points at 79% lower cost, with its edge concentrated where events last ≤1% of a video (+35.42 points, 64.58% vs 29.17%) and on video ≥15 minutes (+8.84 points); its one loss was Gemma 4 on EgoSchema, 72.4% to A.I.R.'s 74.3%, all from a single unreproduced preprint dated 11 November 2026.](/images/artwork/save-agentic-video-reasoning-lead-infographic.webp)
+
 If you have a pile of video and a model that can already watch it, the tempting next
 step is an agent loop on top: let the model look at a bit, decide what to look at next,
 and keep going until it can answer. Each hop costs tokens, and tokens cost money. The
