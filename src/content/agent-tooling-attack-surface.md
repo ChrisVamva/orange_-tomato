@@ -76,12 +76,21 @@ The contrast controls complete the picture without becoming a catalogue. Credent
 - GAO-27-108814 for the four-platform bypass finding with its spring-2026 scope [05-C14].
 - Willison's sandbox post (17 Nov 2026) for the pattern — and note what it lacks: no audit, no escape data [05-C15][05-C16].
 
-## Sources and method
+## Source map
 
-I worked from primary pages inspected on 30 November 2026: Cloudflare's "Adapting to AI penetration testing orchestrators" (13 Nov 2026); AWS Security Blog's ARTEX campaign post (13 Nov 2026) and Cairn zero-day post (20 Nov 2026), both by CJ Moses; the GAO-27-108814 highlights page (report released 18 Nov 2026 — the full 61-page PDF was not read, so no claim here rests on it); Willison's external-sandbox link post (17 Nov 2026); Wiz's PyPI analysis (17 Nov, updated 18 Nov); Microsoft's repository update (25 Nov 2026, Dan Taylor); and The Hacker News' MadPot write-up (16 Nov 2026) as secondary corroboration only. Vault Hermes pillar scans served as the discovery index; every load-bearing claim above is anchored to a directly inspected primary. No code was executed and nothing was reproduced. Vendor figures are reported as vendor claims with their conditions; the sandbox is reported as a design with unmeasured strength.
+Primary pages inspected 2026-11-30; Vault Hermes pillar scans were the discovery index only. No code executed, nothing reproduced; vendor figures stay theirs with conditions attached.
 
-*Notebook companion line: the run's evidence ledger (`02-evidence.md`) holds the per-claim sources behind every figure in this draft.*
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| AI pentest orchestrators | Cloudflare "Adapting to AI penetration testing orchestrators" (13 Nov 2026) | vendor-claimed | T1 | 2026-11-30 |
+| ARTEX campaign + Cairn zero-day | AWS Security Blog, CJ Moses (13 + 20 Nov 2026) | vendor-claimed | T1 | 2026-11-30 |
+| Federal posture (highlights only; 61pp PDF unread) | GAO-27-108814 highlights page (released 18 Nov 2026) | read, scoped | T2 | 2026-11-30 |
+| External-sandbox link model | Willison post (17 Nov 2026) | attributed analysis | T3 | 2026-11-30 |
+| PyPI analysis | Wiz (17 Nov, upd. 18 Nov) | vendor-claimed | T1 | 2026-11-30 |
+| Repository update | Microsoft, Dan Taylor (25 Nov 2026) | vendor-claimed | T1 | 2026-11-30 |
+| MadPot write-up | The Hacker News (16 Nov 2026) | secondary corroboration only | T3 | 2026-11-30 |
 
+*Notebook companion line: the evidence ledger holds the per-claim sources behind every figure in this draft.*
 ## The boundary I would draw
 
 I keep the single highlight on external sandbox isolation: it is the deepest comparison the evidence supports. And I hold model safeguards insufficient on their own for these paths — worth keeping, but never the layer these attacks are answered at.

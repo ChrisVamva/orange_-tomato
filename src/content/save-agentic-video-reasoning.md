@@ -158,23 +158,16 @@ showed up, not to hand out a deployment rule on one laboratory's accounting.
   section held the project-page link and, as of 2 December 2026, nothing resembling an
   independent reproduction.
 
-## Sources and method
+## Source map
 
-I worked from the preprint's abs page, full HTML v1, and its tables, all inspected on
-2 December 2026; the version check on that date found v1 only, submitted 11 November
-2026. I re-derived the 5-of-6 result, the "cheaper than all but one baseline"
-claim, and the abstract's 9.9-point/79% figures from the extracted table values, and
-spot-checked the token arithmetic (input + output vs stated totals; agreement within
-±0.1K rounding). I did not run any model, execute the released code, or
-reproduce any benchmark number; every quantitative claim above is the paper's own,
-re-checked for internal consistency, and the code repository was located and
-described, not executed. The Scholar Inbox page for VideoSlate (arXiv 2610.16357,
-12 October 2026) was inaccessible to my fetch, so that paper is verified by arXiv
-metadata alone and used as dated context, never as corroboration. A note on
-scope: this piece examines cost and accuracy under shared backbones; the separate
-question of benchmark contamination — training and evaluation leaking into each other
-— is a different hygiene problem, covered in the forthcoming article 13 of this
-series, and nothing here should be read as a contamination verdict.
+Preprint abs + full HTML v1 + tables, inspected 2026-12-02 (v1 only, submitted 11 Nov 2026). No model run, no code executed, no benchmark reproduced; every quantitative claim is the paper's own, re-checked for internal consistency.
+
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| 5-of-6 + "cheaper than all but one" + 9.9pt/79% | preprint tables (re-derived from extracted values; token arithmetic spot-checked ±0.1K) | preprint-claimed + recomputed | T3 | 2026-12-02 |
+| Code repo | located and described, not executed | read, scoped | T1 | 2026-12-02 |
+| VideoSlate context (arXiv 2610.16357, 12 Oct 2026; Scholar page unfetchable) | arXiv metadata alone; dated context, never corroboration | metadata only | T3 | 2026-12-02 |
+| Scope fence | cost + accuracy under shared backbones; contamination is a separate hygiene problem | scoped | — | — |
 
 ## Judgment
 

@@ -57,9 +57,16 @@ The five conditions below are the transferable form of the mechanism above — e
 4. **Page ownership is unambiguous across aborts and transfer races** — freed pages cleared or only overwritten, and a defined owner during races. Probe: who owns a page mid-transfer, and what clears it between tenants?
 5. **Corruption detection runs and is confirmed by logs** — transfer checksums or cache canaries for the model in use. Probe: which checks run, and do the logs confirm requests are actually verified?
 
-## Sources and method
+## Source map
 
-I worked from six inspected sources, all read in full on 30 November 2026: Cloudflare's incident disclosure (vendor disclosure, primary for C1–C7); Knostic's black-box analysis (independent, C8); SGLang PRs #36988, #38935, #38704 plus the v0.5.21 release notes (C9–C11); and vLLM's EPD blog and disaggregated-prefilling documentation (C12). Method is desk research: no exploit reproduction was attempted or was needed beyond Knostic's published characterisation. The root-cause mechanism rests on Cloudflare's disclosure alone — Knostic explicitly disclaims root-cause inference from outside [C6]. PR merge/release states are time-sensitive (verified 30 November 2026) and must be rechecked before publication. All figures were transcribed from the sources linked inline; no calculation beyond the threshold-band comparison was required.
+Desk research: no exploit reproduction attempted. Root-cause mechanism rests on Cloudflare's disclosure alone. All figures transcribed from inline-linked sources; only a threshold-band comparison computed.
+
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| Incident + mechanism (C1–C7) | Cloudflare incident disclosure, read in full 2026-11-30 | vendor disclosure | T1 | 2026-11-30 |
+| Black-box characterisation (C8; explicitly no root-cause inference) | Knostic analysis | independent | T2 | 2026-11-30 |
+| Fixes (C9–C11; merge/release states time-sensitive) | SGLang PRs #36988, #38935, #38704 + v0.5.21 notes | read from file | T1 | 2026-11-30; recheck before citing |
+| Disaggregated-prefill docs (C12) | vLLM EPD blog + docs | vendor-claimed | T1 | 2026-11-30 |
 
 ## What I conclude from the record
 

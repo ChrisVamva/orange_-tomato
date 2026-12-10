@@ -23,12 +23,19 @@ Likewise the security claim. MiniMax says M4 broke peer-reviewed cryptographic s
 - The independent scores: the Artificial Analysis MiniMax-M4 page, read 2026-12-06 — Index 47, $1.74/task, 16.6 min/task, 143M tokens, weights "Not available."
 - The policy claims: the M4 announcement, MSA2/MFlashKV, throughput, security, and open-source sections, read 2026-12-06 — vendor's words, carried as such.
 
-## Sources and method
+## Source map
 
-I worked from originals only, read 2026-12-06: the announcement blog, the GitHub repo README and file listing, the platform pricing page, the Artificial Analysis model page, the OpenRouter model page, the technical-report PDF (benchmark Table 2 and evaluation appendix re-derived, not just viewed as images), and a BetaNews launch article for the release-date second pin. No purchases, installs, logins, or live API testing. Vendor benchmark rows are report-derived and carried as vendor-reported with harness flags; independent rows are AA's. Dollar figures are dated reads and drift by design. Secondary benchmark compilations were discovery leads, not citations.
+Originals only, read 2026-12-06. No purchases, installs, logins, or live API testing. Dollar figures are dated reads and drift by design.
 
-*Companion notebook: the claim ledger (`02-evidence.md`) holds the per-claim sources, locators, and verification states behind this article.*
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| Launch + repo + pricing | announcement blog; GitHub README + file listing; platform pricing page | vendor-claimed | T1 | 2026-12-06 |
+| Independent rows | Artificial Analysis model page; OpenRouter model page | independent | T2 | 2026-12-06 |
+| Benchmark Table 2 + eval appendix | technical-report PDF (re-derived, not viewed as images) | vendor-reported, harness flags carried | T1 | 2026-12-06 |
+| Release-date second pin | BetaNews launch article | attributed | T3 | 2026-12-06 |
+| Discovery only | secondary benchmark compilations | leads, not citations | — | — |
 
+*Companion notebook: the claim ledger holds the per-claim sources, locators, and verification states behind this article.*
 ## What changes the judgment
 
 Buy the API now if the triple-read price and the two checked coding rows cover the work in front of you — input-cheap, output-metered, independent scores near the vendor's on the rows that matter most. Wait if the decision depends on self-hosting, on the license terms, or on any claim past the API: throughput, attenuation, the Cyber edition. What changes my answer: the weights and license publishing (which converts the promise into an auditable artifact), an independent self-host cost once there is something to host, or a slip if the "weeks" stretch. Until then, M4 is a priced API with a verified receipt on two rows — and an open-weights story that has not opened yet.

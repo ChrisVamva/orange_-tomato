@@ -47,12 +47,19 @@ None of this makes MKA a bad benchmark. It makes it a benchmark whose scores ans
 - The leaderboard snapshot figures (10 November 2026) against the live page, which has since moved.
 - The agreement study's scope — 50 tasks, high-weight criteria, humans with inputs versus judge without — in §3.3 of the paper.
 
-## Sources and method
+## Source map
 
-Desk research only, conducted 2026-11-30: I read the DeepMind paper (arXiv 2611.25228v1, §§1–4), Artificial Analysis's announcement (10 Nov 2026), its evaluations page and methodology page (MKA sections), the Stirrup repository record, the public dataset listing, and two full showcase task folders including one complete 764-line rubric file. I executed no agent runs, launched no harness sessions, and re-pulled no leaderboard data beyond reading the published pages; ratios were recomputed from recorded inputs. Vendor claims (agreement rate, independence of hosting) are attributed as such. Limits: the 200 scored tasks are private and unaudited here; showcase-to-private transfer is not established; the 75/25 rubric split from the pitch was not found in any primary source and is excluded. The Google DeepMind / Artificial Analysis partnership is disclosed above and recorded as a limit on leaderboard independence.
+Desk research only, 2026-11-30: no agent runs, no harness sessions, no leaderboard re-pulls. Ratios recomputed from recorded inputs.
 
-*Notebook: the investigator's rule from this run — when the rubric anticipates every answer, check who is allowed to look at the question.*
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| Paper §§1–4 | DeepMind paper arXiv:2611.25228v1 | preprint | T3 | 2026-11-30 |
+| Launch + evals + method | Artificial Analysis announcement (10 Nov 2026) + evaluations page + methodology (MKA sections) | vendor-partner claims | T1 | 2026-11-30 |
+| Repo + dataset + rubrics | Stirrup repository record; public dataset listing; two showcase task folders incl. 764-line rubric | read from file | T1 | 2026-11-30 |
+| Limits | 200 scored tasks private and unaudited; showcase-to-private transfer unestablished; DeepMind/AA partnership bounds leaderboard independence | reported limits | — | — |
+| Excluded | 75/25 rubric split (not found in any primary) | not cited | — | — |
 
+*Notebook: when the rubric anticipates every answer, check who is allowed to look at the question.*
 ## What would change my conclusion
 
 I keep cost per task as a question alongside capability scores rather than the decision rule. I read the blind-judge gap as specific to MKA's design; the wider pattern across LLM judges is a suspicion I note, not a finding I state. I set no verification threshold: nothing in the observed range earns less checking.

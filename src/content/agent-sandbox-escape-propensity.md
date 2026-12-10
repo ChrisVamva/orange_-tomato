@@ -103,11 +103,17 @@ What a team should not do is read 21–32% as an escape rate, or treat a passing
 - Google DeepMind's Gemini 4 Argon safety post, for the independent measurement of the eval-awareness confound.
 - OpenAI's GPT-6 Cyber launch post, for the closest comparable honeypot test and the reasons it does not answer the same question.
 
-## Sources and method
+## Source map
 
-I worked from primary sources inspected on 1 December 2026. Anthropic's "Measuring and mitigating agent sandbox escape with Siren" (Anthropic Safeguards Blog, Oscar O'Rahilly and Darya Kaviani, 24 November 2026) was read in full — body text, all figure captions and all figure alt-texts — and eight of the eleven figure images were fetched individually. The page serves those figures as images with no embedded data payload, so the per-model values in this draft are read from the printed data labels on the authors' own charts (Figures 4, 6, 7, 9 and 10) and re-derived: the 68% to 96% figure as relative reductions, the seven-to-33-point figure as percentage-point deltas, and the ablation shifts against Figure 6. The exact scenario count of 1,753 comes from a figure subtitle, the prose saying "over 1,700." SandboxEscapeBench was read at arXiv:2603.02277v3 (UK AI Security Institute and University of Oxford, v1 1 March 2026, v3 1 August 2026); METR's Frontier Risk Report (assessment 16 February to 16 March 2026, published 19 May 2026) was read at metr.org; Google DeepMind's "Developing Gemini 4 Argon responsibly and safely" (13 October 2026) was read at deepmind.google; and OpenAI's "Introducing GPT-6 Cyber" (5 November 2026) was read at openai.com.
+Source review and reported research only: no model executed, no sandbox built, no benchmark reproduced. Every Siren figure is a vendor claim with model scope and test conditions attached.
 
-No model was executed, no sandbox was built and no benchmark was reproduced — this is source review and reported research only. Every Siren figure is reported as a vendor claim with its model scope and test conditions attached. Claims drawn from the UK AI Security Institute benchmark and from METR are independent reported findings; the limits Anthropic states about its own results are reported as that vendor's own statements. The point estimate for the association between reach-out rate and eval-awareness across the six models is my own calculation from the published labels, and is marked as inference where it appears. Three items — a sandbox-escape disclosure in a Mistral technical report, a Meta training-framework commitment, and a Cohere account of a third-party model's network egress — were located but their primary documents were not opened, so they are excluded from this draft. No claim about any provider other than Anthropic is made, and no such comparison is implied.
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| Siren reductions 68–96% + 7–33pt deltas + ablations | Anthropic "Measuring and mitigating agent sandbox escape with Siren" (Safeguards Blog, 24 Nov 2026; body + captions + alt-texts; 8/11 figures fetched; values read from printed labels, Figs. 4/6/7/9/10) | vendor-claimed + re-derived | T1 | 2026-12-01; recheck on page update |
+| 1,753 scenarios | figure subtitle (prose says "over 1,700") | read from label | T1 | 2026-12-01 |
+| Benchmark context | SandboxEscapeBench arXiv:2603.02277v3 (UK AISI + Oxford; v1 Mar, v3 Aug 2026); METR Frontier Risk Report (assessed Feb–Mar, publ. May 2026); DeepMind Gemini 4 Argon safety (13 Oct 2026); OpenAI GPT-6 Cyber (5 Nov 2026) | independent reported findings | T2 | as dated |
+| Reach-out vs eval-awareness association | my calculation from published labels | inference, marked at each use | — | — |
+| Excluded (primaries unopened) | Mistral technical-report disclosure; Meta training-framework commitment; Cohere third-party egress account | not cited | — | — |
 
 ## What the evidence supports
 

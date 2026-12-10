@@ -37,12 +37,18 @@ That range is bigger than the guide's 23%, and the two are not the same measure 
 - Drop boosters as an effort signal; the one measured saving failed to reproduce and the calibrated control is the effort parameter [U-06], [U-11].
 - Measure before and after on your own tasks with pinned versions, as the guide itself instructs — and keep what weaker models still need, since narrow structure helps less capable models and becomes a ceiling only as they improve [U-11].
 
-## Sources and method
+## Source map
 
-Source audit only; no replication was run. I read Lance Martin's "Unhobbling agent harnesses" (claude.dev, December 8, 2026) in full — note it lives on claude.dev, not the anthropic.com engineering index, which I checked [U-01]. I read JP Caparas's rebuild ("Anthropic's guide to unhobbling agent harnesses," Sulat News, December 9, 2026) in full, with its disclosed method and its disclosure that the author is an OpenAI, Firecrawl, and Devin ambassador [U-10]. I pinned the `anthropics/skills` `claude-api` skill at commit `c82f95b` via the repo history page [U-08]. Every vendor percentage was recomputed from figure-caption endpoints stored in the run dossier; the Sulat table was transcribed verbatim. Open items carried in the run record: per-condition sample sizes beyond the ritual (V1 — I state cost only as the guide does, never converting), unopened skill behavior (V3), and no independent test of must-delegate anywhere (V4). Related but unopened: the November claude.dev verification post, the December 3 Sulat harness-audit piece, and the Microsoft Freehand work the rebuild cites as context [U-12].
+Source audit only; no replication was run. Everything below travels with its pin; vendor figures stay theirs.
 
-Companion notebook line: figures and pins for this article live in the run record (`02-evidence.md` and `dossier/`), not in the prose above.
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| Anti-patterns + cost deltas (+23/+89/+55%) | Lance Martin, "Unhobbling agent harnesses" (claude.dev, 2026-12-08; not the anthropic.com index) | vendor-claimed + recomputed from figure captions | T1 | 2026-12-08 |
+| 7-model rebuild, direction corroborated | JP Caparas, Sulat News, 2026-12-09 (method disclosed; author an OpenAI/Firecrawl/Devin ambassador) | attributed replication | T3 | 2026-12-09 |
+| Audit commands as published | `anthropics/skills` `claude-api` @ `c82f95b` | pinned file | T1 | recheck on repo push |
+| NOT established | per-condition samples beyond the ritual; unopened skill behavior; no independent must-delegate test | unverified | T3 | open items, cost-only as the guide states |
 
+*Companion notebook line: figures and pins live in the run record, not in the prose above.*
 ## What changes the judgment
 
 I would strip the ritual, the per-call reviewer, and the delegation mandate first on a Claude harness: each adds measured cost with no accuracy gain on the vendor's benchmark, and the rebuild confirms the ritual's direction on every model it tried. I would treat boosters as uncalibrated effort signals rather than savings — the one measured saving failed to reproduce — and I would check `stop_reason` in every loop regardless, because a refused turn arrives quietly. Whatever I strip, I would run the audit's suggestions through a before/after eval on my own tasks: no percentage here was measured on a production workload, and the one line I would not strip on the vendor's word alone is whatever a weaker model in the fleet still needs. Nothing here converts a toy-benchmark delta into a general saving — a same-harness eval with pinned commits on my own tickets is what would change the call.

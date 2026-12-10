@@ -62,12 +62,18 @@ So when does each half earn its keep? The memory half pays when fan-out is memor
 - **FastMCP:** pin **4.2.6** (PyPI latest stable, 25 November 2026); 4.2.0 "Mad Skills" release notes (13 November 2026); skills documentation at `gofastmcp.com/docs/servers/skills`; the changelog (4.2.7a1 pre-release, 25 November 2026); the MCP community analysis of the release .
 - **What I did not do:** run any GPU workload, reproduce any number, or open the repository's hijacking-audit document. Every figure above is author-reported, with the caveats attached in place .
 
-## Sources and method
+## Source map
 
-I inspected the primary sources on 3 December 2026: the Octopus preprint (arXiv:2611.06956, current abstract via the arXiv API plus the project page and repository README), the Hibana preprint (arXiv:2611.10469 with its full text), and the FastMCP primary set — PyPI, the 4.2.0 release notes, the skills-over-MCP documentation, and the changelog — alongside the independent MCP community analysis of the 4.2 release and the skill supply-chain threat paper (arXiv:2611.30932). The Stage 3 evidence record (`02-evidence.md`) holds the claim ledger with exact quotes and conflict resolutions; a Stage 4 addendum records the drafting-time re-read of the Octopus README and abstract, including the version check showing the brief's "49.6% / 51.2%" figures belong to versions 1–2 (3 and 6 November) of the preprint and were revised in the current version 3 (1 December), whose verified figures are 48.3% (trained 4B) and 64.9% (untrained 27B) . Method: desk inspection and targeted searches; no firsthand testing, no GPU runs, no reproduced benchmarks. Where a figure's only support is author-reported, the attribution and the as-of date (3 December 2026) travel with every mention.
+Desk inspection and targeted searches on 2026-12-03: no firsthand testing, no GPU runs, no reproduced benchmarks. Author-reported figures carry attribution + as-of date at every mention.
 
-*The companion notebook for this run is the claim ledger: `02-evidence.md` holds source IDs OB-1..OB-3, HB-1..HB-2, FM-1..FM-2, SP-1 with exact quotes, limitations, and the Stage 4 addendum.*
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| Octopus figures 48.3% (trained 4B) / 64.9% (untrained 27B) | preprint arXiv:2611.06956 v3 (1 Dec; abstract via API + project page + README re-read; v1–v2 "49.6%/51.2%" superseded) | preprint, version-checked | T3 | 2026-12-03; recheck on v4 |
+| Hibana claims | preprint arXiv:2611.10469 (full text) | preprint | T3 | 2026-12-03 |
+| FastMCP skills-over-MCP | PyPI + 4.2.0 release notes + docs + changelog | vendor-claimed | T1 | 2026-12-03 |
+| Community analysis + supply-chain paper | independent MCP 4.2 analysis; arXiv:2611.30932 | attributed analysis | T3 | 2026-12-03 |
 
+*The companion notebook for this run is the claim ledger with exact quotes and conflict resolutions.*
 ## What changes the judgment
 
 The evidence supports describing both halves precisely, and it supports recommending controls only as far as the record reaches. On the memory half, I treat shared-KV branching as promising but require independent reproduction before production; the 48.3% and 44.9% are the authors' numbers on a small backbone with BM25, and nothing I inspected changes that. On the maintenance half, I recommend pinning FastMCP 4.2.6 and digest-verifying skills as the control, while treating publisher trust as a separate decision. On Hibana, I keep the gains bound to unified-memory devices — DGX Spark-class hardware — and do not present them as datacenter results. Those judgments are the site's reasoning voice; the facts underneath them are not in dispute.

@@ -71,14 +71,17 @@ My judgment on the two recommendation questions is decided: I recommend Anti-Hac
 
 What I require follows from the fences: publish the L1/L2/L3 criteria verbatim with per-level counts, run a negative control through the same method and report its nonzero rate, disclose corpus and decontamination steps (recording absence as absence), and apply grader fixes of the Prime Intellect kind regardless of contamination status [E-03][E-11][E-12][E-13]. When a model recites at ERNIE-like rates with reference solutions, the probe usefully disqualifies the rank; near the WinoGrande-like floor, it merely cautions — which is why I name no disqualifying threshold [E-04][E-08].
 
-## Sources and method
+## Source map
 
-- Benchleaking preprint: arXiv 2611.21315 v1, submitted 16 Nov 2026, 8 authors (Qin, Xie, Li, Mohan Jiang, Fu, Mi, Guo, Liu), 24pp, CC BY 4.0; no journal reference found on abs page. PDF pp. 1–7 and Appendix E p. 18 inspected; abstract, §1 p. 2, §2 pp. 3–4, §3.1 pp. 4–5, §3.2 p. 6, Table 3, Table 4 + fn †, Figs. 1, 4, Appendix E Table 9 p. 18 [E-01–E-09].
-- Code/data repo: GAIR-NLP/Benchleaking at commit 2648e32 (2026-12-03T13:39Z): `code/README.md`, `code/docs/MATCHING.md`, `code/src/pretrain_hack/` (`matching.py`, `scoring.py`, `cli.py`, `data.py`), `code/tests/`, `code/examples/` read; `scoring.py` `summarize()` and normalization semantics confirmed by read + local static re-implementation only [E-10][E-11].
-- Direct check limits: local static re-implementation check only — did NOT run repo scorer/tests/inference; no repo code executed; no model weights or raw runs; agent-audit judge details absent [E-10][E-11].
-- Rerun plan: HumanEval + OpenBookQA subset, Appendix F.2 prompts, Pythia-1.4b control (plan, not run) [E-12].
-- Prime Intellect audit (3 Nov 2026) read live; MKA article-02 live page read 2026-12-03 [E-13][E-14].
-- Scope: paper-four base models for all Anti-Hack claims; live repo adds InfiX-V1-base (2026-12-03 News entry) to leakage-rates figure and GPQA table while the Anti-Hack table still shows four — fenced, not mixed in.
+Local static re-implementation check only: no repo scorer/tests/inference run, no weights or raw runs. Everything below travels with its pin.
+
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| Method + Tables 3/4, Figs. 1/4, App. E Table 9 | Benchleaking preprint arXiv:2611.21315v1 (16 Nov 2026, 8 authors, 24pp, CC BY 4.0; PDF pp. 1–7 + App. E p. 18) | preprint | T3 | 2026-12-03 |
+| `scoring.py` `summarize()` + normalization semantics | GAIR-NLP/Benchleaking @ `2648e32` (2026-12-03; README, MATCHING.md, pretrain_hack sources, tests, examples read) | read from file + static re-implementation | T1 | recheck on new push |
+| Rerun plan (not run) | HumanEval + OpenBookQA subset, App. F.2 prompts, Pythia-1.4b control | plan only | — | — |
+| Independent audits | Prime Intellect audit (3 Nov 2026); MKA article-02 live page (read 2026-12-03) | attributed | T3/T1 | as dated |
+| Scope fence | Anti-Hack claims = paper's four base models; InfiX-V1-base added to leakage figure only (2026-12-03 News entry) | scoped | — | — |
 
 ## Judgment
 

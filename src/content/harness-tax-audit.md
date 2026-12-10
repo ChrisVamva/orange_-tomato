@@ -43,12 +43,17 @@ Two cases carry the point. Sonnet 4.6 solves 68.9% of attempts in Codex versus 6
 - [Pi's README](https://github.com/earendil-works/pi) for the minimal-harness default.
 - The pinned versions (Claude Code 2.1.224, Codex CLI 0.146.0, Pi 0.85.1) and the 2026-10-26 price-list date — both drift fast, so I treat every dollar figure as dated.
 
-## Sources and method
+## Source map
 
-Desk research only: I read the live post body, the companion site, the arXiv abstract, and Pi's README. I ran no agent sessions and no workload replication. Ratios and counts are quoted from the post after checks against the post body, not re-derived from the trace dataset; the per-task cost decomposition and cache-hit handling live in the released traces, which I did not re-pull. Prior framing credit goes to Portkey's earlier "Harness Tax" piece, cited as ref 10 in the post. The strongest contrary frame is the study's own ending: two open-source benchmarks the models may have seen in training, richer harness features excluded from the measured configs, and the absolute success record still held by the heaviest harness with the best model — Fable 5 at 97.8% in Claude Code.
+Desk research only: no agent sessions, no workload replication. Ratios and counts quoted from the post after body checks, not re-derived from traces.
+
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| Cost decomposition + cache-hit handling | live post body + companion site + arXiv abstract + Pi README (traces not re-pulled) | vendor/post-claimed | T1 | as read |
+| Prior framing credit | Portkey's earlier "Harness Tax" (post ref 10) | attributed | T2 | as cited |
+| Contrary frame (study's own ending) | two open-source benchmarks possibly seen in training; richer harness features excluded; Fable 5 97.8% in Claude Code holds the absolute record | reported limits | T1 | as published |
 
 *Companion notebook: the 21-pair cost table with dated pins.*
-
 ## What I do with a 2× line item
 
 I hold the model fixed and price the harness as its own line item — on API billing in dollars, on flat subscriptions in quota burned faster, on local models in time-to-first-token (the last two inferred, not measured). No named harness is "better" overall; the frame is cost-per-equal-quality, and the heaviest harness still holds the absolute record. What would change my reading is an own-workload replication on pinned versions: same model, two harnesses, my tasks, my price list. Until then the boundary holds — two benchmarks, September pins, and a mechanism that decays slower than the numbers.

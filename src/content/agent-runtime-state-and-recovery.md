@@ -70,9 +70,17 @@ The evidence does not support one rule for every shop — it supports preconditi
 
 **If a resumed session may hold stale authority, re-authorize before acting.** Leases, tokens, and approvals can expire across a crash; per my judgment above, this is the layer most likely to fail silently, so its check comes with the least evidence and the most caution.
 
-## Sources and method
+## Source map
 
-I worked from primary sources inspected on 29 November 2026: the `openai-agents-python` release page for `v0.24.0-alpha.7` (published 8 November 2026) and its `docs/sdk/state.md` pinned to that tag (commit `c27b24c`); Google's TPU Sync announcement (9 November 2026, Zhang & Yu); NVIDIA's Snapshot technical blog with full benchmark tables (10 November 2026, Kahn et al.); the Octopus preprint HTML, abstract through §2 plus Table 1 (Sha, Li & Zhao, arXiv 3 November 2026, v2); and the Hibana abstract (Emara et al., arXiv 7 November 2026). SDK documentation was read, not executed — no code ran, no test cluster was built — and Hibana rests on abstract-only inspection. Vendor figures are reported as vendor claims with their test conditions; preprint figures as preprint claims without independent reproduction.
+Primary sources inspected 2026-11-29. SDK documentation read, not executed: no code ran, no test cluster built; Hibana on abstract-only inspection.
+
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| `v0.24.0-alpha.7` + state docs | `openai-agents-python` release page (publ. 8 Nov 2026) + `docs/sdk/state.md` @ `c27b24c` | read from file | T1 | recheck on new tag |
+| TPU Sync | Google announcement (9 Nov 2026, Zhang & Yu) | vendor-claimed | T1 | 2026-11-29 |
+| Snapshot benchmarks | NVIDIA technical blog, full tables (10 Nov 2026, Kahn et al.) | vendor-claimed | T1 | 2026-11-29 |
+| Octopus Table 1 | preprint HTML abstract–§2 (Sha, Li & Zhao, arXiv 3 Nov 2026, v2) | preprint | T3 | as cited |
+| Hibana | abstract only (Emara et al., arXiv 7 Nov 2026) | preprint, abstract-only | T3 | as cited |
 
 ## Where the guarantee ends
 

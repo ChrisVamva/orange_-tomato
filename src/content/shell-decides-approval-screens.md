@@ -91,12 +91,21 @@ The honest caveat sits next to the recommendation: I inspected code and read rem
 - **OmniAgent:** no fixed version published as of 1 December 2026 — affected through commit `12b98c5`, with no fix entry in the CVE record. Check the project's current release before trusting its bash approval gate; do not assume any version is fixed.
 - **Any harness you ship:** four questions, each mapping to one of these bugs. What layer inspects a command before approval, and what does it actually parse — first word, prefix, metacharacter list, or full structure? Does the executing layer re-parse the same string — through `sh -c`, a shell, or a URL opener? Which inputs can create *persistent* work, and does any inbound channel reach that path without a human? And what version is each of those layers on, today?
 
-## Sources and method
+## Source map
 
-I inspected four public advisory chains and the surrounding primary sources on 1 December 2026: the VulnCheck advisory and CVE/NVD records for CVE-2026-125368; the GitHub security advisory and CVE record for CVE-2026-113663 (AG2); the GitHub advisory for GHSA-f46p-6vf9-64mm and the OpenHuman v0.57.13 release page; the GitHub advisory, 2.12.0 release page, and Pillar Security's writeup for GHSA-q978-78c7-phqw. I read OmniAgent's `omniagent/agents/reflexion.py` and `omniagent/tools/bash_tool.py` directly at the pinned commit `12b98c520959eff88a6cfa3dd233497084360ab0` — file reads only; no code was executed and no exploit was tested. Where cve.org and NVD pages did not render without JavaScript, I used the CVE Program's and NVD's machine-readable records for the same identifiers and say so where it matters. Quotes are verbatim from those fetched sources. The AG2 filter code is quoted from its advisory, which includes a reporter-run reproduction I did not repeat. A targeted search found no evidence of in-the-wild exploitation of any of the four as of 1 December 2026 — recorded as a not-found result with the searches named in the run's evidence record, not as proof of absence.
+Four public advisory chains + primaries inspected 2026-12-01. File reads only: no code executed, no exploit tested. Quotes verbatim from fetched sources.
+
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| CVE-2026-125368 chain | VulnCheck advisory + CVE/NVD records | read | T1 | 2026-12-01 |
+| CVE-2026-113663 (AG2) chain | GitHub security advisory + CVE record (filter quoted from advisory; reporter reproduction not repeated) | read | T1 | 2026-12-01 |
+| GHSA-f46p-6vf9-64mm chain | GitHub advisory + OpenHuman v0.57.13 release page | read | T1 | 2026-12-01 |
+| GHSA-q978-78c7-phqw chain | GitHub advisory + 2.12.0 release page + Pillar Security writeup | read + attributed | T1/T3 | 2026-12-01 |
+| Gate + executor code | `omniagent/agents/reflexion.py` + `omniagent/tools/bash_tool.py` @ `12b98c520959eff88a6cfa3dd233497084360ab0` | pinned file | T1 | recheck on push |
+| JS-blocked pages | CVE Program + NVD machine-readable records for same identifiers | read, stated where it matters | T1 | 2026-12-01 |
+| No in-the-wild exploitation found (searches named in evidence record) | targeted search as of 2026-12-01 | not-found, not absence proof | — | 2026-12-01 |
 
 *The companion notebook reprints the gate and executor code side by side, with the advisory quotes and version table.*
-
 ## What changes the judgment
 
 As a strict finding from this inspection: in all four systems, the code that said "allowed" did not parse what the code that ran it would parse — in three cases at the string level, in the fourth because a scheduler trusted the channel instead. I keep the conclusion at the four systems I inspected; the broader generalisation about harnesses at large is available to a reader, but I am not drawing it from this evidence.

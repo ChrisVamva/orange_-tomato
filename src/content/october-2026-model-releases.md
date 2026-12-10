@@ -393,34 +393,20 @@ above, and they work as a checklist for the next launch week:
 7. **What is the sentence not saying?** Every launch sentence in this piece was true of a narrower
    claim than the one a reader heard.
 
-## Sources and method
+## Source map
 
-This is desk research: a source review of published documents, with a one-month-later verification
-pass conducted 28 October 2026. Launch-week material on Kimi K3.1
-Pro, Mercury 3, and MiniMax M3.1 Flash was inspected from primary sources: Moonshot's
-[launch blog](https://www.kimi.ai/blog/kimi-k3-1-pro) and [Artificial Analysis's launch analysis](https://artificialanalysis.ai/articles/kimi-k3-1-pro-launch-benchmarks)
-(23 Oct); Inception's [launch post](https://www.inceptionlabs.ai/blog/introducing-mercury-3) (19 Oct);
-MiniMax's [launch blog](https://minimax.io/blog/minimax-m31f) and [Hugging Face model card](https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash)
-(19–23 Oct); [OpenRouter listings](https://openrouter.ai/inception/mercury-3) and [Artificial Analysis pages](https://artificialanalysis.ai/models/minimax-m3-1-flash)
-(re-read 28 Oct). Independent checks: the [community Mercury 3 harness](https://github.com/zbruceli/mercury3),
-Plotly's [data-analytics exam](https://plotly.com/blog/minimax-m3-1-flash-plotly-data-analytics-bench/),
-and third-party benchmark aggregations, each cited at point of claim. October timeline entries rest
-on the vendors' own release pages — [Mistral's launch post](https://mistral.ai/news/mistral-large-4/),
-[Meta's announcement](https://about.fb.com/news/2026/10/introducing-muse-wonder-models/), [Google's
-Gemini API changelog](https://ai.google.dev/gemini-api/docs/changelog) and [Google Cloud blog](https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-argon-available-on-google-cloud),
-[OpenAI's system-card addendum](https://deploymentsafety.openai.com/gpt-6-1-terra) — and
-contemporaneous trackers; table claims are vendor claims as published. Access notes: posts on X were read
-through a third-party mirror where the platform was not directly reachable; BusinessWire's original
-release returned a 403 and was read via its syndicated copy. Material limits: in-house benchmarks
-(Moonshot's xdev-bench and hallucination suite, MiniMax's security evaluations) cannot be audited;
-the Moonshot weights and license, Mistral's weights, and the aurora models' identity are unshipped
-or unannounced as of 28 October 2026. Disclosure: part of the original Mercury 3 material behind
-this piece was drafted with assistance from the product under review; no independent evidence here
-is presented as my own testing. Where information about DeepSeek DeepInfer, Flint, and the aurora
-models appears above, it is drawn from the primary sources cited, not from any other publication of
-mine.
+Desk research: a source review with a one-month-later verification pass on 2026-10-28. Table claims are vendor claims as published. In-house benchmarks (Moonshot xdev-bench + hallucination suite, MiniMax security evals) cannot be audited.
 
-*Companion notebook (scrollable, ten pages): [October's Deep Dive — the notebook](/notebook/october-2026-model-releases-notebook.html).*
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| Kimi K3.1 Pro | [Moonshot launch blog](https://www.kimi.ai/blog/kimi-k3-1-pro) + [AA launch analysis](https://artificialanalysis.ai/articles/kimi-k3-1-pro-launch-benchmarks) (23 Oct) | vendor + partner | T1 | re-verified 28 Oct |
+| Mercury 3 | [Inception launch post](https://www.inceptionlabs.ai/blog/introducing-mercury-3) (19 Oct) + [community harness](https://github.com/zbruceli/mercury3) | vendor + community | T1/T3 | re-verified 28 Oct |
+| MiniMax M3.1 Flash | [launch blog](https://minimax.io/blog/minimax-m31f) + [HF card](https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash) (19–23 Oct) + [Plotly exam](https://plotly.com/blog/minimax-m3-1-flash-plotly-data-analytics-bench/) | vendor + attributed | T1/T3 | re-verified 28 Oct |
+| Listings + aggregations | [OpenRouter](https://openrouter.ai/inception/mercury-3) + [AA pages](https://artificialanalysis.ai/models/minimax-m3-1-flash) (re-read 28 Oct) | read | T2 | 28 Oct; drift |
+| Timeline entries | [Mistral](https://mistral.ai/news/mistral-large-4/), [Meta](https://about.fb.com/news/2026/10/introducing-muse-wonder-models/), [Gemini changelog](https://ai.google.dev/gemini-api/docs/changelog), [Cloud blog](https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-argon-available-on-google-cloud), [OpenAI addendum](https://deploymentsafety.openai.com/gpt-6-1-terra) | vendor-claimed | T1 | 28 Oct |
+| Access notes | X posts via third-party mirror; BusinessWire 403 read via syndication | stated limits | — | — |
+| Unshipped as of 28 Oct | Moonshot weights + license; Mistral weights; aurora identity | unobserved | — | — |
+| Disclosure | Mercury 3 material partly drafted with assistance from the product under review | disclosed | — | — |
 
 ## What changes the judgment
 

@@ -46,13 +46,18 @@ I did not run that test, and I could not have run a faithful one here: a full re
 - The display-only mirror and its row separation: [benchlm.ai/benchmarks/openhandsindex](https://benchlm.ai/benchmarks/openhandsindex).
 - The SDK repos, the SDK paper, and the launch post, all linked in Sources.
 
-## Sources and method
+## Source map
 
-All sources were opened and inspected on 2026-12-03. GitHub API and repository reads: OpenHands (94,818 stars), software-agent-sdk (1,442 stars; latest release v1.66.0, commit `8d806dc`; also on PyPI as 1.66.0), benchmarks harness (MIT; SDK submodule pinned at commit `43376f1`). Index API full snapshot: 33 rows with scores, costs, runtimes, and per-benchmark result links. OpenHands Index announcement, canonically at openhands.dev/blog/openhands-index. Paper: "The OpenHands Software Agent SDK: A Composable and Extensible Foundation for Production Agents," arXiv 2511.03690v2, 22 Apr 2026. Prior-claims trace: "SOTA on SWE-Bench Verified…," OpenHands blog, 17 Apr 2025; paper Table 4. Independent mirror: BenchLM openhandsindex page, snapshot 16 Nov 2026. Independent analyst: GILD Intelligence, "Reading OpenHands' Benchmark Results".
+Read-only inspection of public sources on 2026-12-03: no execution, no SDK install, no LLM API calls, no eval containers. Computations follow the recorded run-folder formula; cost-field unit inferred from the independent trace and labeled.
 
-Method: read-only inspection of public sources; no execution, no SDK install, no API calls to LLM providers, no eval containers. Computations follow the recorded formula in the run folder; the cost-field unit is inferred from the independent trace and labeled. Quotes are copied from the inspected source. The April 2025 SWE-bench Verified figures (60.6% single rollout, 66.4% with inference-time scaling and a critic model) carry no establishable harness version — they predate the V1 SDK — so they are not compared with index rows.
-
-Companion notebook: none published; the data snapshot and commands used are recorded in the run folder.
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| Repo state (94,818 stars) + SDK (1,442 stars, v1.66.0 @ `8d806dc`) + harness (MIT, submodule @ `43376f1`) | GitHub API + repository reads (+ PyPI 1.66.0) | read from file | T1 | 2026-12-03; stars drift |
+| 33 scored rows + result links | Index API full snapshot | read from payload | T1 | 2026-12-03 |
+| Canonical announcement | openhands.dev/blog/openhands-index | vendor-claimed | T1 | 2026-12-03 |
+| Paper | "The OpenHands Software Agent SDK," arXiv:2511.03690v2 (22 Apr 2026) | preprint | T3 | as cited |
+| Prior SOTA trace | "SOTA on SWE-Bench Verified…," OpenHands blog (17 Apr 2025) + paper Table 4 | vendor-claimed | T1 | not compared: predates V1 SDK |
+| Independent mirror + analyst | BenchLM openhandsindex (snapshot 16 Nov 2026); GILD Intelligence reading | attributed | T3 | as dated |
 
 ## What changes the judgment
 

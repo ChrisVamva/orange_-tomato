@@ -47,9 +47,21 @@ Gemini's free tier is live per model. Pricing is structured per model across Fre
 - Supabase and Neon: accept the one-week idle pause with no free backups ([Supabase pricing](https://supabase.com/pricing)); budget Neon's per-project CU-hour and egress suspend, noting Neon never pauses for inactivity ([Neon pricing](https://neon.com/pricing)).
 - Vercel and Gemini: keep Hobby to personal or non-commercial use ([Vercel Terms of Service](https://vercel.com/legal/terms)); keep Gemini work on models whose Free Tier column reads free of charge, noting the January 1, 2027 paid step-up leaves Free unaffected ([Google AI Studio pricing](https://aistudio.google.com/docs/pricing)).
 
-## Sources and method
+## Source map
 
-I re-verified every dated claim against live vendor pages on 2026-12-09: Val Town homepage, winding-down announcement, migration guide, and docs; Deno Deploy pricing, docs, and the Cloudflare announcement; Koyeb pricing, docs intro, guessed doc paths, and changelog index; CockroachDB Continuum and legacy pricing; Mistral pricing FAQ and API-key docs; Hugging Face Inference Providers pricing and PRO pricing; Supabase pricing and pausing docs; Neon pricing and plans docs (stamped 2026-12-08); Vercel Hobby docs, pricing, Terms of Service, and fair-use guidelines; Google AI Studio Gemini pricing docs. I created no accounts, ran no signup flows, and performed no paid-tier or load tests (desk research only). December-5 AgentDeals records served as hints only, never as sole citations. Quotations are transcribed character-for-character at capture, with quote-lock corpus verification due before Gate 3. Unresolved items stay hedged or attributed exactly as the ledger records: Koyeb probes as probes only, the changelog index hedge, Mistral and Hugging Face onset dates absent from vendor pages, and the Gemini reduced-tier not-found result as page-only. Fast-drift pages (undated Supabase, Mistral, Hugging Face, and Koyeb pages; Neon stamped 2026-12-08) get re-checked at content freeze, alongside the Val Town December-10 read-only milestone landing tomorrow and the February-1-2027 open-source tracking.
+Desk research only: no accounts created, no signup flows, no paid-tier or load tests. AgentDeals records served as hints only, never sole citations. Everything below travels with its pin.
+
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| Val Town wind-down + migration | homepage, winding-down announcement, migration guide, docs | vendor-claimed | T1 | 2026-12-09; Dec-10 read-only milestone |
+| Deno Deploy / Cloudflare | pricing, docs, announcement | vendor-claimed | T1 | 2026-12-09 |
+| Koyeb (probes as probes only) | pricing, docs intro, changelog index | vendor-claimed, hedged | T1 | 2026-12-09 |
+| CockroachDB Continuum + legacy pricing | vendor pricing pages | vendor-claimed | T1 | 2026-12-09 |
+| Mistral + Hugging Face (onset dates absent) | pricing FAQ, API-key docs; Inference Providers + PRO pricing | vendor-claimed, hedged | T1 | 2026-12-09 |
+| Supabase (undated) + Neon (stamped 2026-12-08) | pricing + pausing docs; pricing + plans docs | vendor-claimed | T1 | fast-drift; recheck at freeze |
+| Vercel Hobby | docs, pricing, ToS, fair-use | vendor-claimed | T1 | 2026-12-09 |
+| Google AI Studio Gemini (reduced tier not-found is page-only) | pricing docs | vendor-claimed, hedged | T1 | 2026-12-09 |
+| Open items | Feb-1-2027 open-source tracking; quotes transcribed at capture | hedged / attributed | T3 | recheck at freeze |
 
 ## What changes the judgment
 

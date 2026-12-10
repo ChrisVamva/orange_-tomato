@@ -56,9 +56,19 @@ The honest direction of these scenarios: review dominates both automation cases,
 - The Tenstorrent preprint arXiv:2611.02975 (v2, 6 November 2026) with the interconnect measurements.
 - The Capgemini snapshot page noting 45% spend-to-verified-value coverage.
 
-## Sources and method
+## Source map
 
-I worked from primary publications only: the Capgemini press release and snapshot pages, the Reuters report, the IDC tracker blog, and the arXiv preprint full text through section 4 with the abstract's evaluation figures — all opened and read on 30 November 2026. Capgemini material is treated as vendor survey claims throughout, with sample scope and commercial interest stated at first use. IDC figures are analyst estimates, noted as such. The preprint is not peer-reviewed and carries a Tenstorrent-affiliated author. The MKA $31.97/$6.29 figures are cross-referenced from this publication's Article 02 run record, not independently verified here. Scenario figures without a claim ID are editorial constructions built inside source-measured envelopes, labeled at each use. The Capgemini snapshot PDF and OpenRouter raw data were not opened and are not cited. No firsthand testing was performed; nothing below describes an experiment I ran.
+Primary publications only, all opened and read 2026-11-30. No firsthand testing; nothing below describes an experiment I ran.
+
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| Enterprise AI adoption + snapshot figures | Capgemini press release + snapshot pages (sample scope + commercial interest stated at first use) | vendor survey claims | T1 | 2026-11-30 |
+| Market reportage | Reuters report | news report | T2 | 2026-11-30 |
+| Tracker figures | IDC tracker blog | analyst estimates | T2 | 2026-11-30 |
+| Evaluation figures, sections 1-4 + abstract | arXiv preprint full text (not peer-reviewed; Tenstorrent-affiliated author) | preprint | T3 | 2026-11-30 |
+| MKA $31.97/$6.29 | this publication's Article 02 run record | cross-referenced, not re-verified | T3 | as cited |
+| Scenario figures without claim ID | editorial constructions inside source-measured envelopes, labeled at each use | constructed | — | — |
+| NOT opened | Capgemini snapshot PDF; OpenRouter raw data | not cited | — | — |
 
 ## The winning metric
 

@@ -51,13 +51,20 @@ No code was run and no benchmark was re-executed at this stage — both of the f
 
 (b) Statefulness-dividend probe: same harness, same model, memory on vs off — or Sonnet-with-memory vs Opus-without — on coding tasks, with the tracker as the regression record [C-15]. It would establish whether persistence moves coding outcomes under stated conditions. It would not generalize beyond that harness and task set [C-11].
 
-## Sources and method
+## Source map
 
-I worked from inspected sources only, all read in full on 2026-12-03: Letta's memory blog (12 Aug 2025) [C-01] [C-02] [C-03]; the linked leaderboard code (884 lines at `main`, plus `leaderboard/utils.py`) [C-04] [C-05] [C-06]; Papez's compare page (2026-07-19) [C-07] [C-08]; the AI Memory Benchmark system page (reviewed 9 Nov 2026) with the OmniMemEval results doc [C-09] [C-10]; Letta's Letta Code blog (16 Dec 2025) [C-12] and terminal-bench blog (5 Aug 2025) with its repo [C-13]; tracker #1404 [C-15]; the live Terminal-Bench board (v4.1) [C-16]; and Letta's stateful-agents docs [C-18]. Method: desk source audit — no code run, no benchmark re-executed, no test performed. Vendor numbers are attributed as vendor claims; independent numbers carry their harness, models, and run counts where the source states them, and named gaps where it does not [C-06] [C-09].
+Desk source audit on 2026-12-03: no code run, no benchmark re-executed. Vendor numbers are vendor claims; independent numbers carry harness, models, and run counts where stated, gaps where not.
 
-A repo note the reader needs: active development lives in [`letta-ai/letta-code`](https://github.com/letta-ai/letta-code); [`letta-ai/letta`](https://github.com/letta-ai/letta) is the historical record, with the retired V1 server on its `archive` branch [C-17]. The current product is described from `letta-code`, not the historical Python server [C-17].
-
-Notebook companion: none commissioned for this run.
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| Memory claims [C-01–C-03] | Letta memory blog (12 Aug 2025) | vendor-claimed | T1 | 2026-12-03 |
+| Leaderboard [C-04–C-06] | leaderboard code (884 lines @ `main`, incl. `leaderboard/utils.py`) | read from file | T1 | recheck on push |
+| Compare page [C-07–C-08] | Papez compare page (2026-07-19) | attributed | T3 | 2026-12-03 |
+| Benchmark results [C-09–C-10] | AI Memory Benchmark system page (rev. 9 Nov 2026) + OmniMemEval doc | attributed | T3 | as dated |
+| Code + terminal-bench [C-12–C-13] | Letta Code blog (16 Dec 2025); terminal-bench blog (5 Aug 2025) + repo | vendor-claimed | T1 | 2026-12-03 |
+| Tracker + live board [C-15–C-16] | tracker #1404; Terminal-Bench board v4.1 | read | T1 | boards move |
+| Stateful-agents docs [C-18] | Letta docs | vendor-claimed | T1 | 2026-12-03 |
+| Repo map [C-17] | active dev in `letta-ai/letta-code`; `letta-ai/letta` historical (+ `archive` V1) | read | T1 | 2026-12-03 |
 
 ## What changes the judgment
 

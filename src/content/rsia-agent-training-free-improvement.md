@@ -83,16 +83,17 @@ Before trusting a training-free improvement claim, check:
 
 The public RSIAgent runner exposes more setup detail than a press summary, but setup detail is not a score reproduction [C11]. The reporting appendix is useful mainly because it reveals which entries are matched, mixed, retained, or qualified [C5][C6].
 
-## Sources and method
+## Source map
 
-I worked from the [RSIAgent arXiv preprint](https://arxiv.org/html/2609.15364) (2609.15364, HTML v2), the [public RSIAgent repository](https://github.com/AetherLabsAI/RSIAgent) at main revision `88d1486a067afcdfea9c0f29d79f39eac4ea886a`, its reporting notes, OSWorld entrypoint and baseline lock, and public issue/PR list. I inspected these sources on 2 December 2026. I ran no model, VM, benchmark task, or public-score rerun. No figure, result, or process is presented as firsthand testing.
+Author-reported preprint + repository evidence, inspected 2026-12-02. No model, VM, benchmark task, or public-score rerun; no figure, result, or process is firsthand testing. Counterevidence and limits come from the paper's own appendices and failure analysis.
 
-The sources are author-reported preprint and repository evidence. Counterevidence and reporting limits come from the paper's own task-selection and aggregation appendices and failure analysis. OpenAlex metadata confirmed that the arXiv work is a preprint. A targeted search found no independent matched headline rerun, but that negative finding is not a comprehensive absence claim.
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| Preprint full text | [RSIAgent preprint](https://arxiv.org/html/2609.15364) (2609.15364, HTML v2; OpenAlex confirms preprint status) | preprint | T3 | 2026-12-02 |
+| Repo + notes + entrypoint + baseline lock + issues/PRs | [public repo](https://github.com/AetherLabsAI/RSIAgent) @ `88d1486a067afcdfea9c0f29d79f39eac4ea886a` | read from file | T1 | recheck on push |
+| Negative search result | targeted search: no independent matched headline rerun (not-found, not absence proof) | search result | — | 2026-12-02 |
 
-This distinction connects to [What the Agent Remembers](/) and [Agent Runtime State and Recovery](/), but it does not extend those articles' conclusions. I would keep this piece focused on fixed-weight exploration, freezing, benchmark reporting, and the cost of producing reusable memory.
-
-*Notebook companion line: the run's claim ledger at `02-evidence.md` holds source IDs C1–C15 and the exact reporting limitations used in this draft.*
-
+*Notebook companion line: the claim ledger holds source IDs C1–C15 and the exact reporting limitations used in this draft.*
 ## What changes the judgment
 
 The mechanism is clear enough to describe. I would not call the result transferable learning from the current reporting: “recursive self-improvement” is an attributed project label, while the demonstrated mechanism is environment-specific memory built with paid exploration and verification. That boundary is what the phrase “training-free” should preserve: fixed model weights, persistent environment memory, and a real budget for creating and verifying that memory.

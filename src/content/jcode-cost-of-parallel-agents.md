@@ -41,14 +41,16 @@ Before planning a fleet around the published figures, check:
 
 The script being public is the strongest thing in the vendor's favour. A table anyone can re-run is a hypothesis with an address. Until someone else runs it, the honest status stays attributed.
 
-## Sources and method
+## Source map
 
-I worked from the [jcode repository](https://github.com/1jehuang/jcode) README, the [headless memory benchmark script](https://raw.githubusercontent.com/1jehuang/jcode/master/scripts/bench_headless_memory.py), the harness documentation, and the changelog index, all at `master` as accessed 2026-12-05. A secondary blog restatement was read as a counterevidence lead and is cited only for its differing figures. I ran no benchmark, installed nothing, and performed no firsthand measurement; no figure here is presented as my own testing.
+No benchmark run, nothing installed, no firsthand measurement; no figure here is my own testing. Machine-cost figures only; they do not extend the AI-Yield article's conclusions.
 
-The corpus link for the cost method is [AI Yield: cost per verified outcome](/ai-yield-cost-per-verified-outcome/); the figures here are machine cost only and do not extend that article's conclusions.
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| Harness + benchmark script + changelog | [jcode repo](https://github.com/1jehuang/jcode) README + [bench script](https://raw.githubusercontent.com/1jehuang/jcode/master/scripts/bench_headless_memory.py) + docs, `master` as accessed 2026-12-05 | read from file | T1 | recheck on push |
+| Differing figures | secondary blog restatement (counterevidence lead, cited for figures only) | attributed | T3 | 2026-12-05 |
 
-*Notebook companion line: the run's claim ledger at `02-evidence.md` holds source IDs J-01–J-08 and the exact method limits used in this draft.*
-
+*Notebook companion line: the claim ledger holds source IDs J-01–J-08 and the exact method limits used in this draft.*
 ## What changes the judgment
 
 The machine-budget claim is inspectable and plausible, and the method behind it is public. What would change the judgment is evidence the record does not contain: an independent rerun of the bench script on stated hardware, token and review costs beside the RAM figures, or a version-pinned table that survives a recheck. Fast release velocity gives every figure a shelf life. Until those arrive, the table stays attributed, the fleet rule stays conditional, and the missing total-cost evidence stays named rather than filled in.

@@ -34,12 +34,18 @@ For the finance reader, one honest paragraph. If the billing view is credit-deno
 - Pick the exit on purpose: Carbon for zero-effort landing, Neon at $3.00/$15.00 for lower per-turn spend, Hydrogen cheapest — all guide-quoted.
 - Confirm the billing view exposes line-item rates, not only credit consumption.
 
-## Sources and method
+## Source map
 
-Desk research only; no calls placed, nothing spent. I read Google's pricing page, the Argon model page, and the Carbon migration guide's Argon section, retrieved December 10 and stored in the run dossier with a rerun script that re-derives every rate row from the saved payloads. The Dec-9 radar §3.3 quote set is the first dated capture. One provisional thesis failed here and I removed it instead of patching it: the promo-to-standard price step has zero hits across all three documents, and the shared rate structure contradicts it as a list-price claim. Still open: how many callers remain on Argon, and whether the reroute completes on schedule — the piece argues from the mechanism, never from exposure size. Google is vendor and sole source throughout; reroute completeness is its assertion, independently unobserved.
+Desk research only; no calls placed, nothing spent. Google is vendor and sole source throughout; reroute completeness is its assertion, independently unobserved.
 
-Companion notebook line: figures and pins for this article live in the run record (`02-evidence.md` and `dossier/`), not in the prose above.
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| Rates + Argon page + Carbon migration Argon section | Google pricing page, Argon model page, migration guide (retrieved 2026-12-10; rerun script re-derives every rate row) | vendor-claimed + recomputed | T1 | 2026-12-10; recheck at Dec 15 reroute |
+| First dated capture | Dec-9 radar section 3.3 quote set | dated capture | T2 | 2026-12-09 |
+| Removed, not patched | provisional promo-to-standard list-price thesis: zero hits, contradicted by the shared rate structure | failed check | — | — |
+| NOT established | callers remaining on Argon; reroute completion on schedule | unobserved | T3 | recheck after Dec 15 |
 
+*Companion notebook line: figures and pins live in the run record, not in the prose above.*
 ## What changes the judgment
 
 The reroute is a model swap with a token-volume lever, not a price step: same rates, more thinking, and I keep the finance thread in the piece only as a check to run, because the docs give me no credit terms to stand on. I present the exits neutrally and let the guide's own steer do the work — Carbon for the zero-effort landing, Neon where per-turn spend matters. What would change the judgment: a dated rate move, quantified thinking deltas per workload, or observed reroute slippage. Last line / boundary: nothing here tells anyone which model is better — the most I can say is what the route costs, where the extra tokens go, and which exit the guide itself prices.

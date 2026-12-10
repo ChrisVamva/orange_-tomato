@@ -38,12 +38,19 @@ Two things temper the self-host math. First, the stated compatibilities — [Cla
 
 The honest bottom of this section is an open gap, not a verdict: without a worked cost sketch — weights and GPU/KV for long context against $1.67 per Bedrock composite task — no savings claim survives. I would rather publish this narrowed account of the license and the verified scores now than hold the piece for a sketch that may never close cleanly.
 
-## Sources and method
+## Source map
 
-I read the [launch announcement](https://www.aboutamazon.com/amazon-ergo), the [Hugging Face model card](https://huggingface.co/Amazon-FMR/Ergo) and eval table, the [full license text](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md), the [Bedrock model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html), the [Artificial Analysis page](https://artificialanalysis.ai/models/amazon-ergo) with its stated methodology, and the [SGLang/Miles day-zero post](https://www.lmsys.org/blog/2026-12-01-amazon-ergo) — all on 2026-12-06, all from the originals. Vendor numbers are attributed, never stated as my findings; the only independent figures are the Artificial Analysis composite and its cost/time/volume measurements.
+Everything below travels with its pin; vendor figures stay theirs. I read all six sources from the originals on 2026-12-06 and ran no models.
 
-Notebook line: the license term and the vendor table's own bold cells did the most work; everything else in this piece is scaffolding around those two facts.
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| Ergo launch scope + eval figures | [launch announcement](https://www.aboutamazon.com/amazon-ergo) + [HF model card + eval table](https://huggingface.co/Amazon-FMR/Ergo) | vendor-claimed | T1 | 2026-12-06; recheck on card update |
+| License terms | [full license text](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md) | read from file | T1 | 2026-12-06 |
+| Bedrock availability + terms | [Bedrock model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) | vendor-claimed | T1 | 2026-12-06 |
+| Composite score + cost/time/volume | [Artificial Analysis page](https://artificialanalysis.ai/models/amazon-ergo) + stated methodology | independent composite | T2 | 2026-12-06; scores move with re-runs |
+| Day-zero community appraisal | [SGLang/Miles post](https://www.lmsys.org/blog/2026-12-01-amazon-ergo) | attributed analysis | T3 | 2026-12-06 |
 
+*Notebook line: the license term and the vendor table's own bold cells did the most work; the rest is scaffolding around those two facts.*
 ## Judgment
 
 I would point Bedrock-convenience teams at Ergo first: the price is stated, the harness paths exist, and the license only binds hosted services past the revenue line — while self-hosters should wait for a cost sketch against their own hardware. The development I would watch is an independent rerun of the coding claims with harness and sampling pinned: it is the only one that can move the score verdict. Turbo pricing and the Safety Report matter, but neither changes what the vendor's own table already shows. What does not change regardless: the $20M hosted-service term binds any business plan built on these weights, and no future benchmark erases it.

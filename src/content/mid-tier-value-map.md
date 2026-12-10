@@ -44,12 +44,18 @@ One price undercuts the entire map: Muse Spark 1.3 Contributor mode at $0.10/$0.
 - The vault corpus: `Reasearh workflow/AA sessions/AA 19-model comparison.md`, `AA output-price comparison.md`, and both scatter SVGs (input-price and output-price exhibits).
 - The run package: `Reporting Center/Pi/outputs/aa-model-comparison/` — claim map C1–C7, tiered provenance S1–S10.
 
-## Sources and method
+## Source map
 
-Desk research only: I read the AA methodology and changelog, the six vendor pricing pages, the leaderboard mirrors, and the Dec-5 pull tables. I ran no model evaluations and spent no API budget. Dominance relations were re-derived and score-per-dollar recomputed from recorded inputs at Stage 3; index values are quoted, not re-measured. The strongest contrary frame is the method's own ending: third-party task-cost figures carry an undisclosed task mix (kept out of this run's load-bearing claims), prices are dated pins, and 611 unscored models mean the map covers the measured middle only.
+Desk research only: no model evaluations, no API spend. Dominance relations re-derived, score-per-dollar recomputed from recorded inputs; index values quoted, not re-measured.
+
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| Method + changelog | AA methodology + changelog | read | T2 | as read |
+| Prices | six vendor pricing pages + Dec-5 pull tables | vendor-claimed, dated pins | T1 | prices drift; recheck |
+| Leaderboard mirrors | mirrors as cited | attributed | T3 | as read |
+| Contrary frame (method's own ending) | third-party task-cost mix undisclosed (kept out of load-bearing claims); 611 unscored models = measured middle only | reported limits | — | — |
 
 *Companion notebook: the 22-model dual-axis table with dated pins.*
-
 ## What I do with a broken ladder
 
 My default reading: I check strict dominance before price — any model beaten on both axes at lower index leaves the shortlist — and I check the $0.10 tier before the middle, because a 7-point gap at equal price is the cheapest intelligence on the map. No model is "best" overall; the frame is fitness-to-workload. What would change my reading is repricing (a vendor move redraws the map), rescoring (AA re-measures a tier leader), or a version bump (v6 ends v5 comparability). Until then the boundary holds — December pins, standard tiers, measured middle.

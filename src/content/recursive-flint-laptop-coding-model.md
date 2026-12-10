@@ -52,24 +52,19 @@ What does the evidence actually show? The demonstrated reality is an automated r
 
 So where does Flint leave a reader? The model itself is ordinary in the ways that matter: it is open, fast, and reportedly capable, and you can test it yourself. The remarkable claim — that an automated research system made it possible — is credible in outline but not yet auditable in detail. And the grander narrative, full recursive self-improvement, remains a bet: a well-funded company's stated goal, a live research topic, and a legislative target — not a demonstrated fact.
 
-## Sources and method
+## Source map
 
-Desk research, sources accessed October 25, 2026. I did not run Flint or reproduce its benchmarks.
+Desk research, sources accessed 2026-10-25. Flint not run; benchmarks not reproduced. Benchmark and speed figures are Recursive-reported unless labeled otherwise.
 
-**Primary documents**
-
-- Recursive: [Introducing Flint](https://recursive.com/updates/introducing-recursive-flint), October 23, 2026; [First Steps Toward Automated AI Research](https://recursive.com/updates/first-steps-toward-automated-ai-research), June 11, 2026.
-- Hugging Face: [`RecursiveSI/flint` model card](https://huggingface.co/RecursiveSI/flint) (accessed October 25, 2026).
-- arXiv: [Self-Evolving Coding Agents via Harness-Policy Optimization](https://www.alphaxiv.org/abs/2610.22791), 2610.22791, October 16, 2026.
-- Congress.gov: [S.5493](https://www.congress.gov/bill/119th-congress/senate-bill/5493) and [H.R.10538](https://www.congress.gov/bill/119th-congress/house-bill/10538), "Ban Artificial Superintelligence Act of 2026," introduced September 23–24, 2026.
-
-**Reporting and context**
-
-- WIRED / Will Knight: [This Startup Is All In on Recursive Self-Improvement. Its Latest Model Is Scary Good](https://www.wired.com/story/recursive-self-improvement-flint-latest-model-scary-good), October 21, 2026 (accessed via its public mirror; the author's hands-on Flint test is described in the body above).
-- TechCrunch / Aditya Mehta: [Recursive launches Flint, a laptop coding model it says was largely built by AI](https://techcrunch.com/2026/10/21/recursive-launches-flint-a-laptop-coding-model-it-says-was-largely-built-by-ai), October 21, 2026.
-- On the September 2026 Anthropic resignation and the proposed RSI legislation: TechCrunch, Ars Technica, The Guardian, CNBC, and Fortune, September 8–10, 2026; POLITICO and NBC News, September 23, 2026; CNBC, September 28, 2026.
-
-Benchmark and speed figures are Recursive-reported unless labeled otherwise. Independent reproduction of Flint's benchmarks was not found as of the snapshot date.
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| Launch + research programme | [Introducing Flint](https://recursive.com/updates/introducing-recursive-flint) (23 Oct 2026); [First Steps](https://recursive.com/updates/first-steps-toward-automated-ai-research) (11 Jun 2026) | vendor-claimed | T1 | 2026-10-25 |
+| Model card | [`RecursiveSI/flint`](https://huggingface.co/RecursiveSI/flint) | vendor-claimed | T1 | 2026-10-25 |
+| Method paper | [Harness-Policy Optimization](https://www.alphaxiv.org/abs/2610.22791) (2610.22791, 16 Oct 2026) | preprint | T3 | as cited |
+| RSI legislation | [S.5493](https://www.congress.gov/bill/119th-congress/senate-bill/5493) + [H.R.10538](https://www.congress.gov/bill/119th-congress/house-bill/10538) (intr. 23–24 Sep 2026) | public record | T1 | as cited |
+| Hands-on test reportage | [WIRED / Knight](https://www.wired.com/story/recursive-self-improvement-flint-latest-model-scary-good) (21 Oct 2026) | reporter testing | T3 | as cited |
+| Launch reportage | [TechCrunch / Mehta](https://techcrunch.com/2026/10/21/recursive-launches-flint-a-laptop-coding-model-it-says-was-largely-built-by-ai) (21 Oct 2026) | news report | T2 | as cited |
+| Resignation + legislation context | TechCrunch, Ars, Guardian, CNBC, Fortune (8–10 Sep); POLITICO, NBC (23 Sep); CNBC (28 Sep) | news reports | T2 | as cited |
 
 ## What a reader should do with Flint
 

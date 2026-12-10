@@ -38,14 +38,17 @@ Before trusting a refinement claim, check:
 - the runtime permissions the agent actually inherits;
 - an independent rerun with a matched protocol. I found none in this source pass.
 
-## Sources and method
+## Source map
 
-I worked from the [Prime Agent paper](https://arxiv.org/html/2608.23552v1) (arXiv:2608.23552, full text, first published 2026-08-05), the [Prime Agent repository](https://github.com/PrimeIntellect-ai/prime-agent) README at `master` as accessed 2026-12-05, and a [secondary fact-check](https://thegenaimagazine.com/did-prime-agent-solve-arc-agi-3-95-percent-explained) read as attributed analysis of the ARC-AGI-3 figure's provenance. I ran no model, benchmark, or repository code; no figure here is presented as firsthand testing.
+No model, benchmark, or repository code run; no figure here is firsthand testing. Corpus neighbours differentiate by harness refinement mechanics with rollback.
 
-The corpus neighbours are [What the Agent Remembers](/what-the-agent-remembers/), [Agent Runtime State and Recovery](/agent-runtime-state-and-recovery/), and the December RSIAgent methods audit; the differentiation here is harness refinement mechanics with rollback, not memory contents, crash recovery, or exploratory memory construction.
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| Paper full text | [Prime Agent paper](https://arxiv.org/html/2608.23552v1) (arXiv:2608.23552, first publ. 2026-08-05) | preprint | T3 | 2026-12-05 |
+| README | [Prime Agent repo](https://github.com/PrimeIntellect-ai/prime-agent) `master` as accessed 2026-12-05 | read from file | T1 | recheck on push |
+| ARC-AGI-3 provenance | [secondary fact-check](https://thegenaimagazine.com/did-prime-agent-solve-arc-agi-3-95-percent-explained) (attributed analysis only) | secondary | T3 | 2026-12-05 |
 
-*Notebook companion line: the run's claim ledger at `02-evidence.md` holds source IDs P-01–P-11 and the exact evaluation limits used in this draft.*
-
+*Notebook companion line: the claim ledger holds source IDs P-01–P-11 and the exact evaluation limits used in this draft.*
 ## What changes the judgment
 
 The mechanism is inspectable and the authors are candid about its limits — more candid than the headline figure suggests. What would change the judgment is a matched independent rerun that isolates the refinement effect at equal token budgets, a private-set result under the benchmark's own definition, or a refined-state audit trail an operator can actually review in practice. Until then the refinement loop stays described as what the evidence supports: a persistence mechanism that preserves lessons and exploits alike, inside a runtime that explicitly is not a sandbox.

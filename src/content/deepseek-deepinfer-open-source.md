@@ -81,9 +81,20 @@ And the counter-estimates cut in both directions. Others in the same thread used
 
 One Chinese analysis put the口径 problem — the measurement-basis problem — in a single line: the same string of numbers "was read within 24 hours as revenue, as profit, and as a payback period." The Q&A sentence says *overall revenue … at valley pricing*. Everything past that is extrapolation, and the honest state of the art is a corrected range of scenarios with visible assumptions, not a margin.
 
-## Sources and method
+## Source map
 
-I did desk research and a source audit, not a test run. The DeepInfer repository was pinned at commit [`5537415`](https://github.com/deepseek-ai/DeepInfer/tree/553741557a57df44a46fb3ab72b6aafeaf945337) (2026-10-25) and its README, license, deployment Q&A, and engine source were read — code was not run, and I hold none of the required hardware. Production figures are DeepSeek's own disclosures ([deployment Q&A](https://github.com/deepseek-ai/DeepInfer/blob/553741557a57df44a46fb3ab72b6aafeaf945337/doc/inference_deployment_qa.md)), attributed as such. Benchmark comparisons are self-reports by competing engine teams ([vLLM](https://vllm.ai/blog/2026-10-23-deepseek-v41-flash-pd-wide-ep), [SGLang](https://gist.github.com/sglang-bot/f03d7d0dd268b0386177eb2ef09f8b3b)), whose interest is disclosed; press characterizations come from [QbitAI](https://zhuanlan.zhihu.com/p/2098164686487282787). The margin thread (@zephyr_z9) was traced through convergent digests rather than read at source; the Resin layer is likewise cited via QbitAI's coverage, its original thread sitting behind X's login. Pricing is a 2026-10-27 snapshot of [DeepSeek's API docs](https://api-docs.deepseek.com/quick_start/pricing) and will drift. Model architecture facts come from the [V4.1-Flash paper](https://arxiv.org/abs/2609.19969); independent analysis from [deepinfer.net](https://deepinfer.net) and [Subhadip Mitra's walkthrough](https://subhadipmitra.com/blog/2026/deepinfer-cache-is-the-business) (his B300 measurements are his own). Open limits: DeepSeek's original announcement post was not inspected (its "全面开源" wording is quoted via relays); the widely repeated "96% cache hit rate" figure could not be traced to any primary document and is not used here as fact; which accelerator underlies the $38/GPU-hour figure is undisclosed. The repository state and prices cited will need rechecking before republication.
+Desk research and source audit, not a test run: code not run, hardware not held. Production figures are DeepSeek's own disclosures, attributed as such.
+
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| README + license + deployment Q&A + engine source | DeepInfer repo @ [`5537415`](https://github.com/deepseek-ai/DeepInfer/tree/553741557a57df44a46fb3ab72b6aafeaf945337) (2026-10-25) | read from file | T1 | recheck on new push |
+| Production figures | [deployment Q&A](https://github.com/deepseek-ai/DeepInfer/blob/553741557a57df44a46fb3ab72b6aafeaf945337/doc/inference_deployment_qa.md) | vendor-claimed | T1 | as pinned |
+| Competing benchmark comparisons | [vLLM](https://vllm.ai/blog/2026-10-23-deepseek-v41-flash-pd-wide-ep) + [SGLang](https://gist.github.com/sglang-bot/f03d7d0dd268b0386177eb2ef09f8b3b) self-reports (interest disclosed) | attributed, interested | T3 | as pinned |
+| Press characterisation + Resin layer | [QbitAI](https://zhuanlan.zhihu.com/p/2098164686487282787) (original thread behind login) | secondary | T3 | as cited |
+| Pricing snapshot | [DeepSeek API docs](https://api-docs.deepseek.com/quick_start/pricing) (2026-10-27) | vendor-claimed | T1 | drifts; recheck before citing |
+| Architecture facts | [V4.1-Flash paper](https://arxiv.org/abs/2609.19969) | preprint | T3 | as cited |
+| Independent analysis | [deepinfer.net](https://deepinfer.net); [Mitra walkthrough](https://subhadipmitra.com/blog/2026/deepinfer-cache-is-the-business) (B300 his own) | attributed analysis | T3 | as cited |
+| NOT used as fact | "96% cache hit rate" (untraceable); announcement "全面开源" wording (relays only); $38/GPU-hour accelerator (undisclosed) | excluded | — | — |
 
 ## So what did DeepSeek actually open-source?
 

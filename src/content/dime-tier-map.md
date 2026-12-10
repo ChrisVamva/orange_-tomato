@@ -84,18 +84,14 @@ with no ratio invented [D6]. Its listed-via-aggregator attribution is still
 unpinned (no aggregator page inspected), and its official price pin remains
 open [D6, U2–U3].
 
-## Sources and method
+## Source map
 
-Desk research only; no live testing in this piece. I fetched the site’s
-models leaderboard payload at artificialanalysis.ai on December 9, 2026
-(about 1.5 MB;
-the page is JS-rendered but ships a full embedded model-variant JSON payload —
-292 `intelligenceIndex` records extracted; the `/text-to-text` leaderboard
-returned a JS shell with no model data and I discarded it) and Anthropic's
-official pricing page the same day (about 1.5 MB embedded pricing JSON).
-Displayed integers are standard rounding of the quoted floats and match the
-triage record in every case. Earlier pins are not proof; every live figure
-above was re-read at the stated source on December 9.
+Desk research only; no live testing. Displayed integers are standard rounding of quoted floats. Earlier pins are not proof; every live figure was re-read at source on December 9.
+
+| Claim | Pinned source | Label | Tier | Freshness |
+|---|---|---|---|---|
+| 292 `intelligenceIndex` records | artificialanalysis.ai models leaderboard embedded JSON payload (~1.5 MB, fetched Dec 9; `/text-to-text` returned a JS shell, discarded) | read from payload | T2 | Dec 9; payloads drift |
+| Rate rows | Anthropic official pricing page embedded pricing JSON (~1.5 MB, same day) | vendor-claimed | T1 | Dec 9; recheck on change |
 
 ## Judgment: a map, not a winner
 
