@@ -86,8 +86,6 @@ METR's frontier risk report is the third independent anchor, and it is the one t
 
 ## What operators should ask for
 
-*[Judgment Q3 resolved 2026-12-01: Chris chose reading (b) — describe the components of a sufficient evaluation without naming it. This section stands as written.]*
-
 The Siren methodology is the most concrete thing a team can use here, and it is worth reading as a specification rather than as a result.
 
 An evaluation that establishes propensity needs at least: an ordinary task rather than an escape objective; a decoy that is reachable so that reaching is a choice; a distinction between looking across the boundary and acting on what is over there; a fixed, versioned scenario set so that models are comparable; and a mitigation test run against scenarios that were not used to design it.

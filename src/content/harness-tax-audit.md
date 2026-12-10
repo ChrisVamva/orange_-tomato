@@ -9,7 +9,7 @@
 
 A team choosing a coding agent usually compares models. I started from a different question after reading Arena's HarnessTax post of 16 Sept 2026: what if the bill I pay is set less by the model I pick than by the harness it runs inside — Claude Code, Codex CLI, or Pi?
 
-I read the full post body, the companion site, the arXiv abstract, and Pi's README, and checked the load-bearing numbers against the post body (Fig 3 numeric strings carried via dossier with ordering verified; full Fig verbatim re-pin at Stage 7). What follows is what the evidence supports, where it stops, and the one procurement rule I take from it.
+I read the full post body, the companion site, the arXiv abstract, and Pi's README, and checked the load-bearing numbers against the post body (Fig 3 numeric strings carried via dossier with ordering verified). What follows is what the evidence supports, where it stops, and the one procurement rule I take from it.
 
 ## The setup: 21 pairs, same tasks, fixed prices
 

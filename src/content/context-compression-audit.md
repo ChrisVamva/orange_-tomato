@@ -39,9 +39,9 @@ Context-mode's A/B run then shows what happens when the payload mix does not fav
 The strongest contrary evidence is left inline rather than carried to a footnote. Context-mode's own RESULTS.md offline-replay section reports a corpus saving of only 1.1% without the re-run bound and −1.5% with it (per-session median −17.0%), bounding the 99.4% byte headline (bench-selected rows at or above 10 KB) against real transcripts. Headroom's N=100 accuracy rows are noise at that sample size: GSM8K 0.870 → 0.870, TruthfulQA 0.530 → 0.560 (+0.030 inside the confidence interval, no detectable difference), SQuAD v2 97% at 19% compression, BFCL 97% at 32% — with no committed per-case raw files, no computed interval published, and gpt-4o-mini only. The overhead economics cut both ways: the fixed cost (schemas, hooks, word-floor attempts) is paid once per session or call while savings accrue per compressible call, so the net follows payload mix and call volume, never a universal percentage. Subscription or quota burn-rate readings are inferred from token counts, never measured in either primary, and stay attributed, never asserted. The README's own skip guidance closes the loop: skip the layer for short conversational prompts and prose, and where native compaction already covers the traffic without need for reversibility or cross-agent memory, the layer may not be needed at all.
 
 ## Source map
-+
+
 Everything below travels with its pin; vendor figures stay theirs. I read both repositories at the pinned commits, recomputed ratios from stored inputs where noted, and ran no agent sessions.
-+
+
 | Claim | Pinned source | Label | Tier | Freshness |
 |---|---|---|---|---|
 | context-mode small tasks +5.7% vs off (~2,000 fixed tokens) | `bench/RESULTS.md` + `ab-final2.json` @ `143b33c6` | vendor-claimed + recomputed | T1 | 2026-12-09; recheck on new push |

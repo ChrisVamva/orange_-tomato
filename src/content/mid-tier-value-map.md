@@ -42,9 +42,6 @@ One price undercuts the entire map: Muse Spark 1.3 Contributor mode at $0.10/$0.
 - The [AA Intelligence Index methodology](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index) — nine evaluations, v5-only comparability.
 - The [AA changelog](https://artificialanalysis.ai/changelog) — Dec 3–7 entries; the v5→v6 watch for map invalidation.
 - The six pinned vendor pages (all re-read 7 Dec 2026): MiniMax pricing overview; Alibaba Cloud Model Studio pricing; StepFun pricing; Meta pricing + Ember launch blog; Anthropic platform pricing; OpenRouter Ling-3.2-air.
-- The vault corpus: `Reasearh workflow/AA sessions/AA 19-model comparison.md`, `AA output-price comparison.md`, and both scatter SVGs (input-price and output-price exhibits).
-- The run package: `Reporting Center/Pi/outputs/aa-model-comparison/` — claim map C1–C7, tiered provenance S1–S10.
-
 ## Source map
 
 Desk research only: no model evaluations, no API spend. Dominance relations re-derived, score-per-dollar recomputed from recorded inputs; index values quoted, not re-measured.

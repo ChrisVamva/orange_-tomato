@@ -476,3 +476,74 @@ for (const slug of ['recursive-flint-laptop-coding-model', 'openai-aurora-image-
 }
 
 console.log(`Verified Task 2.2 share images (${SHARE_SLUGS.length} mapped, 3 fallbacks).`);
+
+// --- /feed.xml alias + per-route og:image (Updates 1.1 Tasks A3/A4) ---
+const feedXml = readFileSync(join(dist, 'feed.xml'), 'utf8');
+assert.equal(feedXml, rss, '/feed.xml must be an exact mirror of /rss.xml (same generated string, updates 1.1 A3)');
+assert.match(feedXml, /<rss version="2.0">/, '/feed.xml must serve the RSS feed, not a redirect stub');
+
+const BRAND_LOGO_OG = 'https://orange-tomato.com/Logo/retro-sci-fi-tomato-thinkers-og.webp';
+function ogImageOf(html, path) {
+  const og = (html.match(/<meta property="og:image" content="([^"]*)"/) ?? [])[1];
+  const twitter = (html.match(/<meta name="twitter:image" content="([^"]*)"/) ?? [])[1];
+  assert.ok(og, `${path} must carry an og:image`);
+  assert.ok(twitter, `${path} must carry a twitter:image`);
+  assert.equal(twitter, og, `${path} twitter:image must match og:image`);
+  assert.match(og, /^https:\/\/orange-tomato\.com\//, `${path} og:image must be canonical absolute`);
+  return og;
+}
+
+// Recorded deliberate fallbacks (waivers): non-article route kinds keep the
+// brand logo until E3 gives them their own images; the three no-source
+// articles keep FRONTLINE_SINGLES/BRAND_IMAGE until approved artwork exists.
+// Census 2026-12-11 (A4 Step 2): these six articles have neither an approved
+// share derivative nor a FRONTLINE_SINGLES entry, so they land on
+// BRAND_IMAGE. E3 candidates — production via the artwork pipeline, not
+// asserted away here. Any new logo-fallback article fails this verifier
+// until it is consciously recorded above.
+const DOCUMENTED_ARTICLE_LOGO_FALLBACKS = new Set([
+  'recursive-flint-laptop-coding-model',
+  'openai-aurora-image-models',
+  'deepseek-deepinfer-open-source',
+  'm365-connector-write-defaults',
+  'anthropic-unhobbling',
+  '2026-model-releases-year-end',
+]);
+const articleLogoFallbacks = [];
+for (const { slug } of manifest.articles) {
+  const og = ogImageOf(htmlAt(`/articles/${slug}/`), `/articles/${slug}/`);
+  if (og === BRAND_LOGO_OG) articleLogoFallbacks.push(slug);
+}
+for (const slug of articleLogoFallbacks) {
+  assert.ok(
+    DOCUMENTED_ARTICLE_LOGO_FALLBACKS.has(slug),
+    `${slug} falls back to the global logo og:image without a recorded waiver (updates 1.1 A4)`,
+  );
+}
+
+const NON_ARTICLE_OG_ROUTES = [
+  '/',
+  '/archive/',
+  '/tags/',
+  '/topics/',
+  '/topics/release-audits/',
+  '/topics/benchmark-trust/',
+  '/topics/agent-security/',
+  '/topics/agent-memory/',
+  '/topics/operating-costs/',
+  '/about/',
+  '/about/disclosure/',
+  '/method/',
+  '/search/',
+  '/not-a-route/',
+];
+const nonArticleLogoFallbacks = [];
+for (const path of NON_ARTICLE_OG_ROUTES) {
+  const og = ogImageOf(htmlAt(path), path);
+  if (og === BRAND_LOGO_OG) nonArticleLogoFallbacks.push(path);
+}
+console.log(
+  `Verified /feed.xml mirror; og:image present+canonical on every article and ${NON_ARTICLE_OG_ROUTES.length} non-article routes. ` +
+    `Recorded logo fallbacks — articles: ${articleLogoFallbacks.join(', ') || 'none'}; ` +
+    `non-article route kinds (${nonArticleLogoFallbacks.length}): ${nonArticleLogoFallbacks.join(', ') || 'none'} (E3 sizes the rest).`,
+);

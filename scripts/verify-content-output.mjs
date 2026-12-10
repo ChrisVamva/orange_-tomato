@@ -1,29 +1,66 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { hasKnownMojibake, hasYamlFrontmatter } from './content-integrity.mjs';
+import {
+  findBracketIds,
+  findNonAsciiLeakage,
+  findPipelineVocabulary,
+  findPunctuationOrphans,
+  findStrayArtifacts,
+  hasKnownMojibake,
+  hasYamlFrontmatter,
+} from './content-integrity.mjs';
 
 // Output verifier: manifest/article sources and generated reader surfaces
 // must be free of known mojibake, and no article source (or the Kitesurf
 // prerender) may carry YAML frontmatter / internal approval notes.
+// Updates 1.1 Phase A (Task A1) additionally gates internal-process leakage
+// on every reader surface: bracket claim IDs, pipeline vocabulary (Stage N,
+// Judgment-Q logs, vault paths), stray lone-'+' lines, fused Latin<->CJK
+// text, and orphaned space-before-period punctuation. A hit may be waived
+// only via WAIVERS below with a recorded reason — never by caching.
 // llms.txt is required and scanned only after Task 0.3 generates it.
 const root = process.cwd();
 const dist = join(root, 'dist');
 const failures = [];
 
-function checkFile(path, label) {
+const WAIVERS = []; // { slug, kind, reason }
+
+function isWaived(slug, kind) {
+  return WAIVERS.some((w) => w.slug === slug && w.kind === kind);
+}
+
+const LEAKAGE_FINDERS = [
+  ['bracket-id', findBracketIds],
+  ['pipeline-vocabulary', findPipelineVocabulary],
+  ['stray-artifact', findStrayArtifacts],
+  ['non-ascii-leakage', findNonAsciiLeakage],
+  ['punctuation-orphan', findPunctuationOrphans],
+];
+
+function checkLeakage(text, label, path, slug = null) {
+  for (const [kind, finder] of LEAKAGE_FINDERS) {
+    if (slug && isWaived(slug, kind)) continue;
+    const hits = finder(text);
+    if (hits.length > 0) failures.push(`${label} [${kind}]: ${path} (${hits.length})`);
+  }
+}
+
+function checkFile(path, label, slug = null) {
   const text = readFileSync(path, 'utf8');
   if (hasKnownMojibake(text)) failures.push(`${label} [mojibake]: ${path}`);
+  checkLeakage(text, label, path, slug);
   return text;
 }
 
-const manifestText = checkFile(join(root, 'src', 'content', 'manifest.json'), 'manifest');
+const manifestPath = join(root, 'src', 'content', 'manifest.json');
+const manifestText = checkFile(manifestPath, 'manifest');
 const manifest = JSON.parse(manifestText);
 
 for (const { slug } of manifest.articles) {
   const mdPath = join(root, 'src', 'content', `${slug}.md`);
   assert.ok(existsSync(mdPath), `article source must exist: ${mdPath}`);
-  const body = checkFile(mdPath, 'article source');
+  const body = checkFile(mdPath, 'article source', slug);
   if (hasYamlFrontmatter(body)) failures.push(`article source [frontmatter-source]: slug "${slug}"`);
 }
 
@@ -34,7 +71,7 @@ for (const page of ['index.html', join('deep-dives', 'index.html')]) {
 for (const { slug } of manifest.articles) {
   const htmlPath = join(dist, 'articles', slug, 'index.html');
   assert.ok(existsSync(htmlPath), `article prerender must exist: ${htmlPath}`);
-  checkFile(htmlPath, 'article prerender');
+  checkFile(htmlPath, 'article prerender', slug);
 }
 
 checkFile(join(dist, 'rss.xml'), 'rss');
@@ -59,4 +96,4 @@ if (failures.length > 0) {
   for (const failure of failures) console.error(failure);
   process.exit(1);
 }
-console.log('content output: no frontmatter or mojibake in sources or generated surfaces');
+console.log('content output: no frontmatter, mojibake, or process leakage in sources or generated surfaces');

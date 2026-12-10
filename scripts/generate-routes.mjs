@@ -281,6 +281,10 @@ ${metadata}
     .join('\n');
   const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>Orange Tomato</title>\n    <link>${siteOrigin}/</link>\n    <description>${escapeXml(POSTS_DESCRIPTION)}</description>\n    <language>en-us</language>\n    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n${rssItems}\n  </channel>\n</rss>\n`;
   writeFileSync(join(dist, 'rss.xml'), rss);
+  // Updates 1.1 Task A3: /feed.xml is the conventional reader/discovery path
+  // and 404'd while /rss.xml worked. Mirror the identical generated string
+  // so the alias can never drift from the feed content.
+  writeFileSync(join(dist, 'feed.xml'), rss);
 
   // llms.txt: deterministic public-URL index built from the manifest and
   // topic-hub data already in the build. Public links and existing summaries
@@ -363,7 +367,7 @@ ${metadata}
   writeFileSync(join(dist, '404.html'), renderRoute('/not-a-route/'));
   console.log(
     `Prerendered ${renderedCount} route pages, ${retired.length} retired-route stubs, ` +
-      `${removedStubs} removed-section stubs, a noindex 404 page, an RSS feed (${manifest.articles.length} items), and llms-full.txt`,
+      `${removedStubs} removed-section stubs, a noindex 404 page, an RSS feed (${manifest.articles.length} items, mirrored at /feed.xml), and llms-full.txt`,
   );
 } finally {
   await vite.close();
