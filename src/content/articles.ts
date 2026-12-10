@@ -213,6 +213,7 @@ export const POST_COVERS: Record<string, string> = {
   'dime-tier-map': '/images/artwork/dime-tier-map-cover.webp',
   'gemini-argon-reroute': '/images/artwork/gemini-argon-reroute-cover.webp',
   'm365-connector-write-defaults': '/images/artwork/m365-connector-write-defaults-cover.webp',
+  '2026-model-releases-year-end': '/images/artwork/2026-model-releases-year-end-cover.webp',
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -269,6 +270,8 @@ export const POST_COVER_ALT: Record<string, string> = {
     'Miri examining a ring-shaped agent loop with a magnifier while Orange Tomato holds a blank audit checklist beside a workbench.',
   'gemini-argon-reroute':
     'Orange Tomato working a track-switch lever while Miri the Researcher observes with a notebook, where one rail line splits toward three blank signposts.',
+  '2026-model-releases-year-end':
+    'Orange Tomato and Miri the researcher before a wall of twelve month panels charting the 2026 model-release year.',
 };
 
 /**
