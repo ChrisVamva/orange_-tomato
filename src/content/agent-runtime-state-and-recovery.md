@@ -86,4 +86,4 @@ Primary sources inspected 2026-11-29. SDK documentation read, not executed: no c
 
 I conclude the gap is a closing tooling gap, not a permanent inheritance. The direction of travel is visible inside the evidence itself: durable root sessions, explicit uncertainty reporting, and application-owned reconciliation all arrived in a single SDK alpha, which suggests framework authors now treat crash recovery as their problem rather than the operator's alone. That is my reading of the trajectory; the facts underneath it are bounded — today, no inspected tool restores knowledge of external effects, and the one mechanism that crosses the machine's edge still asks the operator to verify. What would change that sentence: a framework that observes effect confirmation itself rather than recording the operator's, or a reproduced measurement showing otherwise.
 
-*Companion notebook (scrollable, ten pages): [Agent Crash Recovery — the notebook](/notebook/agent-runtime-state-and-recovery-notebook).*
+*Companion notebook (scrollable, ten pages; archived 2026-12-10, no longer served): Agent Crash Recovery — the notebook.*
