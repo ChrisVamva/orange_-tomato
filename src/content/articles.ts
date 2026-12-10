@@ -204,6 +204,7 @@ export const POST_COVERS: Record<string, string> = {
   'context-compression-audit': '/images/artwork/context-compression-audit-cover.webp',
   'free-tier-depreciation': '/images/artwork/free-tier-depreciation-cover.webp',
   'dime-tier-map': '/images/artwork/dime-tier-map-cover.webp',
+  'm365-connector-write-defaults': '/images/artwork/m365-connector-write-defaults-cover.webp',
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -254,6 +255,8 @@ export const POST_COVER_ALT: Record<string, string> = {
     'Orange Tomato waters seedlings in a greenhouse cold-frame while Miri the Researcher reads a blank sheet beside two empty pots.',
   'dime-tier-map':
     'Orange Tomato and Miri the Researcher before a shelf wall of small drawers and cubbies holding identical blank tokens, two drawers open.',
+  'm365-connector-write-defaults':
+    'Orange Tomato and Miri the researcher with notebook standing before a tall four-panel permission gate — email, calendar, files and Teams panels, each with a glowing approval check badge.',
 };
 
 /**
