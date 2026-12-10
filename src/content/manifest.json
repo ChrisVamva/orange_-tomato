@@ -533,6 +533,29 @@
       ]
     },
     {
+      "slug": "dime-tier-map",
+      "title": "Dime Tier Map: Ember 1.1 vs Haiku at $0.07–$0.10 | Orange Tomato",
+      "seoTitle": "Ember 1.1 vs Haiku: the $0.07 dime tier | Orange Tomato",
+      "date": "2026-12-09",
+      "publishedAt": "2026-12-09T12:00:00Z",
+      "excerpt": "Ember 1.1 Max scores ~41 at $0.07/$0.35, beating Haiku 5.5 Max's 37 at $0.10/$0.50. A map of the new dime tier, the $0.14 swarm, and Haiku's over-100k tier.",
+      "seoDescription": "Ember 1.1 Max scores 41 at $0.07/$0.35, beating Haiku 5.5 Max's 37 at $0.10/$0.50. Mapping the dime tier, the $0.14 swarm, and Haiku's over-100k tier.",
+      "tags": [
+        "evaluation",
+        "cost"
+      ],
+      "keepReading": [
+        {
+          "slug": "mid-tier-value-map",
+          "reason": "For the mid-tier dominance map this budget sequel cites as precedent"
+        },
+        {
+          "slug": "harness-tax-audit",
+          "reason": "For harness-side overhead economics alongside model prices"
+        }
+      ]
+    },
+    {
       "slug": "context-compression-audit",
       "title": "Do Compression Layers Save Tokens or Just Bytes? | Orange Tomato",
       "seoTitle": "Do Compression Layers Save Tokens? | Orange Tomato",
@@ -583,82 +606,82 @@
       ]
     },
     {
-      "slug": "dime-tier-map",
-      "title": "Dime Tier Map: Ember 1.1 vs Haiku at $0.07–$0.10 | Orange Tomato",
-      "seoTitle": "Ember 1.1 vs Haiku: the $0.07 dime tier | Orange Tomato",
-      "date": "2026-12-09",
-      "publishedAt": "2026-12-09T12:00:00Z",
-      "excerpt": "Ember 1.1 Max scores ~41 at $0.07/$0.35, beating Haiku 5.5 Max's 37 at $0.10/$0.50. A map of the new dime tier, the $0.14 swarm, and Haiku's over-100k tier.",
-      "seoDescription": "Ember 1.1 Max scores 41 at $0.07/$0.35, beating Haiku 5.5 Max's 37 at $0.10/$0.50. Mapping the dime tier, the $0.14 swarm, and Haiku's over-100k tier.",
-      "tags": [
-        "evaluation",
-        "cost"
-      ],
+      "date": "2026-12-10",
+      "excerpt": "M365 write tools flipped from Blocked to Needs approval on Dec 9. Four tenant checks verify what you assumed still holds.",
       "keepReading": [
         {
-          "slug": "mid-tier-value-map",
-          "reason": "For the mid-tier dominance map this budget sequel cites as precedent"
+          "reason": "For the adjacent approval-surface question — what a coding agent may do outside a container",
+          "slug": "kitesurf-browser-without-a-container"
         },
         {
-          "slug": "harness-tax-audit",
-          "reason": "For harness-side overhead economics alongside model prices"
+          "reason": "For the execution boundary these permission defaults sit inside",
+          "slug": "agent-sandbox-escape-propensity"
         }
-      ]
-    },
-    {
-      "slug": "gemini-argon-reroute",
-      "title": "Gemini 4 Argon Reroutes to Carbon on December 15 | Orange Tomato",
-      "seoTitle": "Argon Reroutes to Carbon Dec 15 | Orange Tomato",
-      "date": "2026-12-10",
-      "publishedAt": "2026-12-10T16:06:49Z",
-      "excerpt": "Gemini 4 Argon requests automatically route to Carbon from December 15 at identical rates, but Carbon spends more thinking tokens. Which exit to pick, and what to verify first.",
-      "seoDescription": "Gemini 4 Argon auto-routes to Carbon on Dec 15 at Carbon rates. I pin the migration guide, map the Neon and Hydrogen exits, and name the tripwire.",
-      "tags": [
-        "evaluation",
-        "cost"
       ],
-      "keepReading": [
-        {
-          "slug": "free-tier-depreciation",
-          "reason": "For the Free-tier boundary the reroute preserves"
-        },
-        {
-          "slug": "harness-tax-audit",
-          "reason": "For where token volume becomes the bill"
-        },
-        {
-          "slug": "mid-tier-value-map",
-          "reason": "For how model tiers price against each other"
-        }
-      ]
+      "publishedAt": "2026-12-10T12:00:00Z",
+      "seoDescription": "Claude's M365 connector flipped write tools from Blocked to Needs approval on Dec 9. I list what changed and the admin checks to run.",
+      "seoTitle": "M365 Write Tools Need Approval | Orange Tomato",
+      "slug": "m365-connector-write-defaults",
+      "tags": [
+        "ai agents",
+        "evaluation"
+      ],
+      "title": "M365 Write Tools Flipped to Needs Approval | Orange Tomato"
     },
     {
-      "slug": "anthropic-unhobbling",
-      "title": "Which Harness Anti-Patterns Survive Contact With Real Work? | Orange Tomato",
-      "seoTitle": "Claude Harness Anti-Patterns: Cost Audit | Orange Tomato",
       "date": "2026-12-10",
-      "publishedAt": "2026-12-10T16:06:12Z",
       "excerpt": "Three token-wasting harness habits, measured on 44 toy tickets, held against the one boundary that matters: production work.",
+      "keepReading": [
+        {
+          "reason": "For the sibling audit: what the harness costs at equal scores",
+          "slug": "harness-tax-audit"
+        },
+        {
+          "reason": "For cost-per-verified-outcome thinking applied to agent benchmarks",
+          "slug": "ai-yield-cost-per-verified-outcome"
+        },
+        {
+          "reason": "For a sibling audit of what parallel agents cost",
+          "slug": "jcode-cost-of-parallel-agents"
+        }
+      ],
+      "publishedAt": "2026-12-10T16:06:12Z",
       "seoDescription": "Anthropic names three token-wasting harness habits on 44 toy tickets. What survives contact with production work, and what should builders strip first?",
+      "seoTitle": "Claude Harness Anti-Patterns: Cost Audit | Orange Tomato",
+      "slug": "anthropic-unhobbling",
       "tags": [
         "evaluation",
         "cost",
         "ai agents"
       ],
+      "title": "Which Harness Anti-Patterns Survive Contact With Real Work? | Orange Tomato"
+    },
+    {
+      "date": "2026-12-10",
+      "excerpt": "Gemini 4 Argon requests automatically route to Carbon from December 15 at identical rates, but Carbon spends more thinking tokens. Which exit to pick, and what to verify first.",
       "keepReading": [
         {
-          "slug": "harness-tax-audit",
-          "reason": "For the sibling audit: what the harness costs at equal scores"
+          "reason": "For the Free-tier boundary the reroute preserves",
+          "slug": "free-tier-depreciation"
         },
         {
-          "slug": "ai-yield-cost-per-verified-outcome",
-          "reason": "For cost-per-verified-outcome thinking applied to agent benchmarks"
+          "reason": "For where token volume becomes the bill",
+          "slug": "harness-tax-audit"
         },
         {
-          "slug": "jcode-cost-of-parallel-agents",
-          "reason": "For a sibling audit of what parallel agents cost"
+          "reason": "For how model tiers price against each other",
+          "slug": "mid-tier-value-map"
         }
-      ]
+      ],
+      "publishedAt": "2026-12-10T16:06:49Z",
+      "seoDescription": "Gemini 4 Argon auto-routes to Carbon on Dec 15 at Carbon rates. I pin the migration guide, map the Neon and Hydrogen exits, and name the tripwire.",
+      "seoTitle": "Argon Reroutes to Carbon Dec 15 | Orange Tomato",
+      "slug": "gemini-argon-reroute",
+      "tags": [
+        "evaluation",
+        "cost"
+      ],
+      "title": "Gemini 4 Argon Reroutes to Carbon on December 15 | Orange Tomato"
     }
   ],
   "retired": [

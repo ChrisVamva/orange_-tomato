@@ -47,8 +47,8 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
   'context-compression-audit': { width: 1536, height: 1024 },
   'free-tier-depreciation': { width: 1280, height: 853 },
   'dime-tier-map': { width: 1536, height: 1024 },
-  'anthropic-unhobbling': { width: 1536, height: 1024 },
   'gemini-argon-reroute': { width: 1536, height: 1024 },
+  'anthropic-unhobbling': { width: 1536, height: 1024 },
 };
 
 /** Article body images, keyed by exact markdown `src`. */

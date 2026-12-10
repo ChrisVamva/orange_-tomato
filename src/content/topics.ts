@@ -109,6 +109,10 @@ export const TOPIC_HUBS: TopicHub[] = [
         slug: 'cross-tenant-kv-cache-isolation',
         note: 'the pooled-cache admission failure: how shared inference infrastructure leaks across tenants and what operators should verify.',
       },
+      {
+        slug: 'm365-connector-write-defaults',
+        note: 'PROPOSED at Gate 3: vendor default flip Blocked to Needs approval and the four tenant checks (hub framing touch-up owed if kept).',
+      },
     ],
     crossLinks:
       'The tooling Deep Dive and the sandbox corpus cite each other; the shell piece cites the tooling piece in-body. The KV-cache piece connects to Cost and operating economics (pool sizing as operating cost) and to Agent memory, state and self-improvement (the shared-state isolation hazard in Branching Brain); the sandbox piece connects to Agent memory (the eval-awareness thread).',

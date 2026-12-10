@@ -18,12 +18,13 @@ import harnessTaxContent from './harness-tax-audit.md?raw';
 import ergoContent from './amazon-ergo-open-weights-audit.md?raw';
 import m4Content from './minimax-m4-pre-release-audit.md?raw';
 import midTierContent from './mid-tier-value-map.md?raw';
-import dimeContent from './dime-tier-map.md?raw';
-import freeTierContent from './free-tier-depreciation.md?raw';
-import argonRerouteContent from './gemini-argon-reroute.md?raw';
-import unhobblingContent from './anthropic-unhobbling.md?raw';
-import manifest from './manifest.json';
 import compressContent from './context-compression-audit.md?raw';
+import freeTierContent from './free-tier-depreciation.md?raw';
+import unhobblingContent from './anthropic-unhobbling.md?raw';
+import dimeContent from './dime-tier-map.md?raw';
+import argonRerouteContent from './gemini-argon-reroute.md?raw';
+import m365Content from './m365-connector-write-defaults.md?raw';
+import manifest from './manifest.json';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';
@@ -120,14 +121,15 @@ const contentBySlug: Record<string, string> = {
   'prime-agent-self-improving-rlm-harness': primeAgentContent,
   'kitesurf-browser-without-a-container': kitesurfContent,
   'harness-tax-audit': harnessTaxContent,
-  'context-compression-audit': compressContent,
   'amazon-ergo-open-weights-audit': ergoContent,
   'minimax-m4-pre-release-audit': m4Content,
   'mid-tier-value-map': midTierContent,
-  'dime-tier-map': dimeContent,
+  'context-compression-audit': compressContent,
   'free-tier-depreciation': freeTierContent,
-  'gemini-argon-reroute': argonRerouteContent,
   'anthropic-unhobbling': unhobblingContent,
+  'dime-tier-map': dimeContent,
+  'gemini-argon-reroute': argonRerouteContent,
+  'm365-connector-write-defaults': m365Content,
 };
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => {
@@ -205,9 +207,10 @@ export const POST_COVERS: Record<string, string> = {
   'mid-tier-value-map': '/images/artwork/mid-tier-value-map-cover.webp',
   'context-compression-audit': '/images/artwork/context-compression-audit-cover.webp',
   'free-tier-depreciation': '/images/artwork/free-tier-depreciation-cover.webp',
-  'dime-tier-map': '/images/artwork/dime-tier-map-cover.webp',
   'anthropic-unhobbling': '/images/artwork/anthropic-unhobbling-cover.webp',
+  'dime-tier-map': '/images/artwork/dime-tier-map-cover.webp',
   'gemini-argon-reroute': '/images/artwork/gemini-argon-reroute-cover.webp',
+  'm365-connector-write-defaults': '/images/artwork/m365-connector-write-defaults-cover.webp',
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -258,6 +261,8 @@ export const POST_COVER_ALT: Record<string, string> = {
     'Orange Tomato waters seedlings in a greenhouse cold-frame while Miri the Researcher reads a blank sheet beside two empty pots.',
   'dime-tier-map':
     'Orange Tomato and Miri the Researcher before a shelf wall of small drawers and cubbies holding identical blank tokens, two drawers open.',
+  'm365-connector-write-defaults':
+    'Orange Tomato and Miri the researcher with notebook standing before a tall four-panel permission gate — email, calendar, files and Teams panels, each with a glowing approval check badge.',
   'anthropic-unhobbling':
     'Miri examining a ring-shaped agent loop with a magnifier while Orange Tomato holds a blank audit checklist beside a workbench.',
   'gemini-argon-reroute':
