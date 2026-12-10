@@ -2,7 +2,6 @@
 
 **Short version.** I read Letta's claim that a plain filesystem agent scored 74.0% on the LoCoMo memory benchmark with `gpt-4o-mini`, and I found the number is real as a vendor self-report but unpaired: no stated judge, run count, or matching baseline run [C-01] [C-06]. Independent harnesses either exclude it on protocol grounds [C-07] or score a different Letta setup under a different harness [C-09], and Letta itself concludes benchmarks like LoCoMo may not meaningfully measure agent memory [C-03]. Nothing here supports buying or dismissing a memory system on any single score.
 
-![Orange Tomato, a robot with a tomato head, and Miri the Researcher at a worktable comparing a stack of paper file folders with a wooden index-card cabinet, in a retro-futurist study.](/images/artwork/letta-persistent-agents-memory-lead.webp)
 
 ## The 74% number, in its harness
 

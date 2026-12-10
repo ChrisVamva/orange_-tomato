@@ -2,7 +2,6 @@
 
 **Short version.** I read Capgemini's 12 November snapshot, the IDC tracker update, Reuters' reporting, and a Tenstorrent serving preprint, and I found the overrun is a measurement problem: 59% of surveyed enterprises run 24% over budget while tracking spend instead of cost per verified outcome. The token gap is real — open-weight tokens run 87% cheaper — but my three worked scenarios show delivery costs compressing that gap to less than a third at the outcome level. These are enterprise-survey perceptions from $1B+ firms, not an audited census, and every constructed figure below is labeled as such.
 
-![Miri the Researcher marks gold coins in a ledger while Orange Tomato stamps verified and rework folders with checkmarks and return arrows.](/images/artwork/ai-yield-cost-per-verified-outcome-lead.webp)
 
 ## The executive surprise
 

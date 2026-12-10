@@ -2,7 +2,6 @@
 
 **Short version.** Fanning out parallel agents hits two bills: every branch duplicates its own KV cache, and every machine drifts its own skills. Octopus shares GPU-resident KV memory across branches of one model, Hibana sizes agentic inference for unified-memory devices, and FastMCP 4.2.6 serves versioned skills from one server-side copy. All the performance figures are author-reported with no independent reproduction as of 3 December 2026, the Hibana gains are hardware-conditional, and no source claims the three systems form one stack — I inspected sources and ran no GPU workloads. I treat shared-KV branching as promising but requiring independent reproduction before production.
 
-![Orange Tomato and Miri the Researcher examine one shared memory trunk splitting into worker branches, one segment under a magnifying lens.](/images/artwork/branching-brain-shared-gpu-state-lead.webp)
 
 ## The bill for fanning out
 

@@ -2,7 +2,6 @@
 
 **Short version.** I read Anthropic's Dec-8 harness guide and re-derived its cost deltas from the published endpoints: a verification ritual adds about 23% (44 tickets, Claude Opus 5.5); a per-call reviewer about 89% and forced delegation about 55% on the same toy benchmark — sample sizes unstated beyond the ritual. An independent seven-model rebuild confirms the ritual's direction on every model and adds a refusal finding, but fails to reproduce the booster effect. No percentage here travels beyond the measured setups, and the closing names what would change that.
 
-![Orange Tomato and Miri pruning back an overgrown tangle of loops, stamps, and magnifiers toward a tidy three-node loop, across the pages of an open book.](/images/artwork/anthropic-unhobbling-lead.webp)
 
 ## Opening
 

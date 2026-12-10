@@ -241,12 +241,7 @@ for (const tag of backTags) {
 const rsiaArticleHtml = htmlAt('/articles/rsia-agent-training-free-improvement/');
 const rsiaImagePreloads = [...rsiaArticleHtml.matchAll(/<link\b[^>]*rel="preload"[^>]*as="image"[^>]*>/g)]
   .map(([tag]) => tag);
-assert.equal(rsiaImagePreloads.length, 1, 'Article 15 should preload only its designated lead image');
-assert.match(
-  rsiaImagePreloads[0],
-  /href="\/images\/artwork\/rsia-agent-training-free-improvement-lead\.webp"[^>]*fetchPriority="high"/,
-  'Article 15 lead is the only preloaded image and retains high fetch priority',
-);
+assert.equal(rsiaImagePreloads.length, 0, 'lead art retired: article pages must not preload any lead image');
 
 const retiredPath = '/articles/kimi-k31-pro-capability-removal/';
 const retiredHtml = htmlAt(retiredPath);

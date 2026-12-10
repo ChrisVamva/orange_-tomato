@@ -2,7 +2,6 @@
 
 **Short version.** I inspected two of the ten public tasks behind the MKA agent benchmark and confirmed in Artificial Analysis's own methodology that its judge grades deliverables without seeing the original input files. The top two models sit within statistical noise of each other while differing about fivefold in cost per task for nearly identical benchmark scores. I see no threshold in this evidence that would let these scores reduce human verification of professional deliverables.
 
-![Miri the Researcher checks items off a rubric checklist beside a stack of deliverables, while Orange Tomato holds up a large technical drawing.](/images/artwork/mka-benchmark-graded-deliverables-lead.webp)
 
 ## The Finished Deliverable
 

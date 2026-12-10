@@ -3,8 +3,6 @@
 
 **Short version.** I read Amazon's launch announcement, the model card, the license text, and the independent Artificial Analysis composite. Ergo is a real, checkable open-weights option — 1.1T parameters, 55B active, $1/$3 per million tokens on Bedrock — but the license gates hosted services over $20M in revenue behind a separate Amazon agreement, and Amazon's own table shows Kimi K3.1 Pro ahead on most public benchmarks. The launch story does not survive its own scoreboard.
 
-![Orange Tomato carries an open crate of glowing cores through a wide doorway while Miri the Researcher reads a blank agreement at a barrier across the neighbouring doorway.](/images/artwork/amazon-ergo-open-weights-audit-lead.webp)
-
 
 ## What shipped and what it costs
 

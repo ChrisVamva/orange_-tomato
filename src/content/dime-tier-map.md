@@ -7,7 +7,6 @@ both score and price — but Haiku bills five times base above 100,000 tokens,
 so its claim holds only for sub-100k work. The old $0.10 Ember row is retired
 and appears below as dated context only, never as a live option.
 
-![Orange Tomato and Miri the Researcher studying an open paper map-book with blank tokens and a small level scale on a table.](/images/artwork/dime-tier-map-lead.webp)
 
 ## The $0.10 shootout is dead
 

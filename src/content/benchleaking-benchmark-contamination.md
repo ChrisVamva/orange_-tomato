@@ -2,7 +2,6 @@
 
 **Short version.** I read a preprint that says open base models can recite benchmark test items they were never shown, with one model reproducing most of HumanEval including reference solutions. Its Anti-Hack recomputation shows how sensitive the paper's own ranks are to those items — but it does not measure true capability, and the paper never inspects training corpora.
 
-![Miri holding a magnifying glass and the Orange Tomato robot pointing at an open book of colour bars on a wooden desk, in a two-page-book illustration.](/images/artwork/benchleaking-benchmark-contamination-lead.webp)
 
 ## The recitation probe
 

@@ -9,7 +9,6 @@ question is whether the loop buys enough accuracy to pay for itself, or whether 
 re-watches, in expensive increments, what a single dense pass over the video would have
 seen anyway.
 
-![Orange Tomato and Miri the Researcher examine a long filmstrip, one segment under a magnifying lens.](/images/artwork/save-agentic-video-reasoning-lead.webp)
 
 I looked at one recent attempt to answer that with numbers instead of intuitions:
 **SAVE: Less is More in Agentic Video Reasoning**, a preprint posted to arXiv on

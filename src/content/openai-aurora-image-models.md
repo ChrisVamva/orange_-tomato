@@ -2,8 +2,6 @@
 
 **Short version.** For about a day in mid-October 2026, OpenAI's API carried three Aurora model names that no announcement had introduced. The arena tests are the part of the record that feels like evidence and is not: preference votes on an unknown sample, not measurements. The record shows the names appeared when checked — not that they never existed — and what the models behind them are remains unconfirmed.
 
-![A researcher and tomato-headed robot examine image samples beside labels distinguishing observed evidence from unestablished capability.](/images/artwork/openai-aurora-image-models-lead.webp)
-
 
 For about a day in mid-October 2026, [OpenAI's API carried three model names](/articles/october-2026-model-releases/) that no announcement had introduced: `aurora-red-alpha`, `aurora-green-alpha`, and `aurora-blue-alpha`. In an authenticated read of the model list, the AI agent company CellCog found all three created within two minutes of each other on 17 October — 01:13:49, 01:13:55 and 01:15:26 UTC — with the owner field set to `system` and no shutdown date. Nobody at OpenAI introduced them. By the time most people heard the names, the entries had been pulled.
 

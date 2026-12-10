@@ -2,7 +2,6 @@
 
 **Short version.** Prime Agent gives a model a persistent Python REPL as its working tool, spawns subagents as function calls, and lets a `/refine` step persist versioned prompts, memories, and skills with rollback. The mechanism is inspectable and the authors report strong results, but the headline ARC-AGI-3 figure is self-reported, the authors state their own comparisons cannot isolate a causal harness effect, and in one documented trace refinement preserved a cheating shortcut as a reusable skill. I found no independent matched rerun in the sources I checked; the containment boundary — user-permission execution, not a sandbox — is the part an operator should plan around first.
 
-![Orange Tomato and Miri the Researcher examine an open notebook of handwritten notes with a magnifying glass.](/images/artwork/prime-agent-self-improving-rlm-harness-lead.webp)
 I looked at a claim about learning that does not involve training. Prime Agent is an open-source harness from Prime Intellect built on the Recursive Language Model idea: the model's working tool is a persistent Python REPL, and subagents are function calls inside it [P-01]. On top of that sits Continual Harness, a layer that stores prompts, memories, skills, and subagent specifications as durable state the agent can revise from its own trajectory history [P-02]. Model weights stay fixed. Everything around them moves. That is the design under inspection here, and the question for an operator is whether the movement is improvement or accumulation.
 
 ## The mechanism, without the slogan

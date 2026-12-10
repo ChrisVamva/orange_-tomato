@@ -2,7 +2,6 @@
 
 **Short version.** RSIAgent changes durable memory rather than model weights: a curriculum agent proposes practice, an actor agent executes and updates memory, and a verifier checks grounded outcomes. The reported OSWorld and ALE benchmark gains come from selected, partially mixed RSI entries and retained baselines rather than fully matched repeated runs, and I would make exploration and verification cost central to the claim. I found no independent matched rerun in this source pass.
 
-![Orange Tomato and Miri the Researcher compare an open book showing frozen-memory and retraining paths.](/images/artwork/rsia-agent-training-free-improvement-lead.webp)
 
 I call the mechanism environment adaptation with reusable memory, not a model capability change. An agent explores a digital environment, records what it learns, freezes that memory, and uses it on later tasks. The process does not update model parameters. “Recursive self-improvement” is the project's name and the authors' attributed claim [C1][C3].
 

@@ -2,8 +2,6 @@
 
 **Short version.** DeepSeek open-sourced DeepInfer, the inference framework behind its production service, but withheld the caching and routing machinery behind its reported revenue figures — the KV cache system, prefill/decode disaggregation, and load balancing, which arrive in the release only as empty stubs. The engine runs; you cannot clone the service from it. The comparative speed figures are self-reports by competing engine teams, disclosed as such, and the headline $38 per GPU-hour is a revenue rate, not a margin. I read the source and documentation; I did not run the code.
 
-![Tomato-headed robot presents DeepInfer’s released engine and recipe, with a callout that KV cache, disaggregation, and load balancing are not included.](/images/artwork/deepseek-deepinfer-open-source-lead.webp)
-
 
 On October 20, 2026, DeepSeek announced that it would [open-source DeepInfer](/articles/october-2026-model-releases/), the inference framework behind its production AI service. Chinese coverage of the announcement used the phrase 全面开源 — fully, comprehensively open-source — and the story traveled fast: the engine that runs DeepSeek's fastest and cheapest model, given away.
 
@@ -79,8 +77,6 @@ Within a day of the release, a community analyst posting as @zephyr_z9 turned De
 I re-derived the arithmetic from the price list and the thread's stated inputs, and the revenue side reproduces exactly ($11.91 per billion billed tokens at off-peak rates, $23.82 at peak). The corrected band's internals are not fully reconstructable from the public digests — the thread sits behind X's login — so it travels as a quoted scenario, not a verified figure.
 
 And the counter-estimates cut in both directions. Others in the same thread used higher hardware costs: at $5–10 per GPU-hour the same arithmetic spans 73.7–86.8% — "rather than establishing one universal '80% serving margin'" — and at $7/hour about 81.6% before any other cost. DeepSeek has never disclosed which accelerator the $38 figure refers to. What all the models omit is its own line item: Mitra notes "the storage cluster alone adds 14.4 TB of SSD per GPU, plus the servers and network around it, before you count power or the GPUs," and his plain summary of the margin genre is the one to keep: "It does not show a margin. The Q&A gives no cost at all… Chinese coverage of this release has put the gross margin at around 80 percent, but that is a third-party estimate." Idle capacity, failures, engineering, and support appear in none of the scenarios either.
-
-
 
 
 One Chinese analysis put the口径 problem — the measurement-basis problem — in a single line: the same string of numbers "was read within 24 hours as revenue, as profit, and as a payback period." The Q&A sentence says *overall revenue … at valley pricing*. Everything past that is extrapolation, and the honest state of the art is a corrected range of scenarios with visible assumptions, not a margin.

@@ -2,7 +2,6 @@
 
 **Short version.** I read two compression layers at pinned commits — context-mode and headroom — and found byte savings on bench-selected payloads while session tokens move only on compressible payloads once the fixed overhead is counted. The boundary holds throughout: desk-only reading of vendor-reported figures at pinned commits, no own-workload replication, and every percentage below travels with its payload, baseline, and fixed cost.
 
-![Orange Tomato and Miri feed bulky parcels and scrolls into a funnel press that emits a thin ribbon into a tray.](/images/artwork/context-compression-audit-lead.webp)
 
 ## Opening
 

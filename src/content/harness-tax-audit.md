@@ -3,7 +3,6 @@
 
 **Short version.** I read Arena's HarnessTax audit and found the same model can cost up to twice as much in a different harness at nearly the same success rate — so I now price the harness separately from the model. The tax starts with the first call's context, but the result holds only for the two tested benchmarks and pinned September versions.
 
-![Orange Tomato pays a posted toll for a delivered parcel at a toll booth while Miri the Researcher checks the receipt.](/images/artwork/harness-tax-audit-lead.webp)
 
 ## Opening
 

@@ -3,7 +3,6 @@
 
 **Short version.** I mapped 22 mid-tier models on Artificial Analysis data and found one model that beats two pricier rivals on both price axes — while two $0.10 models outscore every price peer by 7+ points. My buying rule is now dominance first, price second, budget tier before the middle. The map holds only for the December pins and standard tiers; contributor discounts and prompt-length tiers sit outside it.
 
-![Orange Tomato and Miri the Researcher comparing price tags at a market stall of model crates, where the cheapest crate towers over the dear ones.](/images/artwork/mid-tier-value-map-lead.webp)
 
 ## Opening
 

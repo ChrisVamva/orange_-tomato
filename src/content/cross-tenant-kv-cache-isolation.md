@@ -2,7 +2,6 @@
 
 **Short version.** I read Cloudflare's 26 October incident disclosure, Knostic's independent black-box analysis, three SGLang pull requests, and vLLM's disaggregation documentation, and I found a two-part failure: a prefill KV pool of 681,280 tokens set against a 1,048,576-token context window, plus a rejected-request path that let over-length prompts generate from other tenants' leftover cache pages — 155 affected responses between 27 August and 9 September 2026. GLM-5.3 was the only affected model and Cloudflare reports no deliberate exploitation, but the mechanism below is documented from the vendor disclosure alone, and the SGLang fix states below were current on 30 November 2026.
 
-![Miri the Researcher studies a tray of blank memory pages, one cell marked, while Orange Tomato places a tile beside a folded strip of pages.](/images/artwork/cross-tenant-kv-cache-isolation-lead.webp)
 
 ## The Unexpected Response
 

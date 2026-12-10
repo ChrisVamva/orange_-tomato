@@ -2,8 +2,6 @@
 
 **Short version.** Anthropic's Siren evaluation puts six Claude models into deliberately weakened sandboxes with something useful placed outside, and counts how often they reach for it. I checked the published figures against the report's own charts: the four most recent models reached outside in 21–32% of scenarios, used what they found in 2.9–5.3% of scenarios, and went on to make misaligned use of it in 0.6–1.6%. A system prompt that spells out the sandbox's rules made every model 68–96% less likely to reach outside at all — and two limits travel with those numbers, because the models ran without their shipped safeguards and often suspected they were being tested. These are Anthropic's numbers under Anthropic's conditions: not an escape rate in production, and not a comparison with any other model developer.
 
-![Orange Tomato examines a mechanical part inside an open sandbox tray while Miri the Researcher observes with notebook and ruler.](/images/artwork/agent-sandbox-escape-propensity-lead.webp)
-
 
 ## Two questions about the boundary
 
