@@ -47,6 +47,7 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
   'context-compression-audit': { width: 1536, height: 1024 },
   'free-tier-depreciation': { width: 1280, height: 853 },
   'dime-tier-map': { width: 1536, height: 1024 },
+  'gemini-argon-reroute': { width: 1536, height: 1024 },
   'anthropic-unhobbling': { width: 1536, height: 1024 },
 };
 
@@ -83,4 +84,5 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/shell-decides-approval-screens-comic-2.webp': { width: 1536, height: 1024 },
   '/images/artwork/dime-tier-map-lead.webp': { width: 1536, height: 1024 },
   '/images/artwork/anthropic-unhobbling-lead.webp': { width: 1536, height: 1024 },
+  '/images/artwork/gemini-argon-reroute-lead.webp': { width: 1536, height: 1024 },
 };

@@ -22,6 +22,7 @@ import compressContent from './context-compression-audit.md?raw';
 import freeTierContent from './free-tier-depreciation.md?raw';
 import unhobblingContent from './anthropic-unhobbling.md?raw';
 import dimeContent from './dime-tier-map.md?raw';
+import argonRerouteContent from './gemini-argon-reroute.md?raw';
 import m365Content from './m365-connector-write-defaults.md?raw';
 import manifest from './manifest.json';
 
@@ -127,6 +128,7 @@ const contentBySlug: Record<string, string> = {
   'free-tier-depreciation': freeTierContent,
   'anthropic-unhobbling': unhobblingContent,
   'dime-tier-map': dimeContent,
+  'gemini-argon-reroute': argonRerouteContent,
   'm365-connector-write-defaults': m365Content,
 };
 
@@ -207,6 +209,7 @@ export const POST_COVERS: Record<string, string> = {
   'free-tier-depreciation': '/images/artwork/free-tier-depreciation-cover.webp',
   'anthropic-unhobbling': '/images/artwork/anthropic-unhobbling-cover.webp',
   'dime-tier-map': '/images/artwork/dime-tier-map-cover.webp',
+  'gemini-argon-reroute': '/images/artwork/gemini-argon-reroute-cover.webp',
   'm365-connector-write-defaults': '/images/artwork/m365-connector-write-defaults-cover.webp',
 };
 
@@ -262,6 +265,8 @@ export const POST_COVER_ALT: Record<string, string> = {
     'Orange Tomato and Miri the researcher with notebook standing before a tall four-panel permission gate — email, calendar, files and Teams panels, each with a glowing approval check badge.',
   'anthropic-unhobbling':
     'Miri examining a ring-shaped agent loop with a magnifier while Orange Tomato holds a blank audit checklist beside a workbench.',
+  'gemini-argon-reroute':
+    'Orange Tomato working a track-switch lever while Miri the Researcher observes with a notebook, where one rail line splits toward three blank signposts.',
 };
 
 /**

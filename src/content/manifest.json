@@ -508,7 +508,7 @@
       "date": "2026-12-07",
       "publishedAt": "2026-12-07T18:27:22Z",
       "excerpt": "One model beats two pricier rivals on both price axes; two $0.10 models outscore their peers by 7+ points. The mid-tier is a map, not a ladder.",
-      "seoDescription": "MiniMax-M4 beats two pricier rivals on both price axes \u2014 while two $0.10 models outscore their peers by 7+ points. The mid-tier value map, from AA data.",
+      "seoDescription": "MiniMax-M4 beats two pricier rivals on both price axes — while two $0.10 models outscore their peers by 7+ points. The mid-tier value map, from AA data.",
       "tags": [
         "evaluation",
         "cost"
@@ -598,65 +598,92 @@
         {
           "slug": "mid-tier-value-map",
           "reason": "For the adjacent score-per-dollar dominance map to these free-tier caps"
+        },
+        {
+          "slug": "gemini-argon-reroute",
+          "reason": "For the frontier-model reroute that preserves this Free-tier boundary"
         }
       ]
-    }
-  ,
-
-
-{
-  "date": "2026-12-10",
-  "excerpt": "M365 write tools flipped from Blocked to Needs approval on Dec 9. Four tenant checks verify what you assumed still holds.",
-  "keepReading": [
-    {
-      "reason": "For the adjacent approval-surface question — what a coding agent may do outside a container",
-      "slug": "kitesurf-browser-without-a-container"
     },
     {
-      "reason": "For the execution boundary these permission defaults sit inside",
-      "slug": "agent-sandbox-escape-propensity"
-    }
-  ],
-  "publishedAt": "2026-12-10T12:00:00Z",
-  "seoDescription": "Claude's M365 connector flipped write tools from Blocked to Needs approval on Dec 9. I list what changed and the admin checks to run.",
-  "seoTitle": "M365 Write Tools Need Approval | Orange Tomato",
-  "slug": "m365-connector-write-defaults",
-  "tags": [
-    "ai agents",
-    "evaluation"
-  ],
-  "title": "M365 Write Tools Flipped to Needs Approval | Orange Tomato"
-}
-,
-    {
-  "date": "2026-12-10",
-  "excerpt": "Three token-wasting harness habits, measured on 44 toy tickets, held against the one boundary that matters: production work.",
-  "keepReading": [
-    {
-      "reason": "For the sibling audit: what the harness costs at equal scores",
-      "slug": "harness-tax-audit"
+      "date": "2026-12-10",
+      "excerpt": "M365 write tools flipped from Blocked to Needs approval on Dec 9. Four tenant checks verify what you assumed still holds.",
+      "keepReading": [
+        {
+          "reason": "For the adjacent approval-surface question — what a coding agent may do outside a container",
+          "slug": "kitesurf-browser-without-a-container"
+        },
+        {
+          "reason": "For the execution boundary these permission defaults sit inside",
+          "slug": "agent-sandbox-escape-propensity"
+        }
+      ],
+      "publishedAt": "2026-12-10T12:00:00Z",
+      "seoDescription": "Claude's M365 connector flipped write tools from Blocked to Needs approval on Dec 9. I list what changed and the admin checks to run.",
+      "seoTitle": "M365 Write Tools Need Approval | Orange Tomato",
+      "slug": "m365-connector-write-defaults",
+      "tags": [
+        "ai agents",
+        "evaluation"
+      ],
+      "title": "M365 Write Tools Flipped to Needs Approval | Orange Tomato"
     },
     {
-      "reason": "For cost-per-verified-outcome thinking applied to agent benchmarks",
-      "slug": "ai-yield-cost-per-verified-outcome"
+      "date": "2026-12-10",
+      "excerpt": "Three token-wasting harness habits, measured on 44 toy tickets, held against the one boundary that matters: production work.",
+      "keepReading": [
+        {
+          "reason": "For the sibling audit: what the harness costs at equal scores",
+          "slug": "harness-tax-audit"
+        },
+        {
+          "reason": "For cost-per-verified-outcome thinking applied to agent benchmarks",
+          "slug": "ai-yield-cost-per-verified-outcome"
+        },
+        {
+          "reason": "For a sibling audit of what parallel agents cost",
+          "slug": "jcode-cost-of-parallel-agents"
+        }
+      ],
+      "publishedAt": "2026-12-10T16:06:12Z",
+      "seoDescription": "Anthropic names three token-wasting harness habits on 44 toy tickets. What survives contact with production work, and what should builders strip first?",
+      "seoTitle": "Claude Harness Anti-Patterns: Cost Audit | Orange Tomato",
+      "slug": "anthropic-unhobbling",
+      "tags": [
+        "evaluation",
+        "cost",
+        "ai agents"
+      ],
+      "title": "Which Harness Anti-Patterns Survive Contact With Real Work? | Orange Tomato"
     },
     {
-      "reason": "For a sibling audit of what parallel agents cost",
-      "slug": "jcode-cost-of-parallel-agents"
+      "date": "2026-12-10",
+      "excerpt": "Gemini 4 Argon requests automatically route to Carbon from December 15 at identical rates, but Carbon spends more thinking tokens. Which exit to pick, and what to verify first.",
+      "keepReading": [
+        {
+          "reason": "For the Free-tier boundary the reroute preserves",
+          "slug": "free-tier-depreciation"
+        },
+        {
+          "reason": "For where token volume becomes the bill",
+          "slug": "harness-tax-audit"
+        },
+        {
+          "reason": "For how model tiers price against each other",
+          "slug": "mid-tier-value-map"
+        }
+      ],
+      "publishedAt": "2026-12-10T16:06:49Z",
+      "seoDescription": "Gemini 4 Argon auto-routes to Carbon on Dec 15 at Carbon rates. I pin the migration guide, map the Neon and Hydrogen exits, and name the tripwire.",
+      "seoTitle": "Argon Reroutes to Carbon Dec 15 | Orange Tomato",
+      "slug": "gemini-argon-reroute",
+      "tags": [
+        "evaluation",
+        "cost"
+      ],
+      "title": "Gemini 4 Argon Reroutes to Carbon on December 15 | Orange Tomato"
     }
   ],
-  "publishedAt": "2026-12-10T16:06:12Z",
-  "seoDescription": "Anthropic names three token-wasting harness habits on 44 toy tickets. What survives contact with production work, and what should builders strip first?",
-  "seoTitle": "Claude Harness Anti-Patterns: Cost Audit | Orange Tomato",
-  "slug": "anthropic-unhobbling",
-  "tags": [
-    "evaluation",
-    "cost",
-    "ai agents"
-  ],
-  "title": "Which Harness Anti-Patterns Survive Contact With Real Work? | Orange Tomato"
-}
-],
   "retired": [
     {
       "slug": "kimi-k31-pro-capability-removal",
