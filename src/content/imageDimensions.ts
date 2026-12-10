@@ -10,6 +10,8 @@
  * are CSS-sized inside `.ot-diagram-wrap` and scale from their viewBox.
  * Add a new record here whenever a new raster image ships.
  */
+  'anthropic-unhobbling': { width: 1536, height: 1024 },
+  '/images/artwork/anthropic-unhobbling-lead.webp': { width: 1536, height: 1024 },
 
 export interface ImageDims {
   width: number;

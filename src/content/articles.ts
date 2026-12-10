@@ -19,6 +19,11 @@ import ergoContent from './amazon-ergo-open-weights-audit.md?raw';
 import m4Content from './minimax-m4-pre-release-audit.md?raw';
 import midTierContent from './mid-tier-value-map.md?raw';
 import manifest from './manifest.json';
+import unhobblingContent from './anthropic-unhobbling.md?raw';
+  'anthropic-unhobbling': unhobblingContent,
+  'anthropic-unhobbling': '/images/artwork/anthropic-unhobbling-cover.webp',
+  'anthropic-unhobbling':
+    'Miri examining a ring-shaped agent loop with a magnifier while Orange Tomato holds a blank audit checklist beside a workbench.',
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';

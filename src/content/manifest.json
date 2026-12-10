@@ -639,4 +639,36 @@
       "redirectTo": "/"
     }
   ]
+        },
+        {
+          "slug": "anthropic-unhobbling",
+          "reason": "For which harness habits to strip: the anti-pattern follow-up to this cost audit"
+    },
+    {
+      "slug": "anthropic-unhobbling",
+      "title": "Which Harness Anti-Patterns Survive Contact With Real Work? | Orange Tomato",
+      "seoTitle": "Claude Harness Anti-Patterns: Cost Audit | Orange Tomato",
+      "date": "2026-12-10",
+      "publishedAt": "2026-12-10T16:06:12Z",
+      "excerpt": "Three token-wasting harness habits, measured on 44 toy tickets, held against the one boundary that matters: production work.",
+      "seoDescription": "Anthropic names three token-wasting harness habits on 44 toy tickets. What survives contact with production work, and what should builders strip first?",
+      "tags": [
+        "evaluation",
+        "cost",
+        "ai agents"
+      ],
+      "keepReading": [
+        {
+          "slug": "harness-tax-audit",
+          "reason": "For the sibling audit: what the harness costs at equal scores"
+        },
+        {
+          "slug": "ai-yield-cost-per-verified-outcome",
+          "reason": "For cost-per-verified-outcome thinking applied to agent benchmarks"
+        },
+        {
+          "slug": "jcode-cost-of-parallel-agents",
+          "reason": "For a sibling audit of what parallel agents cost"
+        }
+      ]
 }
