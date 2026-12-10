@@ -20,6 +20,7 @@ import m4Content from './minimax-m4-pre-release-audit.md?raw';
 import midTierContent from './mid-tier-value-map.md?raw';
 import compressContent from './context-compression-audit.md?raw';
 import freeTierContent from './free-tier-depreciation.md?raw';
+import unhobblingContent from './anthropic-unhobbling.md?raw';
 import dimeContent from './dime-tier-map.md?raw';
 import m365Content from './m365-connector-write-defaults.md?raw';
 import manifest from './manifest.json';
@@ -124,6 +125,7 @@ const contentBySlug: Record<string, string> = {
   'mid-tier-value-map': midTierContent,
   'context-compression-audit': compressContent,
   'free-tier-depreciation': freeTierContent,
+  'anthropic-unhobbling': unhobblingContent,
   'dime-tier-map': dimeContent,
   'm365-connector-write-defaults': m365Content,
 };
@@ -203,6 +205,7 @@ export const POST_COVERS: Record<string, string> = {
   'mid-tier-value-map': '/images/artwork/mid-tier-value-map-cover.webp',
   'context-compression-audit': '/images/artwork/context-compression-audit-cover.webp',
   'free-tier-depreciation': '/images/artwork/free-tier-depreciation-cover.webp',
+  'anthropic-unhobbling': '/images/artwork/anthropic-unhobbling-cover.webp',
   'dime-tier-map': '/images/artwork/dime-tier-map-cover.webp',
   'm365-connector-write-defaults': '/images/artwork/m365-connector-write-defaults-cover.webp',
 };
@@ -257,6 +260,8 @@ export const POST_COVER_ALT: Record<string, string> = {
     'Orange Tomato and Miri the Researcher before a shelf wall of small drawers and cubbies holding identical blank tokens, two drawers open.',
   'm365-connector-write-defaults':
     'Orange Tomato and Miri the researcher with notebook standing before a tall four-panel permission gate — email, calendar, files and Teams panels, each with a glowing approval check badge.',
+  'anthropic-unhobbling':
+    'Miri examining a ring-shaped agent loop with a magnifier while Orange Tomato holds a blank audit checklist beside a workbench.',
 };
 
 /**

@@ -440,6 +440,10 @@
         {
           "slug": "free-tier-depreciation",
           "reason": "For which starter-stack free tiers survive into 2027 — the decay map behind these cost caps"
+        },
+        {
+          "slug": "anthropic-unhobbling",
+          "reason": "For which harness habits to strip: the anti-pattern follow-up to this cost audit"
         }
       ]
     },
@@ -622,6 +626,35 @@
     "evaluation"
   ],
   "title": "M365 Write Tools Flipped to Needs Approval | Orange Tomato"
+}
+,
+    {
+  "date": "2026-12-10",
+  "excerpt": "Three token-wasting harness habits, measured on 44 toy tickets, held against the one boundary that matters: production work.",
+  "keepReading": [
+    {
+      "reason": "For the sibling audit: what the harness costs at equal scores",
+      "slug": "harness-tax-audit"
+    },
+    {
+      "reason": "For cost-per-verified-outcome thinking applied to agent benchmarks",
+      "slug": "ai-yield-cost-per-verified-outcome"
+    },
+    {
+      "reason": "For a sibling audit of what parallel agents cost",
+      "slug": "jcode-cost-of-parallel-agents"
+    }
+  ],
+  "publishedAt": "2026-12-10T16:06:12Z",
+  "seoDescription": "Anthropic names three token-wasting harness habits on 44 toy tickets. What survives contact with production work, and what should builders strip first?",
+  "seoTitle": "Claude Harness Anti-Patterns: Cost Audit | Orange Tomato",
+  "slug": "anthropic-unhobbling",
+  "tags": [
+    "evaluation",
+    "cost",
+    "ai agents"
+  ],
+  "title": "Which Harness Anti-Patterns Survive Contact With Real Work? | Orange Tomato"
 }
 ],
   "retired": [
