@@ -2,6 +2,7 @@
 
 **Short version.** The OpenHands Index is an open, inspectable leaderboard whose rows are model-harness-task composites, not model rankings. On the rows I inspected, the raw winner is not the price-per-solve winner: Claude Fable 5 costs about $6.84 per solved task against $3.42 for Claude Opus 4.8 and $0.56 for open-weight MiniMax M3. I did not run the evaluation harness here — no benchmark executed — so what I can assert today is the published row data, the public harness code, and the bounds of a future reproduction, not a fresh verified run.
 
+![Two-panel graphic: the raw OpenHands Index winner, Claude Fable 5 at 81.0% on SDK v1.18.1 costing $5.54 per task, beside the price-per-solve reorder at $6.84 per solved task versus $3.42 for Opus 4.8 and $0.56 for open-weight MiniMax M3. Caption notes the rows are published data with no harness run performed here.](/images/artwork/openhands-agent-control-plane-lead-infographic.webp)
 
 Every coding agent ships its own CLI now, and each CLI assumes its own workflow. I started from a practical question: if you standardize on one agent control plane instead of per-model CLIs, what does switching a backend actually cost, and what would you need to reproduce before trusting a leaderboard as buying evidence? I read the OpenHands repos, the Software Agent SDK documentation and examples, the index announcement, the benchmark harness code, the SDK paper, and an independent mirror of the index. Nothing here is a run: I inspected public code and data, I did not install or execute the harness.
 

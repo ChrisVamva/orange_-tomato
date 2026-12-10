@@ -2,6 +2,7 @@
 
 **Short version.** I read a preprint that says open base models can recite benchmark test items they were never shown, with one model reproducing most of HumanEval including reference solutions. Its Anti-Hack recomputation shows how sensitive the paper's own ranks are to those items — but it does not measure true capability, and the paper never inspects training corpora.
 
+![Two-panel graphic contrasting recitation rates: ERNIE-5.5-Flash-Base recites 96.3% of HumanEval and 85.4% of OpenBookQA versus DeepSeek-V4-Flash-Base at 9.1% and 0.0%; footer notes Anti-Hack costs ERNIE 16.6 points, dropping it from first to last.](/images/artwork/benchleaking-benchmark-contamination-lead-infographic.webp)
 
 ## The recitation probe
 
