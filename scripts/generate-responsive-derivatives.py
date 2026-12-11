@@ -1,7 +1,7 @@
 """Generate C2 responsive derivatives per the Chris-approved table.
 
 Approved 2026-12-11 per table:
-  .superpowers/sdd/m1m2c2d2/task-4-step1-table.md (binding spec, sections C.1-C.3)
+  recorded in vault Gate 3 packet Command Center\\Workflows\\Plans\\Actions\\Updates 1.1\\Phase C-1 Follow-up + C-2 + D2 Gate 3 Packet.md (commits 8aebfd2 C2 / d9e2bd2 addendum; binding spec table in .superpowers/sdd/m1m2c2d2/task-4-step1-table.md, sections C.1-C.3)
 Encoder: Pillow Lanczos WebP quality=80 method=6 only.
 Naming: <source-stem>-<width>w.webp beside the source in public/.
 Rule: NEVER upscale — a rung is emitted only when strictly below native width.
@@ -18,10 +18,10 @@ Membership is defined by the registry structures in this file
 CLASS3_SRC) — see those registries below; this header states no counts.
 Addendum 2026-12-11 (integrating c1e6ac8 zyphra publish, Chris ruling
 "Integrate + addendum"): zyphra cover joins Class 1 (1248x832, rungs
-480/800/1200w) and its lead joins as ADDENDUM_LEAD (1248x832, rungs 480/800w).
+480/800/1200w) and its lead joins as ADDENDUM_LEAD_SRCS (1248x832, rungs 480/800w).
 Addendum 2026-12-11 (integrating 5097444 f5 publish): f5 cover joins
 Class 1 (1344x756, rungs 480/800/1200w) and its lead joins as
-ADDENDUM_LEAD2 (1344x756, rungs 480/800w).
+ADDENDUM_LEAD2_SRCS (1344x756, rungs 480/800w).
 Idempotent: re-running overwrites outputs with the identical encode.
 Run from repo root:  python scripts/generate-responsive-derivatives.py
 """
