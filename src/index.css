@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* dark: follows the html.dark toggle, not the OS prefers-color-scheme. */
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* C4 (D-2): AA-floor foreground tokens. orange-500 is theme-scoped: the darkened
    light value keeps small light-theme text and white-on-orange hovers >=4.5:1,
