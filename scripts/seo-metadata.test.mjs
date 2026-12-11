@@ -38,6 +38,12 @@ test('articleMetadataUsesManifest', () => {
   const meta = entry.meta;
   const metadata = getResolver()(`/articles/${ARTICLE_SLUG}`);
 
+  // Raw-field precedence guards (metadata.ts:149-150): seo fields must be
+  // present and differ from fallbacks, so the ?? selection above is exercised.
+  assert.ok(meta.seoTitle, 'seoTitle must be present for ?? precedence to be exercised');
+  assert.notEqual(meta.seoTitle, meta.title);
+  assert.ok(meta.seoDescription, 'seoDescription must be present for ?? precedence to be exercised');
+  assert.notEqual(meta.seoDescription, meta.excerpt);
   // metadata.ts:149-150 — title = seoTitle ?? title; description = seoDescription ?? excerpt.
   assert.equal(metadata.title, meta.seoTitle ?? meta.title);
   assert.equal(metadata.description, meta.seoDescription ?? meta.excerpt);
@@ -85,7 +91,13 @@ test('articleMetadataIncludesJsonLd', () => {
   assert.equal(metadata.jsonLd.headline, expectedTitle);
   assert.equal(metadata.jsonLd.description, expectedDescription);
   assert.equal(metadata.jsonLd.image, metadata.imageUrl);
+  // Raw-field precedence guard (metadata.ts:159): publishedAt must be
+  // present and differ from date, so the ?? selection below is exercised.
+  assert.ok(meta.publishedAt, 'publishedAt must be present for ?? precedence to be exercised');
+  assert.notEqual(meta.publishedAt, meta.date);
   assert.equal(metadata.jsonLd.datePublished, meta.publishedAt ?? meta.date);
+  // Identity pin: AUTHOR_NAME (articles.ts:35) must stay the literal 'Chris Vam'.
+  assert.equal(AUTHOR_NAME, 'Chris Vam');
   assert.equal(metadata.jsonLd.author.name, AUTHOR_NAME);
   assert.equal(metadata.jsonLd.mainEntityOfPage['@id'], expectedCanonical);
   assert.equal(metadata.jsonLd.url, expectedCanonical);
