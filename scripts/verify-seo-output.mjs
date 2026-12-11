@@ -560,6 +560,8 @@ function ogImageOf(html, path) {
 // until it is consciously recorded above.
 // f5-ai-guardrails-zero-days added 2026-12-11 per Chris waiver
 // decision (share art deferred to a later task; logo fallback accepted).
+// claude-code-auto-mode-tightening added 2026-12-11 per Chris Gate 3
+// waiver decision E4 (share art never commissioned for this run; logo fallback accepted).
 const DOCUMENTED_ARTICLE_LOGO_FALLBACKS = new Set([
   'recursive-flint-laptop-coding-model',
   'openai-aurora-image-models',
@@ -569,6 +571,7 @@ const DOCUMENTED_ARTICLE_LOGO_FALLBACKS = new Set([
   '2026-model-releases-year-end',
   'first-100-verified-claims',
   'f5-ai-guardrails-zero-days',
+  'claude-code-auto-mode-tightening',
 ]);
 const articleLogoFallbacks = [];
 for (const { slug } of manifest.articles) {
