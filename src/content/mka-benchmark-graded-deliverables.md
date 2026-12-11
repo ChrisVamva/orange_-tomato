@@ -20,33 +20,40 @@ Scores come from expert-written rubrics — 14,284 criteria across the 200 tasks
 
 Two scope facts shape everything that follows. Each model runs once per task — the leaderboard reflects single rollouts, not a reliability distribution. And the leaderboard moves: the figures I cite are the 10 November 2026 snapshot, already superseded on the live page by newer entries.
 
+Put the rubric arithmetic next to the error arithmetic that follows: at roughly 71 criteria per task, a 2.4% false-pass rate on the high-weight criteria studied means that in a 70-criterion deliverable, the expected number of wrongly credited criteria is closer to two than to zero.
+
 ## The Grader in the Dark
 
 Here is the structural finding, stated in Artificial Analysis's own methodology documentation: the judge "receives the task prompt, the collected files, the agent's final response, and each criterion's description and weight. It does not see the input files." The DeepMind paper says the same thing in plainer terms: the grader's workspace "contains only the candidate's deliverable files and final text response," because "MKA rubrics are self-contained, with each criterion stating the expected value, tolerance or property directly, so grading checks the deliverable against the rubric without re-solving the task."
 
 I could see the self-containment working when I read the architect task's rubric: every criterion names the expected finding, its classification, and the exact source location — which drawing, which grid band, which elevation height — down to the stair windows that sit above +4.00. The rubric anticipates the answers. But anticipating answers is not the same as verifying provenance. For derived quantities — a simulated phase portrait, a ranked table of staffing feeders traced across two charts — the judge can check the stated expected value while having no way to establish whether a matching figure was correctly derived from the inputs or merely conforms to the rubric's wording. The rubric set does push back in one place: finding-level criteria demand original drawing crops showing both sides of each disputed relationship, judged on visible content rather than captions — so visual evidence is forced into the deliverable itself.
 
-The much-quoted agreement figure does not close this gap, because it measures something else. In the expert-graded study, the autorater agreed with human domain experts on 96.2% of criterion judgments, with a Cohen's kappa of 0.91 and task-level correlation of 0.966. But that study covered 50 tasks, filtered to high-weight criteria with the easy passes trimmed to balance the mix — and the humans saw the input files while the autorater did not, which tests whether the rubrics are sufficient for grading alone, not whether the judge would catch a hallucinated figure that contradicts the inputs yet satisfies the rubric's wording. These are different claims, and the article's verdict depends on keeping them apart. The error breakdown sharpens the point: a 3.8% per-criterion error rate against the human majority — roughly one miss in 26 criteria — of which 2.4 points are false passes, the judge crediting a deliverable the experts failed, mostly through boundary leniency.
+The much-quoted agreement figure does not close this gap, because it measures something else. In the expert-graded study, the autorater agreed with human domain experts on 96.2% of criterion judgments, with a Cohen's kappa of 0.91 and task-level correlation of 0.966. But that study covered 50 tasks, filtered to high-weight criteria with the easy passes trimmed to balance the mix — and the humans saw the input files while the autorater did not, which tests whether the rubrics are sufficient for grading alone, not whether the judge would catch a hallucinated figure that contradicts the inputs yet satisfies the rubric's wording. These are different claims, and keeping them apart decides whether the 96.2% agreement can substitute for checking a deliverable yourself. The error breakdown sharpens the point: a 3.8% per-criterion error rate against the human majority — roughly one miss in 26 criteria — of which 2.4 points are false passes, the judge crediting a deliverable the experts failed, mostly through boundary leniency.
 
 ## The 5× Price Gap
 
 On the 10 November 2026 snapshot, Claude Fable 5.2 led with 57% Climb WSR at $31.97 per task; Gemini 4 Carbon scored 54% at $6.29; Claude Opus 5.5 scored 53%. I re-derived the ratio from the recorded figures: 31.97 / 6.29 = 5.08, about 5.1×. The paper's own list-price accounting tells the same story with different bookkeeping — $35.28 versus $5.63, about 6.3× — and adds the fact the leaderboard rounds away: the top three models are statistically indistinguishable, with Fable ahead of Carbon by 2.22 points and a 95% interval running from −0.94 to +5.49.
 
+> **The number: 5.1× ($31.97 vs $6.29).**
+> **What it means:** On the 10 November 2026 snapshot, Claude Fable 5.2 led with 57% Climb WSR at $31.97 per task while Gemini 4 Carbon scored 54% at $6.29 — about 5.1× the cost for nearly identical benchmark scores.
+> **What it doesn't mean:** It does not establish a reliability difference, because the top three models are statistically indistinguishable, with Fable ahead of Carbon by 2.22 points and a 95% interval running from −0.94 to +5.49.
+> **Takeaways:** 1) The gap decomposes into longer, more expensive trajectories and higher per-token prices. 2) Each model ran once per task, so the leaderboard reflects single rollouts, not a reliability distribution. 3) The judge grades without seeing the original input files.
+
 What does the extra $25.68 per task buy? The paper's efficiency data points at trajectory length and token volume rather than a different quality tier: the leading model consumes 5.74× the total tokens, 2.93× the output tokens, 2.76× the turns (about 129 versus 47), and 2.85× the wall-clock time per task. Pricing itself is part of the story, isolated neatly by the fourth model: GPT-6 Astra uses the fewest tokens of all yet still costs more per task than Carbon, which separates the price of the meter from the length of the run. So the gap decomposes into two causes — longer, more expensive trajectories and higher per-token prices — and neither corresponds to a reliability difference the scores can resolve.
 
 ## From Benchmark Score to Office Reality
 
-Translate the error rate into a manager's arithmetic. A 2.4% false-pass rate on the high-weight criteria studied means that in a 70-criterion deliverable, the expected number of wrongly credited criteria is closer to two than to zero — and false passes are exactly the errors an audit exists to catch, because they certify as correct what a domain expert would fail. The single-run design adds a second discount: with one rollout per task, there is no measured variance, so nothing in the published numbers says whether a model's 57% reproduces at 57% on Tuesday. I treat cost per task as a question to ask alongside capability scores — not the decision rule, and not a detail to ignore.
+Translate the error rate into a manager's arithmetic. False passes are exactly the errors an audit exists to catch, because they certify as correct what a domain expert would fail. The single-run design adds a second discount: with one rollout per task, there is no measured variance, so nothing in the published numbers says whether a model's 57% reproduces at 57% on Tuesday. I treat cost per task as a question to ask alongside capability scores — not the decision rule, and not a detail to ignore.
 
 None of this makes MKA a bad benchmark. It makes it a benchmark whose scores answer a narrower question than the headline suggests: how often a single long agent run produces a deliverable that satisfies a self-contained rubric, as judged without the source files. High-volume standard templating — where errors are cheap, visible, and reversible — may be a legitimate use case. High-liability audit or regulatory work is not discharged by these numbers; the verification the benchmark skips is the verification a manager still has to staff.
 
 ## What you can inspect
 
-- The ten public showcase tasks, with full prompts, inputs, and rubrics, in the `google/multimodal-knowledge-agent` dataset (Apache-2.0): I inspected the architect coordination audit and the mechanical-engineering lab deck.
-- The judge design, in Artificial Analysis's methodology page under the MKA grading section — including the sentence "It does not see the input files" — and in §3.2 of the DeepMind paper.
-- The Climb/Regression rubric structure (14,284 criteria, weights 1–5) in the paper §§2–3.4.
-- The leaderboard snapshot figures (10 November 2026) against the live page, which has since moved.
-- The agreement study's scope — 50 tasks, high-weight criteria, humans with inputs versus judge without — in §3.3 of the paper.
+- Open the ten public showcase tasks, with full prompts, inputs, and rubrics, in the `google/multimodal-knowledge-agent` dataset (Apache-2.0), starting with the architect coordination audit and the mechanical-engineering lab deck.
+- Read the judge design in Artificial Analysis's methodology page under the MKA grading section — including the sentence "It does not see the input files" — and in §3.2 of the DeepMind paper.
+- Check the Climb/Regression rubric structure (14,284 criteria, weights 1–5) in the paper §§2–3.4.
+- Compare the leaderboard snapshot figures (10 November 2026) against the live page, which has since moved.
+- Read the agreement study's scope — 50 tasks, high-weight criteria, humans with inputs versus judge without — in §3.3 of the paper.
 
 ## Source map
 
@@ -60,9 +67,8 @@ Desk research only, 2026-11-30: no agent runs, no harness sessions, no leaderboa
 | Limits | 200 scored tasks private and unaudited; showcase-to-private transfer unestablished; DeepMind/AA partnership bounds leaderboard independence | reported limits | — | — |
 | Excluded | 75/25 rubric split (not found in any primary) | not cited | — | — |
 
-*Notebook: when the rubric anticipates every answer, check who is allowed to look at the question.*
 ## What would change my conclusion
 
-I keep cost per task as a question alongside capability scores rather than the decision rule. I read the blind-judge gap as specific to MKA's design; the wider pattern across LLM judges is a suspicion I note, not a finding I state. I set no verification threshold: nothing in the observed range earns less checking.
+I read the blind-judge gap as specific to MKA's design; the wider pattern across LLM judges is a suspicion I note, not a finding I state. I set no verification threshold: nothing in the observed range earns less checking.
 
-The boundary as the evidence leaves it: blind grading against self-contained rubrics can rank single-run deliverable quality, but nothing in the record converts a 57% criterion-weight share into permission to skip verification — and a repeated-measures study, an input-grounded judge comparison, or a priced audit-cost analysis would be what changes that.
+Back at that slide deck — ten slides, a written width, 1.99 meters against 2.00 — your decision is unchanged: blind grading against self-contained rubrics can rank single-run deliverable quality, but nothing in the record converts a 57% criterion-weight share into permission to skip verification. A repeated-measures study, an input-grounded judge comparison, or a priced audit-cost analysis would be what changes that.

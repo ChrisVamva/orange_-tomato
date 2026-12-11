@@ -4,11 +4,16 @@
 
 The question for this Agent Model Comparison: which 2026 releases deserve attention and budget, and what LLM Cost Eval sits behind each verdict, without re-reading twelve months of launches? I read the year's launches as repeating the October pattern: launch sentences outran what a reader could verify on the day.
 
-I conducted no model runs for this catalogue; it is a desk audit of run-folder records and public pages. Prices below are list prices, not bills: OpenRouter captures where available, vendor pages otherwise, each with a read date. Intelligence Index figures are versioned composites — the MiniMax M3.1 Flash rescore from 43 to 29 across the v5.0 change (YR-003) shows why every score travels with its index version and inspection date.
+Prices below are list prices, not bills: OpenRouter captures where available, vendor pages otherwise, each with a read date. Intelligence Index figures are versioned composites — the MiniMax M3.1 Flash rescore from 43 to 29 across the v5.0 change (YR-003) shows why every score travels with its index version and inspection date.
 
 ## How the table reads
 
 Context means release type plus agentic capability. Verdict means eval rank plus cost call. The ranked table orders index-scored rows from high to low; the second table records rows with no headline index score at eval presence plus cost only, never ranked on capability, with the limit stated in each cell. Tied at 55, Sonnet 5.5 precedes Kimi K3.1 Pro with no rank meaning attached — the scores come from different index versions and inspection dates. Retired rows are dated context only, never live options. `price unverified` means neither an OpenRouter capture nor a vendor-page figure was located in the run records.
+
+> **The number: 28 catalogue rows.** Twenty-eight named 2026 releases earned rows on independent or documented evidence.
+> **What it means:** The ranked table orders the index-scored rows high to low; the second table records rows with eval presence and cost only, never ranked on capability.
+> **What it doesn't mean:** No model was run for this catalogue — it is a desk audit of run-folder records and public pages, and scores from different index versions carry no rank meaning between them.
+> **Takeaways:** 1) Gemini 4 Neon leads the ledger at index 62, at a premium price. 2) Five rows carry no verified price and nine are recorded without a rank. 3) The two retired Meta rows remain as dated context only, never live options.
 
 ## Ranked comparison
 

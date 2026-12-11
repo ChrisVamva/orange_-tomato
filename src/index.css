@@ -703,6 +703,25 @@ html.dark body {
   margin-inline: auto;
 }
 
+/* Updates 1.1 Phase B (B2/D-7): key-number callout block. Blockquote whose
+   text opens "The number:" gets the callout treatment in Article.tsx. */
+.article-prose > blockquote.ot-callout {
+  border-left: 4px solid #a33d16;
+  background: #fff8f1;
+  padding: 1rem 1.25rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.article-page-dark .article-prose > blockquote.ot-callout {
+  background: rgba(255, 190, 120, 0.08);
+}
+.article-prose > blockquote.ot-callout p {
+  margin: 0 0 0.6rem;
+}
+.article-prose > blockquote.ot-callout p:last-child {
+  margin-bottom: 0;
+}
+
 .article-prose li {
   margin: 0.55rem 0;
 }

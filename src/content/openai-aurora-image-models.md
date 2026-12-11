@@ -1,22 +1,25 @@
-# What Does OpenAI's Aurora Image-Model Testing Actually Establish?
+# What OpenAI's Aurora Testing Establishes — and What It Can't
 
 **Short version.** For about a day in mid-October 2026, OpenAI's API carried three Aurora model names that no announcement had introduced. The arena tests are the part of the record that feels like evidence and is not: preference votes on an unknown sample, not measurements. The record shows the names appeared when checked — not that they never existed — and what the models behind them are remains unconfirmed.
 
 ![Two-panel graphic: three unannounced Aurora model names seen 17 October within a two-minute window and gone within about a day; against two documented image models versus zero Aurora entries, with arena votes noted as preference rather than measurement.](/images/artwork/openai-aurora-image-models-lead-infographic.webp)
 
-For about a day in mid-October 2026, [OpenAI's API carried three model names](/articles/october-2026-model-releases/) that no announcement had introduced: `aurora-red-alpha`, `aurora-green-alpha`, and `aurora-blue-alpha`. In an authenticated read of the model list, the AI agent company CellCog found all three created within two minutes of each other on 17 October — 01:13:49, 01:13:55 and 01:15:26 UTC — with the owner field set to `system` and no shutdown date. Nobody at OpenAI introduced them. By the time most people heard the names, the entries had been pulled.
+01:13:49, 01:13:55 and 01:15:26 UTC on 17 October 2026: within two minutes, [OpenAI's API carried three model names](/articles/october-2026-model-releases/) that no announcement had introduced — `aurora-red-alpha`, `aurora-green-alpha` and `aurora-blue-alpha` — with the owner field set to `system` and no shutdown date, and by the time most people heard the names the entries had been pulled.
 
-In the hours around the removal, the same three names turned up somewhere else: a public blind image test, where people were shown pictures — mostly of cats — and asked which they preferred. OpenAI has published nothing about any of it.
+> **The number: 01:13:49, 01:13:55 and 01:15:26 UTC.**
+> **What it means:** Entries created within two minutes on 17 October 2026 show one deliberate testing episode that was pulled within about a day.
+> **What it doesn't mean:** The timestamps do not establish what the aurora models are, what they can do, or whether any of them is GPT-Image-3.
+> **Takeaways:** 1) Red returned 503 and green and blue returned 404s when called 2) Arena votes on cat pictures are preference, not capability measurement 3) Flare and Sunburst remain the documented OpenAI image models to plan around
 
-That leaves a reader with a narrower question than the headlines ask. Not "is this GPT-Image-3?" but "what can actually be established here, and what should I do with it?" The answer worth relying on is a process story. The sightings establish that OpenAI was quietly testing image models in public, which it has now done repeatedly. They establish almost nothing about what those models can do. Keeping those two findings apart is most of the work here.
+When developers tried them, red returned a 503 and green and blue returned 404s, and the same names then turned up in a public blind image test where people picked between cat pictures — preference votes, not measurements, with OpenAI publishing nothing about any of it. The sightings establish a quiet public testing episode; they establish almost nothing about what the models behind the names can do.
 
 ## Three names, and how anyone saw them
 
-A model list is the catalogue of model IDs your API client is allowed to name. It is not a product announcement, and an entry in it is not a promise: labs add IDs for internal evaluation, staged rollouts, and A/B tests long before anything is documented, priced, or supported. That is why a name appearing and disappearing inside a day is interesting without being decisive.
+A model list is the catalogue of model IDs your API client is allowed to name — not a product announcement, and an entry in it is not a promise: labs add IDs for internal evaluation, staged rollouts, and A/B tests long before anything is documented, priced, or supported.
 
 The aurora entries were noticed twice, by two different routes. [TestingCatalog](https://www.testingcatalog.com/openai-possibly-testing-gpt-image-3/) caught them "through an alert on the Dev Mode Discord server," and reported that "the references were pulled shortly after, which looked like an accidental rollout." Its own post put it more bluntly: "These model references were removed shortly after so it was a mistake rollout." CellCog's read, circulated the same day, is the source of the creation timestamps and the `system` owner field; it read the list but did not call the models.
 
-What happened when people tried is worth noting, because it is the most concrete thing in the record. Accounts of developers attempting calls describe red returning a 503 — no capacity — and green and blue returning 404s, no such model ([coverage of CellCog's read](https://baijiahao.baidu.com/s?id=1879441445751526625); CellCog's own post was not retrievable). An entry that answers a call is a testable thing. An entry that does not is a name in a list.
+The 503 and 404 responses above come from developer accounts ([coverage of CellCog's read](https://baijiahao.baidu.com/s?id=1879441445751526625); CellCog's own post was not retrievable): an entry that answers a call is a testable thing, and these did not.
 
 ## The baseline nobody is arguing about
 
@@ -29,8 +32,6 @@ Two naming layers matter here, and conflating them is where most of the confusio
 This is also the part of the story that can be checked directly. Reviewing OpenAI's [models page](https://platform.openai.com/docs/models) on 27 October 2026, the Image section lists exactly two models: Sunburst, "our most capable model for image generation and editing," and Flare, "fast, high-quality everyday image generation." There is no aurora entry, and the [changelog](https://platform.openai.com/changelog) carries no mention of one. That is a real finding with a real limit: a docs review establishes that these names were not documented when I looked, not that they never existed.
 
 ## What arena testing can and cannot measure
-
-The arena tests are the part of the record that feels like evidence and is not.
 
 An image arena is a blind preference test. Two anonymous models get the same prompt, a person sees both outputs without knowing which is which, and picks one. Votes accumulate into a leaderboard. It is a genuinely useful instrument — it is hard to game with benchmark-specific training — but it answers a narrow question: which output did this person prefer, right now, on this prompt.
 
@@ -48,11 +49,9 @@ In December 2025 the company previewed models codenamed Chestnut and Hazelnut th
 
 That establishes the process. It does not establish this particular mapping. The tape names were plausibly Image V2 because the reports said so and a release followed; the aurora names are plausibly image models because [Lumina](https://x.com/LuminaBench/status/2111751820980678939), the evaluation account that surfaced the arena sightings, reported that all three are image models under test. Reporters have gone one step further. "Lumina Bench did speculate that this is probably GPT Image 3, and we'd lean the same way," TestingCatalog wrote, "though that's still a guess."
 
-Two things counsel against tidying that guess into a fact. First, "aurora" is not a fresh or unambiguous OpenAI image codename: OpenRouter listed a cloaked `aurora-alpha` on 9 February 2026, described as tuned for speed with a 128K context window and an unconfirmed connection to GPT-5.3-Codex-Spark — a text-and-code framing, not an image one. When I checked, direct access to that OpenRouter listing returned 404. Second, names were proliferating that weekend regardless: about an hour after the API references appeared, three more unknown names — Aspen, Cypress and Maple — surfaced on Design Arena, and nothing ties them to the aurora models.
+Two things counsel against tidying that guess into a fact. "Aurora" is not a fresh or unambiguous OpenAI image codename: OpenRouter listed a cloaked `aurora-alpha` on 9 February 2026 as tuned for speed with a 128K context window and an unconfirmed GPT-5.3-Codex-Spark connection — text-and-code framing, not image — and direct access returned 404 when checked. Names were also proliferating regardless: about an hour after the API references appeared, Aspen, Cypress and Maple surfaced on Design Arena, with nothing tying them to aurora.
 
 ## Where the record stops
-
-Set the two halves side by side and the shape of the story becomes clear.
 
 On one side: three model entries existed, were seen by at least two independent routes, and were removed within about a day; the same names then appeared in a public blind image test; OpenAI has published no documentation, pricing, or announcement. That is a documented-enough process, and it is consistent with everything above.
 
@@ -60,13 +59,9 @@ On the other side: what the models can do, how fast they are, what they cost, wh
 
 The reports also share origins, which is worth saying plainly. The sightings trace back to a handful of social posts, one Discord alert, and one third-party mirror of the model list. Multiple outlets writing about the same three posts is not three confirmations; it is one observation, reported widely. And OpenAI's silence is genuinely uninformative: the company does not comment on unnamed test entries, so its silence here supports no inference in either direction.
 
-## What would change the answer
-
-The gap is not permanent, and it is specific enough to know what would close it. An OpenAI model page or changelog entry naming an aurora model; a pricing line; a first-party benchmark or model card; a product post. Any one of those would move the mapping from guess to fact and start the capability conversation properly. Until then there is nothing to measure: as TestingCatalog put it, "there's no documentation or pricing for any of the Aurora models yet, so the cat pics are all we have."
-
 ## What to do with it now
 
-For a reader deciding whether any of this should change what they build: it should not, yet.
+For a reader deciding whether any of this should change what they build: it should not, yet. What would close the gap is specific — an OpenAI model page or changelog entry naming an aurora model, a pricing line, a first-party benchmark or model card, or a product post; any one would move the mapping from guess to fact. Until then there is nothing to measure: as TestingCatalog put it, "there's no documentation or pricing for any of the Aurora models yet, so the cat pics are all we have."
 
 The documented, priced, supported OpenAI image models are `gpt-image-2.5-flare` and `gpt-image-2.5-sunburst`. If you are shipping image generation today, those are the ones to plan around, and the Flare/Sunburst split is the one real choice in front of you — speed against edit control. Aurora is a signal that image work is in flight at OpenAI, which is useful to know and useless to schedule against.
 

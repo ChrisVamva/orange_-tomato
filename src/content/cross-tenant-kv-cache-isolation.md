@@ -6,15 +6,20 @@
 
 ## The Unexpected Response
 
-Between 27 August and 9 September 2026, a small number of customers using the GLM-5.3 model on Cloudflare Workers AI received responses containing data from other customers' requests — personal names, company names, invoice numbers, source-code fragments, working-directory paths. In total, Cloudflare says 155 responses were affected, every one of them an answer to a prompt longer than 681,280 tokens. I start here rather than with the mechanism because the consequence is the point: a tenant-isolation boundary failed silently, behind HTTP 200 responses that looked entirely normal.
+Between 27 August and 9 September 2026, a small number of customers using the GLM-5.3 model on Cloudflare Workers AI received responses containing data from other customers' requests — personal names, company names, invoice numbers, source-code fragments, working-directory paths. In total, Cloudflare says 155 responses were affected, every one of them an answer to a prompt longer than 681,280 tokens. The consequence is the point: a tenant-isolation boundary failed silently, behind HTTP 200 responses that looked entirely normal.
 
-Two stated facts belong next to that number because they bound everything below. First, GLM-5.3 was the only affected model on Workers AI. Second, Cloudflare reports no evidence of deliberate exploitation — the affected requests match ordinary long-context use in timing and volume, not someone repeatedly working the bug. I treat both as Cloudflare's stated findings, not as independently verified facts: no outside party has reproduced the exploit, and the root-cause account comes from the vendor disclosure alone.
+Two stated facts belong next to that number because they bound everything below. First, GLM-5.3 was the only affected model on Workers AI. Second, Cloudflare reports no evidence of deliberate exploitation — the affected requests match ordinary long-context use in timing and volume, not someone repeatedly working the bug. I treat both as Cloudflare's stated findings, not as independently verified facts: no outside party has reproduced the exploit, and the root-cause account comes from the vendor disclosure alone. Whether vLLM's connector handoff admits an analogous rejected-request or stale-page path is open and untested — nobody has tested this.
 
 ## How the Shared KV Cache Pool Works
 
 A transformer keeps a key vector and a value vector for every token it has read, in every attention layer. That store — the KV cache — dominates GPU memory at long context, so inference engines manage it as a shared pool of fixed-size pages: each request is assigned pages on admission and releases them when it finishes. Pages are not zeroed between requests; the next request simply overwrites them. That reuse is standard practice for performance, and it makes the engine responsible for tracking exactly which pages belong to which request at every moment.
 
 The detail that matters is how the pool gets its size. In SGLang, the pool is not a configuration value — it is sized at startup from whatever GPU memory remains after the model weights load. The advertised context length is a separate setting, and nothing in the engine forces the two to agree. On Cloudflare's GLM-5.3 prefill nodes, the pool came to 681,280 tokens while the context window was 1,048,576. A prompt that fit the advertised window could therefore exceed the physical pool — and the engine's handling of that case is where the incident lives.
+
+> **The number: 681,280 vs 1,048,576.**
+> **What it means:** Cloudflare's GLM-5.3 prefill pool held 681,280 tokens against a 1,048,576-token context window, so a prompt that fit the advertised window could exceed the physical pool.
+> **What it doesn't mean:** It does not mean every long prompt leaked — Cloudflare says 155 responses were affected between 27 August and 9 September 2026, every one an answer to a prompt longer than 681,280 tokens, on GLM-5.3 only.
+> **Takeaways:** 1) Knostic's measured transition band (662,162 healthy, 700,166 affected) contains the 681,280 threshold. 2) Cloudflare resized the prefill pool to about 2.04 million tokens. 3) Whether vLLM's handoff admits an analogous path is open and untested.
 
 ## The Failure Mechanism
 
@@ -44,9 +49,9 @@ Configuration did the other half: Cloudflare resized the prefill pool to about 2
 
 The natural question is whether disaggregated serving elsewhere admits the same path. I examine one architecture — vLLM's encoder/prefill/decode disaggregation — strictly as a comparison, and I assert no verdict about its safety.
 
-Structurally, the handoffs differ in two ways worth stating. First, vLLM moves state through explicit KV connectors (NixlConnector, MooncakeConnector, and others under `vllm/distributed/kv_transfer`) with Connector, LookupBuffer, and Pipe abstractions, and its metadata-only EPD path replaces the downstream media item with encoder-published structural metadata while embeddings travel separately. Second, vLLM documents the failure direction explicitly: when remote encoding cannot arrive and local recovery is unavailable, the consumer reports the affected request as unavailable instead of taking an unsafe fallback. That is a stated design position, not a test result — and the question it leaves open is whether vLLM's connector handoff admits any analogous rejected-request or stale-page path. I have no evidence either way, and the article draws no conclusion beyond the question.
+Structurally, the handoffs differ in two ways worth stating. First, vLLM moves state through explicit KV connectors (NixlConnector, MooncakeConnector, and others under `vllm/distributed/kv_transfer`) with Connector, LookupBuffer, and Pipe abstractions, and its metadata-only EPD path replaces the downstream media item with encoder-published structural metadata while embeddings travel separately. Second, vLLM documents the failure direction explicitly: when remote encoding cannot arrive and local recovery is unavailable, the consumer reports the affected request as unavailable instead of taking an unsafe fallback. That is a stated design position, not a test result.
 
-Nothing in the record supports extending the incident beyond its bounds: not to other providers, not to other Cloudflare models, not to vLLM. The absence of such evidence is not evidence of their safety; it is a limit on what I claim.
+Nothing in the record supports extending the incident beyond its bounds: not to other providers, not to other Cloudflare models, not to vLLM. The absence of such evidence is not evidence of their safety.
 
 ## The Conditions Worth Watching
 
@@ -64,11 +69,11 @@ Desk research: no exploit reproduction attempted. Root-cause mechanism rests on 
 
 | Claim | Pinned source | Label | Tier | Freshness |
 |---|---|---|---|---|
-| Incident + mechanism (C1–C7) | Cloudflare incident disclosure, read in full 2026-11-30 | vendor disclosure | T1 | 2026-11-30 |
-| Black-box characterisation (C8; explicitly no root-cause inference) | Knostic analysis | independent | T2 | 2026-11-30 |
-| Fixes (C9–C11; merge/release states time-sensitive) | SGLang PRs #36988, #38935, #38704 + v0.5.21 notes | read from file | T1 | 2026-11-30; recheck before citing |
-| Disaggregated-prefill docs (C12) | vLLM EPD blog + docs | vendor-claimed | T1 | 2026-11-30 |
+| Incident + mechanism | Cloudflare incident disclosure, read in full 2026-11-30 | vendor disclosure | T1 | 2026-11-30 |
+| Black-box characterisation (explicitly no root-cause inference) | Knostic analysis | independent | T2 | 2026-11-30 |
+| Fixes (merge/release states time-sensitive) | SGLang PRs #36988, #38935, #38704 + v0.5.21 notes | read from file | T1 | 2026-11-30; recheck before citing |
+| Disaggregated-prefill docs | vLLM EPD blog + docs | vendor-claimed | T1 | 2026-11-30 |
 
-## What I conclude from the record
+## What this means for your deployment
 
-Pooled inference is safe only while pool sizing, admission logic, and handoff verification are all checked against each other — any one of the three failing silently returns someone else's data with a 200 status. I keep the comparison structural: vLLM EPD differs in documented handoff design, and whether its connector path admits an analogous rejected-request failure is open and untested. For operators I frame the lesson as conditions to verify rather than a vendor questionnaire — the five conditions above transfer across providers even where the exact questions differ. On severity I reflect the evidence as it is: no deliberate exploitation was found, so what I claim is accidental cross-tenant exposure for any long-context tenant, not a demonstrated harvest campaign — a confidentiality failure whose blast radius is bounded by evidence, not by assumption. That holds for the SGLang disaggregated path documented here; it does not extend to other providers or to EPD. What would change it: an independent reproduction or audit of the patched path, a verified account of another provider's pooling admission logic, or evidence — currently absent — about EPD's behaviour on rejected requests.
+Ask those five questions of any pooled provider you use: pooled inference is safe only while pool sizing, admission logic, and handoff verification are all checked against each other — any one of the three failing silently returns someone else's data with a 200 status. The five conditions transfer across providers even where the exact questions differ, and on severity the evidence supports accidental cross-tenant exposure for any long-context tenant, not a demonstrated harvest campaign — a confidentiality failure whose blast radius is bounded by evidence, not by assumption. That holds for the SGLang disaggregated path documented here; it does not extend to other providers or to EPD. What would change it: an independent reproduction or audit of the patched path, a verified account of another provider's pooling admission logic, or evidence — currently absent — about EPD's behaviour on rejected requests.

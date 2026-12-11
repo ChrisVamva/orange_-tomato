@@ -62,6 +62,16 @@ for (const { slug } of manifest.articles) {
   assert.ok(existsSync(mdPath), `article source must exist: ${mdPath}`);
   const body = checkFile(mdPath, 'article source', slug);
   if (hasYamlFrontmatter(body)) failures.push(`article source [frontmatter-source]: slug "${slug}"`);
+  // Updates 1.1 Phase B (Task B2, D-7 merged): exactly one key-number
+  // callout block per article, in the mandatory merged shape.
+  const calloutStarts = body.match(/^> \*\*The number:/gm) ?? [];
+  if (calloutStarts.length !== 1) {
+    failures.push(`article source [callout-count]: slug "${slug}" (${calloutStarts.length})`);
+  } else {
+    for (const label of ['**What it means:**', "**What it doesn't mean:**", '**Takeaways:**']) {
+      if (!body.includes(label)) failures.push(`article source [callout-label]: slug "${slug}" missing ${label}`);
+    }
+  }
 }
 
 for (const page of ['index.html', join('deep-dives', 'index.html')]) {

@@ -4,60 +4,60 @@
 
 ![Two-panel graphic comparing RSIAgent's author-reported gains: OSWorld 2.0 partial credit rising from 71.97 to 78.98 with 41 of 82 scores replaced, and ALE Near-term rising from 83.75 to 84.82 with 19 of 67 replaced — both mixed aggregates with baselines retained, not matched reruns.](/images/artwork/rsia-agent-training-free-improvement-lead-infographic.webp)
 
-I call the mechanism environment adaptation with reusable memory, not a model capability change. An agent explores a digital environment, records what it learns, freezes that memory, and uses it on later tasks. The process does not update model parameters. “Recursive self-improvement” is the project's name and the authors' attributed claim.
+No parameter update can still be expensive: you pay for practice projects, actor calls, verifier calls, environment runs, and retries before the final held-out task appears. RSIAgent freezes the memory those runs build and reuses it on later tasks without updating model parameters, so your question is not whether the weights moved — they did not — but what the resulting score is made of.
 
-The harder question is what “better” contains. In the reported OSWorld aggregate, 41 scores are replaced with RSI entries while the other 41 tasks retain baseline scores. In the ALE aggregate, 19 RSI entries replace baselines across 67 tasks, with 48 baseline scores retained. The table is a manuscript-reported mixed aggregate, not a matched one-to-one rerun.
+In the reported OSWorld aggregate, 41 scores are replaced with RSI entries while the other 41 retain baseline scores: a manuscript-reported mixed table, not a matched one-to-one rerun, from environment adaptation with reusable memory — “recursive self-improvement” is the project's attributed claim, not a model capability change.
 
 ## Three agents, one frozen memory
 
-RSIAgent separates the loop into three roles. The curriculum agent decides what to practice next from the target, accumulated memory, and previous outcomes. The actor agent uses code-as-policy to interact with software and reconcile verified experience into memory. The verifier agent inspects environment feedback and returns PASS, FAIL, or UNVERIFIED judgments. The verifier does not read the actor's private reasoning or memory.
+RSIAgent separates the loop into three roles: a curriculum agent that decides what to practice next from the target, accumulated memory, and previous outcomes; an actor that uses code-as-policy and reconciles verified experience into memory; and a verifier that inspects environment feedback — PASS, FAIL, or UNVERIFIED — without reading the actor's private reasoning or memory.
 
-This division matters because it changes how a score can improve. A more capable verifier can accept stronger work. A more persistent memory can reuse a procedure that happened to succeed. The actor can also inherit rules that a local verifier accepted too quickly.
+You can see why the division matters: a more capable verifier can accept stronger work, a more persistent memory can reuse a procedure that happened to succeed, and the actor can inherit rules a local verifier accepted too quickly.
 
 The paper describes a broad-then-deep exploration cycle. Broad recursive self-exploration asks the curriculum agent for varied projects and runs actors and verifiers in parallel. After a wave, experiences are consolidated into memory. Deep recursive self-exploration then selects harder practice for likely gaps, attempts a target task, and updates memory before another round.
 
-After exploration, the memory is frozen. At test time, the curriculum agent and memory updates are disabled; the actor executes with the accumulated procedures and the verifier checks the result. The weights did not move. The context and durable memory did.
+After exploration, the memory is frozen: at test time the curriculum agent and memory updates are disabled, the actor executes with the accumulated procedures, and the verifier checks the result — the weights did not move, the context and durable memory did.
 
 ## The cost of “no retraining”
 
-No parameter update can still be expensive.
+The public OSWorld reference example nominally budgets eight broad-exploration projects, permits up to four concurrent runs, and uses curriculum review to decide whether deep practice continues, with the budget checked after completed waves rather than used to interrupt one. The public baseline lock pins OSWorld-v2 2026.08.08, 108 task IDs, a seed, role models, evaluator configuration, and provider routing.
 
-The public OSWorld reference example nominally budgets eight broad-exploration projects, permits up to four to run concurrently, and uses curriculum review to decide whether deep practice continues. The broad budget is checked after completed waves, not used to interrupt an ongoing wave. The public baseline lock pins OSWorld-v2 2026.08.08, 108 task IDs, a seed, role models, evaluator configuration, and provider routing. The public runner can plan and execute both baseline and RSI arms.
+The paper explicitly calls this additional test-time exploration a substantial cost and admits that finite budgets and stopping policies affect performance.
 
-Those details show what must be counted. An operator is paying for the practice projects, actor calls, verifier calls, environment runs, retries, fallback routing, and task selection before the final held-out task appears. The paper explicitly calls this additional test-time exploration a substantial cost and admits that finite budgets and stopping policies affect performance.
-
-“Training-free” therefore describes model updates, not system cost. A frozen memory can make later execution cheaper only if it outweighs the exploration and verification used to build it. The published aggregate does not provide matched wall-time, call, or dollar accounting across every historical result.
+“Training-free” therefore describes model updates, not system cost. A frozen memory can make later execution cheaper only if it outweighs the exploration and verification used to build it, and the published aggregate provides no matched wall-time, call, or dollar accounting across every historical result.
 
 ## What the benchmark table actually contains
 
-The reported headline differences are easy to summarize. On OSWorld 2.0, partial credit moves from 71.97 to 78.98 and binary accuracy from 37.80 to 42.68. On ALE Near-term, partial credit moves from 83.75 to 84.82 and binary accuracy from 49.25 to 50.75.
+On OSWorld 2.0, binary accuracy moves from 37.80 to 42.68. On ALE Near-term, partial credit moves from 83.75 to 84.82 and binary accuracy from 49.25 to 50.75.
 
-But each difference has to be read beside the reporting construction.
+Read each difference beside its reporting construction.
 
 - OSWorld covers a provisional 82-task offline set. T082's setup failure is counted as zero. The RSI row replaces 41 recorded non-diagnostic entries, including retries and regressions, with baseline scores retained for the rest.
 - ALE covers all 67 Near-term tasks. The RSI row combines 19 reported entries with 48 baseline scores. The authors disclose local corrected grades, public-label-transfer qualifications, and a no-BRS Tax Form variant.
 - The OSWorld stage-ablation tasks were selected from an exploratory cohort for improvements over recorded baselines. The four-task mean combines two historical frozen-memory evaluations for each full-RSI task.
-- Public comparison scores retain their original harnesses and budgets. The cross-system table is not a matched evaluation protocol.
+- Public comparison scores retain their original harnesses and budgets, so the cross-system table is not a matched protocol.
 
-These are not hidden calculations. The preprint's appendices state that selected-run budgets and evaluation scopes are not fully matched. The repository also says that public smoke success validates runtime mechanics, not reproduction of benchmark scores. A reader can inspect the lock, runner, task-selection appendix, and reporting notes. The missing piece is a fully matched third-party rerun.
+> **The number: +7.01 (71.97→78.98, 41/82 rows).**
+>
+> **What it means:** On OSWorld 2.0, partial credit moves from 71.97 to 78.98 (+7.01) in a reported aggregate where 41 of 82 scores are replaced with RSI entries and baselines are retained for the rest.
+>
+> **What it doesn't mean:** The aggregate is not a matched one-to-one rerun — 41 baseline scores are retained for tasks without new RSI entries, and the published aggregate provides no matched wall-time, call, or dollar accounting.
+>
+> **Takeaways:** 1) “Training-free” describes model updates, not system cost. 2) +7.01 is a mixed aggregate with baselines retained, not a matched rerun. 3) Ask for a matched rerun and the full exploration and verification bill before calling it transferable learning.
+
+These are not hidden calculations: the preprint's appendices state that selected-run budgets and evaluation scopes are not fully matched, and the repository says public smoke success validates runtime mechanics, not reproduction of benchmark scores. The missing piece is a fully matched third-party rerun, and none was found in this source pass — a targeted not-found result, not proof that no reproduction exists elsewhere.
 
 ## The strongest contrary evidence
 
-The authors themselves identify two mechanisms that can undermine the memory loop.
+Incomplete verification can approve work that does not satisfy the full rubric — a mechanism the authors themselves identify. The paper describes cases where a verifier returns PASS despite unsupported field values or an artifact discrepancy. Second, unreliable memory consolidation can preserve a bad interpretation. It gives form-completion examples in which a missing-data marker became a reusable rule.
 
-First, incomplete verification can approve work that does not satisfy the full rubric. The paper describes cases where a verifier returns PASS despite unsupported field values or an artifact discrepancy. Second, unreliable memory consolidation can preserve a bad interpretation. It gives form-completion examples in which a missing-data marker became a reusable rule.
+A bad rule can survive because it enters the memory later actor instances reuse, and freezing the memory makes it persistent until a later round repairs or removes it.
 
-A bad rule can survive because it enters the memory that later actor instances reuse. The failure is not reversed merely by freezing the memory. It is made persistent until a later round repairs or removes it.
-
-Selection also works in the authors' favor. The documented OSWorld expansion directed practice toward tasks below full credit that lacked completed RSI lineages. Tasks already at full credit were not assigned additional exploration. That rule can create more room to improve, while the aggregate retains baseline scores for tasks that received no new RSI evaluation.
-
-I found no independent matched OSWorld/ALE rerun in this source pass. This is a targeted not-found result, not a claim that no reproduction exists elsewhere. It means the main comparison remains author-reported evidence.
+Selection also works in the authors' favor: the documented OSWorld expansion directed practice toward tasks below full credit that lacked completed RSI lineages, and tasks already at full credit received no additional exploration. That gives the aggregate more room to improve, while baseline scores remain for tasks with no new RSI evaluation, so the main comparison remains author-reported evidence.
 
 ## A fairer unit of improvement
 
-A benchmark gain becomes more useful when the comparison names a denominator, a repeated-run protocol, and an operating budget.
-
-A matched study would hold the benchmark release, task list, seed, base model, verifier, tool environment, freeze point, number of repeated runs, and exploration budget constant. It would also report the cost of every arm, whether the final task appeared during practice, and how memory changes across rounds. ALE and OSWorld variants should not be merged into a combined method-effectiveness ranking unless their task populations and graders support the same claim.
+Make the comparison name a denominator, a repeated-run protocol, and an operating budget: a matched study would hold the benchmark release, task list, seed, base model, verifier, tool environment, freeze point, repeats, and exploration budget constant, and report the cost of every arm, whether the final task appeared during practice, and how memory changes across rounds. Keep ALE and OSWorld variants separate unless their task populations and graders support the same claim.
 
 Without those controls, “recursive self-improvement” can describe at least three different outcomes:
 
@@ -65,28 +65,23 @@ Without those controls, “recursive self-improvement” can describe at least t
 2. extra exploration and verifier calls that improve execution on the reported tasks;
 3. selected or mixed reporting that raises an aggregate.
 
-The first is the mechanism RSIAgent publicly implements. The second is plausible and consistent with paid task-time work. The third is a reporting risk. The evidence does not establish that all three are the same result.
+The first is the mechanism RSIAgent publicly implements, the second is plausible and consistent with paid task-time work, and the third is a reporting risk; the evidence does not establish that all three are the same result.
 
 ## What you can inspect
 
 Before trusting a training-free improvement claim, check:
 
-- the exact benchmark release and task IDs;
-- the baseline and RSI protocols;
-- task-selection and aggregation appendices;
-- the memory freeze point;
-- repeat counts and seeds;
-- actor, verifier, evaluator, and fallback models;
-- tool and environment versions;
-- exploration and verification budgets;
-- retained-baseline rules;
-- an independent rerun with a matched protocol.
+- Pin release, task IDs, both protocols, repeats, and seeds.
+- Read selection and aggregation appendices for retained-baseline rules.
+- Confirm freeze point, all role models, and tool/environment versions.
+- Total exploration and verification budgets in calls and dollars.
+- Look for an independent matched rerun; absent one, treat the headline as author-reported.
 
-The public RSIAgent runner exposes more setup detail than a press summary, but setup detail is not a score reproduction. The reporting appendix is useful mainly because it reveals which entries are matched, mixed, retained, or qualified.
+The public runner exposes more setup detail than a press summary, but setup detail is not a score reproduction.
 
 ## Source map
 
-Author-reported preprint + repository evidence, inspected 2026-12-02. No model, VM, benchmark task, or public-score rerun; no figure, result, or process is firsthand testing. Counterevidence and limits come from the paper's own appendices and failure analysis.
+Author-reported preprint + repository evidence, inspected 2026-12-02. Counterevidence and limits come from the paper's own appendices and failure analysis.
 
 | Claim | Pinned source | Label | Tier | Freshness |
 |---|---|---|---|---|
@@ -94,7 +89,6 @@ Author-reported preprint + repository evidence, inspected 2026-12-02. No model, 
 | Repo + notes + entrypoint + baseline lock + issues/PRs | [public repo](https://github.com/AetherLabsAI/RSIAgent) @ `88d1486a067afcdfea9c0f29d79f39eac4ea886a` | read from file | T1 | recheck on push |
 | Negative search result | targeted search: no independent matched headline rerun (not-found, not absence proof) | search result | — | 2026-12-02 |
 
-*Notebook companion line: the claim ledger holds source IDs C1–C15 and the exact reporting limitations used in this draft.*
 ## What changes the judgment
 
-The mechanism is clear enough to describe. I would not call the result transferable learning from the current reporting: “recursive self-improvement” is an attributed project label, while the demonstrated mechanism is environment-specific memory built with paid exploration and verification. That boundary is what the phrase “training-free” should preserve: fixed model weights, persistent environment memory, and a real budget for creating and verifying that memory.
+So price the claim before you quote the gain: “training-free” should preserve fixed model weights, persistent environment memory, and a real budget for creating and verifying that memory. Until a matched rerun reports that bill beside the score, read “recursive self-improvement” as the project's attributed label for environment-specific memory — not as transferable learning.

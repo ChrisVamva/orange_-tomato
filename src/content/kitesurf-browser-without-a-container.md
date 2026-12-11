@@ -4,15 +4,20 @@
 
 ![Infographic: Kitesurf uses about a tenth of Chromium's memory per page (52 vs 511 MiB) but takes about three times longer per screenshot (1.89 s vs 602 ms); the Guardian heavy-page tail hits 11.0 vs 1.18 s, while light Hacker News is even at 559 vs 570 ms.](/images/artwork/kitesurf-browser-without-a-container-lead-infographic.webp)
 
-*For builders running fleets of AI agents, the browser is not a window. It is a budget line. Cloudflare rebuilt the browser as Workers to cut that budget. The benchmark tables show it did — and the invoice, today, reads the other way.*
+*For builders running fleets of AI agents, the browser is not a window but a budget line — and on 5 December a Guardian page took 11.0 seconds to render in Kitesurf against 1.18 seconds in Browser Run. Cloudflare rebuilt the browser as Workers to cut that budget; the benchmark tables show it did, and the invoice, today, reads the other way.*
 
 ## The screenshot your agent is waiting for
 
-On 5 December, the public benchmark for Kitesurf — Cloudflare's experimental browser engine built for AI agents — showed a Guardian page taking **11.0 seconds to render in Kitesurf, 1.18 seconds in Browser Run, 1.28 seconds in cold Chrome**.[^10] On the same run, Hacker News took Kitesurf **559 ms** and Browser Run **570 ms.** Same engine, same day: the network speed of light on a light page, a dead stop on a heavy one.
+On the same 5 December run, Hacker News took Kitesurf **559 ms** and Browser Run **570 ms** (cold Chrome on the Guardian page: **1.28 seconds**)[^10] — same engine, same day: the network speed of light on a light page, a dead stop on a heavy one. For a fleet, that tail is waiting, not an average: ten agentic screenshots become 19 seconds instead of 7 while the agent's reasoning sits idle waiting for paint.
 
-That spread — not a headline average — is the story. Kitesurf is a real browser: it parses HTML, applies CSS, runs page JavaScript, takes screenshots, and returns a PDF, without a Chromium process or a container behind it.[^11] The launch pitch for AI agents is bluntness itself: agents do not care about tabs, themes, or extensions; they care about tokens, context windows, scalability, performance, and cost.[^4] A browser that sheds the human furniture should scale inside a cloud whose unit is the Worker, not the VM.
+> **The number: 11.0 seconds to render in Kitesurf, 1.18 seconds in Browser Run.**
+> **What it means:** On Cloudflare's 5 December benchmark the Guardian heavy page took 11.0 seconds in Kitesurf against 1.18 seconds in Browser Run, while Hacker News was effectively even at 559 ms against 570 ms.
+> **What it doesn't mean:** The Guardian tail does not describe light pages or the median screenshot, and the figures are vendor-reported in Cloudflare's own benchmark.
+> **Takeaways:** 1) Memory per page falls to 52 MiB against 511 MiB in Browser Run, which is fleet density 2) Wall-time billing today makes the slower browser cost more per render 3) Quote the 90.5% WPT figure only after checking what the engine never enrolled
 
-This piece audits the claim the way our readers should before they bet a fleet on it. The promise is **less CPU and memory** where fleets actually burn money. The catch, in the vendor's own tables, is **slower wall time.** And the invoice — today — is calculated on wall time. Which fact matters more depends on a meter almost nobody puts in their screenshot comparisons.
+That spread — not a headline average — is the story. Kitesurf is a real browser: it parses HTML, applies CSS, runs page JavaScript, takes screenshots, and returns a PDF, without a Chromium process or a container behind it.[^11] The launch pitch for AI agents is bluntness itself: agents do not care about tabs, themes, or extensions; they care about tokens, context windows, scalability, performance, and cost.[^4]
+
+Before you bet a fleet on it, weigh the promise — **less CPU and memory** where fleets actually burn money — against the catch in the vendor's own tables: **slower wall time.** And the invoice — today — is calculated on wall time. Which fact matters more depends on a meter almost nobody puts in their screenshot comparisons.
 
 ## What "a browser without a container" actually means
 
@@ -24,7 +29,7 @@ Inside, the architecture is three pieces:
 - **Stylo** (Servo's CSS engine, the same tech that lives inside Firefox) handles CSS.
 - **Boa** runs JavaScript inside WebAssembly — but only as a last resort, when JavaScript cannot run in Dynamic Workers.[^3]
 
-The most revealing detail is *why* Boa exists at all. **Workers does not support `eval()` at runtime** for security. Kitesurf could not spin up a second Dynamic Worker to handle `eval()`, because that isolate would not share `globalThis` — the page's globals. So it embeds a full JavaScript engine (Boa, written in Rust) on top of the Workers runtime. Cloudflare's candid summary of the tradeoff — "we are basically executing a runtime on top of a runtime" — is the best piece of evidence in the launch post.[^14] The plan, per the ecosystem summary of the launch, is to drop Boa once native `eval` lands in Workers. A browser engine living inside a sandbox that forbids one of JavaScript's oldest features, carrying a second engine to simulate it: that is exactly the kind of honest engineering admission that should make you trust a spec and question a benchmark.
+The most revealing detail is *why* Boa exists at all: **Workers does not support `eval()` at runtime** for security, and a second Dynamic Worker to handle `eval()` would not share the page's `globalThis`. So Kitesurf embeds a full JavaScript engine (Boa, written in Rust) on the Workers runtime — "we are basically executing a runtime on top of a runtime," in Cloudflare's summary[^14] — to be dropped once native `eval` lands in Workers. That admission should make you trust the spec and question the benchmark.
 
 From September, Kitesurf added **WebMCP support** — sites can expose functions (`searchFlights()`, `navigate-to`) to agents instead of making them click pixels.[^2] That is the design goal made explicit: the web as an API surface, not a screen.
 
@@ -46,13 +51,9 @@ Here's the file-level reality behind a couple of weak folders (spot-checked 2026
 - **`wasm/` — 26.9% subtests, 11.5% files (41/357).** Deep hole: `core/` 26.7%, `serialization/` 0/5, `webapi/` 41.2%. Pages that lean on WebAssembly will hit it first.
 - **`fetch/` — 74.7% subtests, 48.7% files (96/197).** `api/` at 80.3%, `content-type/` at 36.4%, **18 timeouts.** Timeouts are a cost line as well as a correctness line — a hung fetch in a render loop is both an error and wall time you pay for.
 
-And the skipped set — **61,239 files never enrolled** — deserves a footnote in any article that quotes passing percentages. An engine that only enrolls the tests it passes would look better than one that enrolls everything, and Kitesurf's run does not. The skipped folders should be named, not hidden.
+And the skipped set — **61,239 files never enrolled** — deserves checking before you quote any passing percentage: check what a '90.5%' engine never enrolled before you quote it, and name the skipped folders rather than hiding them. An engine that only enrolls the tests it passes would look better than one that enrolls everything, and Kitesurf's run does not.
 
 Cloudflare, to its credit, attaches the right caveat: *"WPT measures conformance to web standards, not a browser's ability to render and interact with every real-world website."*[^4] The standard says Kitesurf speaks the web's language. The site-compatibility question is a different one, and it's harder.
-
-**Evidence classification:** WPT result set — vendor-run but publicly re-inspectable; counts and folder breakdowns are checkable at `kitesurf.dev/wpt`. Do not cite the April launch-era snapshot ("215,000+ subtests") against the December run (1.57M) as % growth; the enrolled corpus changed underneath the count.
-
----
 
 ## The benchmarks: two generations, not one number
 
@@ -83,7 +84,7 @@ Run 2026-12-05 02:38 UTC,[^10] median of 5 runs, median across 38 pages. Reading
 
 The mean is a comforting number. The median across a mixed corpus already hides a tail, and the per-page table shows it plainly:
 
-- **Guardian:** 11.0 s (Kitesurf) vs. 1.18 s (Browser Run), p95/p99 11.0 s flat.
+- **Guardian:** the opening tail, p95/p99 flat at that level, against 1.18 s in Browser Run.
 - **mautic blog:** 10.3–11.1 s vs. ~3 s.
 - **RTP Notícias:** 10.3 s vs. 2.03 s.
 - **Cloudflare Blog itself:** 4.39 s vs. 749 ms.
@@ -93,7 +94,7 @@ Cloudflare's own reading is direct: Chromium wins the stopwatch because *"a JIT 
 
 **The synthesis is a trade, not a trophy:**
 - Memory per page collapses by an order of magnitude — that is fleet density. At 35 MiB, a memory-bound host holds ~7–10× the concurrent extraction sessions of Chromium at 316–511 MiB. For fleets that read thousands of pages per run, that is the argument.
-- Wall time stretches by ~2–3× — that is agent-loop latency. Ten agentic screenshots become 19 seconds instead of 7. The agent's reasoning token budget sits idle while the browser paints.
+- Wall time stretches by ~2–3× — that is agent-loop latency, the fleet waiting in the opening.
 - Whether the trade is a *saving* depends entirely on the meter. And the meter is the next section.
 
 ---
@@ -112,7 +113,7 @@ From Browser Run Pricing (modified 2026-11-20):[^5]
 - **Free:** 10 minutes per day, 3 concurrent browsers.[^6]
 - Billing: accumulated daily in seconds, rounded to the nearest hour monthly.
 
-On this meter, **the slower browser bills more.** At Kitesurf's December medians (1.89 s wall per screenshot), 20,000 screenshots ≈ 11 hours → about **$0.09 marginal** beyond the included 10 h. At Chromium-in-Browser-Run medians (602 ms), 20,000 screenshots ≈ 3.3 hours — *inside the free allowance*. The CPU and memory savings accrue to Cloudflare's infrastructure density, not to the customer's line item. Wall-time billing is why Kitesurf can be free in beta: the slow renderer spends the customer's clock, not ours.
+On this meter the slower browser bills more: at Kitesurf's December medians (1.89 s per screenshot) 20,000 screenshots ≈ 11 hours, about **$0.09 marginal** beyond the included 10 h, while Chromium-in-Browser-Run medians (602 ms) put 20,000 screenshots at ≈3.3 hours — *inside the free allowance*. The CPU and memory savings accrue to Cloudflare's density, not your line item: the slow renderer spends the customer's clock, not ours.
 
 ### The self-deploy meter (CPU time)
 
@@ -121,9 +122,9 @@ When you run Kitesurf yourself on Dynamic Workers (Apache 2.0, Paid plan require
 - Dynamic Workers: 1,000 unique DWs/day included, then **$0.002/DW/day** (stable ID required; `.load(code)` re-created per invocation bills per invocation).
 - Requests: $0.30/M over 10M. CPU: **$0.02/M CPU-ms** over 30M ms (Dynamic Workers bill startup *and* execution CPU time).
 
-At 628 ms CPU per screenshot, **CPU alone is ~$0.0126 per 1,000 renders** — orders of magnitude cheaper per page than a wall-time meter implies. The catch is everything else: you now own the engine, the Dynamic Worker creations, the WPT debt, and the compatibility tickets. The "free" Browser Run route sells you convenience at the price of wall time. The self-deploy route sells you cheap CPU at the price of ownership.
+At 628 ms CPU per screenshot, **CPU alone is ~$0.0126 per 1,000 renders** — but you now own the engine, Dynamic Worker creations, WPT debt, and compatibility tickets: cheap CPU at the price of ownership, against Browser Run convenience at the price of wall time.
 
-**⚠️ Editor's note — the Kitesurf price that doesn't exist yet.** The Browser Run pricing page states Kitesurf runs "follow Kitesurf pricing instead"[^5] — but no separate Kitesurf price table exists anywhere in the current docs, and the Kitesurf docs still say *free in beta behind per-account limits.*[^4] We report both statements and name the gap. There is no published post-beta Kitesurf price to quote — and until there is, the meter question stays open.
+**⚠️ Editor's note — the Kitesurf price that doesn't exist yet.** The Browser Run pricing page states Kitesurf runs "follow Kitesurf pricing instead"[^5] — but no separate Kitesurf price table exists anywhere in the current docs, and the Kitesurf docs still say *free in beta behind per-account limits.*[^4] There is no published post-beta Kitesurf price to quote — and until there is, the meter question stays open.
 
 ---
 
@@ -141,11 +142,7 @@ The failure modes are enumerable in the issue tracker (61 open issues, mostly qu
 
 ## The rule
 
-Kitesurf is a genuine architectural bet: that agents deserve their own browser rather than a borrowed one, and that the web's next API surface is functions (WebMCP) instead of pixels. The benchmarks support the core trade:
-
-- **Memory:** ~10× lighter, which is fleet density in disguise — the *story*.
-- **Time:** ~3× slower on the median, 4–10× worse on the heavy tail, competitive on light pages — the *cost*.
-- **Fidelity:** ~76% of WPT files, wasm at 11% of files — the *limit*, where pages that need the missing corners quietly break.
+The benchmarks support the core trade — ~10× lighter memory (fleet density), ~3× slower median wall time and 4–10× worse heavy tail (agent-loop latency), competitive on light pages, with fidelity the limit at ~76% of WPT files and wasm at 11% of files:
 
 So:
 
@@ -154,11 +151,13 @@ So:
 - **Do not assume a screenshot is a render.** At 76.5% file coverage, the missing corners fail independently from the paint path — check the site in the playground (`kitesurf.dev`, any URL, DevTools + Memory panel) before moving a workflow over.
 - **Watch the meter change.** The day Cloudflare publishes post-beta Kitesurf pricing — and whether it lands on CPU time or wall time — decides whether this engine is a *cost story* or an *infrastructure-density story*. Today, the evidence only supports the second.
 
-*Every figure in this piece is vendor-reported unless marked third-party. WPT and benchmark runs are public and re-checkable at kitesurf.dev/wpt and kitesurf.dev/benchmarks. Numbers drift — we checked 4–5 December 2026.*
+*Re-check the WPT and benchmark runs at kitesurf.dev/wpt and kitesurf.dev/benchmarks before you quote them — numbers drift; we checked 4–5 December 2026.*
 
 ---
 
 ## Sources
+
+**Evidence classification:** WPT result set — vendor-run but publicly re-inspectable; counts and folder breakdowns are checkable at `kitesurf.dev/wpt`. Do not cite the April launch-era snapshot ("215,000+ subtests") against the December run (1.57M) as % growth; the enrolled corpus changed underneath the count.
 
 [^1]: Cloudflare Blog, "Introducing Kitesurf," 2026-08-06. https://blog.cloudflare.com/kitesurf/
 [^2]: Cloudflare Blog, "The road to the agentic browser: A Kitesurf update," 2026-09-28. https://blog.cloudflare.com/kitesurf-update/

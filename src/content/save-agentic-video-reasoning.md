@@ -18,8 +18,7 @@ I looked at one recent attempt to answer that with numbers instead of intuitions
 Tymoteusz Wilk, Sergey Prokudin, and Xi Wang. Its controlled evaluation of
 agentic video reasoning is the evidence for everything below. I re-derived its
 headline result from the paper's own tables, checked its arithmetic, and dated its
-cost figures; I did not run any models, and nobody else appears to have run theirs —
-more on that at the end.
+cost figures; I did not run any models.
 
 ## What the experiment actually is
 
@@ -102,8 +101,9 @@ On Gemma 4 over EgoSchema, A.I.R. finishes 1.9 points ahead and VideoLucy (73.2%
 passes SAVE, which ties native inference at 72.4% — on three-minute egocentric clips,
 where the paper's own ablations suggest broad context is usually enough and scene-level
 queries saturate the benchmark. That is the opposite corner of the problem space
-from where the method's advantage lives, and the article's summary of this paper
-should never say "always wins."
+from where the method's advantage lives. Read SAVE conditionally: it wins on
+brief events in long video, ties native inference on these short egocentric
+clips, and loses there to A.I.R.
 
 Nor does SAVE beat native everywhere else. Native Gemini 3 Flash still leads on
 VSIBench-tiny (59.2% to 57.1%), and the minimal Active Exploration Baseline — one
@@ -129,6 +129,11 @@ grows, the advantage shrinks toward nothing. The authors' principle: active
 exploration pays when a fixed processing budget would represent the answer-relevant
 evidence too sparsely — long video, temporally concentrated events.
 
+> **The number: +35.42 (64.58% vs 29.17%).**
+> **What it means:** When an event lasts at most 1% of the video's duration, SAVE beats the token-matched dense control by 35.42 points (64.58% vs 29.17%, p=0.0015).
+> **What it doesn't mean:** It is not external validation, because the synthetic benchmark is the authors' own construction and demonstrates the mechanism only.
+> **Takeaways:** 1) The advantage shrinks toward nothing as the event's share of the video grows. 2) At 15 minutes and above, SAVE leads the dense control by 8.84 points (p=0.001). 3) SAVE ties native inference on short egocentric clips and loses there to A.I.R.
+
 Two honesty notes belong next to that result. The synthetic benchmark is the authors'
 own construction, designed to isolate temporal resolution by making localization
 trivial — it demonstrates the mechanism, it is not external validation. And the
@@ -138,25 +143,24 @@ preprocessing might fight back, and no latency measurements.
 
 ## What this means for your pipeline
 
-The paper's own implication is modest: favor simple frameworks over elaborate ones,
-and point agentic exploration at long-form video where selective evidence acquisition
-has the clearest advantage over native inference. Everything dollar-priced here
-is Google-family API spend as of 11 November 2026 — a dated snapshot, not a tariff. I leave the recommendation where the authors left it, because nothing in
-this record has been independently reproduced — my job here is to show where the edge
-showed up, not to hand out a deployment rule on one laboratory's accounting.
+The paper's own implication is modest, and it is your decision rule from this
+record: favor simple frameworks over elaborate ones, and point agentic
+exploration at long-form video where selective evidence acquisition has the
+clearest advantage over native inference. Below five minutes the dense control
+was numerically ahead; from 15 minutes and above, SAVE's lead was 8.84 points.
 
 ## What you can inspect
 
-- The preprint: [abstract](https://arxiv.org/abs/2611.15079) ·
+- Read the preprint: [abstract](https://arxiv.org/abs/2611.15079) ·
   [full HTML v1](https://arxiv.org/html/2611.15079v1) ·
   [PDF](https://arxiv.org/pdf/2611.15079) — Table 1 carries the six-setting summary;
   Appendix D the full token and cost breakdowns.
-- The official code repository: [github.com/Tymoteusz-Wilk/save](https://github.com/Tymoteusz-Wilk/save)
-  (pinned at commit `f1b3e860b7b6`, 14 Nov 2026) — evaluation code for SAVE and the
+- Open the official code repository: [github.com/Tymoteusz-Wilk/save](https://github.com/Tymoteusz-Wilk/save)
+  (pinned at commit `f1b3e860b7b6`, 14 Nov 2026) for the evaluation code for SAVE and the
   baseline reimplementations, plus the synthetic-data generator. The paper's HTML
-  carries no link to its own code; the route runs through the
+  carries no link to its own code; follow the route through the
   [project page](https://github.com/Tymoteusz-Wilk/save-project-page).
-- The [alphaXiv mirror](https://www.alphaxiv.org/abs/2611.15079), whose discussion
+- Check the [alphaXiv mirror](https://www.alphaxiv.org/abs/2611.15079), whose discussion
   section held the project-page link and, as of 2 December 2026, nothing resembling an
   independent reproduction.
 
@@ -176,17 +180,10 @@ Preprint abs + full HTML v1 + tables, inspected 2026-12-02 (v1 only, submitted 1
 My reading stays at the paper's own altitude: in this evaluation, elaborate agentic
 video loops mostly failed to justify themselves against the backbone they wrapped, a
 minimal exploration policy was already competitive, and SAVE's advantage concentrated
-in long video where the answer-relevant events are brief. I keep the
-advice at describe-only — the finding is one preprint, unreproduced, on two
-Google-family backbones, and until a second laboratory reproduces the table I would
-not convert it into a deployment rule. I keep the dated dollar figures alongside
-the ratios rather than rounding them away: the specific numbers are the paper's real
-contribution, and their exact datedness is what will make them catch fire when the
-pricing moves. VideoSlate gets one sentence, no more — it is contemporaneous
-evidence of where the field is moving, verified only to exist, and that is exactly the
-space it has earned.
+in long video where the answer-relevant events are brief.
 
 What would change this judgment: an independent reproduction of the paper's tables, a
 result on a non-Google backbone, or a v2 that moves any of the numbers — any of those
-reopens the question, and until then this is one laboratory's accounting, not a
-settled law of video agents.
+reopens the question. Until then, before you add a loop to your pile of video, ask
+how long it runs and how brief its decisive events are: the record says those two
+facts, not the loop's sophistication, decide whether the loop pays.

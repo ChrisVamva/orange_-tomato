@@ -11,100 +11,40 @@ and appears below as dated context only, never as a live option.
 
 ## The $0.10 shootout is dead
 
-The original question for this piece was which $0.10 model wins the dime tier:
-Muse Ember (36) or Claude Haiku 5.5 Max (37 at $0.10 in / $0.50 out).
-I re-pulled the AA leaderboard payload on December 9 — 292 model-variant
-records in the v5.0.2 family — and the Ember half of that shootout no longer
-exists live. The release record reads `"slug":"muse-ember","deprecated":true,
-"releaseDate":"2026-11-09"`, and zero variant records for Muse Ember (Max) or
-(Xhigh) appear anywhere in the 292-record payload. The 36 figure and
-the $0.10/$0.50 prices are un-re-pinnable against live AA: I can neither
-confirm, deny, nor quote them from the current index.
+Muse Ember 1.1 Max scores about 41 at $0.07 — ahead of Haiku's 37 at $0.10 on both axes.
 
-Muse Spark 1.3 went the same way: `"slug":"muse-spark-1-3","deprecated":true,
-"releaseDate":"2026-09-02"`, zero live variant rows. (A distinct current
-release, Muse Spark Open (Xhigh) at index 24.88, is not the pinned row.) The
-12.5× input-price value story — Ember 12.5× cheaper than Spark at one point
-apart — leaves with them: it recomputes correctly from the brief's own figures
-($1.25 ÷ $0.10) but has no live footing, so I carry both retired rows below as
-dated dossier context only, flagged U1.
+Re-pulling the AA leaderboard payload on December 9 — 292 model-variant records in the v5.0.2 family — found no live Ember row to answer it. The release record marks `muse-ember` deprecated (releaseDate 2026-11-09), and zero variant records for Muse Ember (Max) or (Xhigh) appear anywhere in the payload, so the 36 figure and the $0.10/$0.50 prices are dated context only, not live quotes. Muse Spark 1.3 is likewise deprecated (released 2026-09-02) with zero live variant rows — a distinct current release, Muse Spark Open (Xhigh) at about 25, is not the pinned row — so the 12.5× input-price story ($1.25 ÷ $0.10) recomputes from the old figures but has no live footing.
 
 ## The successor: Ember 1.1 Max at $0.07
 
-The Ember line did not die; it moved. The same payload carries a successor
-release record for `muse-ember-1-1` — not deprecated, released December 8,
-2026, one day before my pull — with variant Muse Ember 1.1 (Max) at index
-40.76129367865 (about 41), `price1mInputTokens 0.07`,
-`price1mOutputTokens 0.35`. That is a higher score than Haiku at a lower
-price on both axes — the $0.07 row undercuts the $0.10 row while beating it.
+The Ember line did not die; it moved. The same payload carries `muse-ember-1-1` — not deprecated, released December 8, 2026, one day before the pull — with variant Muse Ember 1.1 (Max) at about 41, $0.07 in / $0.35 out. Claude Haiku 5.5 Max sits at about 37 at $0.10 in / $0.50 out, not deprecated, released October 7, 2026. That is ~41 at $0.07 vs Haiku 37 at $0.10: a higher score at a lower price on both axes.
 
-I state the comparison exactly as pinned, with nothing smoothed: Ember 1.1
-Max ~41 at $0.07 in / $0.35 out, released December 8, 2026, not deprecated;
-Claude Haiku 5.5 Max at index 36.5350486385192 (about 37) at $0.10 in / $0.50
-out, not deprecated, released October 7, 2026. Attribution for every
-score and AA price in this article: artificialanalysis.ai, AA Intelligence
-Index v5.0.2 records pulled December 9, 2026. Same-version-family comparison
-only; I rebuild on a v6 release or a new flash/small launch, since AA lags
-launches by days.
+> **The number: ~41 at $0.07 vs Haiku 37 at $0.10.**
+> **What it means:** Muse Ember 1.1 (Max) scores about 41 at $0.07 in / $0.35 out, ahead of Claude Haiku 5.5 Max at about 37 at $0.10 in / $0.50 out on both score and price.
+> **What it doesn't mean:** Haiku's $0.10 price holds only below 100,000 tokens — above that threshold there is no $0.10 Haiku at all.
+> **Takeaways:** 1) The old $0.10 Ember shootout is retired. 2) Ember 1.1 Max wins the head-to-head numbers outright. 3) Workload length decides whether Haiku's price applies.
 
 ## Haiku's boundary: the 100,000-token tier
 
-Haiku's row survived verification cleanly — and Anthropic's own pricing page,
-which I fetched the same day, corroborates the $0.10/$0.50 base exactly and
-closes the open tiering question the brief carried. The embedded pricing
-schedule for Haiku 5.5 reads input 0.1, output 0.5, with a `longContext`
-object: threshold 100000 → input 0.5, output 2.5.
+Haiku's row survived verification cleanly, and Anthropic's own pricing page, fetched the same day, corroborates the $0.10/$0.50 base and closes the open tiering question. The embedded schedule reads input 0.1, output 0.5, with a `longContext` tier: threshold 100000 → input 0.5, output 2.5.
 
-That is a five-times-base step-up above 100,000 tokens, and it narrows every
-Haiku value claim in this piece to sub-100k-token workloads. Above 100,000
-tokens there is no $0.10 Haiku at all. Any "Haiku wins at identical prices"
-phrasing from the original framing is therefore dead on both halves: the
-identical-price rival is retired, and the identical price itself expires past
-the threshold.
+That is a five-times-base step-up above 100,000 tokens, and it narrows every Haiku value claim to sub-100k-token workloads. Above 100,000 tokens there is no $0.10 Haiku at all.
 
 ## The tier below: the $0.14–0.15 swarm, Solar, and Ling
 
-Below both head-to-head rows sits the live budget tier, and I treat it
-strictly as a tier — never a ranking, which is a hard constraint on this
-piece. All four rows re-pinned exactly, scores and both prices:
-MiniMax-M3.1-Flash at 29.0595214290458 (about 29), $0.15 in / $0.60 out;
-Qwen3.8-Flash-Next at 28.4739925645252 (about 28), $0.15 / $0.47;
-GLM-5.3-Flash (Max) at 27.742995221489 (about 28), $0.15 / $0.50; MiMo-V2.6-Flash
-at 26.8287082454669 (about 27), $0.14 / $0.28.
+Below both head-to-head rows sits the live budget tier. If your budget forces you down here, you are choosing a tier, not a winner: the swarm clusters at about 27–29 for $0.14–$0.15, well below Ember 1.1 Max at about 41 for $0.07, and no ranking inside the swarm survives rounding. All four rows re-pinned exactly, scores and both prices: MiniMax-M3.1-Flash at about 29, $0.15 in / $0.60 out; Qwen3.8-Flash-Next at about 28, $0.15 / $0.47; GLM-5.3-Flash (Max) at about 28, $0.15 / $0.50; MiMo-V2.6-Flash at about 27, $0.14 / $0.28. The rounded 28s hide a small payload gap, so treat Qwen against GLM as a tier, never a ranking.
 
-Note the rounding: 28.47 versus 27.74 is not an exact tie in the payload, so
-"tie, order arbitrary" is my editorial framing of the rounded display — any
-ranking language over Qwen versus GLM would mislead, and I use none.
-
-Solar Pro 4 is the dominated contrast: index 14.1589437644357 (about 14) at
-$0.30 in / $1.20 out — higher price than the swarm for a lower score.
-"Dominated" is my read of those numbers, not an AA label. Ling-3.2-air scores
-23.4389508395346 (about 23) with null input and output prices — null is null,
-never zero — so it stays table-only, excluded from any per-dollar comparison,
-with no ratio invented. Its listed-via-aggregator attribution is still
-unpinned (no aggregator page inspected), and its official price pin remains
-open.
+Solar Pro 4 is the dominated contrast — "dominated" is my read of those numbers, not an AA label: about 14 at $0.30 in / $1.20 out, a higher price than the swarm for a lower score. Ling-3.2-air scores about 23 with null input and output prices — null is null, never zero — so it stays table-only, excluded from any per-dollar comparison, with no ratio invented; its listed-via-aggregator attribution is still unpinned (no aggregator page inspected) and its official price pin remains open.
 
 ## Source map
 
-Desk research only; no live testing. Displayed integers are standard rounding of quoted floats. Earlier pins are not proof; every live figure was re-read at source on December 9.
+Desk research only; no live testing. Attribution for every score and AA price: artificialanalysis.ai, AA Intelligence Index v5.0.2 records pulled December 9. Displayed integers are standard rounding of quoted floats. Earlier pins are not proof.
 
 | Claim | Pinned source | Label | Tier | Freshness |
 |---|---|---|---|---|
 | 292 `intelligenceIndex` records | artificialanalysis.ai models leaderboard embedded JSON payload (~1.5 MB, fetched Dec 9; `/text-to-text` returned a JS shell, discarded) | read from payload | T2 | Dec 9; payloads drift |
 | Rate rows | Anthropic official pricing page embedded pricing JSON (~1.5 MB, same day) | vendor-claimed | T1 | Dec 9; recheck on change |
 
-## Judgment: a map, not a winner
+## What to do with this map
 
-Ember 1.1 wins the head-to-head numbers outright, and I do not crown Haiku to
-balance the story — the v1 risk inverted, and the honest output is a map. I hold
-that map line, and I keep the retired rows fenced, the full swarm, and the Ling
-watch-item — the map holds no lean, and the context, the rows, and the
-watch-item stay.
-Haiku keeps two things: the sub-100k-token band at $0.10/$0.50 and the only
-vendor-pinned long-context schedule in the tier, which matters the moment a
-workload crosses 100,000 tokens. The swarm below absorbs tighter budgets
-without ranking its members; Solar marks the do-not-pick contrast; Ling stays
-a watch-item until its pricing is pinned. The boundary on everything above:
-same-version cut, December 9, 2026 — v6 or a new launch moves it.
-
+If your work stays below 100,000 tokens, Ember 1.1 Max takes the head-to-head on both axes — about 41 at $0.07 against Haiku's about 37 at $0.10 — and the retired $0.10 rows above stay dated context, not options. Haiku keeps the sub-100k band and the only vendor-pinned long-context schedule in the tier, which matters the moment a workload crosses 100,000 tokens and its price rises five times base. Below $0.10, pick from the swarm as a tier, skip Solar, and keep Ling on watch until its pricing is pinned. The boundary on all of it: a same-version cut from December 9 — a v6 release or a new flash/small launch moves this map, and AA lags launches by days.

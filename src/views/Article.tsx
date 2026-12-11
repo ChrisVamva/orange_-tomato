@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { getArticle } from '../content/articles';
@@ -15,6 +15,16 @@ import { ArticleReadingNav } from '../components/ArticleReadingNav';
 
 interface ArticleProps {
   isDarkMode: boolean;
+}
+
+// Flatten React children to text (for callout detection only).
+function textOf(node: ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join('');
+  if (node && typeof node === 'object' && 'props' in node) {
+    return textOf((node as { props: { children?: ReactNode } }).props.children);
+  }
+  return '';
 }
 
 // Accessible copy-link control for one H2 section: copies the absolute
@@ -130,6 +140,15 @@ export const Article = ({ isDarkMode }: ArticleProps) => {
                     </h2>
                   </>
                 );
+              },
+              blockquote: ({ children }) => {
+                // Updates 1.1 Phase B (B2/D-7): the merged key-number callout
+                // is a blockquote opening "The number:" — style it, pass all
+                // other blockquotes through untouched.
+                const isCallout = textOf(children).trimStart().startsWith('The number:');
+                return isCallout
+                  ? <blockquote className="ot-callout">{children}</blockquote>
+                  : <blockquote>{children}</blockquote>;
               },
               img: ({ src, alt }) => {
                 const dims = src ? ARTICLE_IMAGE_DIMS[src] : undefined;
