@@ -65,6 +65,11 @@ const routes = [
     description: 'New deep dives, by email — evidence-grounded reporting on AI and agent systems, every number traceable.',
     robots: 'index,follow', content: '>Subscribe</h1>',
   }],
+  ['/start-here/', {
+    title: 'Start here | Orange Tomato',
+    description: "I'm Chris. I report on AI tools and agentic systems — what they claim to do, what they actually do, and where they hold up or break. This page is the map: the topic hubs below group the reporting by the question it answers, so you can start from the decision in front of you rather than from a launch announcement.",
+    robots: 'index,follow', content: '>Start here</h1>',
+  }],
   ['/archive/', {
     title: 'Archive | Orange Tomato',
     description: 'Browse every Orange Tomato article in chronological order.',
@@ -316,6 +321,7 @@ const expectedLocs = [
   'https://orange-tomato.com/about/disclosure/',
   'https://orange-tomato.com/method/',
   'https://orange-tomato.com/subscribe/',
+  'https://orange-tomato.com/start-here/',
   'https://orange-tomato.com/topics/release-audits/',
   'https://orange-tomato.com/topics/benchmark-trust/',
   'https://orange-tomato.com/topics/agent-security/',
@@ -392,6 +398,7 @@ for (const slug of ['release-audits', 'benchmark-trust', 'agent-security', 'agen
 }
 assert.ok(!llms.includes('https://orange-tomato.com/deep-dives/'), 'llms.txt must not link the removed Deep Dives section');
 assert.ok(llms.includes('https://orange-tomato.com/method/'), 'llms.txt must link the Method page');
+assert.ok(llms.includes('https://orange-tomato.com/start-here/'), 'llms.txt must link the Start here hub');
 assert.doesNotMatch(llms, /C:\\|C:\/|\/Users\/|\.md\b/i, 'llms.txt must not leak local paths or source filenames');
 
 console.log('Verified llms.txt.');
@@ -429,6 +436,7 @@ for (const entry of manifest.articles) {
 }
 assert.ok(!llmsFull.includes('https://orange-tomato.com/deep-dives/'), 'llms-full.txt must not link the removed Deep Dives section');
 assert.ok(llmsFull.includes('https://orange-tomato.com/method/'), 'llms-full.txt must link the Method page');
+assert.ok(llmsFull.includes('https://orange-tomato.com/start-here/'), 'llms-full.txt must link the Start here hub');
 for (const slug of ['release-audits', 'benchmark-trust', 'agent-security', 'agent-memory', 'operating-costs']) {
   assert.ok(
     llmsFull.includes(`https://orange-tomato.com/topics/${slug}/`),
@@ -541,6 +549,7 @@ const NON_ARTICLE_OG_ROUTES = [
   '/about/disclosure/',
   '/method/',
   '/subscribe/',
+  '/start-here/',
   '/search/',
   '/not-a-route/',
 ];

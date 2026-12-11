@@ -13,6 +13,10 @@ const metadataModule = await vite.ssrLoadModule('/src/seo/metadata.ts').catch((e
   throw error;
 });
 const { getTags, tagSlug } = await vite.ssrLoadModule('/src/content/articles.ts');
+const startHereModule = await vite.ssrLoadModule('/src/content/start-here.ts').catch((error) => {
+  if (error.code === 'ERR_LOAD_URL') return undefined;
+  throw error;
+});
 
 after(async () => {
   await vite.close();
@@ -96,6 +100,17 @@ test('subscribeRouteMetadata', () => {
   assert.equal(m.canonicalUrl, 'https://orange-tomato.com/subscribe/');
   assert.equal(m.indexable, true);
   assert.match(m.description, /by email/);
+  assert.equal(m.jsonLd, undefined);
+});
+
+test('startHereRouteMetadata', () => {
+  assert.equal(typeof startHereModule?.START_HERE_INTRO, 'string', 'START_HERE_INTRO is not implemented');
+  const m = getResolver()('/start-here');
+  assert.equal(m.title, 'Start here | Orange Tomato');
+  assert.equal(m.canonicalUrl, 'https://orange-tomato.com/start-here/');
+  assert.equal(m.indexable, true);
+  assert.equal(m.description, startHereModule.START_HERE_INTRO);
+  assert.ok(m.description.startsWith("I'm Chris. I report on AI tools and agentic systems"));
   assert.equal(m.jsonLd, undefined);
 });
 

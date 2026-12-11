@@ -13,6 +13,7 @@ import { Method } from './views/Method';
 import { Disclosure } from './views/Disclosure';
 import { About } from './views/About';
 import { Subscribe } from './views/Subscribe';
+import { StartHere } from './views/StartHere';
 
 // Theme lives in a tiny external store so the first render is deterministic:
 // the server snapshot is always 'light', and the client re-reads the saved
@@ -100,6 +101,7 @@ export function RouteTree() {
             <Route path="/topics/:hub" element={<Topics isDarkMode={isDarkMode} />} />
             <Route path="/about" element={<About />} />
             <Route path="/subscribe" element={<Subscribe />} />
+            <Route path="/start-here" element={<StartHere />} />
             <Route path="/about/disclosure" element={<Disclosure />} />
             <Route path="/method" element={<Method />} />
             <Route path="*" element={<ArticleNotFound />} />

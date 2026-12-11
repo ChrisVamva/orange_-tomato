@@ -1,5 +1,6 @@
 import { FRONTLINE_SINGLES, getArticle, getTags, tagSlug, AUTHOR_BIO, AUTHOR_NAME } from '../content/articles';
 import { getHub } from '../content/topics';
+import { START_HERE_INTRO } from '../content/start-here';
 
 export interface SeoMetadata {
   title: string;
@@ -204,6 +205,9 @@ export function resolveSeoMetadata(pathname: string): SeoMetadata {
   }
   if (path === '/subscribe') {
     return metadata(path, 'Subscribe | Orange Tomato', 'New deep dives, by email — evidence-grounded reporting on AI and agent systems, every number traceable.');
+  }
+  if (path === '/start-here') {
+    return metadata(path, 'Start here | Orange Tomato', START_HERE_INTRO);
   }
 
   return metadata(
