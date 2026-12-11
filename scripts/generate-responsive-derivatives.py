@@ -56,6 +56,7 @@ CLASS1_SLUGS = [
     "m365-connector-write-defaults",
     "2026-model-releases-year-end",
     "zyphra-zaya-diffusion-decoding",  # addendum 2026-12-11 (c1e6ac8)
+    "f5-ai-guardrails-zero-days",  # addendum 2026-12-11 (5097444)
 ]
 # Measured native dims (table section A.1); mismatch = STOP.
 CLASS1_EXPECTED = {
@@ -87,6 +88,7 @@ CLASS1_EXPECTED = {
     "m365-connector-write-defaults": (1536, 1024),
     "2026-model-releases-year-end": (1536, 1024),
     "zyphra-zaya-diffusion-decoding": (1248, 832),  # addendum 2026-12-11 (c1e6ac8)
+    "f5-ai-guardrails-zero-days": (1344, 756),  # addendum 2026-12-11 (5097444)
 }
 CLASS1_RUNGS = [480, 800, 1200]
 
@@ -130,6 +132,14 @@ ADDENDUM_LEAD_SRCS = [
 ]
 ADDENDUM_LEAD_EXPECTED = (1248, 832)
 ADDENDUM_LEAD_RUNGS = [480, 800]  # Class-2 ladder
+
+# --- Addendum 2026-12-11 (5097444): F5 lead (same Class-2 ladder, native 1344x756 differs
+# from CLASS2_EXPECTED, so registered separately like the zyphra addendum lead) ---
+ADDENDUM_LEAD2_SRCS = [
+    "/images/artwork/f5-ai-guardrails-zero-days-lead.webp",
+]
+ADDENDUM_LEAD2_EXPECTED = (1344, 756)
+ADDENDUM_LEAD2_RUNGS = [480, 800]  # Class-2 ladder
 
 # --- Class 3: About portrait (table sections A.3/C.3) ---
 CLASS3_SRC = "/ABOUT/Thoughtful-Orange-Tomato-Tech-Portrait-V2.webp"
@@ -183,6 +193,10 @@ def main() -> int:
     for src in ADDENDUM_LEAD_SRCS:
         addendum += generate(src, ADDENDUM_LEAD_RUNGS, ADDENDUM_LEAD_EXPECTED, "addendum-lead")
     class_totals.append(("Addendum (zyphra lead)", len(addendum), sum(addendum)))
+    addendum2 = []
+    for src in ADDENDUM_LEAD2_SRCS:
+        addendum2 += generate(src, ADDENDUM_LEAD2_RUNGS, ADDENDUM_LEAD2_EXPECTED, "addendum-lead2")
+    class_totals.append(("Addendum (f5 lead)", len(addendum2), sum(addendum2)))
     c3 = generate(CLASS3_SRC, CLASS3_RUNGS, CLASS3_EXPECTED, "class3")
     class_totals.append(("Class 3 (About portrait)", len(c3), sum(c3)))
     for name, count, nbytes in class_totals:
