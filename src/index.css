@@ -233,8 +233,9 @@ html.dark body {
   box-shadow: 0 0 10px rgba(255,69,0,0.2);
 }
 
-/* Homepage subscribe band — hand-written `.dark` rules (not Tailwind `dark:`)
-   because the site's theme toggle flips the `dark` class on <html>. */
+/* Homepage subscribe band — hand-written `.dark` rules on this CSS surface
+   (Tailwind `dark:` follows the html.dark toggle via the @custom-variant
+   above; the band's rules stay hand-written with the rest of index.css). */
 .subscribe-band {
   background-color: #F5F5F1;
   border-bottom: 2px solid black;
@@ -294,10 +295,10 @@ html.dark body {
 }
 
 /* Inline subscribe moment (Task 2.3): one compact form inside the article
-   column on long articles. Hand-written `.dark` rules like the band — the
-   toggle flips `dark` on <html>. Scoped under .article-prose (the aside only
-   renders there) with prose `p` margins reset: the label and status lines
-   keep form spacing, not paragraph spacing. */
+   column on long articles. Hand-written `.dark` rules like the band, keyed
+   to the html.dark toggle on this CSS surface. Scoped under .article-prose
+   (the aside only renders there) with prose `p` margins reset: the label
+   and status lines keep form spacing, not paragraph spacing. */
 .article-prose .subscribe-inline {
   border: 2px solid black;
   background-color: #F5F5F1;
@@ -342,8 +343,8 @@ html.dark body {
 }
 
 /* About page (/about) — hand-written `.dark` rules, same reason as the
-   subscribe band: the toggle flips the `dark` class, Tailwind's `dark:`
-   variant tracks the OS instead. */
+   subscribe band: these styles live in index.css keyed to the html.dark
+   toggle (Tailwind `dark:` now follows that toggle via @custom-variant). */
 .about-page p {
   color: #3F3F46; /* zinc-700 */
   margin-bottom: 1.25rem;
@@ -663,8 +664,8 @@ html.dark body {
 }
 
 /* Reading nav ("On this page" + progress). Theme follows the
-   `.article-page-dark` ancestor: Tailwind `dark:` tracks the OS preference,
-   the wrong signal (see About.tsx). */
+   `.article-page-dark` ancestor, so these rules are hand-written here
+   under that ancestor — not html-scoped `dark:` utilities (see About.tsx). */
 .article-progress {
   background-color: #e4e4e7;
 }
@@ -719,8 +720,8 @@ html.dark body {
 /* Earlier-coverage timeline (dated updates, corrections, earlier related
    pieces). Sits between the article body and Keep Reading in the full shell
    width, in the Keep Reading visual language. Theme follows the
-   `.article-page-dark` ancestor: Tailwind `dark:` tracks the OS preference,
-   the wrong signal (see About.tsx). */
+   `.article-page-dark` ancestor, so these rules are hand-written here
+   under that ancestor — not html-scoped `dark:` utilities (see About.tsx). */
 .earlier-coverage {
   margin-top: 4rem;
   padding-top: 2rem;
@@ -994,9 +995,9 @@ html.dark body {
 }
 
 /* Author card: end-of-article block between Keep Reading and the subscribe
-   band, mirroring the byline above. Hand-written `.dark` rules because the
-   theme toggle flips the `dark` class on <html> (Tailwind `dark:` would
-   track prefers-color-scheme instead). */
+   band, mirroring the byline above. Hand-written `.dark` rules in this
+   stylesheet, keyed to the html.dark toggle (Tailwind `dark:` now follows
+   that toggle via @custom-variant above, but this block stays CSS-side). */
 .author-card {
   display: flex;
   align-items: flex-start;

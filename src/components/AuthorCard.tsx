@@ -9,8 +9,8 @@ import { AUTHOR_AVATAR_URL } from './ArticleByline';
  * the independence link to the disclosure page and the canonical X handle.
  *
  * Styling lives in index.css (`.author-card…`) with hand-written `.dark`
- * rules, mirroring `.article-byline` — Tailwind `dark:` would track the OS
- * media query instead of the site toggle.
+ * rules, mirroring `.article-byline`; Tailwind `dark:` now follows the
+ * html.dark toggle via `@custom-variant`, but this block stays CSS-side.
  */
 export const AuthorCard = () => {
   return (

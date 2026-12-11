@@ -10,8 +10,8 @@ import { getArticle } from '../content/articles';
  * rendered from the article manifest via getArticle(), never hardcoded titles.
  *
  * Dark mode follows the About page pattern: hand-written `.dark` rules on
- * `.subscribe-*` classes in index.css, because the theme toggle flips the
- * `dark` class on <html> rather than the OS colour scheme.
+ * `.subscribe-*` classes in index.css, keyed to the html.dark toggle
+ * (Tailwind `dark:` now follows that toggle via `@custom-variant`).
  */
 
 const SAMPLE_SLUGS = [

@@ -6,9 +6,9 @@ import { START_HERE_H1, START_HERE_INTRO } from '../content/start-here';
  * About page — top-level section at /about.
  *
  * Dark mode is handled by hand-written `.dark` rules on `.about-*` classes in
- * index.css: the theme toggle flips the `dark` class on <html>, while Tailwind's
- * `dark:` variant compiles to the OS prefers-color-scheme media query and would
- * track the wrong signal.
+ * index.css, keyed to the html.dark toggle. Tailwind's `dark:` variant now
+ * follows that same toggle via `@custom-variant` (index.css:3); these rules
+ * stay hand-written with the rest of the About CSS surface.
  *
  * The subscribe form sits in the reading column, directly under the newsletter
  * intro copy — it is the same

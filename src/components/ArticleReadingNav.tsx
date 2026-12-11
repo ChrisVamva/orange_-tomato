@@ -17,8 +17,8 @@ function clampPercent(value: number): number {
 // list. Progress is derived from the #article-body element and every
 // listener/frame is released on unmount. Renders nothing without sections.
 // isDarkMode is accepted (plan interface) but theming flows through the
-// `.article-page-dark` ancestor per the house convention (see About.tsx):
-// Tailwind `dark:` tracks the OS preference, the wrong signal here.
+// `.article-page-dark` ancestor per the house convention (see About.tsx),
+// not html-scoped `dark:` utilities.
 export const ArticleReadingNav = ({ sections, showProgress }: ArticleReadingNavProps) => {
   const [progress, setProgress] = useState(0);
 

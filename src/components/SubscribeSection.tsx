@@ -20,8 +20,9 @@ type Status = { kind: 'idle' | 'invalid' | 'unconnected' | 'success'; message: s
 
 const IDLE: Status = { kind: 'idle', message: '' };
 
-/** Status tones live in index.css (.subscribe-status…) because the site's dark
- *  toggle drives hand-written `.dark` rules, not Tailwind's `dark:` variant. */
+/** Status tones live in index.css (.subscribe-status…) with the band's
+ *  hand-written `.dark` rules keyed to the html.dark toggle; Tailwind
+ *  `dark:` now follows that toggle via `@custom-variant` (index.css:3). */
 const STATUS_MODIFIER: Record<Status['kind'], string> = {
   idle: '',
   unconnected: '',
