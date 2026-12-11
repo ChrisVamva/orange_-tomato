@@ -71,6 +71,18 @@ for (const { slug } of manifest.articles) {
     for (const label of ['**What it means:**', "**What it doesn't mean:**", '**Takeaways:**']) {
       if (!body.includes(label)) failures.push(`article source [callout-label]: slug "${slug}" missing ${label}`);
     }
+    // C3 (corrected invariant, Phase C-1 Task 2): the merged callout must
+    // precede the LAST `## ` heading, so it lives in the article body,
+    // never inside/after the final section. Failure = callout index is
+    // after the last heading's index. (The original "before first ##"
+    // invariant was falsified: most articles place the callout before the
+    // source map, after earlier `## ` headings.)
+    const calloutIndex = body.search(/^> \*\*The number:/m);
+    let lastHeadingIndex = -1;
+    for (const heading of body.matchAll(/^## /gm)) lastHeadingIndex = heading.index;
+    if (calloutIndex !== -1 && lastHeadingIndex !== -1 && calloutIndex > lastHeadingIndex) {
+      failures.push(`article source [callout-position]: slug "${slug}"`);
+    }
   }
 }
 
