@@ -22,7 +22,12 @@ let currentTheme: boolean | null = null;
 const themeListeners = new Set<() => void>();
 
 function readTheme(): boolean {
-  const savedTheme = localStorage.getItem('darkMode');
+  let savedTheme: string | null = null;
+  try {
+    savedTheme = localStorage.getItem('darkMode');
+  } catch {
+    savedTheme = null;
+  }
   if (savedTheme) return savedTheme === 'true';
   return window.matchMedia('(prefers-color-scheme: dark)').matches;
 }
@@ -45,7 +50,11 @@ function getThemeServerSnapshot(): boolean {
 
 function setTheme(value: boolean): void {
   currentTheme = value;
-  localStorage.setItem('darkMode', value.toString());
+  try {
+    localStorage.setItem('darkMode', value.toString());
+  } catch {
+    // Storage unavailable (private mode / disabled): theme still applies.
+  }
   document.documentElement.classList.toggle('dark', value);
   themeListeners.forEach((listener) => listener());
 }

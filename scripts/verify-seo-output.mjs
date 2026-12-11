@@ -796,3 +796,45 @@ function assertWaivedNoSrcset(attrs, surface, cls) {
   );
   console.log(`Verified C2 waivers (logo x${logoTags.length} + avatar x${avatarSeen} present without srcset; DeepDive FRONTLINE_SINGLES empty).`);
 }
+
+// --- M2 dark-init drift guard (M-1) ---
+// The inline head script in index.html deliberately duplicates readTheme() in
+// src/App.tsx (storage key + media query) so the dark class lands before
+// first paint. Extract both literals from each copy and assert they agree;
+// either extractor missing its pattern fails loudly rather than passing.
+{
+  const getItemPattern = /localStorage\.getItem\(\s*(['"`])([^'"`]+)\1\s*\)/;
+  const mediaPattern = /matchMedia\(\s*(['"`])([^'"`]+)\1\s*\)/;
+  const extractLiteral = (source, pattern, surface, what) => {
+    const match = source.match(pattern);
+    assert.ok(match, `M2 dark-init drift: could not extract ${what} literal from ${surface}`);
+    return match[2];
+  };
+
+  const appSource = readFileSync(join(process.cwd(), 'src', 'App.tsx'), 'utf8');
+  const appKey = extractLiteral(appSource, getItemPattern, 'src/App.tsx readTheme()', 'storage-key');
+  const appMedia = extractLiteral(appSource, mediaPattern, 'src/App.tsx readTheme()', 'media-query');
+
+  const inlineInitScripts = [...homeHtml.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]
+    .map(([, body]) => body)
+    .filter((body) => body.includes('localStorage.getItem(') && body.includes('matchMedia('));
+  assert.equal(
+    inlineInitScripts.length,
+    1,
+    `M2 dark-init drift: expected exactly one inline dark-init script in dist/index.html, found ${inlineInitScripts.length}`,
+  );
+  const inlineKey = extractLiteral(inlineInitScripts[0], getItemPattern, 'dist/index.html inline dark-init script', 'storage-key');
+  const inlineMedia = extractLiteral(inlineInitScripts[0], mediaPattern, 'dist/index.html inline dark-init script', 'media-query');
+
+  assert.equal(
+    inlineKey,
+    appKey,
+    `M2 dark-init drift: storage key mismatch — src/App.tsx readTheme() uses '${appKey}', inline dark-init script in dist/index.html uses '${inlineKey}'`,
+  );
+  assert.equal(
+    inlineMedia,
+    appMedia,
+    `M2 dark-init drift: media query mismatch — src/App.tsx readTheme() uses '${appMedia}', inline dark-init script in dist/index.html uses '${inlineMedia}'`,
+  );
+  console.log(`Verified M2 dark-init drift guard (src/App.tsx and inline script agree: storage key '${appKey}', media '${appMedia}').`);
+}
