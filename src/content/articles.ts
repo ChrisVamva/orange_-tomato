@@ -27,6 +27,7 @@ import m365Content from './m365-connector-write-defaults.md?raw';
 import modelReleasesContent from './2026-model-releases-year-end.md?raw';
 import first100Content from './first-100-verified-claims.md?raw';
 import zayaContent from './zyphra-zaya-diffusion-decoding.md?raw';
+import f5Content from './f5-ai-guardrails-zero-days.md?raw';
 import manifest from './manifest.json';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
@@ -139,6 +140,7 @@ const contentBySlug: Record<string, string> = {
   '2026-model-releases-year-end': modelReleasesContent,
   'first-100-verified-claims': first100Content,
   'zyphra-zaya-diffusion-decoding': zayaContent,
+  'f5-ai-guardrails-zero-days': f5Content,
 };
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => {
@@ -222,6 +224,7 @@ export const POST_COVERS: Record<string, string> = {
   'm365-connector-write-defaults': '/images/artwork/m365-connector-write-defaults-cover.webp',
   '2026-model-releases-year-end': '/images/artwork/2026-model-releases-year-end-cover.webp',
   'zyphra-zaya-diffusion-decoding': '/images/artwork/zyphra-zaya-diffusion-decoding-cover.webp',
+  'f5-ai-guardrails-zero-days': '/images/artwork/f5-ai-guardrails-zero-days-cover.webp',
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -282,6 +285,8 @@ export const POST_COVER_ALT: Record<string, string> = {
     'Orange Tomato and Miri the researcher before a wall of twelve month panels charting the 2026 model-release year.',
   'zyphra-zaya-diffusion-decoding':
     'Orange Tomato and Miri the Researcher at a workbench where a single engine drafts token blocks and verifies them in the same pass.',
+  'f5-ai-guardrails-zero-days':
+    'Isometric blueprint: a network-edge appliance with red alert trails beside a Kubernetes-operator scan sidecar firing a red arrow that shatters at an amber UNKNOWN boundary, with ghosted model-endpoint and training-data silhouettes beyond it.',
 };
 
 /**

@@ -165,6 +165,10 @@
         {
           "slug": "cross-tenant-kv-cache-isolation",
           "reason": "For the boundary failure at the cache layer: pooled inference serving one customer's session data to another"
+        },
+        {
+          "slug": "f5-ai-guardrails-zero-days",
+          "reason": "For the December sequel: an SSRF inside the AI safety product, with the pipeline-reach question left explicitly unknown"
         }
       ]
     },
@@ -773,6 +777,32 @@
         "cost"
       ],
       "title": "ZAYA1.5-8B-Diffusion: Does the 2.1x Diffusion Decoding Claim Survive Contact With Agent Work? | Orange Tomato"
+    },
+    {
+      "date": "2026-12-11",
+      "excerpt": "F5 confirms two exploited zero-days: an unauthenticated RCE in BIG-IP APM and an SSRF in its AI Guardrails safety product — with one pipeline question I could not verify.",
+      "keepReading": [
+        {
+          "reason": "For the boundary-failure shape, measured: how often AI agents reach outside a leaky sandbox",
+          "slug": "agent-sandbox-escape-propensity"
+        },
+        {
+          "reason": "For the other isolation failure: pooled inference serving one customer's session data to another",
+          "slug": "cross-tenant-kv-cache-isolation"
+        },
+        {
+          "reason": "For the sibling vendor-packet audit: what an open-sourced release proves and what it withholds",
+          "slug": "deepseek-deepinfer-open-source"
+        }
+      ],
+      "publishedAt": "2026-12-11T00:00:00Z",
+      "seoDescription": "F5 confirms two exploited zero-days in BIG-IP APM and AI Guardrails. What I verified in the advisories and KEV, and the pipeline question you must answer.",
+      "seoTitle": "F5 AI Guardrails SSRF: Patch the Safety Tool | Orange Tomato",
+      "slug": "f5-ai-guardrails-zero-days",
+      "tags": [
+        "evaluation"
+      ],
+      "title": "When the AI safety tool is the attack surface | Orange Tomato"
     }
   ],
   "retired": [
