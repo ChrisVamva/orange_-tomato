@@ -701,7 +701,23 @@ function assertWaivedNoSrcset(attrs, surface, cls) {
 {
   for (const src of WAIVED.nativeOnlyCovers) {
     assert.ok(existsSync(join(dist, src.replace(/^\//, ''))), `native-only cover master must exist in dist: ${src}`);
-    assert.ok(!existsSync(join(dist, src.replace(/\.webp$/, '-480w.webp').replace(/^\//, ''))), `native-only cover must have no generated 480w derivative in dist (native-only waiver): ${src}`);
+    // All-rung absence (Hygiene2 item 3): no Class-1 derivative at ANY rung
+    // (480/800/1200 — the PostCard rung list pinned below) may exist for a
+    // native-only stem, in dist (built output) or public/ (source tree a
+    // rebuild would copy from). The previous assert covered only -480w in
+    // dist; a stray -800w/-1200w derivative now fails naming stem + rung.
+    const stem = src.replace(/\.webp$/, '');
+    for (const rung of [480, 800, 1200]) {
+      const derivative = `${stem}-${rung}w.webp`;
+      assert.ok(
+        !existsSync(join(dist, derivative.replace(/^\//, ''))),
+        `native-only cover ${stem} must have no generated ${rung}w derivative in dist (native-only waiver): ${derivative}`,
+      );
+      assert.ok(
+        !existsSync(join(process.cwd(), 'public', derivative.replace(/^\//, ''))),
+        `native-only cover ${stem} must have no generated ${rung}w derivative in public (native-only waiver): ${derivative}`,
+      );
+    }
   }
   const htmlFiles = [];
   const walkDist = (dir) => {
@@ -727,8 +743,87 @@ function assertWaivedNoSrcset(attrs, surface, cls) {
   console.log(
     `Verified C2 native-only covers across all dist HTML (${htmlFiles.length} files scanned, ` +
     `${nativeOnlyFound} native-only cover imgs found on: ${nativeOnlySurfaces.join(', ') || 'none — prerendered page 1/Archive render none; scan guards every surface they appear on'}; ` +
-    `masters exist in dist with no derivatives).`,
+    `masters exist in dist with no derivative at any rung (480/800/1200) in dist or public).`,
   );
+}
+
+// --- responsiveSrcset rule pin (C2 native-only, client-render closure) ---
+// Hygiene 1 left a ⚠️: the all-dist scan above proves 0 prerendered (p1)
+// occurrences of a srcset on the native-only covers, not client-render
+// (p2) srcset-freeness. The traced rule (src/content/imageDimensions.ts
+// responsiveSrcset + src/components/PostCard.tsx) is statically pinnable,
+// and this block pins exactly its tokens — deliberately as a SOURCE pin,
+// not a claim of executed browser rendering:
+//   * helper: rungs filtered to `w < nativeWidth`; empty result returns
+//     undefined (src-only, no srcset/sizes);
+//   * PostCard: feeds `dimensions.width` from POST_COVER_DIMS[slug] with
+//     Class-1 rungs [480, 800, 1200]; `sizes` is undefined iff srcset is;
+//   * registered native-only widths (448) sit below the smallest rung.
+// PostCard is a single component with no render-mode branch, so the same
+// tokens govern prerendered and client-rendered output; changing the
+// guard, the call-site feeding/rungs, or the dims data fails here instead
+// of silently emitting a srcset on a 448w cover after hydration.
+{
+  const dimsSource = readFileSync(join(process.cwd(), 'src', 'content', 'imageDimensions.ts'), 'utf8');
+  const postCardSource = readFileSync(join(process.cwd(), 'src', 'components', 'PostCard.tsx'), 'utf8');
+
+  assert.match(
+    dimsSource,
+    /export\s+function\s+responsiveSrcset\(\s*src\s*:\s*string\s*,\s*nativeWidth\s*:\s*number\s*,\s*rungs\s*:\s*readonly\s+number\[\]\s*\)\s*:\s*string\s*\|\s*undefined/,
+    'responsiveSrcset rule: helper signature (src, nativeWidth, rungs) must stay — src/content/imageDimensions.ts',
+  );
+  assert.match(
+    dimsSource,
+    /\.filter\(\(w\)\s*=>\s*w\s*<\s*nativeWidth\)/,
+    'responsiveSrcset rule: helper must keep derivative rungs strictly below native width (w < nativeWidth, never upscale) — src/content/imageDimensions.ts',
+  );
+  assert.match(
+    dimsSource,
+    /if\s*\(\s*below\.length\s*===\s*0\s*\)\s*return\s+undefined/,
+    'responsiveSrcset rule: no rung below native width must return undefined (src-only, no srcset/sizes) — src/content/imageDimensions.ts',
+  );
+
+  assert.match(
+    postCardSource,
+    /const\s+dimensions\s*=\s*POST_COVER_DIMS\[slug\]/,
+    'responsiveSrcset rule: PostCard must feed native width from POST_COVER_DIMS[slug] — src/components/PostCard.tsx',
+  );
+  const rungMatch = postCardSource.match(/responsiveSrcset\(\s*cover\s*,\s*dimensions\.width\s*,\s*\[\s*([\d\s,]+)\]/);
+  assert.ok(
+    rungMatch,
+    'responsiveSrcset rule: PostCard must call responsiveSrcset(cover, dimensions.width, [...rungs]) — src/components/PostCard.tsx',
+  );
+  const postCardRungs = rungMatch[1].split(',').map((part) => Number(part.trim())).filter(Number.isFinite);
+  assert.deepEqual(
+    postCardRungs,
+    [480, 800, 1200],
+    'responsiveSrcset rule: PostCard Class-1 rungs must be exactly [480, 800, 1200] — src/components/PostCard.tsx',
+  );
+  assert.match(
+    postCardSource,
+    /const\s+sizes\s*=\s*srcset\s*\?\s*\(featured\s*\?\s*FEATURED_SIZES\s*:\s*CARD_SIZES\)\s*:\s*undefined/,
+    'responsiveSrcset rule: sizes must be undefined whenever srcset is undefined — src/components/PostCard.tsx',
+  );
+  assert.equal(
+    [...postCardSource.matchAll(/srcSet=\{/g)].length,
+    1,
+    'responsiveSrcset rule: PostCard must carry exactly one srcSet prop (no hardcoded cover srcset) — src/components/PostCard.tsx',
+  );
+  assert.match(postCardSource, /srcSet=\{srcset\}/, 'responsiveSrcset rule: PostCard img srcSet must be fed by the responsiveSrcset result — src/components/PostCard.tsx');
+  assert.match(postCardSource, /sizes=\{sizes\}/, 'responsiveSrcset rule: PostCard img sizes must be fed by the srcset-gated sizes value — src/components/PostCard.tsx');
+
+  const smallestRung = Math.min(...postCardRungs);
+  for (const src of WAIVED.nativeOnlyCovers) {
+    const slug = src.split('/').pop().replace(/-cover\.webp$/, '');
+    const widthMatch = dimsSource.match(new RegExp(`['"\`]${escapeRegExp(slug)}['"\`]\\s*:\\s*\\{\\s*width:\\s*(\\d+)`));
+    assert.ok(widthMatch, `responsiveSrcset rule: POST_COVER_DIMS width for ${slug} must be statically readable — src/content/imageDimensions.ts`);
+    const nativeWidth = Number(widthMatch[1]);
+    assert.ok(
+      nativeWidth < smallestRung,
+      `responsiveSrcset rule: native-only cover ${slug} width ${nativeWidth} must be < smallest PostCard rung ${smallestRung}w so responsiveSrcset returns undefined (no srcset/sizes) on every render path`,
+    );
+  }
+  console.log('Verified responsiveSrcset rule pin (helper w < nativeWidth guard + empty→undefined, PostCard dims-fed [480, 800, 1200] call, native-only widths below smallest rung).');
 }
 
 // Article pages class 2: every raster img inside #article-body carries the
