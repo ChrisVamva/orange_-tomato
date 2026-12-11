@@ -4,11 +4,14 @@
 //
 // Loads the page at a 390px mobile viewport through the DevTools protocol
 // (Emulation.setDeviceMetricsOverride — `chrome --window-size` clips instead of
-// reflowing and gives false readings), then reports two checks:
+// reflowing and gives false readings), then reports three checks:
 //   1. horizontal overflow: documentElement.scrollWidth vs clientWidth
 //   2. article text contrast in dark mode: computed text colour vs effective
 //      background, expressed as a WCAG contrast ratio
-// Exit code 0 = both pass, 1 = at least one fails, 2 = tool error.
+//   3. prose measure at 768px and 1280px (additive, C1): first
+//      .article-prose paragraph width in ch must land in 45-75. Non-article
+//      pages report NOT PERFORMED. 390px stays overflow-only (check 1).
+// Exit code 0 = all performed checks pass, 1 = at least one fails, 2 = tool error.
 
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync } from 'node:fs';
@@ -188,6 +191,47 @@ try {
     const pass = m.contrast.ratio >= 4.5;
     console.log(`2. dark-mode contrast: ${pass ? 'PASS' : 'FAIL'} (ratio=${m.contrast.ratio}:1, text=${m.contrast.fg} on ${m.contrast.bg})`);
     if (!pass) failed = true;
+  }
+
+  // Check 3 (additive): prose measure in ch at 768px and 1280px. px-per-ch is
+  // measured in-page with a 1ch-wide span carrying the paragraph's computed
+  // font, so the reading tracks the rendered font rather than assuming one.
+  for (const vp of [768, 1280]) {
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: vp, height: 844, deviceScaleFactor: 2, mobile: false,
+    });
+    await sleep(500);
+    const measure3 = await cdp.send('Runtime.evaluate', {
+      returnByValue: true,
+      expression: `(() => {
+        const p = document.querySelector('.article-prose > p') || document.querySelector('.article-prose p');
+        if (!p) return { found: false, ch: null };
+        const cs = getComputedStyle(p);
+        const span = document.createElement('span');
+        span.style.cssText = 'display:inline-block;width:1ch;visibility:hidden;position:absolute;left:0;top:0;';
+        span.style.fontFamily = cs.fontFamily;
+        span.style.fontSize = cs.fontSize;
+        span.style.fontWeight = cs.fontWeight;
+        span.style.fontStyle = cs.fontStyle;
+        span.style.letterSpacing = cs.letterSpacing;
+        document.body.appendChild(span);
+        const pxPerCh = span.getBoundingClientRect().width;
+        span.remove();
+        if (!pxPerCh) return { found: true, ch: null };
+        return { found: true, ch: p.getBoundingClientRect().width / pxPerCh };
+      })()`,
+    });
+    if (measure3.exceptionDetails) {
+      throw new Error(`measure evaluation failed at ${vp}px: ${measure3.exceptionDetails.exception?.description || 'unknown in-page error'}`);
+    }
+    const mm = measure3.result.value;
+    if (!mm || !mm.found || mm.ch === null) {
+      console.log(`3. prose measure (${vp}px): NOT PERFORMED (no .article-prose p found on page)`);
+    } else {
+      const pass = mm.ch >= 45 && mm.ch <= 75;
+      console.log(`3. prose measure (${vp}px): ${pass ? 'PASS' : 'FAIL'} (${Math.round(mm.ch * 10) / 10}ch, band 45-75)`);
+      if (!pass) failed = true;
+    }
   }
 
   cdp.close();

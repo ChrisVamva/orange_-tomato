@@ -119,3 +119,16 @@ rendered above the midpoint section). Error/success states announced via
 - Repo rules: `AGENTS.md` (site root)
 - Font licenses: `public/fonts/FONTS.md`
 - Renovation evidence: `Command Center/Workflows/Plans/Actions/Web Design December Renovation/Tier 0/1/2 Release Packet.md`
+
+## 10. Prose measure assertion (C1, December 2026)
+
+Ordinary prose holds to `42rem` inside the `52rem` article shell (§3): the
+42rem column is the reading measure, while the wider shell exists only so
+tables, diagrams, and code can break out without reflowing the text column.
+`scripts/check-layout.mjs` check 3 asserts that distinction: at 768px and
+1280px viewports the first `.article-prose` paragraph must measure 45–75ch
+(measured in-page against the rendered font). Current reading: 63.5ch at both
+widths (672px at 10.58px/ch); the 52rem shell measures 78.6ch at 1280px, above
+the band, so the check discriminates measure from shell. At 390px the column
+is viewport-bound (~33ch), so 390px remains overflow-only (check 1) with no
+measure assertion. Non-article pages report check 3 NOT PERFORMED.
