@@ -840,6 +840,13 @@ html.dark body {
   overflow-wrap: anywhere;
 }
 
+.article-prose em {
+  /* Long unbreakable tokens (e.g. commit hashes in verification notes)
+     must wrap instead of pushing the page past the viewport.
+     Presentation only: source text unchanged. */
+  overflow-wrap: anywhere;
+}
+
 .article-page-dark .article-prose a {
   color: #ff9b70;
 }
