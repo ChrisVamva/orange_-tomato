@@ -169,6 +169,10 @@
         {
           "slug": "f5-ai-guardrails-zero-days",
           "reason": "For the December sequel: an SSRF inside the AI safety product, with the pipeline-reach question left explicitly unknown"
+        },
+        {
+          "slug": "claude-code-auto-mode-tightening",
+          "reason": "For the approval-side sequel: when the sandbox stops implying approval in Claude Code auto mode"
         }
       ]
     },
@@ -804,7 +808,30 @@
       ],
       "title": "When the AI safety tool is the attack surface | Orange Tomato"
     }
+  ,
+{
+  "date": "2026-12-11",
+  "excerpt": "Claude Code 2.1.345 quietly narrows what auto mode approves. Which sandboxed-Bash rules, hook approvals, and managed settings to re-check.",
+  "keepReading": [
+    {
+      "reason": "For the sandbox as enforcement boundary: how often agents reach outside a leaky one, measured",
+      "slug": "agent-sandbox-escape-propensity"
+    },
+    {
+      "reason": "For the other half of the harness question: what the layer around the model costs when the model is held fixed",
+      "slug": "harness-tax-audit"
+    }
   ],
+  "publishedAt": "2026-12-11T00:00:00Z",
+  "seoDescription": "Claude Code 2.1.345 checks sandboxed Bash like any command in auto mode. Which ask rules, hook approvals, and managed settings operators must re-check.",
+  "seoTitle": "Claude Code Auto Mode: Sandboxed Bash Checks | Orange Tomato",
+  "slug": "claude-code-auto-mode-tightening",
+  "tags": [
+    "ai agents"
+  ],
+  "title": "Claude Code's Auto Mode Got Stricter | Orange Tomato"
+}
+],
   "retired": [
     {
       "slug": "kimi-k31-pro-capability-removal",

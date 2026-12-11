@@ -65,6 +65,7 @@ CLASS1_SLUGS = [
     "2026-model-releases-year-end",
     "zyphra-zaya-diffusion-decoding",  # addendum 2026-12-11 (c1e6ac8)
     "f5-ai-guardrails-zero-days",  # addendum 2026-12-11 (5097444)
+    "claude-code-auto-mode-tightening",  # Stage 7 2026-12-11 (P03-1)
 ]
 # Measured native dims (table section A.1); mismatch = STOP.
 CLASS1_EXPECTED = {
@@ -97,6 +98,7 @@ CLASS1_EXPECTED = {
     "2026-model-releases-year-end": (1536, 1024),
     "zyphra-zaya-diffusion-decoding": (1248, 832),  # addendum 2026-12-11 (c1e6ac8)
     "f5-ai-guardrails-zero-days": (1344, 756),  # addendum 2026-12-11 (5097444)
+    "claude-code-auto-mode-tightening": (864, 1152),  # Stage 7 2026-12-11 (P03-1)
 }
 CLASS1_RUNGS = [480, 800, 1200]
 
@@ -137,6 +139,7 @@ CLASS2_RUNGS = [480, 800]
 # rather than appended to CLASS2_SRCS (whose shared expected-dims guard would STOP).
 ADDENDUM_LEAD_SRCS = [
     "/images/artwork/zyphra-zaya-diffusion-decoding-lead-infographic.webp",
+    "/images/artwork/claude-code-auto-mode-tightening-lead-infographic.webp",  # Stage 7 2026-12-11 (P03-1)
 ]
 ADDENDUM_LEAD_EXPECTED = (1248, 832)
 ADDENDUM_LEAD_RUNGS = [480, 800]  # Class-2 ladder

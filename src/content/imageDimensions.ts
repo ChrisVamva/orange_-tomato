@@ -55,6 +55,7 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
   '2026-model-releases-year-end': { width: 1536, height: 1024 },
   'zyphra-zaya-diffusion-decoding': { width: 1248, height: 832 },
   'f5-ai-guardrails-zero-days': { width: 1344, height: 756 },
+  'claude-code-auto-mode-tightening': { width: 864, height: 1152 },
 };
 
 /** Article body images, keyed by exact markdown `src`. */
@@ -71,6 +72,7 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/deepseek-deepinfer-open-source-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/zyphra-zaya-diffusion-decoding-lead-infographic.webp': { width: 1248, height: 832 },
   '/images/artwork/f5-ai-guardrails-zero-days-lead.webp': { width: 1344, height: 756 },
+  '/images/artwork/claude-code-auto-mode-tightening-lead-infographic.webp': { width: 1248, height: 832 },
   '/images/artwork/minimax-m4-pre-release-audit-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/amazon-ergo-open-weights-audit-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/mka-benchmark-graded-deliverables-lead-infographic.webp': { width: 1536, height: 1024 },
