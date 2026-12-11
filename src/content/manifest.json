@@ -78,6 +78,10 @@
         {
           "slug": "ai-yield-cost-per-verified-outcome",
           "reason": "For the revenue figures DeepInfer withheld, priced as cost per verified outcome"
+        },
+        {
+          "slug": "zyphra-zaya-diffusion-decoding",
+          "reason": "For the December sequel: a diffusion-decoding 2.1x serving claim under the same vendor-run discipline"
         }
       ],
       "coverageHistory": [
@@ -742,6 +746,33 @@
         "cost"
       ],
       "title": "The First 100 Verified Claims | Orange Tomato"
+    },
+    {
+      "date": "2026-12-11",
+      "excerpt": "Zyphra's ZAYA1.5-8B-Diffusion decodes up to 2.1x faster on a vendor-run B200 packet at 61.1% on SWE-bench Verified — but the speedup falls to 1.4x at high concurrency, and every quality cell is vendor-reported.",
+      "keepReading": [
+        {
+          "reason": "For the harness-attached quality numbers: what a chosen harness does to a score",
+          "slug": "harness-tax-audit"
+        },
+        {
+          "reason": "For vendor-vs-independent score discipline applied to launch tables",
+          "slug": "benchleaking-benchmark-contamination"
+        },
+        {
+          "reason": "For the sibling vendor-packet audit: an open-sourced engine with withheld economics",
+          "slug": "deepseek-deepinfer-open-source"
+        }
+      ],
+      "publishedAt": "2026-12-11T00:00:00Z",
+      "seoDescription": "Zyphra says ZAYA1.5-8B-Diffusion decodes 2.1x faster at 61.1 pct SWE-bench Verified. What the B200 packet proves and what agent loops still must test.",
+      "seoTitle": "ZAYA Diffusion: 2.1x Speed Claim Reviewed | Orange Tomato",
+      "slug": "zyphra-zaya-diffusion-decoding",
+      "tags": [
+        "evaluation",
+        "cost"
+      ],
+      "title": "ZAYA1.5-8B-Diffusion: Does the 2.1x Diffusion Decoding Claim Survive Contact With Agent Work? | Orange Tomato"
     }
   ],
   "retired": [

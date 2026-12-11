@@ -49,6 +49,7 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
   'dime-tier-map': { width: 1536, height: 1024 },
   'gemini-argon-reroute': { width: 1536, height: 1024 },
   'anthropic-unhobbling': { width: 1536, height: 1024 },
+  'zyphra-zaya-diffusion-decoding': { width: 1248, height: 832 },
 };
 
 /** Article body images, keyed by exact markdown `src`. */
@@ -63,6 +64,7 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/recursive-flint-laptop-coding-model-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/openai-aurora-image-models-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/deepseek-deepinfer-open-source-lead-infographic.webp': { width: 1536, height: 1024 },
+  '/images/artwork/zyphra-zaya-diffusion-decoding-lead-infographic.webp': { width: 1248, height: 832 },
   '/images/artwork/minimax-m4-pre-release-audit-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/amazon-ergo-open-weights-audit-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/mka-benchmark-graded-deliverables-lead-infographic.webp': { width: 1536, height: 1024 },
