@@ -44,6 +44,7 @@ assert.deepEqual(findBracketIds('[Two-panel graphic: 87% less]'), [], 'two-panel
 // findPipelineVocabulary: process leakage (stages, judgment logs, vault paths) …
 assert.ok(findPipelineVocabulary('called that way at Stage 5 (map)').length > 0, 'Stage N');
 assert.ok(findPipelineVocabulary('*[Judgment Q3 resolved 2026-12-09: Chris chose reading (b)]*').length > 0, 'Judgment Q resolved log');
+assert.ok(findPipelineVocabulary('[Judgment Q1 and Q2 resolved 2026-12-01: Chris chose Q1 reading (b)]').length > 0, 'multi-question Judgment log (Phase A residual form)');
 assert.ok(findPipelineVocabulary('## Judgment questions for Stage 5').length > 0, 'Stage 5 heading');
 assert.ok(findPipelineVocabulary('The vault corpus: `Reasearh workflow/AA sessions/x.md`').length > 0, 'vault corpus path');
 assert.ok(findPipelineVocabulary('`Reporting Center/Pi/outputs/aa-model-comparison/`').length > 0, 'Reporting Center path');

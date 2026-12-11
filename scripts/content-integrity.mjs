@@ -27,7 +27,7 @@ export function findBracketIds(text) {
 
 const PIPELINE_PATTERNS = [
   /\bStage \d+\b/,
-  /Judgment Q\d+ resolved/,
+  /Judgment Q\d+/,
   /## Judgment questions for Stage/,
   /Chris called .* at Stage/,
   /vault corpus/,
