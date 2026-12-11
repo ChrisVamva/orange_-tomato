@@ -1,5 +1,19 @@
 @import "tailwindcss";
 
+/* C4 (D-2): AA-floor foreground tokens. orange-500 is theme-scoped: the darkened
+   light value keeps small light-theme text and white-on-orange hovers >=4.5:1,
+   while html.dark restores the bright value for dark-theme black-on-orange
+   hovers and orange-on-dark text. orange-600/zinc-500 are light-theme
+   foreground tokens (dark pairs use orange-400/zinc-400). */
+:root {
+  --color-orange-500: #AC500F;
+  --color-orange-600: #B64409;
+  --color-zinc-500: #686871;
+}
+html.dark {
+  --color-orange-500: #F97316;
+}
+
 /* Task 1.4: self-hosted OFL fonts (see public/fonts/FONTS.md for licenses).
    Only weights the browser actually renders: Inter 400/500/700/900,
    Space Grotesk 700 (the 600 request on .article-byline-name resolves to it),
@@ -156,7 +170,7 @@ html.dark body {
 }
 
 .nav-link-brutalist:hover {
-  color: #FF4500;
+  color: #C63500;
   border-color: #FF4500;
 }
 
@@ -184,7 +198,7 @@ html.dark body {
 
 .btn-brutalist:hover {
   background-color: transparent;
-  color: #FF4500;
+  color: #C63500;
   transform: translateY(-4px) translateX(4px);
 }
 
@@ -246,7 +260,7 @@ html.dark body {
 }
 
 .subscribe-band-label {
-  color: #EA580C; /* orange-600 */
+  color: #B64409; /* orange-600 */
 }
 
 .dark .subscribe-band-label {
@@ -299,7 +313,7 @@ html.dark body {
 }
 
 .article-prose .subscribe-inline-label {
-  color: #EA580C; /* orange-600, same token as the band label */
+  color: #B64409; /* orange-600, same token as the band label */
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -339,7 +353,7 @@ html.dark body {
 }
 
 .about-page h1 {
-  color: #EA580C; /* orange-600 */
+  color: #B64409; /* orange-600 */
 }
 
 .dark .about-page h1 {
@@ -370,7 +384,7 @@ html.dark body {
   letter-spacing: 0.08em;
   font-size: 0.875rem;
   margin-top: 2.5rem;
-  color: #EA580C;
+  color: #B64409;
 }
 
 .dark .about-page .about-cta-lead {
@@ -397,7 +411,7 @@ html.dark body {
   font-size: 0.875rem;
   margin-top: 2.5rem;
   margin-bottom: 1rem;
-  color: #EA580C;
+  color: #B64409;
 }
 
 /* Anchored About headings must land below the sticky header (measured
@@ -424,7 +438,7 @@ html.dark body {
 
 .about-page .about-start-here-link {
   font-weight: 700;
-  color: #EA580C;
+  color: #B64409;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -463,7 +477,7 @@ html.dark body {
 }
 
 .subscribe-page h1 {
-  color: #EA580C; /* orange-600 */
+  color: #B64409; /* orange-600 */
 }
 
 .dark .subscribe-page h1 {
@@ -490,7 +504,7 @@ html.dark body {
   font-size: 0.875rem;
   margin-top: 2.5rem;
   margin-bottom: 1rem;
-  color: #EA580C;
+  color: #B64409;
 }
 
 .dark .subscribe-page .subscribe-section-heading {
@@ -510,7 +524,7 @@ html.dark body {
 
 .subscribe-page .subscribe-sample-link {
   font-weight: 700;
-  color: #EA580C;
+  color: #B64409;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -658,7 +672,7 @@ html.dark body {
 }
 
 .article-toc-link:hover {
-  color: #e8602b;
+  color: #B34A21;
 }
 
 .article-page-dark .article-reading-nav {
@@ -675,11 +689,11 @@ html.dark body {
 }
 
 .section-copy-link {
-  color: #71717a;
+  color: #686871;
 }
 
 .section-copy-link:hover {
-  color: #e8602b;
+  color: #B34A21;
 }
 
 .article-page-dark .section-copy-link {
@@ -717,7 +731,7 @@ html.dark body {
   letter-spacing: -0.025em;
   text-transform: uppercase;
   font-style: italic;
-  color: #e8602b;
+  color: #B34A21;
 }
 
 .earlier-coverage ol {
@@ -750,7 +764,7 @@ html.dark body {
 }
 
 .earlier-coverage a:hover {
-  color: #e8602b;
+  color: #B34A21;
 }
 
 .article-page-dark .earlier-coverage {
