@@ -5,10 +5,13 @@
     <!-- M2: apply the dark class before first paint so prerendered pages never
       paint light for a dark-mode visitor. Mirrors readTheme() in src/App.tsx
       exactly: stored 'darkMode' wins ('true' = dark), else OS preference.
-      Exception-safe: blocked localStorage falls through to light. -->
+      Exception-safe: blocked localStorage falls through to OS preference. -->
     <script>
       try {
-        var savedTheme = localStorage.getItem('darkMode');
+        var savedTheme = null;
+        try {
+          savedTheme = localStorage.getItem('darkMode');
+        } catch (e) {}
         var isDark = savedTheme ? savedTheme === 'true' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.classList.toggle('dark', isDark);
       } catch (e) {}
