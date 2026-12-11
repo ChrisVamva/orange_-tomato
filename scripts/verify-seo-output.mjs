@@ -550,6 +550,8 @@ function ogImageOf(html, path) {
 // BRAND_IMAGE. E3 candidates — production via the artwork pipeline, not
 // asserted away here. Any new logo-fallback article fails this verifier
 // until it is consciously recorded above.
+// f5-ai-guardrails-zero-days added 2026-12-11 per Chris waiver
+// decision (share art deferred to a later task; logo fallback accepted).
 const DOCUMENTED_ARTICLE_LOGO_FALLBACKS = new Set([
   'recursive-flint-laptop-coding-model',
   'openai-aurora-image-models',
@@ -558,6 +560,7 @@ const DOCUMENTED_ARTICLE_LOGO_FALLBACKS = new Set([
   'anthropic-unhobbling',
   '2026-model-releases-year-end',
   'first-100-verified-claims',
+  'f5-ai-guardrails-zero-days',
 ]);
 const articleLogoFallbacks = [];
 for (const { slug } of manifest.articles) {
