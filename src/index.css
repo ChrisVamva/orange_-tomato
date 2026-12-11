@@ -443,6 +443,92 @@ html.dark body {
   color: #A1A1AA; /* zinc-400 */
 }
 
+/* Subscribe page (/subscribe) — mirrors the About page `.dark` approach:
+   hand-written rules on `.subscribe-*` classes (see About block above). The
+   band renders in-column as a bordered card, like `.about-page .subscribe-band`. */
+.subscribe-page p {
+  color: #3F3F46; /* zinc-700 */
+  margin-bottom: 1.25rem;
+  line-height: 1.75;
+}
+
+.dark .subscribe-page p {
+  color: #A1A1AA; /* zinc-400 */
+}
+
+.subscribe-page h1 {
+  color: #EA580C; /* orange-600 */
+}
+
+.dark .subscribe-page h1 {
+  color: #FB923C; /* orange-400 */
+}
+
+.subscribe-page .subscribe-band {
+  border: 2px solid black;
+  margin-block: 2rem;
+}
+
+.subscribe-page .subscribe-band > div {
+  padding-inline: 0;
+}
+
+.dark .subscribe-page .subscribe-band {
+  border-color: #FF9B70;
+}
+
+.subscribe-page .subscribe-section-heading {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.875rem;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  color: #EA580C;
+}
+
+.dark .subscribe-page .subscribe-section-heading {
+  color: #FB923C;
+}
+
+.subscribe-page .subscribe-sample-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem 0;
+}
+
+.subscribe-page .subscribe-sample-list li {
+  margin-bottom: 1rem;
+  line-height: 1.75;
+}
+
+.subscribe-page .subscribe-sample-link {
+  font-weight: 700;
+  color: #EA580C;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.subscribe-page .subscribe-sample-link:hover {
+  color: #C2410C; /* orange-700 */
+}
+
+.dark .subscribe-page .subscribe-sample-link {
+  color: #FB923C;
+}
+
+.dark .subscribe-page .subscribe-sample-link:hover {
+  color: #FDBA74; /* orange-300 */
+}
+
+.subscribe-page .subscribe-sample-desc {
+  color: #3F3F46; /* zinc-700 */
+}
+
+.dark .subscribe-page .subscribe-sample-desc {
+  color: #A1A1AA; /* zinc-400 */
+}
+
 /* The Targeting Reticle Pulse */
 @keyframes pulse-orange {
   0%, 100% { opacity: 1; transform: scale(1); }

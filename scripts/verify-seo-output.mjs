@@ -60,6 +60,11 @@ const routes = [
     description: 'I’m Chris. I report on AI tools and agentic systems — what they are, what they actually do, and where they break — so people can build with them on their own terms.',
     robots: 'index,follow', content: '>About</h1>',
   }],
+  ['/subscribe/', {
+    title: 'Subscribe | Orange Tomato',
+    description: 'New deep dives, by email — evidence-grounded reporting on AI and agent systems, every number traceable.',
+    robots: 'index,follow', content: '>Subscribe</h1>',
+  }],
   ['/archive/', {
     title: 'Archive | Orange Tomato',
     description: 'Browse every Orange Tomato article in chronological order.',
@@ -133,7 +138,7 @@ for (const label of ['Archive', 'Tags', 'About']) {
 }
 assert.ok(!homeHtml.includes('href="/magazine/volume-1/"'), 'header must not link the retired Magazine issue');
 assert.ok(homeHtml.includes('href="/rss.xml"'), 'footer must link the RSS feed');
-assert.ok(homeHtml.includes('href="/#subscribe"'), 'footer must link the homepage subscribe band');
+assert.ok(homeHtml.includes('href="/subscribe/"'), 'footer must link the subscribe landing page');
 assert.ok(homeHtml.includes('https://x.com/infosted'), 'footer must link the verified X profile');
 for (const trust of ['href="/method/"', 'href="/about/disclosure/"', 'href="/about/"']) {
   assert.ok(homeHtml.includes(trust), `footer must preserve the trust link ${trust}`);
@@ -310,6 +315,7 @@ const expectedLocs = [
   'https://orange-tomato.com/about/',
   'https://orange-tomato.com/about/disclosure/',
   'https://orange-tomato.com/method/',
+  'https://orange-tomato.com/subscribe/',
   'https://orange-tomato.com/topics/release-audits/',
   'https://orange-tomato.com/topics/benchmark-trust/',
   'https://orange-tomato.com/topics/agent-security/',
@@ -534,6 +540,7 @@ const NON_ARTICLE_OG_ROUTES = [
   '/about/',
   '/about/disclosure/',
   '/method/',
+  '/subscribe/',
   '/search/',
   '/not-a-route/',
 ];

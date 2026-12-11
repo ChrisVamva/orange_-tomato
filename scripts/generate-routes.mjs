@@ -23,7 +23,7 @@ if (!existsSync(manifestPath)) {
 
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 const articleSlugs = manifest.articles.map((article) => article.slug);
-const topLevelRoutes = ['archive', 'search', 'tags', 'topics', 'about', 'method'];
+const topLevelRoutes = ['archive', 'search', 'tags', 'topics', 'about', 'method', 'subscribe'];
 const tagLabels = [...new Set(manifest.articles.flatMap((article) => article.tags))];
 
 function tagSlug(tag) {
@@ -243,7 +243,7 @@ ${metadata}
       loc: `${siteOrigin}/articles/${article.slug}/`,
       lastmod: article.updatedAt ?? article.publishedAt ?? article.date,
     })),
-    ...['archive', 'tags', 'topics', 'about', 'method'].map((route) => ({ loc: `${siteOrigin}/${route}/` })),
+    ...['archive', 'tags', 'topics', 'about', 'method', 'subscribe'].map((route) => ({ loc: `${siteOrigin}/${route}/` })),
     { loc: `${siteOrigin}/about/disclosure/` },
     ...TOPIC_HUBS.map((hub) => ({ loc: `${siteOrigin}/topics/${hub.slug}/` })),
     ...tagLabels

@@ -90,6 +90,15 @@ test('tagIndexabilityUsesTwoArticleThreshold', () => {
   assert.equal(getResolver()('/tags/failures-reliability').indexable, false);
 });
 
+test('subscribeRouteMetadata', () => {
+  const m = getResolver()('/subscribe');
+  assert.equal(m.title, 'Subscribe | Orange Tomato');
+  assert.equal(m.canonicalUrl, 'https://orange-tomato.com/subscribe/');
+  assert.equal(m.indexable, true);
+  assert.match(m.description, /by email/);
+  assert.equal(m.jsonLd, undefined);
+});
+
 test('metadataAttributesAreEscaped', () => {
   assert.equal(typeof metadataModule?.serializeSeoMetadata, 'function', 'serializeSeoMetadata is not implemented');
   const html = metadataModule.serializeSeoMetadata({

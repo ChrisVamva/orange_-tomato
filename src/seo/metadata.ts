@@ -203,6 +203,9 @@ export function resolveSeoMetadata(pathname: string): SeoMetadata {
   if (path === '/method') {
     return metadata(path, 'Method | Orange Tomato', 'This page describes how I do that work, how I fix it when I get something wrong, and how commercial relationships fit in.');
   }
+  if (path === '/subscribe') {
+    return metadata(path, 'Subscribe | Orange Tomato', 'New deep dives, by email — evidence-grounded reporting on AI and agent systems, every number traceable.');
+  }
 
   return metadata(
     path,
