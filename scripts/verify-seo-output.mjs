@@ -1091,8 +1091,12 @@ function assertWaivedNoSrcset(attrs, surface, cls) {
   assertNoMatchMediaInStrings(appShapeMatch[0], 'src/App.tsx readTheme() copy');
   // Hygiene3 tightening (replaces the old first-matchMedia-token order
   // assert, which a comment/string could spoof): the storage try/catch
-  // interiors must contain no matchMedia(, and no savedTheme reassignment
-  // may sit in the gap between the catch reset and `if (savedTheme)`.
+  // interiors must contain no matchMedia(, the catch interior's only
+  // savedTheme assignment is its `savedTheme = null` reset as the last
+  // savedTheme token there, and the `savedTheme` token must not occur at
+  // all in the gap between the catch reset and `if (savedTheme)` (Task 1
+  // review I-1: any assignment form — `=`, `??=`, `||=`, `&&=`, `+=`, … —
+  // in the gap defeats the media fall-through).
   {
     const appTryInterior = /try\s*\{([^}]*)\}/.exec(appShapeMatch[0])?.[1] ?? '';
     assert.ok(
@@ -1105,13 +1109,31 @@ function assertWaivedNoSrcset(attrs, surface, cls) {
       !/matchMedia\s*\(/.test(appCatchMatch[1]),
       'M2 dark-init drift shape: src/App.tsx readTheme() catch interior must contain no matchMedia(',
     );
+    // I-1 (catch): exactly one savedTheme assignment in the catch interior
+    // — the `savedTheme = null` reset — and that reset is the LAST
+    // savedTheme token before the closing brace (a second assignment after
+    // it, in any form, must fail).
+    {
+      const interior = appCatchMatch[1];
+      const assignmentCount = [...interior.matchAll(/\bsavedTheme\s*(?:(?:\?\?|\|\||&&|\*\*|>>>|<<|>>|[-+*/%&|^])?=|\+\+|--)(?!=)/g)].length;
+      const tokenMatches = [...interior.matchAll(/\bsavedTheme\b/g)];
+      const lastToken = tokenMatches[tokenMatches.length - 1];
+      const lastIsReset = Boolean(lastToken) && /^\s*=\s*null(?![\w$])/.test(interior.slice(lastToken.index + 'savedTheme'.length));
+      assert.ok(
+        assignmentCount === 1 && lastIsReset,
+        'M2 dark-init drift shape: src/App.tsx readTheme() catch interior must contain exactly one savedTheme assignment — the `savedTheme = null` reset as the last savedTheme token before the closing brace',
+      );
+    }
     const gapStart = appCatchMatch.index + appCatchMatch[0].length;
     const ifAt = appShapeMatch[0].slice(gapStart).search(/if\s*\(\s*savedTheme\s*\)/);
     assert.ok(ifAt >= 0, 'M2 dark-init drift shape: src/App.tsx readTheme() fall-through `if (savedTheme)` must follow the catch reset');
     const gap = appShapeMatch[0].slice(gapStart, gapStart + ifAt);
+    // I-1 (gap): ban the savedTheme token altogether in the gap — plain
+    // `=` was only one reassignment form (`??=`, `||=`, `&&=`, `+=`, …
+    // evaded it). The `if (savedTheme)` test itself lies outside this slice.
     assert.ok(
-      !/savedTheme\s*=(?!=)/.test(gap),
-      'M2 dark-init drift shape: src/App.tsx readTheme() must not reassign savedTheme between the catch reset and `if (savedTheme)`',
+      !/\bsavedTheme\b/.test(gap),
+      'M2 dark-init drift shape: src/App.tsx readTheme() must not mention savedTheme between the catch reset and `if (savedTheme)` (any reassignment form defeats the media fall-through)',
     );
   }
 
