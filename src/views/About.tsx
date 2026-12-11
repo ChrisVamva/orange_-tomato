@@ -131,7 +131,7 @@ export const About = () => {
         </p>
 
         {/* ── Start here ── */}
-        <h2 className="about-section-heading">Start here</h2>
+        <h2 id="start-here" className="about-section-heading">Start here</h2>
 
         <ul className="about-start-here">
           {START_HERE.map(({ to, title, description }) => (

@@ -10,6 +10,7 @@ const primaryNavItems = [
   { to: '/', label: 'Home', end: true },
   { to: '/topics', label: 'Topics', end: false },
   { to: '/search', label: 'Search', end: false },
+  { to: { pathname: '/about', hash: '#start-here' }, label: 'Start here', end: false },
 ];
 
 const moreNavItems = [
@@ -23,12 +24,17 @@ const desktopNavItems = [
   ...primaryNavItems.slice(0, 2),
   moreNavItems[0],
   primaryNavItems[2],
+  primaryNavItems[3],
   ...moreNavItems.slice(1),
 ];
 
-const renderNavItem = (item: { to: string; label: string; end: boolean }) => (
+const renderNavItem = (item: {
+  to: string | { pathname: string; hash: string };
+  label: string;
+  end: boolean;
+}) => (
   <NavLink
-    key={item.to}
+    key={typeof item.to === 'string' ? item.to : `${item.to.pathname}${item.to.hash}`}
     to={item.to}
     end={item.end}
     className={({ isActive }) =>
