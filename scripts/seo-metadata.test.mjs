@@ -12,7 +12,7 @@ const metadataModule = await vite.ssrLoadModule('/src/seo/metadata.ts').catch((e
   if (error.code === 'ERR_LOAD_URL') return undefined;
   throw error;
 });
-const { getTags, tagSlug } = await vite.ssrLoadModule('/src/content/articles.ts');
+const { getTags, tagSlug, getArticle, AUTHOR_NAME } = await vite.ssrLoadModule('/src/content/articles.ts');
 const startHereModule = await vite.ssrLoadModule('/src/content/start-here.ts').catch((error) => {
   if (error.code === 'ERR_LOAD_URL') return undefined;
   throw error;
@@ -27,19 +27,27 @@ function getResolver() {
   return metadataModule.resolveSeoMetadata;
 }
 
-test('articleMetadataUsesManifest', () => {
-  const metadata = getResolver()('/articles/october-2026-model-releases');
+// Live slug: 'ai-yield-cost-per-verified-outcome' (manifest.json:96-102, published 2026-11-30)
+// — earliest SHARE_IMAGES-backed article still in the manifest; the retired
+// 'october-2026-model-releases' slug no longer resolves via getArticle.
+const ARTICLE_SLUG = 'ai-yield-cost-per-verified-outcome';
 
-  assert.equal(metadata.title, 'October 2026 AI Models: 13 Launches Reviewed | Orange Tomato');
-  assert.equal(
-    metadata.description,
-    'Thirteen AI model launches in 26 days. What October 2026 releases actually established — and the checklist for what you can verify a month on.',
-  );
-  assert.equal(metadata.canonicalUrl, 'https://orange-tomato.com/articles/october-2026-model-releases/');
+test('articleMetadataUsesManifest', () => {
+  const entry = getArticle(ARTICLE_SLUG);
+  assert.ok(entry, `getArticle(${ARTICLE_SLUG}) should resolve a live manifest entry`);
+  const meta = entry.meta;
+  const metadata = getResolver()(`/articles/${ARTICLE_SLUG}`);
+
+  // metadata.ts:149-150 — title = seoTitle ?? title; description = seoDescription ?? excerpt.
+  assert.equal(metadata.title, meta.seoTitle ?? meta.title);
+  assert.equal(metadata.description, meta.seoDescription ?? meta.excerpt);
+  // metadata.ts:15,52-59,71 — canonicalPath + absoluteUrl against SITE_ORIGIN.
+  assert.equal(metadata.canonicalUrl, `https://orange-tomato.com/articles/${ARTICLE_SLUG}/`);
   assert.equal(metadata.indexable, true);
+  // metadata.ts:151 + :28 — SHARE_IMAGES[slug] wins the og chain, absolutised at :73.
   assert.equal(
     metadata.imageUrl,
-    'https://orange-tomato.com/images/artwork/october-2026-model-releases-share.webp',
+    'https://orange-tomato.com/images/artwork/ai-yield-cost-per-verified-outcome-share.webp',
   );
 });
 
@@ -62,23 +70,46 @@ test('searchAndUnknownRoutesAreNoindex', () => {
 });
 
 test('articleMetadataIncludesJsonLd', () => {
-  const metadata = getResolver()('/articles/october-2026-model-releases');
+  const entry = getArticle(ARTICLE_SLUG);
+  assert.ok(entry, `getArticle(${ARTICLE_SLUG}) should resolve a live manifest entry`);
+  const meta = entry.meta;
+  const expectedTitle = meta.seoTitle ?? meta.title;
+  const expectedDescription = meta.seoDescription ?? meta.excerpt;
+  const expectedCanonical = `https://orange-tomato.com/articles/${ARTICLE_SLUG}/`;
+  const metadata = getResolver()(`/articles/${ARTICLE_SLUG}`);
 
   assert.ok(metadata.jsonLd, 'article metadata should include jsonLd');
+  // metadata.ts:121-132 (buildArticleJsonLd), fed at :154-160.
+  assert.equal(metadata.jsonLd['@context'], 'https://schema.org');
   assert.equal(metadata.jsonLd['@type'], 'Article');
-  assert.equal(metadata.jsonLd.headline, 'October 2026 AI Models: 13 Launches Reviewed | Orange Tomato');
-  assert.equal(metadata.jsonLd.author.name, 'Chris Vam');
-  assert.equal(metadata.jsonLd.datePublished, '2026-10-28T18:35:04Z');
-  assert.equal(
-    metadata.jsonLd.mainEntityOfPage['@id'],
-    'https://orange-tomato.com/articles/october-2026-model-releases/',
-  );
-  assert.equal(metadata.jsonLd.url, 'https://orange-tomato.com/articles/october-2026-model-releases/');
+  assert.equal(metadata.jsonLd.headline, expectedTitle);
+  assert.equal(metadata.jsonLd.description, expectedDescription);
+  assert.equal(metadata.jsonLd.image, metadata.imageUrl);
+  assert.equal(metadata.jsonLd.datePublished, meta.publishedAt ?? meta.date);
+  assert.equal(metadata.jsonLd.author.name, AUTHOR_NAME);
+  assert.equal(metadata.jsonLd.mainEntityOfPage['@id'], expectedCanonical);
+  assert.equal(metadata.jsonLd.url, expectedCanonical);
   assert.equal(metadata.jsonLd.publisher.name, 'Orange Tomato');
 });
 
-test('nonArticleRoutesHaveNoJsonLd', () => {
-  assert.equal(getResolver()('/').jsonLd, undefined);
+test('nonArticleJsonLdMatchesIntent', () => {
+  // '/' deliberately carries the site graph: metadata.ts:139-143 spreads
+  // buildHomepageJsonLd() (:91-108) over the homepage metadata.
+  const homeJsonLd = getResolver()('/').jsonLd;
+  assert.ok(homeJsonLd, 'homepage metadata should include the site JSON-LD graph');
+  assert.equal(homeJsonLd['@context'], 'https://schema.org');
+  assert.deepEqual(
+    homeJsonLd['@graph'].map((node) => node['@type']),
+    ['WebSite', 'Organization'],
+  );
+  const [webSite, organization] = homeJsonLd['@graph'];
+  assert.equal(webSite.name, 'Orange Tomato');
+  assert.equal(webSite.url, 'https://orange-tomato.com');
+  assert.equal(organization.name, 'Orange Tomato');
+  assert.equal(organization.url, 'https://orange-tomato.com');
+  assert.deepEqual(organization.sameAs, ['https://x.com/infosted']);
+  // '/about' (metadata.ts:198-200) and '/search' (:169-171) return plain
+  // metadata(...) with no jsonLd (:61-75) — still undefined.
   assert.equal(getResolver()('/about').jsonLd, undefined);
   assert.equal(getResolver()('/search').jsonLd, undefined);
 });
