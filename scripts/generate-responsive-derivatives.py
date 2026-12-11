@@ -7,13 +7,21 @@ Naming: <source-stem>-<width>w.webp beside the source in public/.
 Rule: NEVER upscale — a rung is emitted only when strictly below native width.
 Heights: round(native_h * rung_w / native_w) (Python round, as in the table).
 Classes (waiver classes excluded: DeepDive FRONTLINE, logo, avatar, SVG,
-retired-only article assets, and the two 448w native-only covers):
-  Class 1: POST_COVERS covers (27 slugs), rungs 480/800/1200w.
-  Class 2: 26 LIVE article-body rasters only, rungs 480/800w.
-  Class 3: About portrait, rung 720w.
+retired-only article assets, and native-only covers at 448w native width):
+  Class 1: every POST_COVERS cover registered in CLASS1_SLUGS below,
+  rungs 480/800/1200w.
+  Class 2: every live article-body raster registered in CLASS2_SRCS
+  below, rungs 480/800w.
+  Class 3: About portrait (CLASS3_SRC below), rung 720w.
+Membership is defined by the registry structures in this file
+(CLASS1_SLUGS, CLASS2_SRCS, ADDENDUM_LEAD_SRCS, ADDENDUM_LEAD2_SRCS,
+CLASS3_SRC) — see those registries below; this header states no counts.
 Addendum 2026-12-11 (integrating c1e6ac8 zyphra publish, Chris ruling
 "Integrate + addendum"): zyphra cover joins Class 1 (1248x832, rungs
 480/800/1200w) and its lead joins as ADDENDUM_LEAD (1248x832, rungs 480/800w).
+Addendum 2026-12-11 (integrating 5097444 f5 publish): f5 cover joins
+Class 1 (1344x756, rungs 480/800/1200w) and its lead joins as
+ADDENDUM_LEAD2 (1344x756, rungs 480/800w).
 Idempotent: re-running overwrites outputs with the identical encode.
 Run from repo root:  python scripts/generate-responsive-derivatives.py
 """
@@ -92,7 +100,7 @@ CLASS1_EXPECTED = {
 }
 CLASS1_RUNGS = [480, 800, 1200]
 
-# --- Class 2: 26 LIVE article-body assets only (table sections A.2/C.2) ---
+# --- Class 2: live article-body assets registered in CLASS2_SRCS only (table sections A.2/C.2) ---
 CLASS2_SRCS = [
     "/images/artwork/agent-sandbox-escape-propensity-lead-infographic.webp",
     "/images/artwork/ai-yield-cost-per-verified-outcome-lead-infographic.webp",
