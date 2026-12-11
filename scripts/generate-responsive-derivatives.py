@@ -11,6 +11,9 @@ retired-only article assets, and the two 448w native-only covers):
   Class 1: POST_COVERS covers (27 slugs), rungs 480/800/1200w.
   Class 2: 26 LIVE article-body rasters only, rungs 480/800w.
   Class 3: About portrait, rung 720w.
+Addendum 2026-12-11 (integrating c1e6ac8 zyphra publish, Chris ruling
+"Integrate + addendum"): zyphra cover joins Class 1 (1248x832, rungs
+480/800/1200w) and its lead joins as ADDENDUM_LEAD (1248x832, rungs 480/800w).
 Idempotent: re-running overwrites outputs with the identical encode.
 Run from repo root:  python scripts/generate-responsive-derivatives.py
 """
@@ -52,6 +55,7 @@ CLASS1_SLUGS = [
     "gemini-argon-reroute",
     "m365-connector-write-defaults",
     "2026-model-releases-year-end",
+    "zyphra-zaya-diffusion-decoding",  # addendum 2026-12-11 (c1e6ac8)
 ]
 # Measured native dims (table section A.1); mismatch = STOP.
 CLASS1_EXPECTED = {
@@ -82,6 +86,7 @@ CLASS1_EXPECTED = {
     "gemini-argon-reroute": (1536, 1024),
     "m365-connector-write-defaults": (1536, 1024),
     "2026-model-releases-year-end": (1536, 1024),
+    "zyphra-zaya-diffusion-decoding": (1248, 832),  # addendum 2026-12-11 (c1e6ac8)
 }
 CLASS1_RUNGS = [480, 800, 1200]
 
@@ -116,6 +121,15 @@ CLASS2_SRCS = [
 ]
 CLASS2_EXPECTED = (1536, 1024)  # every live asset measured 1536x1024 (table A.2)
 CLASS2_RUNGS = [480, 800]
+
+# --- Addendum 2026-12-11: zyphra lead (integrating c1e6ac8, Chris ruling) ---
+# Native 1248x832 differs from CLASS2_EXPECTED, so it is registered separately
+# rather than appended to CLASS2_SRCS (whose shared expected-dims guard would STOP).
+ADDENDUM_LEAD_SRCS = [
+    "/images/artwork/zyphra-zaya-diffusion-decoding-lead-infographic.webp",
+]
+ADDENDUM_LEAD_EXPECTED = (1248, 832)
+ADDENDUM_LEAD_RUNGS = [480, 800]  # Class-2 ladder
 
 # --- Class 3: About portrait (table sections A.3/C.3) ---
 CLASS3_SRC = "/ABOUT/Thoughtful-Orange-Tomato-Tech-Portrait-V2.webp"
@@ -165,6 +179,10 @@ def main() -> int:
     for src in CLASS2_SRCS:
         c2 += generate(src, CLASS2_RUNGS, CLASS2_EXPECTED, "class2")
     class_totals.append(("Class 2 (article live)", len(c2), sum(c2)))
+    addendum = []
+    for src in ADDENDUM_LEAD_SRCS:
+        addendum += generate(src, ADDENDUM_LEAD_RUNGS, ADDENDUM_LEAD_EXPECTED, "addendum-lead")
+    class_totals.append(("Addendum (zyphra lead)", len(addendum), sum(addendum)))
     c3 = generate(CLASS3_SRC, CLASS3_RUNGS, CLASS3_EXPECTED, "class3")
     class_totals.append(("Class 3 (About portrait)", len(c3), sum(c3)))
     for name, count, nbytes in class_totals:
