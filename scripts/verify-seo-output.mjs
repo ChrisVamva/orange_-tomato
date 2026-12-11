@@ -224,28 +224,63 @@ for (const { slug } of manifest.articles) {
   assert.ok(inlineBlocks[0][1].includes('role="status"'), `${slug} inline form keeps its status line`);
 }
 
-// --- Verification footnotes (Task 1.3) ---
+// --- Verification footnotes (Task 1.3; C5/D-5 expanders) ---
 const kitesurfHtml = htmlAt('/articles/kitesurf-browser-without-a-container/');
 const footnoteSection = (kitesurfHtml.match(/<section\b[^>]*data-footnotes[^>]*>([\s\S]*?)<\/section>/) ?? [])[1] ?? '';
 assert.ok(footnoteSection.length > 0, 'kitesurf article must render a footnotes section');
 // Every reference describes the shared label, so the label id must survive rendering.
 assert.ok(kitesurfHtml.includes('id="footnote-label"'), 'footnote label id must survive rendering (references describe it)');
-const refTags = [...kitesurfHtml.matchAll(/<a\b[^>]*data-footnote-ref="true"[^>]*>/g)].map((match) => match[0]);
+const refTags = [...kitesurfHtml.matchAll(/<button\b[^>]*data-footnote-ref="true"[^>]*>/g)].map((match) => match[0]);
 assert.ok(refTags.length > 1, 'kitesurf article must render multiple footnote references');
 const refIds = new Set();
 for (const tag of refTags) {
-  const href = (tag.match(/href="#([^"]+)"/) ?? [])[1];
+  const controls = (tag.match(/aria-controls="([^"]+)"/) ?? [])[1];
   const id = (tag.match(/\sid="([^"]+)"/) ?? [])[1];
-  assert.ok(href, 'every footnote reference must point at a footnote');
+  assert.ok(controls, 'every footnote reference button must control a footnote');
+  assert.ok(tag.includes('aria-expanded="false"'), 'footnote reference buttons must start collapsed (aria-expanded=false)');
   assert.ok(id, 'every footnote reference must carry its own id');
-  assert.ok(kitesurfHtml.includes(`id="${href}"`), `footnote reference must resolve to one footnote #${href}`);
+  assert.ok(kitesurfHtml.includes(`id="${controls}"`), `footnote reference must resolve to one footnote #${controls}`);
   refIds.add(id);
 }
-const backTags = [...footnoteSection.matchAll(/<a\b[^>]*data-footnote-backref[^>]*>/g)].map((match) => match[0]);
-assert.ok(backTags.length > 0, 'footnotes must expose return links');
+const backTags = [...footnoteSection.matchAll(/<button\b[^>]*data-footnote-backref[^>]*>/g)].map((match) => match[0]);
+assert.ok(backTags.length > 0, 'footnotes must expose return controls');
 for (const tag of backTags) {
-  const href = (tag.match(/href="#([^"]+)"/) ?? [])[1];
-  assert.ok(href && refIds.has(href), `footnote back-link #${href} must return to its reference`);
+  const target = (tag.match(/data-backref-for="([^"]+)"/) ?? [])[1];
+  assert.ok(target && refIds.has(target), `footnote backref control for #${target} must return to its reference button`);
+}
+
+// --- Footnote ref/backlink integrity on every page (C5/D-5) ---
+// For every prerendered article page containing fnref markers, every
+// fnref-<x> must have a matching fn-<x> element (via the ref button's
+// aria-controls target) AND a backref control pointing back to that ref.
+// Pages without footnotes pass vacuously.
+for (const { slug } of manifest.articles) {
+  const html = htmlAt(`/articles/${slug}/`);
+  const refs = [...html.matchAll(/<button\b[^>]*\bdata-footnote-ref="true"[^>]*>/g)].map((m) => m[0]);
+  if (refs.length === 0) continue;
+  const backrefTargets = new Set(
+    [...html.matchAll(/<button\b[^>]*\bdata-footnote-backref\b[^>]*>/g)].flatMap((m) => {
+      const tag = m[0];
+      return [
+        (tag.match(/data-backref-for="([^"]+)"/) ?? [])[1],
+        (tag.match(/href="#([^"]+)"/) ?? [])[1],
+      ].filter(Boolean);
+    }),
+  );
+  for (const tag of refs) {
+    const refId = (tag.match(/\sid="([^"]*fnref-[^"]+)"/) ?? [])[1];
+    const targetId = (tag.match(/aria-controls="([^"]+)"/) ?? [])[1];
+    assert.ok(refId, `${slug}: footnote ref button must carry a fnref-<x> id`);
+    assert.ok(targetId, `${slug}: footnote ref ${refId} must carry aria-controls to its fn-<x> target`);
+    assert.ok(
+      html.includes(`id="${targetId}"`),
+      `${slug}: footnote ref ${refId} target #${targetId} must exist as an element`,
+    );
+    assert.ok(
+      backrefTargets.has(refId),
+      `${slug}: footnote target #${targetId} must have a backref control to ${refId}`,
+    );
+  }
 }
 
 const rsiaArticleHtml = htmlAt('/articles/rsia-agent-training-free-improvement/');

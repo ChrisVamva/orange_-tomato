@@ -869,10 +869,10 @@ html.dark body {
   text-decoration-thickness: 0.15em;
 }
 
-/* Verification footnotes (Task 1.3): part of the reading layer. Notes
-   stay fully visible — never collapsed. Theme follows the existing table
-   tokens scoped to .article-prose, so both themes work with no extra
-   dark rules. Source numbering is the renderer's own; only restyled. */
+/* Verification footnotes (Task 1.3, C5/D-5 expanders): refs render as
+   buttons (Article.tsx) and endnote <li> panels are collapsed by default
+   via the hidden attribute — note text stays in the DOM for crawlers.
+   Theme follows the existing .article-page-dark descendant pattern. */
 .article-prose > section.footnotes {
   margin-top: 3rem;
   padding-top: 1rem;
@@ -880,14 +880,42 @@ html.dark body {
   font-size: 0.9rem;
 }
 
-.article-prose a[data-footnote-ref] {
-  font-weight: 700;
-  text-decoration: none;
+.article-prose li[hidden] {
+  display: none;
 }
 
-.article-prose a[data-footnote-ref]:hover {
+.article-prose li[data-footnote] {
+  scroll-margin-top: 15rem;
+}
+
+.article-prose .footnote-ref,
+.article-prose .footnote-backref {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-weight: 700;
+  color: #a33d16;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.article-page-dark .article-prose .footnote-ref,
+.article-page-dark .article-prose .footnote-backref {
+  color: #ff9b70;
+}
+
+.article-prose .footnote-ref:hover,
+.article-prose .footnote-backref:hover {
   text-decoration: underline;
   text-decoration-thickness: 0.15em;
+}
+
+.article-prose .footnote-ref:focus-visible,
+.article-prose .footnote-backref:focus-visible {
+  outline: 3px solid var(--ot-acc);
+  outline-offset: 2px;
 }
 
 .article-prose strong {
