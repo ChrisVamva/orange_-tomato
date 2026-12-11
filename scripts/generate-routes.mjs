@@ -1,4 +1,4 @@
-import { mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
@@ -256,6 +256,45 @@ ${metadata}
     )
     .join('\n')}\n</urlset>\n`;
   writeFileSync(join(dist, 'sitemap.xml'), sitemap);
+
+  // IndexNow submit-on-publish hook (A8 deferred follow-up, authorised 2026-12-04):
+  // notify IndexNow (Bing etc.) of the just-written sitemap URLs right after the
+  // sitemap write above. Best-effort only: discovery must never fail a build —
+  // every failure path warns and returns. Disable with INDEXNOW_SUBMIT=0;
+  // INDEXNOW_ENDPOINT overrides the endpoint (local capture tests).
+  if (process.env.INDEXNOW_SUBMIT !== '0') {
+    try {
+      const keyFile = readdirSync(join(root, 'public')).find((f) => /^[0-9a-f]{32}\.txt$/i.test(f));
+      if (!keyFile) {
+        console.log('IndexNow: no key file in public/ — skipping submit');
+      } else {
+        const key = keyFile.slice(0, -4);
+        const hostedKey = readFileSync(join(root, 'public', keyFile), 'utf8').trim();
+        if (hostedKey !== key) {
+          console.warn(`IndexNow: key file ${keyFile} content does not match its filename — skipping submit`);
+        } else {
+          const endpoint = process.env.INDEXNOW_ENDPOINT ?? 'https://api.indexnow.org/indexnow';
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json; charset=utf-8' },
+            body: JSON.stringify({
+              host: new URL(siteOrigin).hostname,
+              key,
+              keyLocation: `${siteOrigin}/${keyFile}`,
+              urlList: sitemapUrls.map(({ loc }) => loc),
+            }),
+            signal: AbortSignal.timeout(10_000),
+          });
+          console.log(`IndexNow: submitted ${sitemapUrls.length} URLs -> HTTP ${res.status}`);
+          if (!res.ok) console.warn(`IndexNow: submit returned HTTP ${res.status} ${res.statusText}`);
+        }
+      }
+    } catch (err) {
+      console.warn(`IndexNow: submit failed (build unaffected): ${err.message}`);
+    }
+  } else {
+    console.log('IndexNow: submit disabled (INDEXNOW_SUBMIT=0)');
+  }
 
   // RSS 2.0 feed (Q-COM4): every live article, newest first, generated from
   // the manifest — mirrors the sitemap path above.
