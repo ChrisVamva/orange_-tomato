@@ -763,32 +763,74 @@ function assertWaivedNoSrcset(attrs, surface, cls) {
 // tokens govern prerendered and client-rendered output; changing the
 // guard, the call-site feeding/rungs, or the dims data fails here instead
 // of silently emitting a srcset on a 448w cover after hydration.
+// Hygiene3 anchoring: every token assertion below runs against an extracted
+// SPAN (the responsiveSrcset helper body, the PostCard component, the
+// POST_COVER_DIMS block), never the whole file — a token duplicated in a
+// comment elsewhere in the file while the real span token is removed or
+// altered cannot satisfy the pin. Extraction itself fails closed.
 {
   const dimsSource = readFileSync(join(process.cwd(), 'src', 'content', 'imageDimensions.ts'), 'utf8');
   const postCardSource = readFileSync(join(process.cwd(), 'src', 'components', 'PostCard.tsx'), 'utf8');
 
-  assert.match(
+  const extractSpan = (source, startPattern, endSearch, surface) => {
+    const startMatch = source.match(startPattern);
+    assert.ok(startMatch, `responsiveSrcset rule: could not locate ${surface} span — ${surface} must stay statically extractable`);
+    const rest = source.slice(startMatch.index);
+    const endAt = endSearch(rest);
+    assert.ok(endAt > 0, `responsiveSrcset rule: could not locate end of ${surface} span — ${surface} must stay statically extractable`);
+    return rest.slice(0, endAt);
+  };
+  // Helper span: from the export to the function's closing brace at column 0.
+  const helperSpan = extractSpan(
     dimsSource,
+    /export\s+function\s+responsiveSrcset/,
+    (rest) => {
+      const at = rest.search(/^\}/m);
+      return at >= 0 ? at + 1 : -1;
+    },
+    'responsiveSrcset helper in src/content/imageDimensions.ts',
+  );
+  // POST_COVER_DIMS span: from the export to the block's closing `};`.
+  const postCoverDimsSpan = extractSpan(
+    dimsSource,
+    /export\s+const\s+POST_COVER_DIMS/,
+    (rest) => {
+      const at = rest.search(/^\};/m);
+      return at >= 0 ? at + 2 : -1;
+    },
+    'POST_COVER_DIMS block in src/content/imageDimensions.ts',
+  );
+  // PostCard span: the component itself (from its export to end of file);
+  // imports and any prose above it are outside the span.
+  const postCardSpan = extractSpan(
+    postCardSource,
+    /export\s+const\s+PostCard/,
+    (rest) => rest.length,
+    'PostCard component in src/components/PostCard.tsx',
+  );
+
+  assert.match(
+    helperSpan,
     /export\s+function\s+responsiveSrcset\(\s*src\s*:\s*string\s*,\s*nativeWidth\s*:\s*number\s*,\s*rungs\s*:\s*readonly\s+number\[\]\s*\)\s*:\s*string\s*\|\s*undefined/,
     'responsiveSrcset rule: helper signature (src, nativeWidth, rungs) must stay — src/content/imageDimensions.ts',
   );
   assert.match(
-    dimsSource,
+    helperSpan,
     /\.filter\(\(w\)\s*=>\s*w\s*<\s*nativeWidth\)/,
     'responsiveSrcset rule: helper must keep derivative rungs strictly below native width (w < nativeWidth, never upscale) — src/content/imageDimensions.ts',
   );
   assert.match(
-    dimsSource,
+    helperSpan,
     /if\s*\(\s*below\.length\s*===\s*0\s*\)\s*return\s+undefined/,
     'responsiveSrcset rule: no rung below native width must return undefined (src-only, no srcset/sizes) — src/content/imageDimensions.ts',
   );
 
   assert.match(
-    postCardSource,
+    postCardSpan,
     /const\s+dimensions\s*=\s*POST_COVER_DIMS\[slug\]/,
     'responsiveSrcset rule: PostCard must feed native width from POST_COVER_DIMS[slug] — src/components/PostCard.tsx',
   );
-  const rungMatch = postCardSource.match(/responsiveSrcset\(\s*cover\s*,\s*dimensions\.width\s*,\s*\[\s*([\d\s,]+)\]/);
+  const rungMatch = postCardSpan.match(/responsiveSrcset\(\s*cover\s*,\s*dimensions\.width\s*,\s*\[\s*([\d\s,]+)\]/);
   assert.ok(
     rungMatch,
     'responsiveSrcset rule: PostCard must call responsiveSrcset(cover, dimensions.width, [...rungs]) — src/components/PostCard.tsx',
@@ -800,30 +842,56 @@ function assertWaivedNoSrcset(attrs, surface, cls) {
     'responsiveSrcset rule: PostCard Class-1 rungs must be exactly [480, 800, 1200] — src/components/PostCard.tsx',
   );
   assert.match(
-    postCardSource,
+    postCardSpan,
     /const\s+sizes\s*=\s*srcset\s*\?\s*\(featured\s*\?\s*FEATURED_SIZES\s*:\s*CARD_SIZES\)\s*:\s*undefined/,
     'responsiveSrcset rule: sizes must be undefined whenever srcset is undefined — src/components/PostCard.tsx',
   );
   assert.equal(
-    [...postCardSource.matchAll(/srcSet=\{/g)].length,
+    [...postCardSpan.matchAll(/srcSet=\{/g)].length,
     1,
     'responsiveSrcset rule: PostCard must carry exactly one srcSet prop (no hardcoded cover srcset) — src/components/PostCard.tsx',
   );
-  assert.match(postCardSource, /srcSet=\{srcset\}/, 'responsiveSrcset rule: PostCard img srcSet must be fed by the responsiveSrcset result — src/components/PostCard.tsx');
-  assert.match(postCardSource, /sizes=\{sizes\}/, 'responsiveSrcset rule: PostCard img sizes must be fed by the srcset-gated sizes value — src/components/PostCard.tsx');
+  assert.match(postCardSpan, /srcSet=\{srcset\}/, 'responsiveSrcset rule: PostCard img srcSet must be fed by the responsiveSrcset result — src/components/PostCard.tsx');
+  assert.match(postCardSpan, /sizes=\{sizes\}/, 'responsiveSrcset rule: PostCard img sizes must be fed by the srcset-gated sizes value — src/components/PostCard.tsx');
 
   const smallestRung = Math.min(...postCardRungs);
   for (const src of WAIVED.nativeOnlyCovers) {
     const slug = src.split('/').pop().replace(/-cover\.webp$/, '');
-    const widthMatch = dimsSource.match(new RegExp(`['"\`]${escapeRegExp(slug)}['"\`]\\s*:\\s*\\{\\s*width:\\s*(\\d+)`));
-    assert.ok(widthMatch, `responsiveSrcset rule: POST_COVER_DIMS width for ${slug} must be statically readable — src/content/imageDimensions.ts`);
+    const widthMatch = postCoverDimsSpan.match(new RegExp(`['"\`]${escapeRegExp(slug)}['"\`]\\s*:\\s*\\{\\s*width:\\s*(\\d+)`));
+    assert.ok(widthMatch, `responsiveSrcset rule: POST_COVER_DIMS width for ${slug} must be statically readable inside the POST_COVER_DIMS block — src/content/imageDimensions.ts`);
     const nativeWidth = Number(widthMatch[1]);
     assert.ok(
       nativeWidth < smallestRung,
       `responsiveSrcset rule: native-only cover ${slug} width ${nativeWidth} must be < smallest PostCard rung ${smallestRung}w so responsiveSrcset returns undefined (no srcset/sizes) on every render path`,
     );
   }
-  console.log('Verified responsiveSrcset rule pin (helper w < nativeWidth guard + empty→undefined, PostCard dims-fed [480, 800, 1200] call, native-only widths below smallest rung).');
+
+  // Hygiene3 sole-consumer pin: PostCard.tsx is the only consumer of
+  // POST_COVERS under src/components/** and src/views/** (the definition
+  // lives in src/content/articles.ts, outside both dirs). Any other file
+  // referencing POST_COVERS fails here — a second consumer could emit a
+  // srcset outside the pinned PostCard call site.
+  {
+    const soleConsumer = 'src/components/PostCard.tsx';
+    const scanned = [];
+    const walkSources = (dir) => {
+      for (const name of readdirSync(dir)) {
+        const path = join(dir, name);
+        if (statSync(path).isDirectory()) walkSources(path);
+        else if (/\.[tj]sx?$/.test(name)) scanned.push(path);
+      }
+    };
+    for (const dir of ['src/components', 'src/views']) walkSources(join(process.cwd(), dir));
+    for (const file of scanned) {
+      const rel = file.slice(process.cwd().length + 1).split('\\').join('/');
+      if (rel === soleConsumer) continue;
+      assert.ok(
+        !readFileSync(file, 'utf8').includes('POST_COVERS'),
+        `responsiveSrcset rule: POST_COVERS sole-consumer violated — ${rel} references POST_COVERS; only ${soleConsumer} may consume it (definition in src/content/articles.ts)`,
+      );
+    }
+  }
+  console.log('Verified responsiveSrcset rule pin (helper w < nativeWidth guard + empty→undefined, PostCard dims-fed [480, 800, 1200] call, native-only widths below smallest rung; all tokens anchored to their spans, POST_COVERS sole-consumer enforced).');
 }
 
 // Article pages class 2: every raster img inside #article-body carries the
@@ -916,7 +984,65 @@ function assertWaivedNoSrcset(attrs, surface, cls) {
     return match[2];
   };
 
-  const appSource = readFileSync(join(process.cwd(), 'src', 'App.tsx'), 'utf8');
+  // Hygiene3 comment stripping: `//` and `/* */` comments are removed from
+  // both copies before any literal/shape matching, so a comment mentioning
+  // e.g. `matchMedia(` can neither spoof token order nor spuriously fail
+  // the pin. String literals are preserved verbatim (escape-aware), so the
+  // pinned quoted literals ('darkMode', 'true', the media query) still
+  // match; as the string-side guard, assertNoMatchMediaInStrings below
+  // fails closed if any string literal inside a matched shape span
+  // contains `matchMedia(`.
+  const stripJsComments = (source) => {
+    let out = '';
+    let i = 0;
+    while (i < source.length) {
+      const ch = source[i];
+      const next = source[i + 1];
+      if (ch === '/' && next === '/') {
+        while (i < source.length && source[i] !== '\n') i += 1;
+        continue;
+      }
+      if (ch === '/' && next === '*') {
+        i += 2;
+        while (i < source.length && !(source[i] === '*' && source[i + 1] === '/')) i += 1;
+        i += 2;
+        out += ' ';
+        continue;
+      }
+      if (ch === "'" || ch === '"' || ch === '`') {
+        const quote = ch;
+        out += ch;
+        i += 1;
+        while (i < source.length) {
+          const c = source[i];
+          out += c;
+          i += 1;
+          if (c === '\\') {
+            if (i < source.length) {
+              out += source[i];
+              i += 1;
+            }
+            continue;
+          }
+          if (c === quote) break;
+        }
+        continue;
+      }
+      out += ch;
+      i += 1;
+    }
+    return out;
+  };
+  const assertNoMatchMediaInStrings = (text, surface) => {
+    for (const match of text.matchAll(/'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`/g)) {
+      assert.ok(
+        !match[0].includes('matchMedia('),
+        `M2 dark-init drift shape: ${surface} must not contain matchMedia( inside a string literal (string-spoof guard)`,
+      );
+    }
+  };
+
+  const appSource = stripJsComments(readFileSync(join(process.cwd(), 'src', 'App.tsx'), 'utf8'));
   const appKey = extractLiteral(appSource, getItemPattern, 'src/App.tsx readTheme()', 'storage-key');
   const appMedia = extractLiteral(appSource, mediaPattern, 'src/App.tsx readTheme()', 'media-query');
 
@@ -928,8 +1054,9 @@ function assertWaivedNoSrcset(attrs, surface, cls) {
     1,
     `M2 dark-init drift: expected exactly one inline dark-init script in dist/index.html, found ${inlineInitScripts.length}`,
   );
-  const inlineKey = extractLiteral(inlineInitScripts[0], getItemPattern, 'dist/index.html inline dark-init script', 'storage-key');
-  const inlineMedia = extractLiteral(inlineInitScripts[0], mediaPattern, 'dist/index.html inline dark-init script', 'media-query');
+  const inlineScript = stripJsComments(inlineInitScripts[0]);
+  const inlineKey = extractLiteral(inlineScript, getItemPattern, 'dist/index.html inline dark-init script', 'storage-key');
+  const inlineMedia = extractLiteral(inlineScript, mediaPattern, 'dist/index.html inline dark-init script', 'media-query');
 
   assert.equal(
     inlineKey,
@@ -947,18 +1074,46 @@ function assertWaivedNoSrcset(attrs, surface, cls) {
   // and only then `return window.matchMedia(...).matches` — the media return
   // sits after/outside the storage try-catch, so a throwing getItem falls
   // through to the OS preference. Fail closed if the shape is not found.
+  // Hygiene3: lexical trivia relaxed only — single-or-double quotes around
+  // the key/'true'/media literals (values still exact), let|const|var for
+  // the savedTheme declaration, bare `catch {}` or `catch (e) {}`. All
+  // structural requirements (declaration before try, getItem inside try,
+  // catch resetting savedTheme=null, fall-through if + matchMedia return
+  // after/outside) are kept. Runs on comment-stripped source.
   const appShape = new RegExp(
-    `function\\s+readTheme\\s*\\(\\s*\\)\\s*:\\s*boolean\\s*\\{[\\s\\S]*?try\\s*\\{[^}]*localStorage\\.getItem\\(\\s*(['"\`])${escapeRegExp(appKey)}\\1\\s*\\)[^}]*\\}\\s*catch\\s*(?:\\([^)]*\\))?\\s*\\{[^}]*savedTheme\\s*=\\s*null[^}]*\\}[\\s\\S]*?if\\s*\\(\\s*savedTheme\\s*\\)\\s*return\\s+savedTheme\\s*===\\s*'true'\\s*;\\s*return\\s+window\\.matchMedia\\(\\s*(['"\`])${escapeRegExp(appMedia)}\\2\\s*\\)\\.matches\\s*;\\s*\\}`,
+    `function\\s+readTheme\\s*\\(\\s*\\)\\s*:\\s*boolean\\s*\\{\\s*(?:var|let|const)\\s+savedTheme\\s*(?::[^=;]+)?=\\s*null\\s*;\\s*try\\s*\\{[^}]*localStorage\\.getItem\\(\\s*(['"\`])${escapeRegExp(appKey)}\\1\\s*\\)[^}]*\\}\\s*catch\\s*(?:\\([^)]*\\))?\\s*\\{[^}]*savedTheme\\s*=\\s*null[^}]*\\}[\\s\\S]*?if\\s*\\(\\s*savedTheme\\s*\\)\\s*return\\s+savedTheme\\s*===\\s*(?:'true'|"true")\\s*;\\s*return\\s+window\\.matchMedia\\(\\s*(['"\`])${escapeRegExp(appMedia)}\\2\\s*\\)\\.matches\\s*;\\s*\\}`,
   );
   const appShapeMatch = appSource.match(appShape);
   assert.ok(
     appShapeMatch,
     'M2 dark-init drift shape: src/App.tsx readTheme() copy must keep getItem inside try, catch resetting savedTheme to null, then falling through to the matchMedia return outside/after the try-catch (storage-throws yields OS-media result)',
   );
-  assert.ok(
-    appShapeMatch[0].search(/matchMedia\s*\(/) > appShapeMatch[0].search(/savedTheme\s*=\s*null/),
-    'M2 dark-init drift shape: src/App.tsx readTheme() matchMedia must sit after the catch that resets savedTheme (outside the storage try-catch)',
-  );
+  assertNoMatchMediaInStrings(appShapeMatch[0], 'src/App.tsx readTheme() copy');
+  // Hygiene3 tightening (replaces the old first-matchMedia-token order
+  // assert, which a comment/string could spoof): the storage try/catch
+  // interiors must contain no matchMedia(, and no savedTheme reassignment
+  // may sit in the gap between the catch reset and `if (savedTheme)`.
+  {
+    const appTryInterior = /try\s*\{([^}]*)\}/.exec(appShapeMatch[0])?.[1] ?? '';
+    assert.ok(
+      !/matchMedia\s*\(/.test(appTryInterior),
+      'M2 dark-init drift shape: src/App.tsx readTheme() storage try interior must contain no matchMedia( (media evaluation stays after/outside the storage guard)',
+    );
+    const appCatchMatch = /catch\s*(?:\([^)]*\))?\s*\{([^}]*savedTheme\s*=\s*null[^}]*)\}/.exec(appShapeMatch[0]);
+    assert.ok(appCatchMatch, 'M2 dark-init drift shape: src/App.tsx readTheme() catch resetting savedTheme to null must stay findable');
+    assert.ok(
+      !/matchMedia\s*\(/.test(appCatchMatch[1]),
+      'M2 dark-init drift shape: src/App.tsx readTheme() catch interior must contain no matchMedia(',
+    );
+    const gapStart = appCatchMatch.index + appCatchMatch[0].length;
+    const ifAt = appShapeMatch[0].slice(gapStart).search(/if\s*\(\s*savedTheme\s*\)/);
+    assert.ok(ifAt >= 0, 'M2 dark-init drift shape: src/App.tsx readTheme() fall-through `if (savedTheme)` must follow the catch reset');
+    const gap = appShapeMatch[0].slice(gapStart, gapStart + ifAt);
+    assert.ok(
+      !/savedTheme\s*=(?!=)/.test(gap),
+      'M2 dark-init drift shape: src/App.tsx readTheme() must not reassign savedTheme between the catch reset and `if (savedTheme)`',
+    );
+  }
 
   // Shape pin — inline copy (dist/index.html, from the prerendered inline
   // script): outer try { var savedTheme = null; inner try { getItem } catch
@@ -967,12 +1122,32 @@ function assertWaivedNoSrcset(attrs, surface, cls) {
   // and the matchMedia ternary sits after/outside that inner try-catch, so
   // storage-throws still yields the OS-media result instead of falling into
   // the outer catch (unconditional light). Fail closed if not found.
+  // Hygiene3: same lexical-trivia relaxation as the App copy (quote style
+  // free with values exact, let|const|var, bare or bound catch); structural
+  // requirements unchanged. Runs on the comment-stripped inline script.
   const inlineShape = new RegExp(
-    `try\\s*\\{\\s*var\\s+savedTheme\\s*=\\s*null\\s*;\\s*try\\s*\\{\\s*savedTheme\\s*=\\s*localStorage\\.getItem\\(\\s*(['"\`])${escapeRegExp(inlineKey)}\\1\\s*\\)\\s*;\\s*\\}\\s*catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}\\s*var\\s+isDark\\s*=\\s*savedTheme\\s*\\?\\s*savedTheme\\s*===\\s*'true'\\s*:\\s*window\\.matchMedia\\(\\s*(['"\`])${escapeRegExp(inlineMedia)}\\2\\s*\\)\\.matches\\s*;\\s*document\\.documentElement\\.classList\\.toggle\\(\\s*'dark'\\s*,\\s*isDark\\s*\\)\\s*;\\s*\\}\\s*catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}`,
+    `try\\s*\\{\\s*(?:var|let|const)\\s+savedTheme\\s*=\\s*null\\s*;\\s*try\\s*\\{\\s*savedTheme\\s*=\\s*localStorage\\.getItem\\(\\s*(['"\`])${escapeRegExp(inlineKey)}\\1\\s*\\)\\s*;\\s*\\}\\s*catch\\s*(?:\\([^)]*\\))?\\s*\\{\\s*\\}\\s*(?:var|let|const)\\s+isDark\\s*=\\s*savedTheme\\s*\\?\\s*savedTheme\\s*===\\s*(?:'true'|"true")\\s*:\\s*window\\.matchMedia\\(\\s*(['"\`])${escapeRegExp(inlineMedia)}\\2\\s*\\)\\.matches\\s*;\\s*document\\.documentElement\\.classList\\.toggle\\(\\s*(['"])dark\\3\\s*,\\s*isDark\\s*\\)\\s*;\\s*\\}\\s*catch\\s*(?:\\([^)]*\\))?\\s*\\{\\s*\\}`,
   );
+  const inlineShapeMatch = inlineScript.match(inlineShape);
   assert.ok(
-    inlineInitScripts[0].match(inlineShape),
+    inlineShapeMatch,
     'M2 dark-init drift shape: dist/index.html inline dark-init copy must keep the inner try around ONLY the getItem read (empty inner catch), with the matchMedia ternary after/outside that inner try-catch inside the outer try (storage-throws yields OS-media result, not outer-catch light)',
   );
+  assertNoMatchMediaInStrings(inlineShapeMatch[0], 'dist/index.html inline dark-init copy');
+  // Hygiene3 tightening: inner try/catch interiors contain no matchMedia(.
+  {
+    const innerTryMatch = /try\s*\{\s*savedTheme\s*=\s*localStorage\.getItem\([^}]*\}/.exec(inlineShapeMatch[0]);
+    assert.ok(innerTryMatch, 'M2 dark-init drift shape: dist/index.html inline inner try around the getItem read must stay findable');
+    assert.ok(
+      !/matchMedia\s*\(/.test(innerTryMatch[0]),
+      'M2 dark-init drift shape: dist/index.html inline inner try interior must contain no matchMedia( (media evaluation stays after/outside the inner guard)',
+    );
+    const innerCatchMatch = /catch\s*(?:\([^)]*\))?\s*\{\s*\}/.exec(inlineShapeMatch[0]);
+    assert.ok(innerCatchMatch, 'M2 dark-init drift shape: dist/index.html inline empty inner catch must stay findable');
+    assert.ok(
+      !/matchMedia\s*\(/.test(innerCatchMatch[0]),
+      'M2 dark-init drift shape: dist/index.html inline inner catch interior must contain no matchMedia(',
+    );
+  }
   console.log(`Verified M2 dark-init drift guard (src/App.tsx and inline script agree: storage key '${appKey}', media '${appMedia}'; try/catch shape pinned in both copies — getItem guarded, matchMedia fall-through after/outside inner catch).`);
 }
