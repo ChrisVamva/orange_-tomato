@@ -6,7 +6,7 @@ import {
   tagSlug,
   type ArticleEntry,
 } from '../content/articles';
-import { POST_COVER_DIMS } from '../content/imageDimensions';
+import { CARD_SIZES, FEATURED_SIZES, POST_COVER_DIMS, responsiveSrcset } from '../content/imageDimensions';
 
 interface PostCardProps {
   entry: ArticleEntry;
@@ -22,6 +22,8 @@ export const PostCard = ({ entry, index, isDarkMode, featured = false }: PostCar
   const slug = entry.meta.slug;
   const cover = POST_COVERS[slug];
   const dimensions = POST_COVER_DIMS[slug];
+  const srcset = cover && dimensions ? responsiveSrcset(cover, dimensions.width, [480, 800, 1200]) : undefined;
+  const sizes = srcset ? (featured ? FEATURED_SIZES : CARD_SIZES) : undefined;
 
   return (
     <article className={`h-full border-2 ${isDarkMode ? 'border-orange-500 bg-black' : 'border-black bg-white'} flex flex-col`}>
@@ -35,6 +37,8 @@ export const PostCard = ({ entry, index, isDarkMode, featured = false }: PostCar
             fetchPriority={featured || index === 0 ? 'high' : undefined}
             width={dimensions?.width}
             height={dimensions?.height}
+            srcSet={srcset}
+            sizes={sizes}
           />
         </span>
       )}

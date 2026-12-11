@@ -289,8 +289,8 @@ const rsiaImagePreloads = [...rsiaArticleHtml.matchAll(/<link\b[^>]*rel="preload
 assert.equal(rsiaImagePreloads.length, 1, 'Article 15 should preload only its designated infographic lead');
 assert.match(
   rsiaImagePreloads[0],
-  /href="\/images\/artwork\/rsia-agent-training-free-improvement-lead-infographic\.webp"[^>]*fetchPriority="high"/,
-  'Article 15 infographic is the only preloaded image and retains high fetch priority',
+  /imageSrcSet="\/images\/artwork\/rsia-agent-training-free-improvement-lead-infographic-480w\.webp 480w, \/images\/artwork\/rsia-agent-training-free-improvement-lead-infographic-800w\.webp 800w, \/images\/artwork\/rsia-agent-training-free-improvement-lead-infographic\.webp 1536w"[^>]*fetchPriority="high"/,
+  'Article 15 infographic is the only preloaded image and retains high fetch priority (C2: responsive imageSrcSet preload)',
 );
 
 const retiredPath = '/articles/kimi-k31-pro-capability-removal/';
@@ -599,3 +599,144 @@ console.log(
     `Recorded logo fallbacks — articles: ${articleLogoFallbacks.join(', ') || 'none'}; ` +
     `non-article route kinds (${nonArticleLogoFallbacks.length}): ${nonArticleLogoFallbacks.join(', ') || 'none'} (E3 sizes the rest).`,
 );
+
+// --- Responsive images (C2, table section E) ---
+// Emission-or-waiver per class, mirroring DESIGN.md "Responsive images (C2)".
+const RESPONSIVE_SIZES = {
+  card: '(max-width: 639px) calc(100vw - 52px), (max-width: 1215px) calc((100vw - 124px) / 3), 364px',
+  featured: '(max-width: 639px) calc(100vw - 52px), (max-width: 1215px) calc(100vw - 68px), 1148px',
+  article: '(max-width: 640px) calc(100vw - 37px), (max-width: 719px) calc(100vw - 48px), 672px',
+  about: '(max-width: 639px) calc(100vw - 56px), (max-width: 767px) calc(100vw - 72px), 696px',
+};
+const WAIVED = {
+  deepdiveFrontline: { reason: 'FRONTLINE_SINGLES is {} and DeepDiveCard is not imported; nothing renders. Waiver lapses if FRONTLINE_SINGLES is populated.' },
+  logo: { src: '/Logo/retro-sci-fi-tomato-thinkers.webp', reason: '256w vs <=84px display (>=3.0x).' },
+  avatar: { src: '/Author%20image/Chris-avatar.webp', reason: '88w vs 44px byline (2.0x) / 64px author card (1.375x), file 3,320 B.' },
+  nativeOnlyCovers: new Set([
+    '/images/artwork/jcode-cost-of-parallel-agents-cover.webp',
+    '/images/artwork/prime-agent-self-improving-rlm-harness-cover.webp',
+  ]),
+};
+
+function imgTags(html) {
+  return [...html.matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag);
+}
+function imgAttrs(tag) {
+  const attrs = {};
+  // React SSR emits camelCase prop names (srcSet/fetchPriority); HTML attr names are case-insensitive.
+  for (const [, name, value] of tag.matchAll(/\s([\w-]+)="([^"]*)"/g)) attrs[name.toLowerCase()] = value;
+  return attrs;
+}
+function assertSrcsetClean(attrs, surface) {
+  assert.ok(attrs.srcset, `${surface}: <img src="${attrs.src}"> must carry srcset`);
+  assert.ok(attrs.sizes, `${surface}: <img src="${attrs.src}"> must carry sizes`);
+  const candidates = attrs.srcset.split(',').map((part) => {
+    const [url, descriptor] = part.trim().split(/\s+/);
+    assert.match(descriptor ?? '', /^\d+w$/, `${surface}: srcset candidate "${part.trim()}" must carry a width descriptor`);
+    return { url, width: Number(descriptor.slice(0, -1)) };
+  });
+  for (let i = 1; i < candidates.length; i += 1) {
+    assert.ok(candidates[i].width > candidates[i - 1].width, `${surface}: srcset descriptors must be strictly ascending (${attrs.srcset})`);
+  }
+  const largest = candidates[candidates.length - 1];
+  assert.equal(largest.url, attrs.src, `${surface}: largest srcset candidate must be the original (native-largest) for ${attrs.src}`);
+  for (const { url, width } of candidates) {
+    assert.ok(existsSync(join(dist, url.replace(/^\//, ''))), `${surface}: srcset file must exist in dist: ${url}`);
+    if (url !== attrs.src) {
+      assert.ok(url.endsWith(`-${width}w.webp`), `${surface}: derivative URL ${url} must match its ${width}w descriptor`);
+    }
+  }
+  return candidates;
+}
+function assertWaivedNoSrcset(attrs, surface, cls) {
+  assert.ok(!('srcset' in attrs) && !('sizes' in attrs), `${surface}: waived ${cls} img ${attrs.src} must NOT carry srcset/sizes (waiver in DESIGN.md)`);
+}
+
+// Homepage class 1: cover imgs carry srcset+sizes (featured vs card verbatim),
+// except the registered native-only 448w covers, which carry neither.
+{
+  const coverTags = imgTags(homeHtml).map(imgAttrs).filter(({ src }) => src && /-cover\.webp$/.test(src));
+  assert.ok(coverTags.length > 0, 'homepage must render card cover imgs');
+  const featuredTags = coverTags.filter(({ class: cls }) => (cls ?? '').includes('aspect-[21/10]'));
+  assert.equal(featuredTags.length, 1, 'homepage must render exactly one featured (aspect-[21/10]) lead cover');
+  let checked = 0;
+  let nativeOnlySeen = 0;
+  for (const attrs of coverTags) {
+    if (WAIVED.nativeOnlyCovers.has(attrs.src)) {
+      nativeOnlySeen += 1;
+      assertWaivedNoSrcset(attrs, 'homepage native-only cover', 'nativeOnlyCovers');
+      continue;
+    }
+    const isFeatured = featuredTags[0] === attrs;
+    assert.equal(attrs.sizes, isFeatured ? RESPONSIVE_SIZES.featured : RESPONSIVE_SIZES.card, `homepage: ${attrs.src} must carry the ${isFeatured ? 'featured' : 'card'} sizes string verbatim`);
+    assertSrcsetClean(attrs, 'homepage');
+    checked += 1;
+  }
+  assert.ok(checked > 0, 'homepage: at least one cover must emit srcset');
+  console.log(`Verified C2 homepage covers (${coverTags.length} covers, ${checked} srcset, ${nativeOnlySeen} native-only waived on page 1).`);
+}
+
+// Article pages class 2: every raster img inside #article-body carries the
+// article srcset+sizes verbatim; referenced files exist in dist.
+{
+  let checked = 0;
+  for (const { slug } of manifest.articles) {
+    const html = htmlAt(`/articles/${slug}/`);
+    const bodyStart = html.indexOf('id="article-body"');
+    assert.ok(bodyStart >= 0, `${slug}: must expose #article-body for the C2 check`);
+    const footnotesAt = html.indexOf('data-footnotes', bodyStart);
+    const bodyHtml = footnotesAt >= 0 ? html.slice(bodyStart, footnotesAt) : html.slice(bodyStart);
+    for (const attrs of imgTags(bodyHtml).map(imgAttrs)) {
+      if (!attrs.src || !attrs.src.endsWith('.webp')) continue;
+      if (attrs.src === WAIVED.logo.src || attrs.src === WAIVED.avatar.src) continue;
+      assert.equal(attrs.sizes, RESPONSIVE_SIZES.article, `${slug}: article img ${attrs.src} must carry the article sizes string verbatim`);
+      assertSrcsetClean(attrs, slug);
+      checked += 1;
+    }
+  }
+  assert.ok(checked > 0, 'article pages: at least one article-body img must emit srcset');
+  console.log(`Verified C2 article-body images (${checked} imgs across ${manifest.articles.length} articles).`);
+}
+
+// About class 3: portrait carries the 720w derivative + original, About sizes.
+{
+  const aboutHtml = htmlAt('/about/');
+  const portrait = imgTags(aboutHtml).map(imgAttrs).find(({ src }) => src === '/ABOUT/Thoughtful-Orange-Tomato-Tech-Portrait-V2.webp');
+  assert.ok(portrait, '/about/: portrait img must render');
+  assert.equal(portrait.sizes, RESPONSIVE_SIZES.about, '/about/: portrait must carry the About sizes string verbatim');
+  assertSrcsetClean(portrait, '/about/');
+  assert.equal(
+    portrait.srcset,
+    '/ABOUT/Thoughtful-Orange-Tomato-Tech-Portrait-V2-720w.webp 720w, /ABOUT/Thoughtful-Orange-Tomato-Tech-Portrait-V2.webp 1104w',
+    '/about/: portrait srcset must be the 720w derivative + 1104w original',
+  );
+  console.log('Verified C2 About portrait (720w + original).');
+}
+
+// Waived classes: positive assertions (present where expected, without srcset).
+{
+  const logoTags = imgTags(homeHtml).map(imgAttrs).filter(({ src }) => src === WAIVED.logo.src);
+  assert.ok(logoTags.length > 0, 'waiver logo: logo img must render on the homepage');
+  for (const attrs of logoTags) assertWaivedNoSrcset(attrs, 'homepage logo', 'logo');
+
+  let avatarSeen = 0;
+  for (const { slug } of manifest.articles) {
+    for (const attrs of imgTags(htmlAt(`/articles/${slug}/`)).map(imgAttrs)) {
+      if (attrs.src !== WAIVED.avatar.src) continue;
+      avatarSeen += 1;
+      assertWaivedNoSrcset(attrs, slug, 'avatar');
+    }
+  }
+  assert.ok(avatarSeen > 0, 'waiver avatar: avatar img must render on article pages');
+
+  // DeepDive waiver lapses the moment FRONTLINE_SINGLES is populated.
+  const articlesTs = readFileSync(join(process.cwd(), 'src', 'content', 'articles.ts'), 'utf8');
+  const frontlineBlock = (articlesTs.match(/FRONTLINE_SINGLES[^=]*=\s*\{([\s\S]*?)\};/) ?? [])[1] ?? '';
+  const frontlineValues = [...frontlineBlock.matchAll(/:\s*'([^']+)'/g)].map(([, value]) => value);
+  assert.equal(
+    frontlineValues.length,
+    0,
+    `waiver deepdiveFrontline LAPSED: ${WAIVED.deepdiveFrontline.reason} Populated FRONTLINE_SINGLES values: ${frontlineValues.join(', ')} — derivatives + sizes must land in the same change`,
+  );
+  console.log(`Verified C2 waivers (logo x${logoTags.length} + avatar x${avatarSeen} present without srcset; DeepDive FRONTLINE_SINGLES empty).`);
+}

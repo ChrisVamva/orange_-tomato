@@ -255,3 +255,28 @@ dark = `html.dark` / `.article-page-dark` toggle states):
 | TSX orange-400 on black card | dark | orange-400 #FB923C | #FB923C | card black | #000000 | 9.28 | AAA |
 | TSX orange-400 on zinc-900 footer (large) | dark | orange-400 #FB923C | #FB923C | footer zinc-900 | #18181B | 7.83 | AAA |
 | TSX orange-300 hover on dark | dark | orange-300 #FDBA74 | #FDBA74 | page #0D0D0D | #0D0D0D | 11.52 | AAA |
+
+## Responsive images (C2) — emission classes and waivers
+
+Every raster `<img>` surface is in exactly one class. Classes 1–3 emit width-descriptor
+`srcset` (derivatives `<stem>-<width>w.webp` beside the source, original kept as the
+largest candidate, never upscaled) plus the `sizes` string recorded with the class;
+`scripts/verify-seo-output.mjs` asserts emission per class on prerendered dist markup
+and that every referenced derivative file exists in dist.
+
+- Class 1 — card covers + featured lead (`POST_COVERS`): rungs 480/800/1200w below
+  native width. Registered native-only exceptions (448w masters: the smallest rung,
+  480w, would upscale them): `jcode-cost-of-parallel-agents`,
+  `prime-agent-self-improving-rlm-harness` — original only, no srcset.
+- Class 2 — article-body rasters (`ARTICLE_IMAGE_DIMS`, live articles): rungs
+  480/800w below native. Retired-only assets are excluded while their articles render
+  redirect stubs (no `<img>`); exclusion lapses automatically if an article un-retires.
+- Class 3 — About portrait: one 720w derivative + original.
+- WAIVED — DeepDive FRONTLINE: `FRONTLINE_SINGLES` is `{}` and `DeepDiveCard` is not
+  imported anywhere; nothing renders. Waiver lapses the moment `FRONTLINE_SINGLES` is
+  populated — derivatives + sizes must land in the same change or the build check fails.
+- WAIVED — logo + avatar: fixed small slots. Logo 256w vs ≤84px display (≥3.0×);
+  avatar 88w vs 44px byline (2.0×) / 64px author card (1.375×), file 3,320 B — a
+  derivative would save <2 KB per request. Revisit only if the avatar master or its
+  display size changes materially.
+- N/A — SVG diagrams: vector scales natively; no raster srcset applies.

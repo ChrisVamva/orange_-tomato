@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { SubscribeSection } from '../components/SubscribeSection';
 import { START_HERE_H1, START_HERE_INTRO } from '../content/start-here';
+import { ABOUT_SIZES, responsiveSrcset } from '../content/imageDimensions';
 
 /**
  * About page — top-level section at /about.
@@ -52,6 +53,8 @@ export const About = () => {
           className="about-portrait w-full mb-10"
           width={1104}
           height={975}
+          srcSet={responsiveSrcset(PORTRAIT_SRC, 1104, [720])}
+          sizes={ABOUT_SIZES}
           fetchPriority="high"
           decoding="async"
         />

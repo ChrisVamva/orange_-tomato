@@ -4,7 +4,7 @@ import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { getArticle } from '../content/articles';
 import { getArticleSections, getInlineSubscribeSourceLine, shouldShowReadingProgress } from '../content/articleSections';
-import { ARTICLE_IMAGE_DIMS } from '../content/imageDimensions';
+import { ARTICLE_IMAGE_DIMS, ARTICLE_SIZES, responsiveSrcset } from '../content/imageDimensions';
 import { rehypeTableStyle } from '../rehypeTableStyle';
 import { rehypeDiagramStyle } from '../rehypeDiagramStyle';
 import { KeepReading } from '../components/KeepReading';
@@ -203,6 +203,7 @@ const MdLi: Components['li'] = ({ children, id, node: _node, ...rest }) => {
 const MdImg: Components['img'] = ({ src, alt }) => {
   const ctx = useContext(ArticleMarkdownContext);
   const dims = src ? ARTICLE_IMAGE_DIMS[src] : undefined;
+  const srcset = src && dims ? responsiveSrcset(src, dims.width, [480, 800]) : undefined;
   return (
     <img
       src={src ?? ''}
@@ -211,6 +212,8 @@ const MdImg: Components['img'] = ({ src, alt }) => {
       loading={src === ctx?.leadImageSrc ? undefined : 'lazy'}
       width={dims?.width}
       height={dims?.height}
+      srcSet={srcset}
+      sizes={srcset ? ARTICLE_SIZES : undefined}
     />
   );
 };
