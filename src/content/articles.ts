@@ -26,6 +26,7 @@ import argonRerouteContent from './gemini-argon-reroute.md?raw';
 import m365Content from './m365-connector-write-defaults.md?raw';
 import modelReleasesContent from './2026-model-releases-year-end.md?raw';
 import first100Content from './first-100-verified-claims.md?raw';
+import zayaContent from './zyphra-zaya-diffusion-decoding.md?raw';
 import manifest from './manifest.json';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
@@ -137,6 +138,7 @@ const contentBySlug: Record<string, string> = {
   'm365-connector-write-defaults': m365Content,
   '2026-model-releases-year-end': modelReleasesContent,
   'first-100-verified-claims': first100Content,
+  'zyphra-zaya-diffusion-decoding': zayaContent,
 };
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => {
@@ -219,6 +221,7 @@ export const POST_COVERS: Record<string, string> = {
   'gemini-argon-reroute': '/images/artwork/gemini-argon-reroute-cover.webp',
   'm365-connector-write-defaults': '/images/artwork/m365-connector-write-defaults-cover.webp',
   '2026-model-releases-year-end': '/images/artwork/2026-model-releases-year-end-cover.webp',
+  'zyphra-zaya-diffusion-decoding': '/images/artwork/zyphra-zaya-diffusion-decoding-cover.webp',
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -277,6 +280,8 @@ export const POST_COVER_ALT: Record<string, string> = {
     'Orange Tomato working a track-switch lever while Miri the Researcher observes with a notebook, where one rail line splits toward three blank signposts.',
   '2026-model-releases-year-end':
     'Orange Tomato and Miri the researcher before a wall of twelve month panels charting the 2026 model-release year.',
+  'zyphra-zaya-diffusion-decoding':
+    'Orange Tomato and Miri the Researcher at a workbench where a single engine drafts token blocks and verifies them in the same pass.',
 };
 
 /**

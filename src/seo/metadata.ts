@@ -46,6 +46,7 @@ const SHARE_IMAGES: Record<string, string> = {
   'free-tier-depreciation': '/images/artwork/free-tier-depreciation-share.webp',
   'dime-tier-map': '/images/artwork/dime-tier-map-share.webp',
   'gemini-argon-reroute': '/images/artwork/gemini-argon-reroute-share.webp',
+  'zyphra-zaya-diffusion-decoding': '/images/artwork/zyphra-zaya-diffusion-decoding-share.webp',
 };
 
 function absoluteUrl(path: string): string {
