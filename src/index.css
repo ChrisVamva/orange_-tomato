@@ -400,6 +400,12 @@ html.dark body {
   color: #EA580C;
 }
 
+/* Anchored About headings must land below the sticky header (measured
+   bottoms: 124px desktop, 239px at 390px), mirroring .article-prose h2[id]. */
+.about-page .about-section-heading[id] {
+  scroll-margin-top: 16rem;
+}
+
 .dark .about-page .about-section-heading {
   color: #FB923C;
 }

@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { RouteMetadata } from './components/RouteMetadata';
@@ -50,11 +50,34 @@ function setTheme(value: boolean): void {
 }
 
 export function RouteTree() {
+  const location = useLocation();
   const isDarkMode = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getThemeServerSnapshot);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDarkMode);
   }, [isDarkMode]);
+
+  useEffect(() => {
+    if (!location.hash) return;
+    const rawId = location.hash.slice(1);
+    let id = rawId;
+    try {
+      id = decodeURIComponent(rawId);
+    } catch {
+      id = rawId;
+    }
+    const scrollToTarget = () => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView();
+        return true;
+      }
+      return false;
+    };
+    if (!scrollToTarget()) {
+      requestAnimationFrame(scrollToTarget);
+    }
+  }, [location.pathname, location.hash]);
 
   const toggleDarkMode = () => {
     setTheme(!isDarkMode);
