@@ -522,6 +522,7 @@ const DOCUMENTED_ARTICLE_LOGO_FALLBACKS = new Set([
   'm365-connector-write-defaults',
   'anthropic-unhobbling',
   '2026-model-releases-year-end',
+  'first-100-verified-claims',
 ]);
 const articleLogoFallbacks = [];
 for (const { slug } of manifest.articles) {

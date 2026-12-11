@@ -698,6 +698,10 @@
         {
           "reason": "For the mid-tier price context behind several catalogue rows",
           "slug": "mid-tier-value-map"
+        },
+        {
+          "reason": "For the launch inventory that numbers this catalogue's claims among the first hundred",
+          "slug": "first-100-verified-claims"
         }
       ],
       "publishedAt": "2026-12-11T00:00:00Z",
@@ -710,6 +714,34 @@
         "ai agents"
       ],
       "title": "2026 Model Releases That Mattered for Agents | Orange Tomato"
+    },
+    {
+      "date": "2026-12-11",
+      "excerpt": "Here are the first hundred claims this site has put its name to, each one numbered and traced to the primary source its article’s source map pins.",
+      "keepReading": [
+        {
+          "reason": "For the harness-cost audit behind claims 58–61 in this list",
+          "slug": "harness-tax-audit"
+        },
+        {
+          "reason": "For the benchmark-contamination audit behind claims 45–47 in this list",
+          "slug": "benchleaking-benchmark-contamination"
+        },
+        {
+          "reason": "For the year-end catalogue behind claims 95–100 in this list",
+          "slug": "2026-model-releases-year-end"
+        }
+      ],
+      "publishedAt": "2026-12-11T00:00:00Z",
+      "updatedAt": "2026-12-11T00:00:00Z",
+      "seoDescription": "Here are the first hundred claims this site has put its name to, each one numbered and traced to the primary source its article’s source map pins.",
+      "seoTitle": "The First 100 Verified Claims | Orange Tomato",
+      "slug": "first-100-verified-claims",
+      "tags": [
+        "evaluation",
+        "cost"
+      ],
+      "title": "The First 100 Verified Claims | Orange Tomato"
     }
   ],
   "retired": [
