@@ -900,6 +900,13 @@ function assertWaivedNoSrcset(attrs, surface, cls) {
 // src/App.tsx (storage key + media query) so the dark class lands before
 // first paint. Extract both literals from each copy and assert they agree;
 // either extractor missing its pattern fails loudly rather than passing.
+// Hygiene2 (M2 M-1 residual): also pin the try/catch SHAPE of each copy —
+// the literals alone would still agree if a future edit dropped the inner
+// storage guard, silently reintroducing the light-flash-under-throwing-
+// storage divergence (7810424 App copy / 1031294 inline copy). The shape
+// regexes below encode the real traced semantics: getItem guarded by a try
+// whose catch falls through, with matchMedia evaluated after/outside that
+// guard, so storage-throws yields the OS-media result in both copies.
 {
   const getItemPattern = /localStorage\.getItem\(\s*(['"`])([^'"`]+)\1\s*\)/;
   const mediaPattern = /matchMedia\(\s*(['"`])([^'"`]+)\1\s*\)/;
@@ -934,5 +941,38 @@ function assertWaivedNoSrcset(attrs, surface, cls) {
     appMedia,
     `M2 dark-init drift: media query mismatch — src/App.tsx readTheme() uses '${appMedia}', inline dark-init script in dist/index.html uses '${inlineMedia}'`,
   );
-  console.log(`Verified M2 dark-init drift guard (src/App.tsx and inline script agree: storage key '${appKey}', media '${appMedia}').`);
+
+  // Shape pin — App copy (src/App.tsx readTheme): try { getItem } catch {
+  // savedTheme = null }, then `if (savedTheme) return savedTheme === 'true'`
+  // and only then `return window.matchMedia(...).matches` — the media return
+  // sits after/outside the storage try-catch, so a throwing getItem falls
+  // through to the OS preference. Fail closed if the shape is not found.
+  const appShape = new RegExp(
+    `function\\s+readTheme\\s*\\(\\s*\\)\\s*:\\s*boolean\\s*\\{[\\s\\S]*?try\\s*\\{[^}]*localStorage\\.getItem\\(\\s*(['"\`])${escapeRegExp(appKey)}\\1\\s*\\)[^}]*\\}\\s*catch\\s*(?:\\([^)]*\\))?\\s*\\{[^}]*savedTheme\\s*=\\s*null[^}]*\\}[\\s\\S]*?if\\s*\\(\\s*savedTheme\\s*\\)\\s*return\\s+savedTheme\\s*===\\s*'true'\\s*;\\s*return\\s+window\\.matchMedia\\(\\s*(['"\`])${escapeRegExp(appMedia)}\\2\\s*\\)\\.matches\\s*;\\s*\\}`,
+  );
+  const appShapeMatch = appSource.match(appShape);
+  assert.ok(
+    appShapeMatch,
+    'M2 dark-init drift shape: src/App.tsx readTheme() copy must keep getItem inside try, catch resetting savedTheme to null, then falling through to the matchMedia return outside/after the try-catch (storage-throws yields OS-media result)',
+  );
+  assert.ok(
+    appShapeMatch[0].search(/matchMedia\s*\(/) > appShapeMatch[0].search(/savedTheme\s*=\s*null/),
+    'M2 dark-init drift shape: src/App.tsx readTheme() matchMedia must sit after the catch that resets savedTheme (outside the storage try-catch)',
+  );
+
+  // Shape pin — inline copy (dist/index.html, from the prerendered inline
+  // script): outer try { var savedTheme = null; inner try { getItem } catch
+  // {} (empty); var isDark = savedTheme ? ... : window.matchMedia(...);
+  // classList.toggle } catch {} — the inner try wraps ONLY the storage read
+  // and the matchMedia ternary sits after/outside that inner try-catch, so
+  // storage-throws still yields the OS-media result instead of falling into
+  // the outer catch (unconditional light). Fail closed if not found.
+  const inlineShape = new RegExp(
+    `try\\s*\\{\\s*var\\s+savedTheme\\s*=\\s*null\\s*;\\s*try\\s*\\{\\s*savedTheme\\s*=\\s*localStorage\\.getItem\\(\\s*(['"\`])${escapeRegExp(inlineKey)}\\1\\s*\\)\\s*;\\s*\\}\\s*catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}\\s*var\\s+isDark\\s*=\\s*savedTheme\\s*\\?\\s*savedTheme\\s*===\\s*'true'\\s*:\\s*window\\.matchMedia\\(\\s*(['"\`])${escapeRegExp(inlineMedia)}\\2\\s*\\)\\.matches\\s*;\\s*document\\.documentElement\\.classList\\.toggle\\(\\s*'dark'\\s*,\\s*isDark\\s*\\)\\s*;\\s*\\}\\s*catch\\s*\\([^)]*\\)\\s*\\{\\s*\\}`,
+  );
+  assert.ok(
+    inlineInitScripts[0].match(inlineShape),
+    'M2 dark-init drift shape: dist/index.html inline dark-init copy must keep the inner try around ONLY the getItem read (empty inner catch), with the matchMedia ternary after/outside that inner try-catch inside the outer try (storage-throws yields OS-media result, not outer-catch light)',
+  );
+  console.log(`Verified M2 dark-init drift guard (src/App.tsx and inline script agree: storage key '${appKey}', media '${appMedia}'; try/catch shape pinned in both copies — getItem guarded, matchMedia fall-through after/outside inner catch).`);
 }
