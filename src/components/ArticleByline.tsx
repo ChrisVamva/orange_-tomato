@@ -10,7 +10,7 @@ import { formatDate, AUTHOR_NAME } from '../content/articles';
  *
  * The name links to the About page (site-wide element, added with S6).
  */
-const AUTHOR_AVATAR = '/Author%20image/Chris-avatar.webp';
+export const AUTHOR_AVATAR_URL = '/Author%20image/Chris-avatar.webp';
 
 interface ArticleBylineProps {
   /** Publication date, ISO (yyyy-mm-dd) — the manifest record's `date`. */
@@ -25,7 +25,7 @@ export const ArticleByline = ({ date, updatedAt }: ArticleBylineProps) => {
     <div className="article-byline">
       <img
         className="article-byline-avatar"
-        src={AUTHOR_AVATAR}
+        src={AUTHOR_AVATAR_URL}
         alt=""
         loading="lazy"
         width={44}

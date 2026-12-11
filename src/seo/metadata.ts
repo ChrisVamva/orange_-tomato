@@ -1,4 +1,4 @@
-import { FRONTLINE_SINGLES, getArticle, getTags, tagSlug, AUTHOR_NAME } from '../content/articles';
+import { FRONTLINE_SINGLES, getArticle, getTags, tagSlug, AUTHOR_BIO, AUTHOR_NAME } from '../content/articles';
 import { getHub } from '../content/topics';
 
 export interface SeoMetadata {
@@ -15,7 +15,6 @@ const SITE_ORIGIN = 'https://orange-tomato.com';
 const BRAND_IMAGE = '/Logo/retro-sci-fi-tomato-thinkers-og.webp';
 export const POSTS_DESCRIPTION =
   "Orange Tomato publishes finished, evidence-grounded deep-dives about AI and agent systems. Every number traceable. What can't be verified, said so.";
-const ABOUT_DESCRIPTION = 'I’m Chris. I report on AI tools and agentic systems — what they are, what they actually do, and where they break — so people can build with them on their own terms.';
 const ABOUT_IMAGE = '/ABOUT/Thoughtful-Orange-Tomato-Tech-Portrait-V2.webp';
 
 /** D2 (2026-11-28): social crawlers get the 1200×630 share derivative, not the 688 px card. */
@@ -195,7 +194,7 @@ export function resolveSeoMetadata(pathname: string): SeoMetadata {
     return metadata(path, 'Topic not found | Orange Tomato', 'The topic hub you are looking for does not exist or has moved.', false);
   }
   if (path === '/about') {
-    return metadata(path, 'About | Orange Tomato', ABOUT_DESCRIPTION, true, ABOUT_IMAGE);
+    return metadata(path, 'About | Orange Tomato', AUTHOR_BIO, true, ABOUT_IMAGE);
   }
   if (path === '/about/disclosure') {
     return metadata(path, 'Reader Disclosure & Editorial Independence | Orange Tomato', 'This page explains how that works, what you can expect from me, and the strict rules that keep the reporting honest.');

@@ -11,6 +11,7 @@ import { KeepReading } from '../components/KeepReading';
 import { EarlierCoverage } from '../components/EarlierCoverage';
 import { SubscribeSection } from '../components/SubscribeSection';
 import { ArticleByline } from '../components/ArticleByline';
+import { AuthorCard } from '../components/AuthorCard';
 import { ArticleReadingNav } from '../components/ArticleReadingNav';
 
 interface ArticleProps {
@@ -170,6 +171,7 @@ export const Article = ({ isDarkMode }: ArticleProps) => {
         </article>
         <EarlierCoverage events={entry.meta.coverageHistory ?? []} />
         <KeepReading entry={entry} isDarkMode={isDarkMode} />
+        <AuthorCard />
         <SubscribeSection />
       </div>
     </div>

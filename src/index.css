@@ -936,6 +936,67 @@ html.dark body {
   color: #aaa;
 }
 
+/* Author card: end-of-article block between Keep Reading and the subscribe
+   band, mirroring the byline above. Hand-written `.dark` rules because the
+   theme toggle flips the `dark` class on <html> (Tailwind `dark:` would
+   track prefers-color-scheme instead). */
+.author-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 42rem;
+  margin: 3rem auto 0;
+  padding: 1.25rem 1.5rem;
+  border: 2px solid #111111;
+  background: #ffffff;
+}
+.author-card-avatar {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.author-card-body {
+  min-width: 0;
+  line-height: 1.5;
+}
+.author-card-name {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  color: inherit;
+}
+.author-card-bio {
+  margin: 0.35rem 0 0;
+  color: #444444;
+}
+.author-card-meta {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  color: #444444;
+}
+.author-card-link {
+  color: #a33d16;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.author-card-link:hover {
+  text-decoration-thickness: 0.15em;
+}
+.dark .author-card {
+  border-color: #e5e5e5;
+  background: #171717;
+}
+.dark .author-card-bio,
+.dark .author-card-meta {
+  color: #d4d4d4;
+}
+.dark .author-card-link {
+  color: #ff9b70;
+}
+
 .article-page.article-page-dark {
   color: #ecefe9;
 }

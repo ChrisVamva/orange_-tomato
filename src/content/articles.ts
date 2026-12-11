@@ -30,6 +30,9 @@ import manifest from './manifest.json';
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';
 
+/** Author bio, used by the end-of-article author card and the About page meta description. */
+export const AUTHOR_BIO = 'I’m Chris. I report on AI tools and agentic systems — what they are, what they actually do, and where they break — so people can build with them on their own terms.';
+
 export interface ArticleMeta {
   slug: string;
   /** Page title, including the site suffix. */
