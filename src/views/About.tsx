@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { SubscribeSection } from '../components/SubscribeSection';
+import { START_HERE_H1, START_HERE_INTRO } from '../content/start-here';
 
 /**
  * About page — top-level section at /about.
@@ -24,6 +25,11 @@ const PORTRAIT_ALT =
   'A woman in round green sunglasses and a mustard hoodie and a man in a dark sweater sit chin-on-hand at a book-filled study desk beside a small tomato-headed robot, with an Orange Tomato chalkboard behind them.';
 
 const START_HERE: { to: string; title: string; description: string }[] = [
+  {
+    to: '/start-here/',
+    title: START_HERE_H1,
+    description: START_HERE_INTRO,
+  },
   {
     to: '/articles/deepseek-deepinfer-open-source',
     title: 'What Did DeepSeek Actually Open-Source?',

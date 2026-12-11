@@ -10,7 +10,7 @@ const primaryNavItems = [
   { to: '/', label: 'Home', end: true },
   { to: '/topics', label: 'Topics', end: false },
   { to: '/search', label: 'Search', end: false },
-  { to: { pathname: '/about', hash: '#start-here' }, label: 'Start here', end: false },
+  { to: '/start-here', label: 'Start here', end: false },
 ];
 
 const moreNavItems = [
