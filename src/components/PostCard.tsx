@@ -13,10 +13,12 @@ interface PostCardProps {
   /** Position in the listing: index 0 carries the LCP boost. */
   index: number;
   isDarkMode: boolean;
+  /** Full-width lead-tile variant (page-1 featured post). */
+  featured?: boolean;
 }
 
 /** Standard-post card, image-first card treatment. */
-export const PostCard = ({ entry, index, isDarkMode }: PostCardProps) => {
+export const PostCard = ({ entry, index, isDarkMode, featured = false }: PostCardProps) => {
   const slug = entry.meta.slug;
   const cover = POST_COVERS[slug];
   const dimensions = POST_COVER_DIMS[slug];
@@ -28,9 +30,9 @@ export const PostCard = ({ entry, index, isDarkMode }: PostCardProps) => {
           <img
             src={cover}
             alt={POST_COVER_ALT[slug] ?? ''}
-            className={`w-full aspect-[16/10] object-cover border-b-2 ${isDarkMode ? 'border-orange-500' : 'border-black'}`}
-            loading={index >= 3 ? 'lazy' : undefined}
-            fetchPriority={index === 0 ? 'high' : undefined}
+            className={`w-full ${featured ? 'aspect-[21/10]' : 'aspect-[16/10]'} object-cover border-b-2 ${isDarkMode ? 'border-orange-500' : 'border-black'}`}
+            loading={featured ? undefined : index >= 3 ? 'lazy' : undefined}
+            fetchPriority={featured || index === 0 ? 'high' : undefined}
             width={dimensions?.width}
             height={dimensions?.height}
           />
@@ -52,7 +54,7 @@ export const PostCard = ({ entry, index, isDarkMode }: PostCardProps) => {
               ))
             : 'Post'}
         </p>
-        <h2 className="mt-2 text-xl font-black tracking-tight leading-snug">
+        <h2 className={`mt-2 ${featured ? 'text-4xl' : 'text-xl'} font-black tracking-tight leading-snug`}>
           <Link
             to={`/articles/${slug}`}
             className={`transition-colors focus-visible:outline-3 focus-visible:outline-orange-500 focus-visible:outline-offset-4 ${isDarkMode ? 'text-white hover:text-orange-400' : 'text-black hover:text-orange-500'}`}
@@ -60,7 +62,7 @@ export const PostCard = ({ entry, index, isDarkMode }: PostCardProps) => {
             {entry.meta.title.replace(' | Orange Tomato', '')}
           </Link>
         </h2>
-        <p className={`mt-3 text-sm leading-relaxed flex-1 ${isDarkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
+        <p className={`mt-3 text-sm leading-relaxed flex-1 ${featured ? 'max-w-3xl ' : ''}${isDarkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
           {entry.meta.excerpt}
         </p>
         <p className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">

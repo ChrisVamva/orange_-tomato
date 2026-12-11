@@ -32,6 +32,8 @@ export const Posts = ({ isDarkMode }: PostsProps) => {
   const currentPage = Number.isInteger(rawPage) && rawPage >= 1 && rawPage <= totalPages ? rawPage : 1;
   const start = (currentPage - 1) * PAGE_SIZE;
   const visibleArticles = POSTS.slice(start, start + PAGE_SIZE);
+  const featuredEntry = currentPage === 1 ? visibleArticles[0] : undefined;
+  const gridArticles = featuredEntry ? visibleArticles.slice(1) : visibleArticles;
 
   const goToPage = (page: number) => {
     if (page === currentPage || page < 1 || page > totalPages) return;
@@ -44,10 +46,15 @@ export const Posts = ({ isDarkMode }: PostsProps) => {
       {currentPage === 1 && <SubscribeSection id="subscribe" />}
       <div className="posts-page relative isolate mx-auto px-6 sm:px-8 py-16">
       <h1 className="sr-only">Home</h1>
-      <ul className="posts-article-list max-w-6xl mx-auto grid gap-6 sm:grid-cols-3">
-        {visibleArticles.map((entry, index) => (
+      {featuredEntry && (
+        <div className="max-w-6xl mx-auto">
+          <PostCard entry={featuredEntry} index={0} isDarkMode={isDarkMode} featured />
+        </div>
+      )}
+      <ul className={featuredEntry ? 'posts-article-list max-w-6xl mx-auto grid gap-6 sm:grid-cols-3 mt-6' : 'posts-article-list max-w-6xl mx-auto grid gap-6 sm:grid-cols-3'}>
+        {gridArticles.map((entry, index) => (
           <li key={entry.meta.slug} className="min-w-0">
-            <PostCard entry={entry} index={index} isDarkMode={isDarkMode} />
+            <PostCard entry={entry} index={featuredEntry ? index + 1 : index} isDarkMode={isDarkMode} />
           </li>
         ))}
       </ul>
