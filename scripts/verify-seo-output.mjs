@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const dist = join(process.cwd(), 'dist');
@@ -287,10 +287,18 @@ const rsiaArticleHtml = htmlAt('/articles/rsia-agent-training-free-improvement/'
 const rsiaImagePreloads = [...rsiaArticleHtml.matchAll(/<link\b[^>]*rel="preload"[^>]*as="image"[^>]*>/g)]
   .map(([tag]) => tag);
 assert.equal(rsiaImagePreloads.length, 1, 'Article 15 should preload only its designated infographic lead');
+// The preload <link> is React 19 SSR's automatic resource hint for the
+// lead MdImg (fetchPriority="high", srcSet + sizes={ARTICLE_SIZES}) in
+// src/views/Article.tsx:211-216; React emits it as imageSrcSet/imageSizes
+// (camelCase) on the preload link. imageSizes must equal the article sizes
+// string used for that image surface (ARTICLE_SIZES in
+// src/content/imageDimensions.ts:114, mirrored by RESPONSIVE_SIZES.article
+// below) verbatim — checked here so a preload without the matching sizes
+// cannot slip through on imageSrcSet alone (C2 preload-imageSizes minor).
 assert.match(
   rsiaImagePreloads[0],
-  /imageSrcSet="\/images\/artwork\/rsia-agent-training-free-improvement-lead-infographic-480w\.webp 480w, \/images\/artwork\/rsia-agent-training-free-improvement-lead-infographic-800w\.webp 800w, \/images\/artwork\/rsia-agent-training-free-improvement-lead-infographic\.webp 1536w"[^>]*fetchPriority="high"/,
-  'Article 15 infographic is the only preloaded image and retains high fetch priority (C2: responsive imageSrcSet preload)',
+  /imageSrcSet="\/images\/artwork\/rsia-agent-training-free-improvement-lead-infographic-480w\.webp 480w, \/images\/artwork\/rsia-agent-training-free-improvement-lead-infographic-800w\.webp 800w, \/images\/artwork\/rsia-agent-training-free-improvement-lead-infographic\.webp 1536w" imageSizes="\(max-width: 640px\) calc\(100vw - 37px\), \(max-width: 719px\) calc\(100vw - 48px\), 672px"[^>]*fetchPriority="high"/,
+  'Article 15 infographic is the only preloaded image and retains high fetch priority (C2: responsive imageSrcSet preload with imageSizes equal to the article sizes string)',
 );
 
 const retiredPath = '/articles/kimi-k31-pro-capability-removal/';
@@ -679,6 +687,47 @@ function assertWaivedNoSrcset(attrs, surface, cls) {
   console.log(`Verified C2 homepage covers (${coverTags.length} covers, ${checked} srcset, ${nativeOnlySeen} native-only waived on page 1).`);
 }
 
+// Native-only covers on a REAL dist surface (C2 native-only minor): the two
+// 448w covers do not appear on prerendered homepage page 1 (PostCard renders
+// only page 1 of the paginated Posts view in dist; the Archive is text-only),
+// so the loop above is vacuous for them. Scan EVERY dist HTML surface for
+// cover imgs whose src is a registered native-only master and assert NEITHER
+// srcset NOR sizes is present and src is the original master — this fails if
+// any future change emits srcset on a 448w cover on any surface. The masters
+// themselves must also exist in dist (native-only, no derivatives generated).
+{
+  for (const src of WAIVED.nativeOnlyCovers) {
+    assert.ok(existsSync(join(dist, src.replace(/^\//, ''))), `native-only cover master must exist in dist: ${src}`);
+    assert.ok(!existsSync(join(dist, src.replace(/\.webp$/, '-480w.webp').replace(/^\//, ''))), `native-only cover must have no generated 480w derivative in dist (native-only waiver): ${src}`);
+  }
+  const htmlFiles = [];
+  const walkDist = (dir) => {
+    for (const name of readdirSync(dir)) {
+      const path = join(dir, name);
+      if (statSync(path).isDirectory()) walkDist(path);
+      else if (name.endsWith('.html')) htmlFiles.push(path);
+    }
+  };
+  walkDist(dist);
+  let nativeOnlyFound = 0;
+  const nativeOnlySurfaces = [];
+  for (const file of htmlFiles) {
+    const html = readFileSync(file, 'utf8');
+    const surface = file.slice(dist.length + 1).split('\\').join('/');
+    for (const attrs of imgTags(html).map(imgAttrs)) {
+      if (!attrs.src || !WAIVED.nativeOnlyCovers.has(attrs.src)) continue;
+      nativeOnlyFound += 1;
+      nativeOnlySurfaces.push(surface);
+      assertWaivedNoSrcset(attrs, `native-only cover on ${surface}`, 'nativeOnlyCovers');
+    }
+  }
+  console.log(
+    `Verified C2 native-only covers across all dist HTML (${htmlFiles.length} files scanned, ` +
+    `${nativeOnlyFound} native-only cover imgs found on: ${nativeOnlySurfaces.join(', ') || 'none — prerendered page 1/Archive render none; scan guards every surface they appear on'}; ` +
+    `masters exist in dist with no derivatives).`,
+  );
+}
+
 // Article pages class 2: every raster img inside #article-body carries the
 // article srcset+sizes verbatim; referenced files exist in dist.
 {
@@ -735,7 +784,11 @@ function assertWaivedNoSrcset(attrs, surface, cls) {
   // DeepDive waiver lapses the moment FRONTLINE_SINGLES is populated.
   const articlesTs = readFileSync(join(process.cwd(), 'src', 'content', 'articles.ts'), 'utf8');
   const frontlineBlock = (articlesTs.match(/FRONTLINE_SINGLES[^=]*=\s*\{([\s\S]*?)\};/) ?? [])[1] ?? '';
-  const frontlineValues = [...frontlineBlock.matchAll(/:\s*'([^']+)'/g)].map(([, value]) => value);
+  // Accept single-, double- and backtick-quoted values: a populated entry in
+  // any quote style lapses the waiver (a double-quoted entry must not slip
+  // past a single-quote-only parse).
+  const frontlineValues = [...frontlineBlock.matchAll(/:\s*(?:'([^']+)'|"([^"]+)"|`([^`]+)`)/g)]
+    .map(([, single, double, backtick]) => single ?? double ?? backtick);
   assert.equal(
     frontlineValues.length,
     0,
