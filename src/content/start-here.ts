@@ -1,7 +1,9 @@
 /**
  * /start-here/ hub copy — approved exact text (§§1–§3 of Release 2 Hub Copy,
  * Chris Gate 2 approved 2026-12-11). Transcribed byte-exact; never reword here.
- * §4 (held) and §5 (not rendered) are intentionally absent.
+ * §4 lead-magnet block: hold lifted 2026-12-11 — asset approved as rendered, derivation
+ * verified, and Kit delivery proven end-to-end (confirmation-link PDF download, tested
+ * and confirmed by Chris both times). §5 remains intentionally absent.
  */
 
 export const START_HERE_H1 = "Start here";
@@ -20,6 +22,11 @@ export const START_HERE_METHOD_PARAGRAPHS = [
   "Money cannot buy a verdict — a commercial or affiliate relationship never decides what I cover, never softens a critique, and never prevents an unfavourable finding.",
   "You can check the method in the work itself: sources traced, limits stated, dates shown.",
 ];
+
+export const START_HERE_LEAD_MAGNET_HEADING = "The Operator's Verification Checklist";
+
+export const START_HERE_LEAD_MAGNET_BODY =
+  "The checks I apply before I trust a claim, distilled from the source-map standard behind the reporting.";
 
 export const START_HERE_HUBS = [
   {
