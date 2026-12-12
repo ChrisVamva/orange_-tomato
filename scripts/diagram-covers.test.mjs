@@ -219,6 +219,22 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(oBlock.includes('mechanism:'), false, 'openhands entry has no mechanism field');
 }
 
+// Task 7 package 12 (letta, 2026-12-12 exact approval): values bound to its
+// stats segment; no mechanism; published slug, no exemption.
+{
+  const L_SLUG = 'letta-persistent-agents-memory';
+  const lStart = source.indexOf(`'${L_SLUG}': {`);
+  assert.notEqual(lStart, -1, 'letta entry present in registry');
+  const lNext = source.indexOf("\n  '", lStart + 1);
+  const lBlock = source.slice(lStart, lNext === -1 ? source.indexOf('\n};', lStart) : lNext);
+  const lSeg = lBlock.slice(lBlock.indexOf('stats:'), lBlock.indexOf('footnote:'));
+  assert.ok(lSeg.length > 0, 'letta stats segment located');
+  for (const expected of ['74.0%', '68.5%', '77.12']) {
+    assert.ok(lSeg.includes(expected), `letta stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(lBlock.includes('mechanism:'), false, 'letta entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');

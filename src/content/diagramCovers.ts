@@ -342,4 +342,28 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: Claude Fable 5 leads the OpenHands Index at 81.0 percent on SDK v1.18.1 but costs about $6.84 per solved task against $3.42 for Claude Opus 4.8, while open-weight MiniMax M3 sits at $0.56 per solved task with a 57.2 percent score. Rows are model plus harness composites recomputed from published data; no harness was run here.',
     ogImage: '/images/artwork/openhands-agent-control-plane-diagram-cover-og.webp',
   },
+  'letta-persistent-agents-memory': {
+    slug: 'letta-persistent-agents-memory',
+    kicker: 'Letta · Filesystem Memory',
+    stats: [
+      {
+        value: '74.0%',
+        label: 'LoCoMo, filesystem agent (GPT-4o mini)',
+        sublabel: 'Letta self-report, Aug 2025',
+      },
+      {
+        value: '68.5%',
+        label: 'Mem0 top graph variant',
+        sublabel: 'own setup — an unpaired pairing',
+      },
+      {
+        value: '77.12',
+        label: 'Letta Cloud under OmniMemEval',
+        sublabel: 'different harness, judge, answer model',
+      },
+    ],
+    footnote: 'Vendor self-report; no shared harness, judge, or run count.',
+    alt: 'Diagram cover: Letta reports a filesystem agent at 74.0 percent on LoCoMo with GPT-4o mini against Mem0 reported 68.5 percent for its top graph variant, but the pairing is unpaired with no shared harness, judge, or run count. Under a different shared harness Letta Cloud scored 77.12. No single score supports buying or dismissing a memory system.',
+    ogImage: '/images/artwork/letta-persistent-agents-memory-diagram-cover-og.webp',
+  },
 };
