@@ -447,6 +447,20 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(zBlock.includes('mechanism:'), false, 'zyphra-zaya-diffusion-decoding entry has no mechanism field');
 }
 
+{
+  const F5_SLUG = 'f5-ai-guardrails-zero-days';
+  const f5Start = source.indexOf(`'${F5_SLUG}': {`);
+  assert.notEqual(f5Start, -1, 'f5-ai-guardrails-zero-days entry present in registry');
+  const f5Next = source.indexOf("\n  '", f5Start + 1);
+  const f5Block = source.slice(f5Start, f5Next === -1 ? source.indexOf('\n};', f5Start) : f5Next);
+  const f5Seg = f5Block.slice(f5Block.indexOf('stats:'), f5Block.indexOf('footnote:'));
+  assert.ok(f5Seg.length > 0, 'f5-ai-guardrails-zero-days stats segment located');
+  for (const expected of ['14,600+', '2 KEV', 'Unknown']) {
+    assert.ok(f5Seg.includes(expected), `f5-ai-guardrails-zero-days stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(f5Block.includes('mechanism:'), false, 'f5-ai-guardrails-zero-days entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');

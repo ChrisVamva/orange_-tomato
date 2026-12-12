@@ -594,4 +594,16 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: Zyphra reports decode speedup of 2.1 times at a single request falling to 1.4 times at 128 concurrent requests on one B200, 61.1 percent on SWE-bench Verified in a vendor-run harness, and 3.2 tokens committed per forward pass with 2.2 of 7 drafts accepted. All figures vendor-reported; no independent replication found.',
     ogImage: '/images/artwork/zyphra-zaya-diffusion-decoding-diagram-cover-og.webp',
   },
+  'f5-ai-guardrails-zero-days': {
+    slug: 'f5-ai-guardrails-zero-days',
+    kicker: 'F5 · AI Guardrails Zero-Days',
+    stats: [
+      { value: '14,600+', label: 'exposed APM instances, outer bound', sublabel: 'Shadowserver · not a victim count' },
+      { value: '2 KEV', label: 'entries, exploitation confirmed', sublabel: 'APM due Dec 15 · SSRF due Dec 15' },
+      { value: 'Unknown', label: 'Guardrails SSRF reach', sublabel: 'model or local only — unverified' },
+    ],
+    footnote: 'CVE.org + KEV records; desk read, no code reviewed.',
+    alt: 'Diagram cover: Shadowserver counts more than 14,600 internet-facing BIG-IP APM instances exposed (outer bound, not a victim count); both the APM eval-injection RCE and the AI Guardrails SSRF were added to CISA KEV on 9 December 2026 with 15 December deadlines; whether the Guardrails SSRF reaches model endpoints or only local network resources could not be verified.',
+    ogImage: '/images/artwork/f5-ai-guardrails-zero-days-diagram-cover-og.webp',
+  },
 };
