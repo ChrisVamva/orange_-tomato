@@ -93,7 +93,7 @@ for (const { slug, kind } of manifest.articles) {
   }
 }
 
-for (const page of ['index.html', join('deep-dives', 'index.html')]) {
+for (const page of ['index.html', join('deep-dives', 'index.html'), join('essays', 'index.html')]) {
   checkFile(join(dist, page), 'generated page');
 }
 
