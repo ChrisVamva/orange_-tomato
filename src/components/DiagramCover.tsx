@@ -1,0 +1,135 @@
+import type { DiagramCoverData } from '../content/diagramCovers';
+
+interface DiagramCoverProps {
+  data: DiagramCoverData;
+  featured?: boolean;
+  isDarkMode: boolean;
+}
+
+const DISPLAY = "'Space Grotesk', sans-serif";
+const BODY = "'Inter', sans-serif";
+const MONO = "'IBM Plex Mono', monospace";
+
+/** Block strip: outer blocks plain, middle blocks accent; replay bracket over the middle. */
+function MechanismStrip({ data, isDarkMode }: { data: DiagramCoverData; isDarkMode: boolean }) {
+  const mech = data.mechanism;
+  if (!mech) return null;
+  const outer = (mech.totalLayers - mech.middleLayers) / 2;
+  const plain = isDarkMode ? 'bg-[#FAF6EE]/30' : 'bg-[#1a1512]/25';
+  const bracketBorder = isDarkMode ? 'border-[#FAF6EE]' : 'border-[#1a1512]';
+  return (
+    <div aria-hidden="true" className="mt-3">
+      <div className="flex px-[25%]">
+        <div className="-mb-px w-full border-t-2 border-x-2 pt-0.5 text-center">
+          <span
+            className={`border ${bracketBorder} px-1 font-mono text-[9px] leading-tight sm:text-[10px]`}
+            style={{ fontFamily: MONO }}
+          >
+            {mech.bracketLabel}
+          </span>
+        </div>
+      </div>
+      <div className="flex gap-[2px]">
+        {Array.from({ length: outer }, (_, i) => (
+          <span key={`l${i}`} className={`h-4 flex-1 ${plain} sm:h-5`} />
+        ))}
+        {Array.from({ length: mech.middleLayers }, (_, i) => (
+          <span key={`m${i}`} className="h-4 flex-1 bg-[#e8602b] sm:h-5" />
+        ))}
+        {Array.from({ length: outer }, (_, i) => (
+          <span key={`r${i}`} className={`h-4 flex-1 ${plain} sm:h-5`} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Live-coded diagram cover (approved pilot layout G, type-led). Pure render of
+ * DiagramCoverData; the same data drives the og WebP derivative in the run folder.
+ * Visual text is aria-hidden behind the role="img" alt, mirroring the <img> contract.
+ */
+export const DiagramCover = ({ data, featured = false, isDarkMode }: DiagramCoverProps) => {
+  const [hook, ...rest] = data.stats;
+  const mechStat = data.mechanism ? rest[0] : undefined;
+  const tailStats = data.mechanism ? rest.slice(1) : rest;
+  return (
+    <span
+      role="img"
+      aria-label={data.alt}
+      className={`block border-b-2 ${isDarkMode ? 'border-orange-500' : 'border-black'}`}
+    >
+      <div
+        aria-hidden="true"
+        className={`flex aspect-[16/10] w-full flex-col justify-between p-4 sm:p-5 ${
+          featured ? 'aspect-[21/10]' : ''
+        } ${isDarkMode ? 'bg-[#1a1512] text-[#FAF6EE]' : 'bg-[#FAF6EE] text-[#1a1512]'}`}
+        style={{ fontFamily: BODY }}
+      >
+        <div>
+          <div className="flex items-start justify-between gap-3">
+            {data.kicker ? (
+              <p
+                className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#0e7490] sm:text-xs"
+                style={{ fontFamily: MONO }}
+              >
+                {data.kicker}
+              </p>
+            ) : (
+              <span />
+            )}
+            {data.annotator ? (
+              <img src={data.annotator.src} alt="" className="h-10 w-auto shrink-0 sm:h-12" />
+            ) : null}
+          </div>
+
+          {hook ? (
+            <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 bg-[#e8602b] px-3 py-2 text-[#FAF6EE] sm:px-4">
+              <span
+                className={`${featured ? 'text-6xl' : 'text-5xl'} font-black leading-none sm:text-6xl`}
+                style={{ fontFamily: DISPLAY }}
+              >
+                {hook.value}
+              </span>
+              <span>
+                <span className="block text-base font-bold leading-tight sm:text-lg">{hook.label}</span>
+                {hook.sublabel ? (
+                  <span className="block text-xs leading-tight sm:text-sm">{hook.sublabel}</span>
+                ) : null}
+              </span>
+            </div>
+          ) : null}
+
+          <MechanismStrip data={data} isDarkMode={isDarkMode} />
+          {mechStat ? (
+            <div className="mt-2 flex flex-wrap items-baseline gap-x-3">
+              <span className="text-3xl font-black leading-none sm:text-4xl" style={{ fontFamily: DISPLAY }}>
+                {mechStat.value}
+              </span>
+              <span className="text-xs font-bold sm:text-sm">{mechStat.label}</span>
+            </div>
+          ) : null}
+        </div>
+
+        <div>
+          {tailStats.map((stat) => (
+            <div
+              key={stat.value}
+              className={`mt-2 inline-flex flex-wrap items-baseline gap-x-2 border-2 px-2 py-1 ${
+                isDarkMode ? 'border-[#FAF6EE]' : 'border-[#1a1512]'
+              }`}
+            >
+              <span className="text-lg font-black leading-none sm:text-xl" style={{ fontFamily: DISPLAY }}>
+                {stat.value}
+              </span>
+              <span className="text-[11px] font-bold leading-tight sm:text-xs">{stat.label}</span>
+            </div>
+          ))}
+          {data.footnote ? (
+            <p className="mt-2 text-[9px] leading-tight opacity-80 sm:text-[10px]">{data.footnote}</p>
+          ) : null}
+        </div>
+      </div>
+    </span>
+  );
+};

@@ -1,0 +1,71 @@
+/**
+ * Diagram-cover registry (approved design: 2026-12-12 Diagram Covers — Full Code Design).
+ *
+ * One entry per article whose card cover is the live-coded diagram component instead of a
+ * raster image. Precedence everywhere: registry entry → <DiagramCover>; miss → existing
+ * image cover. The year-end article's cover slot is the sole permanent image exception and
+ * must never appear here. Values are quote-locked to each run's Gate 2 copy via its inputs
+ * file (see scripts/diagram-covers.test.mjs).
+ */
+export interface DiagramCoverStat {
+  value: string;
+  label: string;
+  /** Optional second line under the first stat's label (e.g. the measured pair at parity). */
+  sublabel?: string;
+}
+
+export interface DiagramCoverMechanism {
+  totalLayers: number;
+  middleLayers: number;
+  replays: number;
+  bracketLabel: string;
+}
+
+export interface DiagramCoverData {
+  slug: string;
+  /** Eyebrow line above the hook stat (model / mechanism name). */
+  kicker?: string;
+  /** Cover tier: 1-3 stats. First renders as the headline bar. */
+  stats: DiagramCoverStat[];
+  /** Mechanism strip (block row + replay bracket), when the article's hook is a mechanism. */
+  mechanism?: DiagramCoverMechanism;
+  /** Cover-tier only, genuine information role only; roleNote is mandatory when present. */
+  annotator?: { src: string; roleNote: string };
+  /** Attribution line (vendor-reported vs measured), rendered as the card footnote. */
+  footnote?: string;
+  alt: string;
+  ogImage: string;
+}
+
+export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
+  // Pilot (2026-12-12 gate-approved): values from run inputs SHA-256
+  // 5c384fcb589a3fcca3b0b025bdd34c6b3851e5dcf9520510b9ea3378bb8d01b0, quote-lock 11/11.
+  'looped-transformers-inkling2': {
+    slug: 'looped-transformers-inkling2',
+    kicker: 'Inkling 2 Mini · Looped Layers',
+    stats: [
+      {
+        value: '+38%',
+        label: 'more output tokens per task',
+        sublabel: 'at the same score — 152K vs 110K',
+      },
+      {
+        value: '24 → ~48',
+        label: 'layers stored → applications per token',
+      },
+      {
+        value: '~20GB',
+        label: 'checkpoint on a 32GB Mac',
+      },
+    ],
+    mechanism: {
+      totalLayers: 24,
+      middleLayers: 12,
+      replays: 3,
+      bracketLabel: '×3 shared weights',
+    },
+    footnote: 'Vendor-reported scores inside; token bill measured by Artificial Analysis',
+    alt: 'Diagram cover: plus 38% more output tokens per task at the same score, 152K versus 110K measured by Artificial Analysis; 24 layers stored rising to about 48 applications per token as the middle 12 layers run three times with shared weights; checkpoint about 20GB on a 32GB Mac. Scores vendor-reported; token bill measured.',
+    ogImage: '/images/artwork/looped-transformers-inkling2-diagram-cover-og.webp',
+  },
+};

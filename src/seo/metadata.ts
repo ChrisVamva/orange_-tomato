@@ -1,6 +1,7 @@
 import { FRONTLINE_SINGLES, getArticle, getTags, tagSlug, AUTHOR_BIO, AUTHOR_NAME } from '../content/articles';
 import { getHub } from '../content/topics';
 import { START_HERE_INTRO } from '../content/start-here';
+import { DIAGRAM_COVERS } from '../content/diagramCovers';
 
 export interface SeoMetadata {
   title: string;
@@ -148,7 +149,7 @@ export function resolveSeoMetadata(pathname: string): SeoMetadata {
     if (entry) {
       const title = entry.meta.seoTitle ?? entry.meta.title;
       const description = entry.meta.seoDescription ?? entry.meta.excerpt;
-      const base = metadata(path, title, description, true, SHARE_IMAGES[slug] ?? FRONTLINE_SINGLES[slug] ?? BRAND_IMAGE);
+      const base = metadata(path, title, description, true, DIAGRAM_COVERS[slug]?.ogImage ?? SHARE_IMAGES[slug] ?? FRONTLINE_SINGLES[slug] ?? BRAND_IMAGE);
       return {
         ...base,
         jsonLd: buildArticleJsonLd({

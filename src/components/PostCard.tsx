@@ -7,6 +7,8 @@ import {
   type ArticleEntry,
 } from '../content/articles';
 import { CARD_SIZES, FEATURED_SIZES, POST_COVER_DIMS, responsiveSrcset } from '../content/imageDimensions';
+import { DIAGRAM_COVERS } from '../content/diagramCovers';
+import { DiagramCover } from './DiagramCover';
 
 interface PostCardProps {
   entry: ArticleEntry;
@@ -20,6 +22,7 @@ interface PostCardProps {
 /** Standard-post card, image-first card treatment. */
 export const PostCard = ({ entry, index, isDarkMode, featured = false }: PostCardProps) => {
   const slug = entry.meta.slug;
+  const diagramCover = DIAGRAM_COVERS[slug];
   const cover = POST_COVERS[slug];
   const dimensions = POST_COVER_DIMS[slug];
   const srcset = cover && dimensions ? responsiveSrcset(cover, dimensions.width, [480, 800, 1200]) : undefined;
@@ -27,7 +30,9 @@ export const PostCard = ({ entry, index, isDarkMode, featured = false }: PostCar
 
   return (
     <article className={`h-full border-2 ${isDarkMode ? 'border-orange-500 bg-black' : 'border-black bg-white'} flex flex-col`}>
-      {cover && (
+      {diagramCover ? (
+        <DiagramCover data={diagramCover} featured={featured} isDarkMode={isDarkMode} />
+      ) : cover ? (
         <span className="block">
           <img
             src={cover}
@@ -41,7 +46,7 @@ export const PostCard = ({ entry, index, isDarkMode, featured = false }: PostCar
             sizes={sizes}
           />
         </span>
-      )}
+      ) : null}
       <div className="p-6 flex flex-col flex-1">
         <p className={`flex flex-wrap gap-x-2 text-xs font-bold uppercase tracking-widest ${isDarkMode ? 'text-orange-400' : 'text-orange-600'}`}>
           {entry.meta.tags.length > 0
