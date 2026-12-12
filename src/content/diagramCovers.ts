@@ -486,4 +486,16 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: in Amazon own evaluation table Kimi K3.1 Pro holds the best open score in eight of the nine public rows while Ergo leads only FrontierSWE v2; the license requires a separate Amazon agreement for hosted services over $20 million in revenue within any consecutive twelve months; Artificial Analysis scores Ergo 38 at $1.67 per task. Vendor figures read from the originals and no model run here.',
     ogImage: '/images/artwork/amazon-ergo-open-weights-audit-diagram-cover-og.webp',
   },
+  'minimax-m4-pre-release-audit': {
+    slug: 'minimax-m4-pre-release-audit',
+    kicker: 'MiniMax M4 · Pre-Release Audit',
+    stats: [
+      { value: '47', label: 'Artificial Analysis Intelligence Index', sublabel: '$1.74 per task · 16.6 min · slower than median' },
+      { value: '$0.80/$3.10', label: 'API price per million tokens, triple-read', sublabel: 'input vs output · output is 3.9x' },
+      { value: 'Not published', label: 'open weights and license', sublabel: 'promised soon · no license file found' },
+    ],
+    footnote: 'AA independent rows; API price triple-read. Desk research.',
+    alt: 'Diagram cover: Artificial Analysis scores MiniMax M4 at 47 on its Intelligence Index at $1.74 per task in 16.6 minutes, slower than the median; the API costs $0.80 per million input tokens and $3.10 per million output, triple-read across three sources; the open weights and license remain promised, not published. Desk research against the pricing page, the repo, and independent runs.',
+    ogImage: '/images/artwork/minimax-m4-pre-release-audit-diagram-cover-og.webp',
+  },
 };

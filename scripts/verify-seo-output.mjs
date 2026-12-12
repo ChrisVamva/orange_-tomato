@@ -499,7 +499,6 @@ console.log('Verified llms-full.txt.');
 
 // --- Share images (Task 2.2) ---
 const SHARE_SLUGS = [
-  'minimax-m4-pre-release-audit',
   'mid-tier-value-map',
   'dime-tier-map',
 ];
@@ -519,7 +518,7 @@ for (const slug of ['recursive-flint-laptop-coding-model', 'openai-aurora-image-
 
 // Diagram-cover migrated slugs (Task 7): registry og (live DiagramCover
 // share render) takes precedence over any retained -share.webp asset.
-for (const slug of ['ai-yield-cost-per-verified-outcome', 'mka-benchmark-graded-deliverables', 'agent-sandbox-escape-propensity', 'cross-tenant-kv-cache-isolation', 'save-agentic-video-reasoning', 'rsia-agent-training-free-improvement', 'branching-brain-shared-gpu-state', 'openhands-agent-control-plane', 'letta-persistent-agents-memory', 'benchleaking-benchmark-contamination', 'jcode-cost-of-parallel-agents', 'prime-agent-self-improving-rlm-harness', 'kitesurf-browser-without-a-container', 'harness-tax-audit', 'amazon-ergo-open-weights-audit']) {
+for (const slug of ['ai-yield-cost-per-verified-outcome', 'mka-benchmark-graded-deliverables', 'agent-sandbox-escape-propensity', 'cross-tenant-kv-cache-isolation', 'save-agentic-video-reasoning', 'rsia-agent-training-free-improvement', 'branching-brain-shared-gpu-state', 'openhands-agent-control-plane', 'letta-persistent-agents-memory', 'benchleaking-benchmark-contamination', 'jcode-cost-of-parallel-agents', 'prime-agent-self-improving-rlm-harness', 'kitesurf-browser-without-a-container', 'harness-tax-audit', 'amazon-ergo-open-weights-audit', 'minimax-m4-pre-release-audit']) {
   const diagramPath = `/images/artwork/${slug}-diagram-cover-og.webp`;
   assert.ok(existsSync(join(dist, diagramPath.slice(1))), `${slug} diagram og derivative must exist in dist`);
   const html = htmlAt(`/articles/${slug}/`);

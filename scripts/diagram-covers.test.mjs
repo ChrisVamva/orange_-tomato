@@ -326,6 +326,19 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   }
   assert.equal(eBlock.includes('mechanism:'), false, 'amazon-ergo entry has no mechanism field');
 }
+{
+  const M_SLUG = 'minimax-m4-pre-release-audit';
+  const mStart = source.indexOf(`'${M_SLUG}': {`);
+  assert.notEqual(mStart, -1, 'minimax entry present in registry');
+  const mNext = source.indexOf("\n  '", mStart + 1);
+  const mBlock = source.slice(mStart, mNext === -1 ? source.indexOf('\n};', mStart) : mNext);
+  const mSeg = mBlock.slice(mBlock.indexOf('stats:'), mBlock.indexOf('footnote:'));
+  assert.ok(mSeg.length > 0, 'minimax stats segment located');
+  for (const expected of ['47', '$0.80/$3.10', 'Not published']) {
+    assert.ok(mSeg.includes(expected), `minimax stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(mBlock.includes('mechanism:'), false, 'minimax entry has no mechanism field');
+}
 
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
