@@ -73,4 +73,28 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: plus 38% more output tokens per task at the same score, 152K versus 110K measured by Artificial Analysis; 24 layers stored rising to about 48 applications per token as the middle 12 layers run three times with shared weights; checkpoint about 20GB on a 32GB Mac. Scores vendor-reported; token bill measured.',
     ogImage: '/images/artwork/looped-transformers-inkling2-diagram-cover-og.webp',
   },
+  // Task 7 package 1 (2026-12-12 exact approval): values from run inputs (December
+  // recursive-flint run), quote-lock vs published copy + October 07-final PASS.
+  'recursive-flint-laptop-coding-model': {
+    slug: 'recursive-flint-laptop-coding-model',
+    kicker: 'Recursive Flint · Laptop Coding Model',
+    stats: [
+      {
+        value: '89.7%',
+        label: 'SWE-Bench Pro v2',
+        sublabel: 'Recursive-reported, unverified',
+      },
+      {
+        value: '40B → 2.5B',
+        label: 'total → active per token',
+      },
+      {
+        value: '>125 tok/s',
+        label: 'M4 Pro MacBook Pro (short context)',
+      },
+    ],
+    footnote: 'Recursive-reported figures; Orange Tomato did not run Flint.',
+    alt: 'Diagram cover: Flint at 89.7% on SWE-Bench Pro v2 (Recursive-reported). About 40 billion parameters total with about 2.5 billion active per token. Over 125 tokens per second on an M4 Pro MacBook Pro at short contexts (Recursive-reported, short context).',
+    ogImage: '/images/artwork/recursive-flint-laptop-coding-model-diagram-cover-og.webp',
+  },
 };

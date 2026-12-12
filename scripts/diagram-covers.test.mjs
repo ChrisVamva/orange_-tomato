@@ -17,7 +17,8 @@ assert.equal(source.includes(`"${YEAR_END_SLUG}":`), false, 'year-end slug absen
 // Pilot entry present; extract its block for stat checks.
 const pilotStart = source.indexOf(`'${PILOT_SLUG}':`);
 assert.notEqual(pilotStart, -1, 'pilot entry present in registry');
-const block = source.slice(pilotStart, source.indexOf('\n};', pilotStart));
+const pilotNext = source.indexOf("\n  '", pilotStart + 1);
+const block = source.slice(pilotStart, pilotNext === -1 ? source.indexOf('\n};', pilotStart) : pilotNext);
 
 // 1-3 stats per entry (cover tier density cap).
 const statCount = (block.match(/value:/g) ?? []).length;
@@ -41,6 +42,22 @@ for (const expected of ['+38%', '24 → ~48', '152K', '110K', '~20GB', '32GB']) 
 
 // Quarantined figure never appears in a diagram cover.
 assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot cover');
+
+// Task 7 package 1 (recursive-flint, 2026-12-12 exact approval): values bound to its
+// stats segment; no mechanism (hook + tail chips only); published slug, no exemption.
+{
+  const FLINT_SLUG = 'recursive-flint-laptop-coding-model';
+  const flintStart = source.indexOf(`'${FLINT_SLUG}': {`);
+  assert.notEqual(flintStart, -1, 'flint entry present in registry');
+  const flintNext = source.indexOf("\n  '", flintStart + 1);
+  const flintBlock = source.slice(flintStart, flintNext === -1 ? source.indexOf('\n};', flintStart) : flintNext);
+  const flintSeg = flintBlock.slice(flintBlock.indexOf('stats:'), flintBlock.indexOf('footnote:'));
+  assert.ok(flintSeg.length > 0, 'flint stats segment located');
+  for (const expected of ['89.7%', '40B → 2.5B', '>125 tok/s', 'M4 Pro']) {
+    assert.ok(flintSeg.includes(expected), `flint stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(flintBlock.includes('mechanism:'), false, 'flint entry has no mechanism field');
+}
 
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
