@@ -366,4 +366,28 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: Letta reports a filesystem agent at 74.0 percent on LoCoMo with GPT-4o mini against Mem0 reported 68.5 percent for its top graph variant, but the pairing is unpaired with no shared harness, judge, or run count. Under a different shared harness Letta Cloud scored 77.12. No single score supports buying or dismissing a memory system.',
     ogImage: '/images/artwork/letta-persistent-agents-memory-diagram-cover-og.webp',
   },
+  'benchleaking-benchmark-contamination': {
+    slug: 'benchleaking-benchmark-contamination',
+    kicker: 'Benchleaking · Recited Tests',
+    stats: [
+      {
+        value: '96.3%',
+        label: 'HumanEval recited with solutions',
+        sublabel: 'ERNIE-5.5-Flash-Base · paper-reported',
+      },
+      {
+        value: '85.4%',
+        label: 'of OpenBookQA recited by the same model',
+        sublabel: 'DeepSeek base: 9.1% and 0.0%',
+      },
+      {
+        value: '16.6 pts',
+        label: 'Anti-Hack cost — first to last',
+        sublabel: '85.17 to 68.55 · sensitivity only',
+      },
+    ],
+    footnote: 'Preprint-reported; no repo code or model run here.',
+    alt: 'Diagram cover: ERNIE-5.5-Flash-Base recited 96.3 percent of HumanEval including reference solutions and 85.4 percent of OpenBookQA under a continuation probe, while DeepSeek-V4-Flash-Base recited 9.1 percent and 0.0 percent; the Anti-Hack recomputation costs ERNIE 16.6 points, 85.17 to 68.55, moving it from first to last as a sensitivity check, not a capability measure. Preprint-reported figures; no training-corpus inspection was performed.',
+    ogImage: '/images/artwork/benchleaking-benchmark-contamination-diagram-cover-og.webp',
+  },
 };

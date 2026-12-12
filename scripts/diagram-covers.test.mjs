@@ -235,6 +235,22 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(lBlock.includes('mechanism:'), false, 'letta entry has no mechanism field');
 }
 
+// Task 7 package 13 (benchleaking, 2026-12-12 exact approval): values bound to its
+// stats segment; no mechanism; published slug, no exemption.
+{
+  const B_SLUG = 'benchleaking-benchmark-contamination';
+  const bStart = source.indexOf(`'${B_SLUG}': {`);
+  assert.notEqual(bStart, -1, 'benchleaking entry present in registry');
+  const bNext = source.indexOf("\n  '", bStart + 1);
+  const bBlock = source.slice(bStart, bNext === -1 ? source.indexOf('\n};', bStart) : bNext);
+  const bSeg = bBlock.slice(bBlock.indexOf('stats:'), bBlock.indexOf('footnote:'));
+  assert.ok(bSeg.length > 0, 'benchleaking stats segment located');
+  for (const expected of ['96.3%', '85.4%', '16.6 pts']) {
+    assert.ok(bSeg.includes(expected), `benchleaking stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(bBlock.includes('mechanism:'), false, 'benchleaking entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');
