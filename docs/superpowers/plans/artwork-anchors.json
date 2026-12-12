@@ -1,0 +1,738 @@
+{
+  "database": {
+    "dir": "C:\\Users\\user\\Documents\\Obsidian Vaults\\Orange Tomato\\Artwork data base",
+    "files": [
+      {
+        "bytes": 37144,
+        "file": "agent-sandbox-escape-propensity-cover-480w.webp",
+        "sha256": "247198ecf1a71bb4ce2425b3248ac8c2a830f13e466fd9876bf7892c74f0bacc",
+        "size": [
+          480,
+          320
+        ]
+      },
+      {
+        "bytes": 83420,
+        "file": "agent-sandbox-escape-propensity-cover.webp",
+        "sha256": "7a8d531fd9a4ae33d04128b80de20b46b04279e59006f60f75a85c3f93c1f94e",
+        "size": [
+          688,
+          459
+        ]
+      },
+      {
+        "bytes": 179884,
+        "file": "agent-sandbox-escape-propensity-share.webp",
+        "sha256": "fd3e121bcd8a14d1945ed53de98dacea9ae5548e699a0a60d1c8b737c007d7f0",
+        "size": [
+          1200,
+          630
+        ]
+      },
+      {
+        "bytes": 50408,
+        "file": "ai-yield-cost-per-verified-outcome-cover-480w.webp",
+        "sha256": "30193e2f1ced78fafcc16621225d3d10e5e7d9b419cad67bdfd16ce3528547b7",
+        "size": [
+          480,
+          320
+        ]
+      },
+      {
+        "bytes": 113270,
+        "file": "ai-yield-cost-per-verified-outcome-cover.webp",
+        "sha256": "6c606e10033b7b0dfac5e7fd4b1934195f95abfc61b74c6eb1c0a08a40969858",
+        "size": [
+          688,
+          459
+        ]
+      },
+      {
+        "bytes": 208448,
+        "file": "ai-yield-cost-per-verified-outcome-share.webp",
+        "sha256": "6287e7a87c314c709043b9b8c5162427d77769769ce73c3c19fd52158c178647",
+        "size": [
+          1200,
+          630
+        ]
+      },
+      {
+        "bytes": 188734,
+        "file": "amazon-ergo-open-weights-audit-cover-1200w.webp",
+        "sha256": "69cd0648ae6e5e9968bba96fb1b202d1e7849ef290679f5be487eb5c44ccece2",
+        "size": [
+          1200,
+          805
+        ]
+      },
+      {
+        "bytes": 41632,
+        "file": "amazon-ergo-open-weights-audit-cover-480w.webp",
+        "sha256": "860dc74d7eecfcd4d5f928167e33460984d68ba5e3bf5d8e71fa46863e3fafac",
+        "size": [
+          480,
+          322
+        ]
+      },
+      {
+        "bytes": 99488,
+        "file": "amazon-ergo-open-weights-audit-cover-800w.webp",
+        "sha256": "5394b64404f225c2d137797a9274bb26c31df7cbe9152bffcfa250673f52336f",
+        "size": [
+          800,
+          537
+        ]
+      },
+      {
+        "bytes": 240490,
+        "file": "amazon-ergo-open-weights-audit-cover.webp",
+        "sha256": "0c03c46d28663ac81d2e9a76ee6964a519f9968c7371ba244b99a8f5c9fac5c6",
+        "size": [
+          1264,
+          848
+        ]
+      },
+      {
+        "bytes": 160740,
+        "file": "amazon-ergo-open-weights-audit-share.webp",
+        "sha256": "baf278ccf697e1542860ec74b9d0bfe4c846147fdee45c3868e45ad00f95815c",
+        "size": [
+          1200,
+          630
+        ]
+      },
+      {
+        "bytes": 334638,
+        "file": "branching-brain-shared-gpu-state-cover-1200w.webp",
+        "sha256": "fe8fc711a4f27fdb731f464aab17ec69427679fad4396c4b478044fdc516ac7a",
+        "size": [
+          1200,
+          800
+        ]
+      },
+      {
+        "bytes": 60614,
+        "file": "branching-brain-shared-gpu-state-cover-480w.webp",
+        "sha256": "6b63727b6718f18a84ada5e85dd29a7bbf6104e33a1e640cbbc870c7e4fa8c3a",
+        "size": [
+          480,
+          320
+        ]
+      },
+      {
+        "bytes": 162096,
+        "file": "branching-brain-shared-gpu-state-cover-800w.webp",
+        "sha256": "f1ab9f61a76bb144f7d48f4a07681d00a4b3cd49031a0cdc5f4f870969cd2173",
+        "size": [
+          800,
+          533
+        ]
+      },
+      {
+        "bytes": 219236,
+        "file": "branching-brain-shared-gpu-state-share.webp",
+        "sha256": "913db0836df7cd3600a6039c396289df9df6c1bb1082862d36dd9c07acc7bc2c",
+        "size": [
+          1200,
+          630
+        ]
+      },
+      {
+        "bytes": 198446,
+        "file": "context-compression-audit-cover-1200w.webp",
+        "sha256": "0c3e20de4697cda4f50fb347afc1332876ce2de98011c7eba229a85649b8da27",
+        "size": [
+          1200,
+          800
+        ]
+      },
+      {
+        "bytes": 50318,
+        "file": "context-compression-audit-cover-480w.webp",
+        "sha256": "5baf1c2110100da7f331171f40fd5bedae003550b0139dbd63676045dc60d3c2",
+        "size": [
+          480,
+          320
+        ]
+      },
+      {
+        "bytes": 110802,
+        "file": "context-compression-audit-cover-800w.webp",
+        "sha256": "9bd69aa68d933782ab6409ab5b16b4edf9b989b772193759cfbc618d22911544",
+        "size": [
+          800,
+          533
+        ]
+      },
+      {
+        "bytes": 294848,
+        "file": "context-compression-audit-cover.webp",
+        "sha256": "008104f92e03f3fbc973636af8e3f4a54d7252504daa54f270e2fae3bf634944",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      {
+        "bytes": 268686,
+        "file": "dime-tier-map-cover-1200w.webp",
+        "sha256": "7c274c7adcb7a10390a3d2a67ee00037ef967bb5ad2ae08dded052d9d10204b0",
+        "size": [
+          1200,
+          800
+        ]
+      },
+      {
+        "bytes": 47646,
+        "file": "dime-tier-map-cover-480w.webp",
+        "sha256": "ae3ef0436e14bd9d6f43008c79d0fe87abaf3dc676d000ffbb09a99809df1a96",
+        "size": [
+          480,
+          320
+        ]
+      },
+      {
+        "bytes": 127816,
+        "file": "dime-tier-map-cover-800w.webp",
+        "sha256": "c78699af2ea91a112947319d8c85681912f2e166c4a55bfbec0b5ea2356491ca",
+        "size": [
+          800,
+          533
+        ]
+      },
+      {
+        "bytes": 284932,
+        "file": "dime-tier-map-cover.webp",
+        "sha256": "99ca8b0840f50d4a3050bb8286ecbff09a25c93929a1fbb6a14344ed2872b7da",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      {
+        "bytes": 202866,
+        "file": "dime-tier-map-share.webp",
+        "sha256": "f4dd00fae102facc79edf6157f80065ca0314b1e5053c385b71f41d8e639672d",
+        "size": [
+          1200,
+          630
+        ]
+      },
+      {
+        "bytes": 280100,
+        "file": "free-tier-depreciation-cover-1200w.webp",
+        "sha256": "b444abd57320798044de3a2306dc991c2acd9d13e324b270b02981667d40195a",
+        "size": [
+          1200,
+          800
+        ]
+      },
+      {
+        "bytes": 52948,
+        "file": "free-tier-depreciation-cover-480w.webp",
+        "sha256": "fa4b07adec4d47e005d09b2b885bc7fbd23f503afef344621450a7a95bd3f1ce",
+        "size": [
+          480,
+          320
+        ]
+      },
+      {
+        "bytes": 138294,
+        "file": "free-tier-depreciation-cover-800w.webp",
+        "sha256": "c524bed02ca3aaea6413256d651744451bd58542836df21ca4476665294e397c",
+        "size": [
+          800,
+          533
+        ]
+      },
+      {
+        "bytes": 291406,
+        "file": "free-tier-depreciation-cover.webp",
+        "sha256": "35bc1d7a2537d00507089027a2b8051036bc406f94ff72236e6a6e451f7ec383",
+        "size": [
+          1280,
+          853
+        ]
+      },
+      {
+        "bytes": 191378,
+        "file": "free-tier-depreciation-share.webp",
+        "sha256": "37565b297d9e4fc7c9ed3d4b3c497702da284a941a91dc2c3dd8b76ba2c68533",
+        "size": [
+          1200,
+          630
+        ]
+      },
+      {
+        "bytes": 239222,
+        "file": "harness-tax-audit-cover-1200w.webp",
+        "sha256": "53537d1c326eb8fa7ae0793e32d2db6321e653ff07932f51d2f38bde1b01c116",
+        "size": [
+          1200,
+          800
+        ]
+      },
+      {
+        "bytes": 46228,
+        "file": "harness-tax-audit-cover-480w.webp",
+        "sha256": "5be329a709904b8d28ace90f143b96fe51dd05f7b8f795198ded65f885a70f20",
+        "size": [
+          480,
+          320
+        ]
+      },
+      {
+        "bytes": 111160,
+        "file": "harness-tax-audit-cover-800w.webp",
+        "sha256": "e3b9e3cd048bf454129ab9b40c68709253eaf3c3a26b1d6df0f20ba734fba6d5",
+        "size": [
+          800,
+          533
+        ]
+      },
+      {
+        "bytes": 288648,
+        "file": "harness-tax-audit-cover.webp",
+        "sha256": "cc3d1ac0c7af4825fa31375731c3ba5a9b478987f0c1115fae064bab8ece465f",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      {
+        "bytes": 209362,
+        "file": "harness-tax-audit-share.webp",
+        "sha256": "c3d67d905859981c8afaf3a1e2a4d7dbd5a83275447844487098e5a29a559d43",
+        "size": [
+          1200,
+          630
+        ]
+      },
+      {
+        "bytes": 195866,
+        "file": "m365-connector-write-defaults-cover-1200w.webp",
+        "sha256": "fe8142860950cbfc6fc554425a1a7a78746086fda69ddf82ed95531821197713",
+        "size": [
+          1200,
+          800
+        ]
+      },
+      {
+        "bytes": 48334,
+        "file": "m365-connector-write-defaults-cover-480w.webp",
+        "sha256": "112bccfa22b3e8d6d73eba04efd8b08b7db4cf42d98dc8dbb4b268fd42b56b6a",
+        "size": [
+          480,
+          320
+        ]
+      },
+      {
+        "bytes": 111314,
+        "file": "m365-connector-write-defaults-cover-800w.webp",
+        "sha256": "65b98f08c62224bd3f71c58f5d25b14679a240c19778a95e80b0490dcb699a74",
+        "size": [
+          800,
+          533
+        ]
+      },
+      {
+        "bytes": 277722,
+        "file": "m365-connector-write-defaults-cover.webp",
+        "sha256": "5677678accae179f70676ef7b8a5c1c09dc021f555ddcd892add3e384d5c4ff4",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      {
+        "bytes": 114806,
+        "file": "mid-tier-value-map-cover-1200w.webp",
+        "sha256": "7b92bc8568285ccd6d9b0df3c2dfa0d6393f9c92c10d3e82bbe4fd4629d04bf3",
+        "size": [
+          1200,
+          805
+        ]
+      },
+      {
+        "bytes": 32022,
+        "file": "mid-tier-value-map-cover-480w.webp",
+        "sha256": "b75ca12751aa79c9594fad29d6c751f9ee4e325aceb51d3aa997caa104232099",
+        "size": [
+          480,
+          322
+        ]
+      },
+      {
+        "bytes": 66226,
+        "file": "mid-tier-value-map-cover-800w.webp",
+        "sha256": "30d37c3c8dac1fe0ba5662fc52750b3b779d1948be358bcb21b5713cd2f46142",
+        "size": [
+          800,
+          537
+        ]
+      },
+      {
+        "bytes": 106624,
+        "file": "mid-tier-value-map-cover.webp",
+        "sha256": "7c05acd1fe388aacc98e36fbd2bd1bb3e7bcfef8796d0956c31e79f199d48780",
+        "size": [
+          1264,
+          848
+        ]
+      },
+      {
+        "bytes": 108616,
+        "file": "mid-tier-value-map-share.webp",
+        "sha256": "b7b0a219164646de66c6148ee49033665415bba85d0219566570056778899fd8",
+        "size": [
+          1200,
+          630
+        ]
+      },
+      {
+        "bytes": 163122,
+        "file": "minimax-m4-pre-release-audit-cover-1200w.webp",
+        "sha256": "e3f6d0cae04fe63a4500af91bd06c674575ef780318b64a9a79c3608b323c486",
+        "size": [
+          1200,
+          805
+        ]
+      },
+      {
+        "bytes": 39072,
+        "file": "minimax-m4-pre-release-audit-cover-480w.webp",
+        "sha256": "fbbec77772501111c2ed1d879136bd9e14c05adcb12b2a8d91371099fa9457ec",
+        "size": [
+          480,
+          322
+        ]
+      },
+      {
+        "bytes": 89300,
+        "file": "minimax-m4-pre-release-audit-cover-800w.webp",
+        "sha256": "a26eb2a479cfcd24373da97e410a92b2e007f25d1bea2dc988587727cdb13923",
+        "size": [
+          800,
+          537
+        ]
+      },
+      {
+        "bytes": 199998,
+        "file": "minimax-m4-pre-release-audit-cover.webp",
+        "sha256": "438457d48c4c5c0575ad7cd6a58d0effb6e0a5910e64d8a252639d8fdbbb76af",
+        "size": [
+          1264,
+          848
+        ]
+      },
+      {
+        "bytes": 130506,
+        "file": "minimax-m4-pre-release-audit-share.webp",
+        "sha256": "8404be7ea39a77005c6ba7bde2b39cc39d9501989c05f922b65124b6862f43db",
+        "size": [
+          1200,
+          630
+        ]
+      },
+      {
+        "bytes": 60534,
+        "file": "openai-aurora-image-models-cover-480w.webp",
+        "sha256": "9548bdb87c6a0726981f121d4c93ec85badae97850b27a7ff17fa5d390948156",
+        "size": [
+          480,
+          320
+        ]
+      },
+      {
+        "bytes": 151960,
+        "file": "openai-aurora-image-models-cover.webp",
+        "sha256": "25cc8d9c4507c25cc555288aea6063cbb6c5f33a2827cf615d0fd5b7d7ac10a4",
+        "size": [
+          688,
+          459
+        ]
+      },
+      {
+        "bytes": 266372,
+        "file": "openhands-agent-control-plane-cover-1200w.webp",
+        "sha256": "7722a8e295abf0ecfa309d3ffa198744cfb7abcef9e6279940908805f7c14745",
+        "size": [
+          1200,
+          800
+        ]
+      },
+      {
+        "bytes": 50932,
+        "file": "openhands-agent-control-plane-cover-480w.webp",
+        "sha256": "2ee80c685ed17db13f614b0275080035e993478f4ec5224eb1114c80191acf7f",
+        "size": [
+          480,
+          320
+        ]
+      },
+      {
+        "bytes": 133634,
+        "file": "openhands-agent-control-plane-cover-800w.webp",
+        "sha256": "ac9d101ee88c3639c3f9f09b18c378c8408ab3a937f44f9b5c28d8929d880fa0",
+        "size": [
+          800,
+          534
+        ]
+      },
+      {
+        "bytes": 273732,
+        "file": "openhands-agent-control-plane-cover.webp",
+        "sha256": "40c505389cb402b620980a7d52127ecab921b6b04f2b482b59dd9ccea5f2b5b0",
+        "size": [
+          1264,
+          843
+        ]
+      },
+      {
+        "bytes": 243984,
+        "file": "openhands-agent-control-plane-share.webp",
+        "sha256": "b40d530aace7a16469156fe6684d906479047fddbd002aa82b6204bc359343c6",
+        "size": [
+          1200,
+          630
+        ]
+      },
+      {
+        "bytes": 56206,
+        "file": "recursive-flint-laptop-coding-model-cover-480w.webp",
+        "sha256": "8ae204ab32632dc615989bb62e25b4f8c7b921cb678d0b1ef54759b428dcb2d8",
+        "size": [
+          480,
+          320
+        ]
+      },
+      {
+        "bytes": 132004,
+        "file": "recursive-flint-laptop-coding-model-cover.webp",
+        "sha256": "a6076f7c8a17316eea7c8c020299529c761051d272dc0e148ae5f6200d47fb7a",
+        "size": [
+          688,
+          459
+        ]
+      }
+    ]
+  },
+  "duo": {
+    "exports": [
+      {
+        "bytes": 366272,
+        "file": "orange-tomato-character-design-sheet.webp",
+        "sha256": "efe97e9f245ce9683038ef8f7aeda355a9c1e86049e002f5c12aff33402e69c4",
+        "size": [
+          2000,
+          1116
+        ]
+      },
+      {
+        "bytes": 353480,
+        "file": "orange-tomato-researcher-duo.webp",
+        "sha256": "4e67803efc72146ebbfdcd880d51b353a24aa9dc5b9f6d60ee58e3c2db1fcd08",
+        "size": [
+          1536,
+          1024
+        ]
+      }
+    ],
+    "masters": [
+      {
+        "reachable": false,
+        "vault_path": "Orange Tomato/Artistic Legacy/Artwork/Source Originals/design-cards/Retro Character Design Sheet.jpg"
+      },
+      {
+        "reachable": false,
+        "vault_path": "Orange Tomato/Artistic Legacy/Artwork/Source Originals/design-cards/Retro-Futuristic Researcher Duo(1).png"
+      }
+    ],
+    "masters_gap": "Vault duo masters unreachable 2026-12-12: Artistic Legacy tree and alternate path Orange Tomato/Editorial Audits SEO and Personality/Plan/Artwork/Source Originals/design-cards/ absent; exports below are the bind target until masters land."
+  },
+  "essay": {
+    "diagram": {
+      "bytes": 95770,
+      "fills_by_frequency": [
+        {
+          "hex": "#f3f0e6",
+          "occurrences": 28
+        },
+        {
+          "hex": "#3f8f4a",
+          "occurrences": 6
+        },
+        {
+          "hex": "#245a30",
+          "occurrences": 5
+        },
+        {
+          "hex": "#5fe3f0",
+          "occurrences": 3
+        },
+        {
+          "hex": "#27332d",
+          "occurrences": 1
+        },
+        {
+          "hex": "#151c19",
+          "occurrences": 1
+        },
+        {
+          "hex": "#8f3010",
+          "occurrences": 1
+        },
+        {
+          "hex": "#e8602b",
+          "occurrences": 1
+        },
+        {
+          "hex": "#f58a52",
+          "occurrences": 1
+        },
+        {
+          "hex": "#ffd9bd",
+          "occurrences": 1
+        },
+        {
+          "hex": "#8fd08f",
+          "occurrences": 1
+        },
+        {
+          "hex": "#b9c2c0",
+          "occurrences": 1
+        }
+      ],
+      "path": "C:\\Users\\user\\Desktop\\DATA\\Orange Tomato Archive\\diagrams\\rag-vs-maintained-wiki-correction.svg",
+      "sha256": "42f23445698dccdc1cb07ac325b31afaaeeffd44da2086589588036fd281377b"
+    }
+  },
+  "magazine": {
+    "slots": [
+      {
+        "asset": "assets/what-did-the-score-mean.webp",
+        "bytes": 621408,
+        "sha256": "1a46dcdb0d15c4756c4e0e6f84c1f03e15b663b99700ed0b6598b7962ac1b9dc",
+        "slot": "what-did-the-score-mean"
+      },
+      {
+        "asset": "assets/what-the-agent-remembers.webp",
+        "bytes": 631536,
+        "sha256": "72db1583400860d954add358b5c8fee4554fd6ac5fa1f82dc9373d3637264ffd",
+        "slot": "what-the-agent-remembers"
+      },
+      {
+        "asset": "assets/who-authorized-the-agent.webp",
+        "bytes": 681282,
+        "sha256": "b4b58650c643f221cfc90ee4dde2103ce89f02bf328635966866bb6d066841c1",
+        "slot": "who-authorized-the-agent"
+      },
+      {
+        "asset": "assets/when-systems-fail.webp",
+        "bytes": 701346,
+        "sha256": "a7cca7bf221807ef1f81d6c19010260ca78ad2df8d769349a991a70dde983daa",
+        "slot": "when-systems-fail"
+      },
+      {
+        "asset": "assets/agent-runtime-state-and-recovery.webp",
+        "bytes": 334958,
+        "sha256": "850ac7b3903cacad531e145bb0b95d49a70e008b9f80a1e958541be3c712524b",
+        "slot": "agent-runtime-state-and-recovery"
+      },
+      {
+        "asset": "assets/shell-decides-approval-screens.webp",
+        "bytes": 397604,
+        "sha256": "939f3263274ce66f5f6457895af43e745c73fdd209d40e25d248a4cfb77a5427",
+        "slot": "shell-decides-approval-screens"
+      },
+      {
+        "asset": "assets/agent-tooling-attack-surface.webp",
+        "bytes": 401492,
+        "sha256": "bdc5cf954a88ee893e741568644678357548bf5956d0e9b73d22fad6c9d30b7b",
+        "slot": "agent-tooling-attack-surface"
+      },
+      {
+        "asset": "assets/cover.webp",
+        "bytes": 717300,
+        "sha256": "a92a36005247dd049f1f558fb762a496435df2a40ed4b84ca577749c91cd1155",
+        "slot": "cover"
+      }
+    ]
+  },
+  "palette": {
+    "measured_centroids": [
+      {
+        "hex": "#12130f",
+        "pixels": 23365
+      },
+      {
+        "hex": "#efdba4",
+        "pixels": 6001
+      },
+      {
+        "hex": "#a19564",
+        "pixels": 4190
+      },
+      {
+        "hex": "#e65e19",
+        "pixels": 3823
+      },
+      {
+        "hex": "#a05b25",
+        "pixels": 3766
+      },
+      {
+        "hex": "#606751",
+        "pixels": 3287
+      },
+      {
+        "hex": "#61502e",
+        "pixels": 3263
+      },
+      {
+        "hex": "#e99c26",
+        "pixels": 2743
+      },
+      {
+        "hex": "#58301b",
+        "pixels": 2740
+      },
+      {
+        "hex": "#dba65e",
+        "pixels": 2557
+      },
+      {
+        "hex": "#18a191",
+        "pixels": 2183
+      },
+      {
+        "hex": "#275f54",
+        "pixels": 2181
+      },
+      {
+        "hex": "#61966b",
+        "pixels": 1759
+      },
+      {
+        "hex": "#2b4934",
+        "pixels": 1275
+      },
+      {
+        "hex": "#238f75",
+        "pixels": 1266
+      },
+      {
+        "hex": "#927451",
+        "pixels": 1137
+      }
+    ],
+    "method": "all-db-files 32px montage, single 16-color quantize; roles by deterministic centroid rules in-script",
+    "roles": {
+      "gold": "#e99c26",
+      "ink_black": "#12130f",
+      "orange_red": "#e65e19",
+      "paper_cream": "#efdba4",
+      "teal_cyan": "#18a191"
+    }
+  }
+}
