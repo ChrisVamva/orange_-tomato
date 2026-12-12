@@ -5,6 +5,7 @@ Walks read-only sources, measures palette + SHAs, prints anchors JSON to
 stdout. Diagnostics (ICC notes, gaps) go to stderr, never stdout, so
 double-run byte comparison is meaningful.
 """
+import argparse
 import hashlib
 import json
 import os
@@ -14,9 +15,43 @@ from collections import Counter
 
 from PIL import Image
 
-DB_DIR = r"C:\Users\user\Documents\Obsidian Vaults\Orange Tomato\Artwork data base"
-ARCHIVE_DIR = r"C:\Users\user\Documents\Obsidian Vaults\Magazine and Comic Productions\volume-1-archive"
-DIAGRAM = r"C:\Users\user\Desktop\DATA\Orange Tomato Archive\diagrams\rag-vs-maintained-wiki-correction.svg"
+DEFAULT_DB_DIR = (r"C:\Users\user\Documents\Obsidian Vaults"
+                  r"\Orange Tomato\Artwork data base")
+DEFAULT_ARCHIVE_DIR = (r"C:\Users\user\Documents\Obsidian Vaults"
+                       r"\Magazine and Comic Productions\volume-1-archive")
+DEFAULT_DIAGRAM = (r"C:\Users\user\Desktop\DATA\Orange Tomato Archive"
+                   r"\diagrams\rag-vs-maintained-wiki-correction.svg")
+DEFAULT_VAULT_ROOT = r"C:\Users\user\Documents\Obsidian Vaults"
+
+
+def parse_args(argv=None):
+    p = argparse.ArgumentParser(
+        description="Freeze artwork anchors from measured bytes. "
+        "Prints anchors JSON to stdout; diagnostics to stderr.")
+    p.add_argument("--db-dir", default=DEFAULT_DB_DIR,
+                   help="Artwork data base directory")
+    p.add_argument("--archive-dir", default=DEFAULT_ARCHIVE_DIR,
+                   help="volume-1-archive directory (magazine slots)")
+    p.add_argument("--diagram", default=DEFAULT_DIAGRAM,
+                   help="essay diagram SVG path")
+    p.add_argument("--export-dir", default=None,
+                   help="duo export webp directory "
+                   "(default: <repo>/design-cards)")
+    p.add_argument("--vault-root", default=DEFAULT_VAULT_ROOT,
+                   help="vault root used for vault-relative paths in JSON")
+    return p.parse_args(argv)
+
+
+def relpath(path, root):
+    """Vault-relative path for JSON; None when outside the vault root."""
+    try:
+        rel = os.path.relpath(os.path.abspath(path),
+                              os.path.abspath(root))
+    except ValueError:
+        return None
+    if rel.startswith(".."):
+        return None
+    return rel.replace(os.sep, "/")
 
 # Duo masters per Spec section 1.1 (vault-relative). Verified unreachable
 # 2026-12-12 (directory absent); recorded with reachable:false, gap noted.
@@ -57,15 +92,23 @@ def sha256(path):
     return h.hexdigest()
 
 
-def main():
+def main(argv=None):
+    args = parse_args(argv)
+    db_dir = args.db_dir
+    archive_dir = args.archive_dir
+    diagram_path = args.diagram
+    export_dir = (args.export_dir or os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        "design-cards"))
+    vault_root = args.vault_root
     notes = []  # stderr only
 
     # --- Artwork data base manifest ---
-    db_files = sorted(os.listdir(DB_DIR))
+    db_files = sorted(os.listdir(db_dir))
     db_manifest = []
     icc_files = []
     for name in db_files:
-        p = os.path.join(DB_DIR, name)
+        p = os.path.join(db_dir, name)
         if not os.path.isfile(p):
             continue
         entry = {"file": name, "sha256": sha256(p),
@@ -92,7 +135,7 @@ def main():
         if "error" in e:
             continue
         try:
-            with Image.open(os.path.join(DB_DIR, e["file"])) as im:
+            with Image.open(os.path.join(db_dir, e["file"])) as im:
                 tiles.append(im.convert("RGB").resize((32, 32)))
         except Exception as ex:  # noqa: BLE001
             notes.append(f"palette sample skipped: {e['file']}: {ex}")
@@ -136,14 +179,15 @@ def main():
     }
 
     # --- Essay diagram: parse fills + SHA (measured, not hardcoded) ---
-    with open(DIAGRAM, "r", encoding="utf-8") as f:
+    with open(diagram_path, "r", encoding="utf-8") as f:
         svg = f.read()
     fills = Counter(m.group(0).lower() for m in
                     re.finditer(r"#[0-9a-fA-F]{6}\b", svg))
     diagram = {
-        "path": DIAGRAM,
-        "sha256": sha256(DIAGRAM),
-        "bytes": os.path.getsize(DIAGRAM),
+        "path": diagram_path,
+        "vault_path": relpath(diagram_path, vault_root),
+        "sha256": sha256(diagram_path),
+        "bytes": os.path.getsize(diagram_path),
         "fills_by_frequency": [
             {"hex": h, "occurrences": c}
             for h, c in fills.most_common(12)],
@@ -152,7 +196,7 @@ def main():
     # --- Duo exports ---
     exports = []
     for f in EXPORT_FILES:
-        p = os.path.join(EXPORT_DIR, f)
+        p = os.path.join(export_dir, f)
         entry = {"file": f, "sha256": sha256(p),
                  "bytes": os.path.getsize(p)}
         with Image.open(p) as im:
@@ -165,7 +209,7 @@ def main():
     # --- Magazine slots against the archive index ---
     slots = []
     for slug in SLOTS:
-        asset = os.path.join(ARCHIVE_DIR, "assets", slug + ".webp")
+        asset = os.path.join(archive_dir, "assets", slug + ".webp")
         if not os.path.isfile(asset):
             notes.append(f"slot asset missing: {asset}")
             slots.append({"slot": slug, "asset": None, "sha256": None})
@@ -190,9 +234,13 @@ def main():
                 "exports below are the bind target until masters land."),
             "exports": exports,
         },
-        "magazine": {"slots": slots},
+        "magazine": {"slots": slots,
+                     "archive_dir": archive_dir,
+                     "archive_vault_path": relpath(archive_dir, vault_root)},
         "essay": {"diagram": diagram},
-        "database": {"dir": DB_DIR, "files": db_manifest},
+        "database": {"dir": db_dir,
+                     "vault_path": relpath(db_dir, vault_root),
+                     "files": db_manifest},
     }
 
     for n in notes:

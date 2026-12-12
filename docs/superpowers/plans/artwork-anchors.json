@@ -515,7 +515,8 @@
           459
         ]
       }
-    ]
+    ],
+    "vault_path": "Orange Tomato/Artwork data base"
   },
   "duo": {
     "exports": [
@@ -604,10 +605,13 @@
         }
       ],
       "path": "C:\\Users\\user\\Desktop\\DATA\\Orange Tomato Archive\\diagrams\\rag-vs-maintained-wiki-correction.svg",
-      "sha256": "42f23445698dccdc1cb07ac325b31afaaeeffd44da2086589588036fd281377b"
+      "sha256": "42f23445698dccdc1cb07ac325b31afaaeeffd44da2086589588036fd281377b",
+      "vault_path": null
     }
   },
   "magazine": {
+    "archive_dir": "C:\\Users\\user\\Documents\\Obsidian Vaults\\Magazine and Comic Productions\\volume-1-archive",
+    "archive_vault_path": "Magazine and Comic Productions/volume-1-archive",
     "slots": [
       {
         "asset": "assets/what-did-the-score-mean.webp",
