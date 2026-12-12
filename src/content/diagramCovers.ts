@@ -618,4 +618,16 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: Claude Code v2.1.345 narrowed two approval paths in auto mode, sandboxed Bash commands checked like any other and skill, command and agent hook approvals ignored, while settings and plugin hooks still approve. Based on the vendor changelog read as desk research; nothing was tested.',
     ogImage: '/images/artwork/claude-code-auto-mode-tightening-diagram-cover-og.webp',
   },
+  'first-100-verified-claims': {
+    slug: 'first-100-verified-claims',
+    kicker: 'First 100 · Verified Claims Inventory',
+    stats: [
+      { value: '100', label: 'numbered claims, traced to source', sublabel: '3 to 6 from each of 27 articles' },
+      { value: '1 source each', label: 'the source its article checked', sublabel: 'vendor-claimed or independent' },
+      { value: 'Not exhaustive', label: 'curated spread, not a census', sublabel: 'duplicates counted once' },
+    ],
+    footnote: 'Launch inventory · traceability, not endorsement.',
+    alt: 'Diagram cover: the first hundred verified claims this site has put its name to, each numbered and traced to the primary source its article checked, with three to six claims from each of twenty seven articles. A curated launch inventory, not an exhaustive census; figures marked not established, excluded, or constructed never made the list, and a figure repeated across two articles is counted once.',
+    ogImage: '/images/artwork/first-100-verified-claims-diagram-cover-og.webp',
+  },
 };

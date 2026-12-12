@@ -474,6 +474,20 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   }
   assert.equal(a2Block.includes('mechanism:'), false, 'claude-code-auto-mode-tightening entry has no mechanism field');
 }
+// first-100 rollout: stats values bound to segment.
+{
+  const C1_SLUG = 'first-100-verified-claims';
+  const c1Start = source.indexOf(`'${C1_SLUG}':`);
+  assert.ok(c1Start >= 0, 'first-100 entry located');
+  const c1Next = source.indexOf("\n  '", c1Start + 1);
+  const c1Block = source.slice(c1Start, c1Next === -1 ? source.indexOf('\n};', c1Start) : c1Next);
+  const c1Seg = c1Block.slice(c1Block.indexOf('stats:'), c1Block.indexOf('footnote:'));
+  assert.ok(c1Seg.length > 0, 'first-100 stats segment located');
+  for (const expected of ['100', '1 source each', 'Not exhaustive']) {
+    assert.ok(c1Seg.includes(expected), `first-100 stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(c1Block.includes('mechanism:'), false, 'first-100-verified-claims entry has no mechanism field');
+}
 
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
