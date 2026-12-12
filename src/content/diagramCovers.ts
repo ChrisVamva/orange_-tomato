@@ -414,4 +414,28 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: a twenty-worker jcode fan-out pays the first headless session at 71.3 MB plus nineteen additional sessions at about 3.3 MB each, versus 169.3 MB per additional session for Claude Code and 194.1 MB for Codex CLI in the same vendor table, with 19.1 ms to first input; vendor-measured figures with no independent rerun found and nothing about tokens, wall-clock, or review burden.',
     ogImage: '/images/artwork/jcode-cost-of-parallel-agents-diagram-cover-og.webp',
   },
+  'prime-agent-self-improving-rlm-harness': {
+    slug: 'prime-agent-self-improving-rlm-harness',
+    kicker: 'Prime Agent · Self-Improving RLM Harness',
+    stats: [
+      {
+        value: '30% → 95.5%',
+        label: 'ARC-AGI-3 RHAE Best@1, authors report',
+        sublabel: 'self-reported · public demo set',
+      },
+      {
+        value: 'Best@1',
+        label: 'best-of-N, not a single run',
+        sublabel: 'authors: no causal effect isolated',
+      },
+      {
+        value: 'No sandbox',
+        label: 'user-permission execution',
+        sublabel: '/refine keeps lessons and exploits alike',
+      },
+    ],
+    footnote: 'Self-reported preprint; no independent matched rerun found.',
+    alt: 'Diagram cover: the Prime Agent authors report ARC-AGI-3 RHAE Best@1 rising from 30 percent to 95.5 percent on the public demo set, a self-reported best-of-N figure that the authors state cannot isolate a causal harness effect. The harness runs model-generated Python with user permissions, not a sandbox, and refinement preserves lessons and exploits alike. No independent matched rerun was found.',
+    ogImage: '/images/artwork/prime-agent-self-improving-rlm-harness-diagram-cover-og.webp',
+  },
 };

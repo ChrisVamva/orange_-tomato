@@ -267,6 +267,21 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(jBlock.includes('mechanism:'), false, 'jcode entry has no mechanism field');
 }
 
+// Package 15: prime-agent values segment-bound to its stats segment; no mechanism.
+{
+  const P_SLUG = 'prime-agent-self-improving-rlm-harness';
+  const pStart = source.indexOf(`'${P_SLUG}': {`);
+  assert.notEqual(pStart, -1, 'prime-agent entry present in registry');
+  const pNext = source.indexOf("\n  '", pStart + 1);
+  const pBlock = source.slice(pStart, pNext === -1 ? source.indexOf('\n};', pStart) : pNext);
+  const pSeg = pBlock.slice(pBlock.indexOf('stats:'), pBlock.indexOf('footnote:'));
+  assert.ok(pSeg.length > 0, 'prime-agent stats segment located');
+  for (const expected of ['30% → 95.5%', 'Best@1', 'No sandbox']) {
+    assert.ok(pSeg.includes(expected), `prime-agent stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(pBlock.includes('mechanism:'), false, 'prime-agent entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');
