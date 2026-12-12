@@ -474,4 +474,16 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: on SWE-bench Lite, Claude Code costs about 2.0 times as much as Pi per equal-quality attempt while success stays within plus or minus 2 percent; Claude Fable 5 costs 1.33 dollars versus 0.67 dollars per attempt in Claude Code versus Pi at 97.8 versus 96.7 percent solved; Claude Code initial context runs over 10 times Pi, 76,995 versus 2,873 instruction characters. Arena post-reported ratios at a fixed September 1, 2026 price list; desk research only.',
     ogImage: '/images/artwork/harness-tax-audit-diagram-cover-og.webp',
   },
+  'amazon-ergo-open-weights-audit': {
+    slug: 'amazon-ergo-open-weights-audit',
+    kicker: 'Amazon Ergo · Open Weights Audit',
+    stats: [
+      { value: '8 of 9', label: 'public rows led by Kimi, not Ergo', sublabel: 'Amazon own table · Ergo leads 1' },
+      { value: '$20M', label: 'hosted-service license gate', sublabel: 'separate agreement over the line' },
+      { value: '38', label: 'Artificial Analysis composite', sublabel: '$1.67 per task · desk-read' },
+    ],
+    footnote: 'Desk-read from originals; no model run here.',
+    alt: 'Diagram cover: in Amazon own evaluation table Kimi K3.1 Pro holds the best open score in eight of the nine public rows while Ergo leads only FrontierSWE v2; the license requires a separate Amazon agreement for hosted services over $20 million in revenue within any consecutive twelve months; Artificial Analysis scores Ergo 38 at $1.67 per task. Vendor figures read from the originals and no model run here.',
+    ogImage: '/images/artwork/amazon-ergo-open-weights-audit-diagram-cover-og.webp',
+  },
 };

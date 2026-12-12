@@ -312,6 +312,21 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(hBlock.includes('mechanism:'), false, 'harness-tax entry has no mechanism field');
 }
 
+// Package 18: amazon-ergo values segment-bound to its stats segment; no mechanism.
+{
+  const E_SLUG = 'amazon-ergo-open-weights-audit';
+  const eStart = source.indexOf(`'${E_SLUG}': {`);
+  assert.notEqual(eStart, -1, 'amazon-ergo entry present in registry');
+  const eNext = source.indexOf("\n  '", eStart + 1);
+  const eBlock = source.slice(eStart, eNext === -1 ? source.indexOf('\n};', eStart) : eNext);
+  const eSeg = eBlock.slice(eBlock.indexOf('stats:'), eBlock.indexOf('footnote:'));
+  assert.ok(eSeg.length > 0, 'amazon-ergo stats segment located');
+  for (const expected of ['8 of 9', '$20M', '38']) {
+    assert.ok(eSeg.includes(expected), `amazon-ergo stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(eBlock.includes('mechanism:'), false, 'amazon-ergo entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');
