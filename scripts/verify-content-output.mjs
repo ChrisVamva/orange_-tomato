@@ -70,10 +70,8 @@ for (const { slug, kind } of manifest.articles) {
   const body = checkFile(mdPath, 'article source', slug);
   if (hasYamlFrontmatter(body)) failures.push(`article source [frontmatter-source]: slug "${slug}"`);
   if (kind === 'essay') {
-    // Essays are exempt from the number callout; they open with a short version.
-    if (!body.includes('**Short version.**')) {
-      failures.push(`article source [short-version]: slug "${slug}" missing **Short version.**`);
-    }
+    // Essays are exempt from the number callout and, per Chris 2026-12-12,
+    // from the Short version rule; news keeps both rules unchanged.
   } else {
     // Updates 1.1 Phase B (Task B2, D-7 merged): exactly one key-number
     // callout block per article, in the mandatory merged shape.

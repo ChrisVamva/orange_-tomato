@@ -520,15 +520,17 @@ for (const entry of manifest.articles) {
   const source = readFileSync(join(process.cwd(), 'src', 'content', `${entry.slug}.md`), 'utf8')
     .replace(/^\uFEFF/, '')
     .replace(/\r\n/g, '\n');
-  const shortVersion = source
-    .split('\n')
-    .map((line) => line.trim())
-    .find((line) => line.startsWith('**Short version.**'));
-  assert.ok(shortVersion, `source body for ${entry.slug} must open with a Short version paragraph`);
-  assert.ok(
-    llmsFull.includes(shortVersion),
-    `llms-full.txt must carry the public body text for ${entry.slug}`,
-  );
+  if (entry.kind !== 'essay') {
+    const shortVersion = source
+      .split('\n')
+      .map((line) => line.trim())
+      .find((line) => line.startsWith('**Short version.**'));
+    assert.ok(shortVersion, `source body for ${entry.slug} must open with a Short version paragraph`);
+    assert.ok(
+      llmsFull.includes(shortVersion),
+      `llms-full.txt must carry the public body text for ${entry.slug}`,
+    );
+  }
 }
 assert.ok(!llmsFull.includes('https://orange-tomato.com/deep-dives/'), 'llms-full.txt must not link the removed Deep Dives section');
 assert.ok(llmsFull.includes('https://orange-tomato.com/method/'), 'llms-full.txt must link the Method page');
