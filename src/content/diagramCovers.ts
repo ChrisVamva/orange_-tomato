@@ -97,4 +97,29 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: Flint at 89.7% on SWE-Bench Pro v2 (Recursive-reported). About 40 billion parameters total with about 2.5 billion active per token. Over 125 tokens per second on an M4 Pro MacBook Pro at short contexts (Recursive-reported, short context).',
     ogImage: '/images/artwork/recursive-flint-laptop-coding-model-diagram-cover-og.webp',
   },
+  // Task 7 package 2 (2026-12-12 exact approval): values from run inputs (December
+  // openai-aurora run), quote-lock vs published copy PASS.
+  'openai-aurora-image-models': {
+    slug: 'openai-aurora-image-models',
+    kicker: 'OpenAI Aurora · Image-Model Testing',
+    stats: [
+      {
+        value: '3 names',
+        label: 'aurora entries created within two minutes',
+        sublabel: '01:13:49 · 01:13:55 · 01:15:26',
+      },
+      {
+        value: '2 vs 0',
+        label: 'documented image models vs aurora entries in the docs',
+        sublabel: 'OpenAI docs review, 28 Oct 2026',
+      },
+      {
+        value: '~1 day',
+        label: 'on the API before the references were pulled',
+      },
+    ],
+    footnote: 'Third-party sightings; no OpenAI announcement.',
+    alt: 'Diagram cover: three aurora model names created within two minutes on 17 October 2026 at 01:13:49, 01:13:55 and 01:15:26 UTC; two documented OpenAI image models versus zero aurora entries in the docs reviewed 28 October; the entries were on the API for about a day before the references were pulled. Third-party sightings; no OpenAI announcement.',
+    ogImage: '/images/artwork/openai-aurora-image-models-diagram-cover-og.webp',
+  },
 };

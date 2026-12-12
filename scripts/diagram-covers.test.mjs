@@ -59,6 +59,22 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(flintBlock.includes('mechanism:'), false, 'flint entry has no mechanism field');
 }
 
+// Task 7 package 2 (openai-aurora, 2026-12-12 exact approval): values bound to its
+// stats segment; no mechanism; published slug, no exemption.
+{
+  const AURORA_SLUG = 'openai-aurora-image-models';
+  const auroraStart = source.indexOf(`'${AURORA_SLUG}': {`);
+  assert.notEqual(auroraStart, -1, 'aurora entry present in registry');
+  const auroraNext = source.indexOf("\n  '", auroraStart + 1);
+  const auroraBlock = source.slice(auroraStart, auroraNext === -1 ? source.indexOf('\n};', auroraStart) : auroraNext);
+  const auroraSeg = auroraBlock.slice(auroraBlock.indexOf('stats:'), auroraBlock.indexOf('footnote:'));
+  assert.ok(auroraSeg.length > 0, 'aurora stats segment located');
+  for (const expected of ['3 names', '2 vs 0', '~1 day', '01:13:49']) {
+    assert.ok(auroraSeg.includes(expected), `aurora stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(auroraBlock.includes('mechanism:'), false, 'aurora entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');
