@@ -246,4 +246,28 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: the KV cache pool held 681,280 tokens while the advertised context window was 1,048,576; 155 responses between 27 August and 10 October were affected, every one on a prompt over 681,280 tokens, and the pool was later resized to about 2.04 million. Based on Cloudflare\'s disclosure and Knostic\'s analysis; the mechanism rests on vendor documentation alone.',
     ogImage: '/images/artwork/cross-tenant-kv-cache-isolation-diagram-cover-og.webp',
   },
+  'save-agentic-video-reasoning': {
+    slug: 'save-agentic-video-reasoning',
+    kicker: 'SAVE · Agentic Video Reasoning',
+    stats: [
+      {
+        value: '5 of 6',
+        label: 'settings won by SAVE',
+        sublabel: 'two backbones × three benchmarks',
+      },
+      {
+        value: '+35.42 pts',
+        label: '64.58% vs 29.17% · events ≤1% of video',
+        sublabel: 'vs token-matched dense control',
+      },
+      {
+        value: '72.4% vs 74.3%',
+        label: 'the sixth setting, lost to A.I.R.',
+        sublabel: 'Gemma 4 · EgoSchema',
+      },
+    ],
+    footnote: 'Single unreproduced preprint, Nov 2026; author-reported.',
+    alt: 'Diagram cover: the SAVE agentic video method won five of six backbone-benchmark settings; on synthetic videos whose answer-relevant event lasts at most one percent of the duration it scored 64.58 percent against 29.17 percent for a token-matched dense control, a 35.42 point edge; in the sixth setting, Gemma 4 on EgoSchema, it scored 72.4 percent against A.I.R.\'s 74.3 percent. Figures from a single unreproduced preprint.',
+    ogImage: '/images/artwork/save-agentic-video-reasoning-diagram-cover-og.webp',
+  },
 };

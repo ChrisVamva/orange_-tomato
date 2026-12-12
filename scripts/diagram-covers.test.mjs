@@ -155,6 +155,22 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(xBlock.includes('mechanism:'), false, 'cross-tenant entry has no mechanism field');
 }
 
+// Task 7 package 8 (save-agentic-video, 2026-12-12 exact approval): values bound to its
+// stats segment; no mechanism; published slug, no exemption.
+{
+  const S_SLUG = 'save-agentic-video-reasoning';
+  const sStart = source.indexOf(`'${S_SLUG}': {`);
+  assert.notEqual(sStart, -1, 'save entry present in registry');
+  const sNext = source.indexOf("\n  '", sStart + 1);
+  const sBlock = source.slice(sStart, sNext === -1 ? source.indexOf('\n};', sStart) : sNext);
+  const sSeg = sBlock.slice(sBlock.indexOf('stats:'), sBlock.indexOf('footnote:'));
+  assert.ok(sSeg.length > 0, 'save stats segment located');
+  for (const expected of ['5 of 6', '+35.42 pts', '72.4% vs 74.3%']) {
+    assert.ok(sSeg.includes(expected), `save stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(sBlock.includes('mechanism:'), false, 'save entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');
