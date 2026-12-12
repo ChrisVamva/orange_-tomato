@@ -270,4 +270,28 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: the SAVE agentic video method won five of six backbone-benchmark settings; on synthetic videos whose answer-relevant event lasts at most one percent of the duration it scored 64.58 percent against 29.17 percent for a token-matched dense control, a 35.42 point edge; in the sixth setting, Gemma 4 on EgoSchema, it scored 72.4 percent against A.I.R.\'s 74.3 percent. Figures from a single unreproduced preprint.',
     ogImage: '/images/artwork/save-agentic-video-reasoning-diagram-cover-og.webp',
   },
+  'rsia-agent-training-free-improvement': {
+    slug: 'rsia-agent-training-free-improvement',
+    kicker: 'RSIAgent · Improvement Without Retraining',
+    stats: [
+      {
+        value: '+7.01',
+        label: 'OSWorld 2.0 partial credit, 71.97 → 78.98',
+        sublabel: '41 of 82 rows replaced; baselines retained',
+      },
+      {
+        value: '41/82',
+        label: 'OSWorld scores replaced with RSI entries',
+        sublabel: 'not a matched rerun',
+      },
+      {
+        value: '83.75 → 84.82',
+        label: 'ALE Near-term partial credit',
+        sublabel: '19 of 67 entries replaced',
+      },
+    ],
+    footnote: 'Author-reported aggregate; no independent matched rerun found.',
+    alt: 'Diagram cover: the reported RSIAgent OSWorld 2.0 partial credit rises from 71.97 to 78.98, a plus 7.01 move built by replacing 41 of 82 scores with RSI entries while retaining baselines for the rest; ALE Near-term partial credit rises from 83.75 to 84.82 with 19 of 67 entries replaced. Both are author-reported mixed aggregates, not matched reruns, and no independent matched rerun was found.',
+    ogImage: '/images/artwork/rsia-agent-training-free-improvement-diagram-cover-og.webp',
+  },
 };

@@ -171,6 +171,22 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(sBlock.includes('mechanism:'), false, 'save entry has no mechanism field');
 }
 
+// Task 7 package 9 (rsia-agent, 2026-12-12 exact approval): values bound to its
+// stats segment; no mechanism; published slug, no exemption.
+{
+  const R_SLUG = 'rsia-agent-training-free-improvement';
+  const rStart = source.indexOf(`'${R_SLUG}': {`);
+  assert.notEqual(rStart, -1, 'rsia entry present in registry');
+  const rNext = source.indexOf("\n  '", rStart + 1);
+  const rBlock = source.slice(rStart, rNext === -1 ? source.indexOf('\n};', rStart) : rNext);
+  const rSeg = rBlock.slice(rBlock.indexOf('stats:'), rBlock.indexOf('footnote:'));
+  assert.ok(rSeg.length > 0, 'rsia stats segment located');
+  for (const expected of ['+7.01', '41/82', '83.75 → 84.82']) {
+    assert.ok(rSeg.includes(expected), `rsia stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(rBlock.includes('mechanism:'), false, 'rsia entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');
