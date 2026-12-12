@@ -438,4 +438,28 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: the Prime Agent authors report ARC-AGI-3 RHAE Best@1 rising from 30 percent to 95.5 percent on the public demo set, a self-reported best-of-N figure that the authors state cannot isolate a causal harness effect. The harness runs model-generated Python with user permissions, not a sandbox, and refinement preserves lessons and exploits alike. No independent matched rerun was found.',
     ogImage: '/images/artwork/prime-agent-self-improving-rlm-harness-diagram-cover-og.webp',
   },
+  'kitesurf-browser-without-a-container': {
+    slug: 'kitesurf-browser-without-a-container',
+    kicker: 'Kitesurf · Browser on Workers',
+    stats: [
+      {
+        value: '52 vs 511 MiB',
+        label: 'memory per page vs Browser Run',
+        sublabel: 'about a tenth — fleet density',
+      },
+      {
+        value: '1.89s vs 0.60s',
+        label: 'wall time per screenshot',
+        sublabel: 'the slower browser bills more today',
+      },
+      {
+        value: '11.0s vs 1.18s',
+        label: 'Guardian heavy page',
+        sublabel: 'Hacker News even: 559 vs 570 ms',
+      },
+    ],
+    footnote: 'Cloudflare-reported, 5 December; vendor figures.',
+    alt: 'Diagram cover: Kitesurf uses 52 MiB per page against 511 MiB in Browser Run, about a tenth, and takes 1.89 seconds per screenshot against 0.60 seconds, so wall-time billing makes the slower browser cost more per render today. On the Guardian heavy page Kitesurf took 11.0 seconds against 1.18 seconds, while light Hacker News was even at 559 versus 570 milliseconds. Cloudflare-reported figures from its 5 December benchmark.',
+    ogImage: '/images/artwork/kitesurf-browser-without-a-container-diagram-cover-og.webp',
+  },
 };

@@ -282,6 +282,21 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(pBlock.includes('mechanism:'), false, 'prime-agent entry has no mechanism field');
 }
 
+// Package 16: kitesurf values segment-bound to its stats segment; no mechanism.
+{
+  const K_SLUG = 'kitesurf-browser-without-a-container';
+  const kStart = source.indexOf(`'${K_SLUG}': {`);
+  assert.notEqual(kStart, -1, 'kitesurf entry present in registry');
+  const kNext = source.indexOf("\n  '", kStart + 1);
+  const kBlock = source.slice(kStart, kNext === -1 ? source.indexOf('\n};', kStart) : kNext);
+  const kSeg = kBlock.slice(kBlock.indexOf('stats:'), kBlock.indexOf('footnote:'));
+  assert.ok(kSeg.length > 0, 'kitesurf stats segment located');
+  for (const expected of ['52 vs 511 MiB', '1.89s vs 0.60s', '11.0s vs 1.18s']) {
+    assert.ok(kSeg.includes(expected), `kitesurf stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(kBlock.includes('mechanism:'), false, 'kitesurf entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');
