@@ -91,6 +91,22 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(dsBlock.includes('mechanism:'), false, 'deepseek entry has no mechanism field');
 }
 
+// Task 7 package 4 (ai-yield, 2026-12-12 exact approval): values bound to its stats
+// segment; no mechanism; published slug, no exemption.
+{
+  const YIELD_SLUG = 'ai-yield-cost-per-verified-outcome';
+  const yStart = source.indexOf(`'${YIELD_SLUG}': {`);
+  assert.notEqual(yStart, -1, 'ai-yield entry present in registry');
+  const yNext = source.indexOf("\n  '", yStart + 1);
+  const yBlock = source.slice(yStart, yNext === -1 ? source.indexOf('\n};', yStart) : yNext);
+  const ySeg = yBlock.slice(yBlock.indexOf('stats:'), yBlock.indexOf('footnote:'));
+  assert.ok(ySeg.length > 0, 'ai-yield stats segment located');
+  for (const expected of ['87% less', '~28% less', '59%', '$80.70']) {
+    assert.ok(ySeg.includes(expected), `ai-yield stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(yBlock.includes('mechanism:'), false, 'ai-yield entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');

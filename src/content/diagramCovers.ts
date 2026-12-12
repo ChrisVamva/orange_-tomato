@@ -148,4 +148,30 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: DeepSeek reports US$38 per GPU-hour in overall revenue, not margin, for a single cluster serving 155 trillion tokens per day at valley pricing; the smallest efficient DeepInfer deployment is 64 prefill GPUs plus 64 decode GPUs. Figures are DeepSeek-reported; Orange Tomato read the source and did not run the code.',
     ogImage: '/images/artwork/deepseek-deepinfer-open-source-diagram-cover-og.webp',
   },
+  // Task 7 package 4 (2026-12-12 exact approval): values from run inputs (December
+  // ai-yield run), quote-lock vs published copy PASS.
+  'ai-yield-cost-per-verified-outcome': {
+    slug: 'ai-yield-cost-per-verified-outcome',
+    kicker: 'AI Yield · Cost per Verified Outcome',
+    stats: [
+      {
+        value: '87% less',
+        label: 'open-weight tokens vs closed',
+        sublabel: 'token gap · Capgemini/Reuters',
+      },
+      {
+        value: '~28% less',
+        label: 'cost per verified outcome',
+        sublabel: '$80.70 vs $58.01 · worked scenarios',
+      },
+      {
+        value: '59%',
+        label: 'of enterprises 24% over budget',
+        sublabel: 'Capgemini survey · $1B+ firms',
+      },
+    ],
+    footnote: 'Survey perceptions + labelled constructions — not an audited census.',
+    alt: 'Diagram cover: open-weight tokens cost 87% less than closed-model tokens, but in Orange Tomato\'s worked scenarios cost per verified outcome compresses to $80.70 versus $58.01 — about 28% less — once review and retries are counted; 59% of surveyed large enterprises ran 24% over budget. Scenarios are labelled constructions from cited anchors, not an audited census.',
+    ogImage: '/images/artwork/ai-yield-cost-per-verified-outcome-diagram-cover-og.webp',
+  },
 };

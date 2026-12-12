@@ -502,7 +502,6 @@ const SHARE_SLUGS = [
   'mka-benchmark-graded-deliverables',
   'agent-sandbox-escape-propensity',
   'cross-tenant-kv-cache-isolation',
-  'ai-yield-cost-per-verified-outcome',
   'openhands-agent-control-plane',
   'kitesurf-browser-without-a-container',
   'jcode-cost-of-parallel-agents',
@@ -530,6 +529,16 @@ for (const slug of ['recursive-flint-laptop-coding-model', 'openai-aurora-image-
   const html = htmlAt(`/articles/${slug}/`);
   assert.doesNotMatch(html, /-share\.webp/, `${slug} must keep the fallback image, not a share derivative`);
   assert.match(html, /<meta property="og:image" content="https:\/\/orange-tomato\.com\//, `${slug} fallback og:image must be a canonical absolute URL`);
+}
+
+// Diagram-cover migrated slugs (Task 7): registry og (live DiagramCover
+// share render) takes precedence over any retained -share.webp asset.
+for (const slug of ['ai-yield-cost-per-verified-outcome']) {
+  const diagramPath = `/images/artwork/${slug}-diagram-cover-og.webp`;
+  assert.ok(existsSync(join(dist, diagramPath.slice(1))), `${slug} diagram og derivative must exist in dist`);
+  const html = htmlAt(`/articles/${slug}/`);
+  assert.ok(html.includes(`<meta property="og:image" content="https://orange-tomato.com${diagramPath}"`), `${slug} og:image must be the canonical diagram-cover URL`);
+  assert.ok(html.includes(`<meta name="twitter:image" content="https://orange-tomato.com${diagramPath}"`), `${slug} twitter:image must be the canonical diagram-cover URL`);
 }
 
 console.log(`Verified Task 2.2 share images (${SHARE_SLUGS.length} mapped, 3 fallbacks).`);
