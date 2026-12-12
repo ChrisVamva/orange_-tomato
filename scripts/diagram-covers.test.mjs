@@ -75,6 +75,22 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(auroraBlock.includes('mechanism:'), false, 'aurora entry has no mechanism field');
 }
 
+// Task 7 package 3 (deepseek-deepinfer, 2026-12-12 exact approval): values bound to its
+// stats segment; no mechanism; published slug, no exemption.
+{
+  const DEEPSEEK_SLUG = 'deepseek-deepinfer-open-source';
+  const dsStart = source.indexOf(`'${DEEPSEEK_SLUG}': {`);
+  assert.notEqual(dsStart, -1, 'deepseek entry present in registry');
+  const dsNext = source.indexOf("\n  '", dsStart + 1);
+  const dsBlock = source.slice(dsStart, dsNext === -1 ? source.indexOf('\n};', dsStart) : dsNext);
+  const dsSeg = dsBlock.slice(dsBlock.indexOf('stats:'), dsBlock.indexOf('footnote:'));
+  assert.ok(dsSeg.length > 0, 'deepseek stats segment located');
+  for (const expected of ['US$38', '155 trillion', '64 + 64', 'valley pricing']) {
+    assert.ok(dsSeg.includes(expected), `deepseek stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(dsBlock.includes('mechanism:'), false, 'deepseek entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');

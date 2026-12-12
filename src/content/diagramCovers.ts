@@ -122,4 +122,30 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: three aurora model names created within two minutes on 17 October 2026 at 01:13:49, 01:13:55 and 01:15:26 UTC; two documented OpenAI image models versus zero aurora entries in the docs reviewed 28 October; the entries were on the API for about a day before the references were pulled. Third-party sightings; no OpenAI announcement.',
     ogImage: '/images/artwork/openai-aurora-image-models-diagram-cover-og.webp',
   },
+  // Task 7 package 3 (2026-12-12 exact approval): values from run inputs (December
+  // deepseek-deepinfer run), quote-lock vs published copy PASS.
+  'deepseek-deepinfer-open-source': {
+    slug: 'deepseek-deepinfer-open-source',
+    kicker: 'DeepSeek · DeepInfer Open Source',
+    stats: [
+      {
+        value: 'US$38',
+        label: 'per GPU-hour in overall revenue',
+        sublabel: 'revenue, not margin · one cluster',
+      },
+      {
+        value: '155 trillion',
+        label: 'tokens per day on a single cluster',
+        sublabel: 'valley pricing',
+      },
+      {
+        value: '64 + 64',
+        label: 'GPU floor — smallest efficient deployment',
+        sublabel: '64 prefill + 64 decode GPUs',
+      },
+    ],
+    footnote: 'DeepSeek-reported figures; source read, code not run.',
+    alt: 'Diagram cover: DeepSeek reports US$38 per GPU-hour in overall revenue, not margin, for a single cluster serving 155 trillion tokens per day at valley pricing; the smallest efficient DeepInfer deployment is 64 prefill GPUs plus 64 decode GPUs. Figures are DeepSeek-reported; Orange Tomato read the source and did not run the code.',
+    ogImage: '/images/artwork/deepseek-deepinfer-open-source-diagram-cover-og.webp',
+  },
 };
