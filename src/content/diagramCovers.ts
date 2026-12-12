@@ -462,4 +462,16 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: Kitesurf uses 52 MiB per page against 511 MiB in Browser Run, about a tenth, and takes 1.89 seconds per screenshot against 0.60 seconds, so wall-time billing makes the slower browser cost more per render today. On the Guardian heavy page Kitesurf took 11.0 seconds against 1.18 seconds, while light Hacker News was even at 559 versus 570 milliseconds. Cloudflare-reported figures from its 5 December benchmark.',
     ogImage: '/images/artwork/kitesurf-browser-without-a-container-diagram-cover-og.webp',
   },
+  'harness-tax-audit': {
+    slug: 'harness-tax-audit',
+    kicker: 'Harness Tax · Arena Audit',
+    stats: [
+      { value: '2.0×', label: 'Claude Code cost vs Pi, equal quality', sublabel: 'SWE-bench Lite · success within ±2%' },
+      { value: '$1.33 vs $0.67', label: 'Fable 5 per attempt, Claude Code vs Pi', sublabel: '97.8% vs 96.7% solved' },
+      { value: '10×', label: 'first-call context, Claude Code vs Pi', sublabel: '76,995 vs 2,873 instruction chars' },
+    ],
+    footnote: 'Arena post-reported ratios, September 1, 2026 prices; desk research.',
+    alt: 'Diagram cover: on SWE-bench Lite, Claude Code costs about 2.0 times as much as Pi per equal-quality attempt while success stays within plus or minus 2 percent; Claude Fable 5 costs 1.33 dollars versus 0.67 dollars per attempt in Claude Code versus Pi at 97.8 versus 96.7 percent solved; Claude Code initial context runs over 10 times Pi, 76,995 versus 2,873 instruction characters. Arena post-reported ratios at a fixed September 1, 2026 price list; desk research only.',
+    ogImage: '/images/artwork/harness-tax-audit-diagram-cover-og.webp',
+  },
 };

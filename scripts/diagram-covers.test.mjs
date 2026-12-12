@@ -297,6 +297,21 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(kBlock.includes('mechanism:'), false, 'kitesurf entry has no mechanism field');
 }
 
+// Package 17: harness-tax values segment-bound to its stats segment; no mechanism.
+{
+  const H_SLUG = 'harness-tax-audit';
+  const hStart = source.indexOf(`'${H_SLUG}': {`);
+  assert.notEqual(hStart, -1, 'harness-tax entry present in registry');
+  const hNext = source.indexOf("\n  '", hStart + 1);
+  const hBlock = source.slice(hStart, hNext === -1 ? source.indexOf('\n};', hStart) : hNext);
+  const hSeg = hBlock.slice(hBlock.indexOf('stats:'), hBlock.indexOf('footnote:'));
+  assert.ok(hSeg.length > 0, 'harness-tax stats segment located');
+  for (const expected of ['2.0×', '$1.33 vs $0.67', '10×']) {
+    assert.ok(hSeg.includes(expected), `harness-tax stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(hBlock.includes('mechanism:'), false, 'harness-tax entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');
