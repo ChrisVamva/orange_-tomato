@@ -39,7 +39,7 @@ test('articleMetadataUsesManifest', () => {
   const metadata = getResolver()(`/articles/${ARTICLE_SLUG}`);
 
   // Raw-field precedence guards (metadata.ts:149-150): seo fields must be
-  // present and differ from fallbacks, so the ?? selection above is exercised.
+  // present and differ from fallbacks, so the ?? selection below is exercised.
   assert.ok(meta.seoTitle, 'seoTitle must be present for ?? precedence to be exercised');
   assert.notEqual(meta.seoTitle, meta.title);
   assert.ok(meta.seoDescription, 'seoDescription must be present for ?? precedence to be exercised');

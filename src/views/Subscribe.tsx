@@ -1,6 +1,10 @@
 import { Link } from 'react-router-dom';
 import { SubscribeSection } from '../components/SubscribeSection';
 import { getArticle } from '../content/articles';
+import {
+  START_HERE_LEAD_MAGNET_HEADING,
+  START_HERE_LEAD_MAGNET_BODY,
+} from '../content/start-here';
 
 /**
  * Subscribe landing page (/subscribe) — the single off-site conversion target
@@ -12,6 +16,10 @@ import { getArticle } from '../content/articles';
  * Dark mode follows the About page pattern: hand-written `.dark` rules on
  * `.subscribe-*` classes in index.css, keyed to the html.dark toggle
  * (Tailwind `dark:` now follows that toggle via `@custom-variant`).
+ *
+ * The checklist offer line above the form reuses only the approved §4
+ * heading + body wording (no new copy invented); the PDF is delivered by
+ * Kit on confirmation-link click — proven end-to-end 2026-12-11 before this line rendered.
  */
 
 const SAMPLE_SLUGS = [
@@ -43,6 +51,13 @@ export const Subscribe = () => {
         Orange Tomato publishes finished, evidence-grounded deep-dives on AI and
         agent systems. Every number is traceable to its source map, and what
         can&rsquo;t be verified is said so. New deep dives come to you by email.
+      </p>
+
+      <p>
+        <Link to="/start-here/" className="subscribe-sample-link">
+          {START_HERE_LEAD_MAGNET_HEADING}
+        </Link>
+        &ensp;&mdash;&ensp;{START_HERE_LEAD_MAGNET_BODY}
       </p>
 
       {/* The one subscribe form on this page: the default band variant,
