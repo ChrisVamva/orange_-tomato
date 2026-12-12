@@ -570,4 +570,16 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: a verification ritual added about 23 percent per ticket across 44 tickets in the Anthropic harness guide; a per-call reviewer added about 89 percent with no accuracy gain; and at a 6,000-token budget Claude resolved only 37 of 90 late-shift tickets, 41 percent, against 90 of 90 with the same countdown from 40,000 tokens. Percentages stay inside the measured toy setups; desk research, no run here.',
     ogImage: '/images/artwork/anthropic-unhobbling-diagram-cover-og.webp',
   },
+  'gemini-argon-reroute': {
+    slug: 'gemini-argon-reroute',
+    kicker: 'Gemini 4 Argon · Reroute to Carbon',
+    stats: [
+      { value: '$4.00/$20.00', label: 'Argon = Carbon, identical rates', sublabel: 'no list-price step at reroute' },
+      { value: 'Dec 15', label: 'Argon routes automatically', sublabel: 'schema swap only, no action' },
+      { value: 'Unpriced', label: 'Carbon thinking-token volume', sublabel: 'the cost lever — unquantified' },
+    ],
+    footnote: 'Google vendor docs pinned Dec 10; no calls placed.',
+    alt: 'Diagram cover: Argon and Carbon share identical 4.00 dollar input and 20.00 dollar output rates per million tokens, Argon requests route automatically to Carbon from December 15, and the real cost lever is unquantified Carbon thinking-token volume. Google vendor docs pinned December 10; no calls placed.',
+    ogImage: '/images/artwork/gemini-argon-reroute-diagram-cover-og.webp',
+  },
 };

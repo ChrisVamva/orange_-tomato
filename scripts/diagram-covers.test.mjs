@@ -419,6 +419,20 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(uBlock.includes('mechanism:'), false, 'anthropic-unhobbling entry has no mechanism field');
 }
 
+{
+  const G_SLUG = 'gemini-argon-reroute';
+  const gStart = source.indexOf(`'${G_SLUG}': {`);
+  assert.notEqual(gStart, -1, 'gemini-argon-reroute entry present in registry');
+  const gNext = source.indexOf("\n  '", gStart + 1);
+  const gBlock = source.slice(gStart, gNext === -1 ? source.indexOf('\n};', gStart) : gNext);
+  const gSeg = gBlock.slice(gBlock.indexOf('stats:'), gBlock.indexOf('footnote:'));
+  assert.ok(gSeg.length > 0, 'gemini-argon-reroute stats segment located');
+  for (const expected of ['$4.00/$20.00', 'Dec 15', 'Unpriced']) {
+    assert.ok(gSeg.includes(expected), `gemini-argon-reroute stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(gBlock.includes('mechanism:'), false, 'gemini-argon-reroute entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');
