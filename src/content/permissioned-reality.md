@@ -2,6 +2,8 @@
 
 **Short version.** I checked what wearable makers have actually shipped: immersion dials, outward awareness signals, and soundscape filters — control over how much of the world gets in, not erasure of parts of it. [PR-05] [PR-06] The essay's case is that this dimming-class control is the thin end of permissioned reality, where entering someone else's attention may one day require asking first. [PR-03] What I could not verify stays out: no selective-blur-of-people capability is asserted anywhere here. [PR-04] The draft takes no position on Meta as a product and claims no inevitability — both are hard Gate-1 limits, not findings. [Q5]
 
+![Notebook diagram: three tracks, one direction — audio reshaping ships, immersion dial ships dimming-class only, full AR gated; presence readout dial from PRESENT to IMMERSED; entry by request.](/images/artwork/permissioned-reality-notebook.svg)
+
 ## The thesis I am working from
 
 "Wearable AR makes private realities technically trivial — a defensible freedom to optimize experience whose price is negotiated in access, ownership, and the shared stories a society can still tell."

@@ -849,7 +849,12 @@
     "reality"
   ],
   "kind": "essay",
-  "keepReading": []
+  "keepReading": [
+    {
+      "slug": "save-agentic-video-reasoning",
+      "reason": "For the machine-side counterpart: agentic video loops priced against native inference, where most loops lost"
+    }
+  ]
 }
 ],
   "retired": [

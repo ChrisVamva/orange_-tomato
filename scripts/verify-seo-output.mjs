@@ -18,6 +18,9 @@ const ESSAY_SEO_TERMS = [
   'AI economy',
   'agentic economy',
   'AI daily life',
+  'permissioned reality',
+  'permissioned-reality',
+  'enclosed realities',
 ];
 for (const { kind, slug, seoTitle, seoDescription } of manifest.articles) {
   if (kind !== 'essay') continue;

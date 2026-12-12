@@ -24,7 +24,14 @@ const root = process.cwd();
 const dist = join(root, 'dist');
 const failures = [];
 
-const WAIVERS = []; // { slug, kind, reason }
+const WAIVERS = [
+  // Essays pilot (Chris ruling 2026-12-12): the Gate-2-frozen essay body cites
+  // ledger IDs inline ([PR-01]..[PR-06], [PR-03], [PR-04], [Q5]) and names the
+  // confirming judgment stage ("Stage 5"). Both are approved essay-form
+  // evidence practice, not process leakage.
+  { slug: 'permissioned-reality', kind: 'bracket-id', reason: 'Gate-2-approved inline ledger citations, Chris-ruled essay form' },
+  { slug: 'permissioned-reality', kind: 'pipeline-vocabulary', reason: 'Gate-2-approved Stage 5 judgment references, Chris-ruled essay form' },
+]; // { slug, kind, reason }
 
 function isWaived(slug, kind) {
   return WAIVERS.some((w) => w.slug === slug && w.kind === kind);
@@ -108,9 +115,29 @@ if (existsSync(join(dist, 'sitemap.xml'))) checkFile(join(dist, 'sitemap.xml'), 
 
 // llms.txt / llms-full.txt are generated-text companions: optional until
 // Task 0.3 / Task 2.4 create them, then they join the same mojibake gate.
+// Aggregate carve-out (Chris ruling 2026-12-12): these files concatenate every
+// article body, so hits identical to a waived slug's own approved source hits
+// are covered by that slug's recorded waiver. Anything beyond the waived sets
+// still fails here; per-slug source and prerender checks above are untouched.
+const waivedSourceHits = new Map();
+for (const { slug, kind } of WAIVERS) {
+  const entry = LEAKAGE_FINDERS.find(([name]) => name === kind);
+  if (!entry) continue;
+  const source = readFileSync(join(root, 'src', 'content', `${slug}.md`), 'utf8');
+  const set = waivedSourceHits.get(kind) ?? new Set();
+  for (const hit of entry[1](source)) set.add(hit);
+  waivedSourceHits.set(kind, set);
+}
 for (const file of ['llms.txt', 'llms-full.txt']) {
   const generated = join(dist, file);
-  if (existsSync(generated)) checkFile(generated, 'generated text');
+  if (!existsSync(generated)) continue;
+  const text = readFileSync(generated, 'utf8');
+  if (hasKnownMojibake(text)) failures.push(`generated text [mojibake]: ${generated}`);
+  for (const [kind, finder] of LEAKAGE_FINDERS) {
+    const waived = waivedSourceHits.get(kind) ?? new Set();
+    const hits = finder(text).filter((hit) => !waived.has(hit));
+    if (hits.length > 0) failures.push(`generated text [${kind}]: ${generated} (${hits.length})`);
+  }
 }
 
 const kitesurfHtml = readFileSync(join(dist, 'articles', 'kitesurf-browser-without-a-container', 'index.html'), 'utf8');
