@@ -390,4 +390,28 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: ERNIE-5.5-Flash-Base recited 96.3 percent of HumanEval including reference solutions and 85.4 percent of OpenBookQA under a continuation probe, while DeepSeek-V4-Flash-Base recited 9.1 percent and 0.0 percent; the Anti-Hack recomputation costs ERNIE 16.6 points, 85.17 to 68.55, moving it from first to last as a sensitivity check, not a capability measure. Preprint-reported figures; no training-corpus inspection was performed.',
     ogImage: '/images/artwork/benchleaking-benchmark-contamination-diagram-cover-og.webp',
   },
+  'jcode-cost-of-parallel-agents': {
+    slug: 'jcode-cost-of-parallel-agents',
+    kicker: 'Jcode · Cost of Parallel Agents',
+    stats: [
+      {
+        value: '3.3 MB ×19',
+        label: 'what 20 workers pay in extra RAM',
+        sublabel: '71.3 MB first + 19 × about 3.3 MB',
+      },
+      {
+        value: '71.3 MB',
+        label: 'first headless session, vendor table',
+        sublabel: 'vs 169.3 MB Claude Code · 194.1 Codex',
+      },
+      {
+        value: '19.1 ms',
+        label: 'to first input',
+        sublabel: 'vs 3,512.8 ms Claude Code',
+      },
+    ],
+    footnote: 'Vendor-measured, inspectable script; no independent rerun found.',
+    alt: 'Diagram cover: a twenty-worker jcode fan-out pays the first headless session at 71.3 MB plus nineteen additional sessions at about 3.3 MB each, versus 169.3 MB per additional session for Claude Code and 194.1 MB for Codex CLI in the same vendor table, with 19.1 ms to first input; vendor-measured figures with no independent rerun found and nothing about tokens, wall-clock, or review burden.',
+    ogImage: '/images/artwork/jcode-cost-of-parallel-agents-diagram-cover-og.webp',
+  },
 };

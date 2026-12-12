@@ -251,6 +251,22 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(bBlock.includes('mechanism:'), false, 'benchleaking entry has no mechanism field');
 }
 
+// Task 7 package 14 (jcode, 2026-12-12 exact approval): values bound to its stats
+// segment; no mechanism; published slug, no exemption.
+{
+  const J_SLUG = 'jcode-cost-of-parallel-agents';
+  const jStart = source.indexOf(`'${J_SLUG}': {`);
+  assert.notEqual(jStart, -1, 'jcode entry present in registry');
+  const jNext = source.indexOf("\n  '", jStart + 1);
+  const jBlock = source.slice(jStart, jNext === -1 ? source.indexOf('\n};', jStart) : jNext);
+  const jSeg = jBlock.slice(jBlock.indexOf('stats:'), jBlock.indexOf('footnote:'));
+  assert.ok(jSeg.length > 0, 'jcode stats segment located');
+  for (const expected of ['3.3 MB ×19', '71.3 MB', '19.1 ms']) {
+    assert.ok(jSeg.includes(expected), `jcode stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(jBlock.includes('mechanism:'), false, 'jcode entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');
