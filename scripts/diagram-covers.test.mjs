@@ -203,6 +203,22 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(bBlock.includes('mechanism:'), false, 'branching entry has no mechanism field');
 }
 
+// Task 7 package 11 (openhands, 2026-12-12 exact approval): values bound to its
+// stats segment; no mechanism; published slug, no exemption.
+{
+  const O_SLUG = 'openhands-agent-control-plane';
+  const oStart = source.indexOf(`'${O_SLUG}': {`);
+  assert.notEqual(oStart, -1, 'openhands entry present in registry');
+  const oNext = source.indexOf("\n  '", oStart + 1);
+  const oBlock = source.slice(oStart, oNext === -1 ? source.indexOf('\n};', oStart) : oNext);
+  const oSeg = oBlock.slice(oBlock.indexOf('stats:'), oBlock.indexOf('footnote:'));
+  assert.ok(oSeg.length > 0, 'openhands stats segment located');
+  for (const expected of ['$6.84 vs $3.42', '81.0%', '$0.56']) {
+    assert.ok(oSeg.includes(expected), `openhands stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(oBlock.includes('mechanism:'), false, 'openhands entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');

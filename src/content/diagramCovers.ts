@@ -318,4 +318,28 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: pasting a sibling branch in as text derailed 57.9 percent of replies on hybrid models, while mounting it into attention layers only cut off-task replies to 2.7 percent; Octopus scored 48.3 percent against 44.9 percent single-agent on BrowseComp-Plus; Hibana reports up to 3.4 times more tasks per hour on DGX Spark hardware. All figures author-reported, no independent reproduction as of 3 September 2026.',
     ogImage: '/images/artwork/branching-brain-shared-gpu-state-diagram-cover-og.webp',
   },
+  'openhands-agent-control-plane': {
+    slug: 'openhands-agent-control-plane',
+    kicker: 'OpenHands Index · Control Plane',
+    stats: [
+      {
+        value: '$6.84 vs $3.42',
+        label: 'per solved task, Fable 5 vs Opus 4.8',
+        sublabel: 'the raw winner costs most per solve',
+      },
+      {
+        value: '81.0%',
+        label: 'raw score leader, SDK v1.18.1',
+        sublabel: '$5.54 per task · 458.6s runtime',
+      },
+      {
+        value: '$0.56',
+        label: 'MiniMax M3 per solved task',
+        sublabel: 'open weights · 57.2% score',
+      },
+    ],
+    footnote: 'Published rows recomputed; no harness run performed here.',
+    alt: 'Diagram cover: Claude Fable 5 leads the OpenHands Index at 81.0 percent on SDK v1.18.1 but costs about $6.84 per solved task against $3.42 for Claude Opus 4.8, while open-weight MiniMax M3 sits at $0.56 per solved task with a 57.2 percent score. Rows are model plus harness composites recomputed from published data; no harness was run here.',
+    ogImage: '/images/artwork/openhands-agent-control-plane-diagram-cover-og.webp',
+  },
 };
