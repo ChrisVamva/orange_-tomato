@@ -433,6 +433,20 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(gBlock.includes('mechanism:'), false, 'gemini-argon-reroute entry has no mechanism field');
 }
 
+{
+  const Z_SLUG = 'zyphra-zaya-diffusion-decoding';
+  const zStart = source.indexOf(`'${Z_SLUG}': {`);
+  assert.notEqual(zStart, -1, 'zyphra-zaya-diffusion-decoding entry present in registry');
+  const zNext = source.indexOf("\n  '", zStart + 1);
+  const zBlock = source.slice(zStart, zNext === -1 ? source.indexOf('\n};', zStart) : zNext);
+  const zSeg = zBlock.slice(zBlock.indexOf('stats:'), zBlock.indexOf('footnote:'));
+  assert.ok(zSeg.length > 0, 'zyphra-zaya-diffusion-decoding stats segment located');
+  for (const expected of ['2.1x → 1.4x', '61.1%', '3.2']) {
+    assert.ok(zSeg.includes(expected), `zyphra-zaya-diffusion-decoding stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(zBlock.includes('mechanism:'), false, 'zyphra-zaya-diffusion-decoding entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');

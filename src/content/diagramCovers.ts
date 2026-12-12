@@ -582,4 +582,16 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: Argon and Carbon share identical 4.00 dollar input and 20.00 dollar output rates per million tokens, Argon requests route automatically to Carbon from December 15, and the real cost lever is unquantified Carbon thinking-token volume. Google vendor docs pinned December 10; no calls placed.',
     ogImage: '/images/artwork/gemini-argon-reroute-diagram-cover-og.webp',
   },
+  'zyphra-zaya-diffusion-decoding': {
+    slug: 'zyphra-zaya-diffusion-decoding',
+    kicker: 'Zyphra ZAYA1.5 · Diffusion Decoding',
+    stats: [
+      { value: '2.1x → 1.4x', label: 'decode speedup, 1 to 128 requests', sublabel: 'one B200 · vendor packet' },
+      { value: '61.1%', label: 'SWE-bench Verified, vendor-run', sublabel: 'Hermes harness · thinking forced on' },
+      { value: '3.2', label: 'tokens committed per pass', sublabel: '2.2 of 7 drafts accepted' },
+    ],
+    footnote: 'Vendor-reported throughout; no independent replication found.',
+    alt: 'Diagram cover: Zyphra reports decode speedup of 2.1 times at a single request falling to 1.4 times at 128 concurrent requests on one B200, 61.1 percent on SWE-bench Verified in a vendor-run harness, and 3.2 tokens committed per forward pass with 2.2 of 7 drafts accepted. All figures vendor-reported; no independent replication found.',
+    ogImage: '/images/artwork/zyphra-zaya-diffusion-decoding-diagram-cover-og.webp',
+  },
 };
