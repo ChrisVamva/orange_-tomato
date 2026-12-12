@@ -222,6 +222,10 @@
         {
           "slug": "jcode-cost-of-parallel-agents",
           "reason": "For the session-level counterpart: what parallel agents bill per session once the loop is only part of the cost"
+        },
+        {
+          "slug": "permissioned-reality",
+          "reason": "For the human-side counterpart: wearable dials that dim the world and re-mix sound around speech, and who gets those controls"
         }
       ]
     },
@@ -830,6 +834,22 @@
     "ai agents"
   ],
   "title": "Claude Code's Auto Mode Got Stricter | Orange Tomato"
+},
+{
+  "slug": "permissioned-reality",
+  "title": "Permissioned Reality Starts With Dimming | Orange Tomato",
+  "seoTitle": "Permissioned Reality Starts With Dimming | Orange Tomato",
+  "date": "2026-12-12",
+  "publishedAt": "2026-12-12T00:00:00Z",
+  "excerpt": "Wearable dials already dim the world and re-mix sound around speech. Who gets the controls, and what happens to the stories we used to share?",
+  "seoDescription": "Headsets already dim the world at the turn of a dial. Who gets that control, what it costs, and which shared stories survive the permissioned-reality age?",
+  "tags": [
+    "essays",
+    "attention",
+    "reality"
+  ],
+  "kind": "essay",
+  "keepReading": []
 }
 ],
   "retired": [

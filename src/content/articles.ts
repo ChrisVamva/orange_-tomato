@@ -30,6 +30,7 @@ import zayaContent from './zyphra-zaya-diffusion-decoding.md?raw';
 import f5Content from './f5-ai-guardrails-zero-days.md?raw';
 import manifest from './manifest.json';
 import claudeCodeAutoModeTighteningContent from "./claude-code-auto-mode-tightening.md?raw";
+import permissionedRealityContent from './permissioned-reality.md?raw';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';
@@ -145,6 +146,7 @@ const contentBySlug: Record<string, string> = {
   'zyphra-zaya-diffusion-decoding': zayaContent,
   'f5-ai-guardrails-zero-days': f5Content,
   "claude-code-auto-mode-tightening": claudeCodeAutoModeTighteningContent,
+  'permissioned-reality': permissionedRealityContent,
 };
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => {
