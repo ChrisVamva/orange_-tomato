@@ -107,6 +107,22 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(yBlock.includes('mechanism:'), false, 'ai-yield entry has no mechanism field');
 }
 
+// Task 7 package 5 (mka-benchmark, 2026-12-12 exact approval): values bound to its stats
+// segment; no mechanism; published slug, no exemption.
+{
+  const MKA_SLUG = 'mka-benchmark-graded-deliverables';
+  const mStart = source.indexOf(`'${MKA_SLUG}': {`);
+  assert.notEqual(mStart, -1, 'mka entry present in registry');
+  const mNext = source.indexOf("\n  '", mStart + 1);
+  const mBlock = source.slice(mStart, mNext === -1 ? source.indexOf('\n};', mStart) : mNext);
+  const mSeg = mBlock.slice(mBlock.indexOf('stats:'), mBlock.indexOf('footnote:'));
+  assert.ok(mSeg.length > 0, 'mka stats segment located');
+  for (const expected of ['5.1×', '57% vs 54%', '$31.97']) {
+    assert.ok(mSeg.includes(expected), `mka stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(mBlock.includes('mechanism:'), false, 'mka entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');

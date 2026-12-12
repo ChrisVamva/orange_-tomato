@@ -174,4 +174,28 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: open-weight tokens cost 87% less than closed-model tokens, but in Orange Tomato\'s worked scenarios cost per verified outcome compresses to $80.70 versus $58.01 — about 28% less — once review and retries are counted; 59% of surveyed large enterprises ran 24% over budget. Scenarios are labelled constructions from cited anchors, not an audited census.',
     ogImage: '/images/artwork/ai-yield-cost-per-verified-outcome-diagram-cover-og.webp',
   },
+  'mka-benchmark-graded-deliverables': {
+    slug: 'mka-benchmark-graded-deliverables',
+    kicker: 'MKA Benchmark · Graded Deliverables',
+    stats: [
+      {
+        value: '5.1×',
+        label: 'cost gap per task',
+        sublabel: '$31.97 vs $6.29 · AA · Dec 2',
+      },
+      {
+        value: '57% vs 54%',
+        label: 'Climb WSR, Fable 5.2 vs Carbon',
+        sublabel: 'within statistical noise',
+      },
+      {
+        value: '0',
+        label: 'input files the judge sees',
+        sublabel: 'grades deliverable vs rubric only',
+      },
+    ],
+    footnote: 'AA leaderboard snapshot, Dec 2; author inspected 2 of 10 public tasks.',
+    alt: 'Diagram cover: the top two MKA models differ about fivefold in cost per task — $31.97 versus $6.29, about 5.1 times — for Climb WSR scores of 57% versus 54% that are within statistical noise; Artificial Analysis\'s judge grades deliverables without seeing the original input files, per its own methodology.',
+    ogImage: '/images/artwork/mka-benchmark-graded-deliverables-diagram-cover-og.webp',
+  },
 };
