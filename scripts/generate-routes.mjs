@@ -23,7 +23,7 @@ if (!existsSync(manifestPath)) {
 
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 const articleSlugs = manifest.articles.map((article) => article.slug);
-const topLevelRoutes = ['archive', 'search', 'tags', 'topics', 'about', 'method', 'subscribe', 'start-here'];
+const topLevelRoutes = ['archive', 'essays', 'search', 'tags', 'topics', 'about', 'method', 'subscribe', 'start-here'];
 const tagLabels = [...new Set(manifest.articles.flatMap((article) => article.tags))];
 
 function tagSlug(tag) {
@@ -243,7 +243,7 @@ ${metadata}
       loc: `${siteOrigin}/articles/${article.slug}/`,
       lastmod: article.updatedAt ?? article.publishedAt ?? article.date,
     })),
-    ...['archive', 'tags', 'topics', 'about', 'method', 'subscribe', 'start-here'].map((route) => ({ loc: `${siteOrigin}/${route}/` })),
+    ...['archive', 'essays', 'tags', 'topics', 'about', 'method', 'subscribe', 'start-here'].map((route) => ({ loc: `${siteOrigin}/${route}/` })),
     { loc: `${siteOrigin}/about/disclosure/` },
     ...TOPIC_HUBS.map((hub) => ({ loc: `${siteOrigin}/topics/${hub.slug}/` })),
     ...tagLabels
@@ -315,7 +315,7 @@ ${metadata}
       return a.title.localeCompare(b.title);
     })
     .map(
-      (article) => `    <item>\n      <title>${escapeXml(article.title.replace(' | Orange Tomato', ''))}</title>\n      <link>${siteOrigin}/articles/${article.slug}/</link>\n      <guid>${siteOrigin}/articles/${article.slug}/</guid>\n      <description>${escapeXml(article.seoDescription ?? article.excerpt)}</description>\n      <pubDate>${rssDate(article)}</pubDate>\n    </item>`,
+      (article) => `    <item>\n      <title>${escapeXml(article.title.replace(' | Orange Tomato', ''))}</title>\n      <link>${siteOrigin}/articles/${article.slug}/</link>\n      <guid>${siteOrigin}/articles/${article.slug}/</guid>\n      <description>${escapeXml(article.seoDescription ?? article.excerpt)}</description>${article.kind === 'essay' ? '\n      <category>Essay</category>' : ''}\n      <pubDate>${rssDate(article)}</pubDate>\n    </item>`,
     )
     .join('\n');
   const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>Orange Tomato</title>\n    <link>${siteOrigin}/</link>\n    <description>${escapeXml(POSTS_DESCRIPTION)}</description>\n    <language>en-us</language>\n    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n${rssItems}\n  </channel>\n</rss>\n`;
@@ -342,7 +342,7 @@ ${metadata}
     '',
     ...manifest.articles.map((article) =>
       llmsEntry(
-        shortTitle(article.seoTitle ?? article.title),
+        article.kind === 'essay' ? `${shortTitle(article.seoTitle ?? article.title)} (Essay)` : shortTitle(article.seoTitle ?? article.title),
         `${siteOrigin}/articles/${article.slug}/`,
         article.seoDescription ?? article.excerpt,
       ),
@@ -387,7 +387,7 @@ ${metadata}
         throw new Error(`llms-full.txt: no public body for slug "${article.slug}" — refusing to emit a partial file`);
       }
       return [
-        `### ${shortTitle(article.seoTitle ?? article.title)}`,
+        `### ${article.kind === 'essay' ? `${shortTitle(article.seoTitle ?? article.title)} (Essay)` : shortTitle(article.seoTitle ?? article.title)}`,
         '',
         `${siteOrigin}/articles/${article.slug}/`,
         '',
