@@ -58,9 +58,11 @@ export interface ArticleMeta {
   /**
    * Content kind. Absent or "article" = a post in the primary Posts stream;
    * "deep-dive" = a Deep Dive: the long piece in the DEEP DIVES stream that
-   * absorbs connected articles (see the vault's Deep Dive Process).
+   * absorbs connected articles (see the vault's Deep Dive Process);
+   * "essay" = the long consequence piece in the `/essays/` stream. Essays
+   * keep the ordinary article URL shape; only the stream and callout rule change.
    */
-  kind?: 'article' | 'deep-dive';
+  kind?: 'article' | 'deep-dive' | 'essay';
   /**
    * Hand-curated "Keep reading" recommendations for the article page, in
    * priority order. Editorial data kept separate from article claims and
@@ -185,6 +187,9 @@ export function getArticle(slug: string | undefined): ArticleEntry | undefined {
 /** Entries tagged `kind: "deep-dive"`, newest first (no dedicated section). */
 export const DEEP_DIVES: ArticleEntry[] = ARTICLES.filter((entry) => entry.meta.kind === 'deep-dive');
 
+/** Entries tagged `kind: "essay"`, newest first (the `/essays/` stream). */
+export const ESSAYS: ArticleEntry[] = ARTICLES.filter((entry) => entry.meta.kind === 'essay');
+
 /**
  * Card images (kept under their original "Frontline Singles" name): the
  * dominant single image per deep-dive entry. Files live in `public/images/`;
@@ -294,10 +299,11 @@ export const POST_COVER_ALT: Record<string, string> = {
 };
 
 /**
- * Posts: the front-page stream — every published piece that is not a Deep
- * Dive, newest first.
+ * Posts: the front-page news stream — every published piece with no `kind`
+ * or `kind: "article"`, newest first. Deep Dives and Essays live in their
+ * own streams.
  */
-export const POSTS: ArticleEntry[] = ARTICLES.filter((entry) => entry.meta.kind !== 'deep-dive');
+export const POSTS: ArticleEntry[] = ARTICLES.filter((entry) => entry.meta.kind === undefined || entry.meta.kind === 'article');
 
 export function formatDate(isoDate: string): string {
   return new Date(`${isoDate}T00:00:00`).toLocaleDateString('en-US', {
