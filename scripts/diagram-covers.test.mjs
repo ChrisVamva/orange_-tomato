@@ -391,6 +391,19 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   }
   assert.equal(fBlock.includes('mechanism:'), false, 'free-tier entry has no mechanism field');
 }
+{
+  const W_SLUG = 'm365-connector-write-defaults';
+  const wStart = source.indexOf(`'${W_SLUG}': {`);
+  assert.notEqual(wStart, -1, 'm365 entry present in registry');
+  const wNext = source.indexOf("\n  '", wStart + 1);
+  const wBlock = source.slice(wStart, wNext === -1 ? source.indexOf('\n};', wStart) : wNext);
+  const wSeg = wBlock.slice(wBlock.indexOf('stats:'), wBlock.indexOf('footnote:'));
+  assert.ok(wSeg.length > 0, 'm365 stats segment located');
+  for (const expected of ['Dec 9', 'Nov 9', 'No census']) {
+    assert.ok(wSeg.includes(expected), `m365 stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(wBlock.includes('mechanism:'), false, 'm365 entry has no mechanism field');
+}
 
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);

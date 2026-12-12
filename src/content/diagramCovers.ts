@@ -546,4 +546,16 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: six free tiers leave or narrow into 2027, with Val Town code going read-only on January 10, 2027 before full shutdown, Deno Deploy sunsetting in April 2027, Koyeb and CockroachDB free plans gone for new users, and Mistral and Hugging Face narrowing — while Supabase, Neon, Vercel Hobby and Gemini free tiers remain usable under stated caps and conditions. Vendor pages re-checked 2026-12-09; several dates remain unresolved.',
     ogImage: '/images/artwork/free-tier-depreciation-diagram-cover-og.webp',
   },
+  'm365-connector-write-defaults': {
+    slug: 'm365-connector-write-defaults',
+    kicker: 'Microsoft 365 · Write-Tool Defaults',
+    stats: [
+      { value: 'Dec 9', label: 'write tools flipped to Needs approval', sublabel: 'still-blocked write tools turned on' },
+      { value: 'Nov 9', label: 'context, not the event', sublabel: 'Teams Always-allow history' },
+      { value: 'No census', label: 'no tenant count, no misuse established', sublabel: 'unaudited default, not a breach' },
+    ],
+    footnote: 'Vendor doc read live Dec 10; desk research.',
+    alt: 'Diagram cover: on or after December 9, Microsoft 365 write tools still blocked by default were turned on in Needs approval mode unless an admin had set them to Blocked, with HIPAA-enabled organizations excluded from the exceptions; November 9 governs Teams Always-allow history and is context, not the event; no public tenant census and no established misuse incident exist, so this is an unaudited default, not a measured breach.',
+    ogImage: '/images/artwork/m365-connector-write-defaults-diagram-cover-og.webp',
+  },
 };
