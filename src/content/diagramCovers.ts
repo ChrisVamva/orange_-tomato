@@ -510,4 +510,16 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: on the December Artificial Analysis map, Haiku 5.5 at index 37 and Ember at 36, both priced at $0.10/$0.50, sit 7 or more index points above every other sub-$0.15 model; MiniMax-M4 at index 47 priced at $0.80/$3.10 beats Muse Spark 1.3 at 37 and Qwen4 Max at 43 while charging less on both input and output price; the map covered 22 mid-tier models. Desk research on December pins; dominance re-derived, index values quoted not re-measured.',
     ogImage: '/images/artwork/mid-tier-value-map-diagram-cover-og.webp',
   },
+  'dime-tier-map': {
+    slug: 'dime-tier-map',
+    kicker: 'Dime Tier Map · December 9 Cut',
+    stats: [
+      { value: '~41 at $0.07', label: 'Ember 1.1 Max vs Haiku 37', sublabel: 'higher score, lower price — both axes' },
+      { value: '100,000', label: 'token line where Haiku reprices', sublabel: 'five times base above it' },
+      { value: '27–29', label: 'the $0.14–0.15 swarm scored', sublabel: 'a tier, not a ranking' },
+    ],
+    footnote: 'AA Dec-9 pull; Haiku rates from Anthropic pricing page.',
+    alt: 'Diagram cover: Muse Ember 1.1 Max scores about 41 at $0.07 in and $0.35 out against Claude Haiku 5.5 Max at about 37 at $0.10 in and $0.50 out; Haiku charges five times base above 100,000 tokens so no $0.10 Haiku exists above that line, and the $0.14 to $0.15 swarm clusters at 27 to 29 as a tier, not a ranking. December 9 AA pull, desk research.',
+    ogImage: '/images/artwork/dime-tier-map-diagram-cover-og.webp',
+  },
 };
