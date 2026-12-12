@@ -497,6 +497,13 @@ for (const section of ['Articles', 'Topics', 'Method']) {
   assert.match(llmsFull, new RegExp(`^## ${section}$`, 'm'), `llms-full.txt must have a ${section} section`);
 }
 const shortTitleOf = (title) => title.replace(/\s+/g, ' ').trim().replace(' | Orange Tomato', '');
+// Essays share both llms listings with articles but carry an explicit item label.
+for (const { kind, slug, seoTitle, title } of manifest.articles) {
+  if (kind !== 'essay') continue;
+  const labelledTitle = `${shortTitleOf(seoTitle ?? title)} (Essay)`;
+  assert.ok(llms.includes(labelledTitle), `llms.txt must label essay ${slug} as ${labelledTitle}`);
+  assert.ok(llmsFull.includes(labelledTitle), `llms-full.txt must label essay ${slug} as ${labelledTitle}`);
+}
 for (const entry of manifest.articles) {
   assert.ok(
     llmsFull.includes(`https://orange-tomato.com/articles/${entry.slug}/`),

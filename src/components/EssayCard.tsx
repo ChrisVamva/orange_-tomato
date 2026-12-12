@@ -9,10 +9,8 @@ import { DiagramCover } from './DiagramCover';
 
 interface EssayCardProps {
   entry: ArticleEntry;
-  /** Position in the listing: index 0 carries the LCP boost. */
-  index: number;
   isDarkMode: boolean;
-  /** Full-width lead-tile variant (page-1 featured essay). */
+  /** Full-width lead tile whose DiagramCover is the page-1 LCP artwork. */
   featured?: boolean;
 }
 

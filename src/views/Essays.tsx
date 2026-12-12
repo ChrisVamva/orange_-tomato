@@ -48,16 +48,22 @@ export const Essays = ({ isDarkMode }: EssaysProps) => {
       <h1 className="sr-only">Essays</h1>
       {featuredEntry && (
         <div className="max-w-6xl mx-auto">
-          <EssayCard entry={featuredEntry} index={0} isDarkMode={isDarkMode} featured />
+          <EssayCard entry={featuredEntry} isDarkMode={isDarkMode} featured />
         </div>
       )}
       <ul className={featuredEntry ? 'posts-article-list max-w-6xl mx-auto grid gap-6 sm:grid-cols-3 mt-6' : 'posts-article-list max-w-6xl mx-auto grid gap-6 sm:grid-cols-3'}>
-        {gridArticles.map((entry, index) => (
+        {gridArticles.map((entry) => (
           <li key={entry.meta.slug} className="min-w-0">
-            <EssayCard entry={entry} index={featuredEntry ? index + 1 : index} isDarkMode={isDarkMode} />
+            <EssayCard entry={entry} isDarkMode={isDarkMode} />
           </li>
         ))}
       </ul>
+
+      {ESSAYS.length === 0 && (
+        <p className={`max-w-6xl mx-auto text-sm leading-relaxed ${isDarkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
+          First essays are forthcoming.
+        </p>
+      )}
 
       <nav aria-label="Pagination" className="mt-10 flex items-center justify-end gap-3">
         <button
