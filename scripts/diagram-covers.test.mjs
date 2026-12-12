@@ -139,6 +139,22 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(sBlock.includes('mechanism:'), false, 'agent-sandbox entry has no mechanism field');
 }
 
+// Task 7 package 7 (cross-tenant-kv, 2026-12-12 exact approval): values bound to its
+// stats segment; no mechanism; published slug, no exemption.
+{
+  const X_SLUG = 'cross-tenant-kv-cache-isolation';
+  const xStart = source.indexOf(`'${X_SLUG}': {`);
+  assert.notEqual(xStart, -1, 'cross-tenant entry present in registry');
+  const xNext = source.indexOf("\n  '", xStart + 1);
+  const xBlock = source.slice(xStart, xNext === -1 ? source.indexOf('\n};', xStart) : xNext);
+  const xSeg = xBlock.slice(xBlock.indexOf('stats:'), xBlock.indexOf('footnote:'));
+  assert.ok(xSeg.length > 0, 'cross-tenant stats segment located');
+  for (const expected of ['681,280', '155', '~2.04M']) {
+    assert.ok(xSeg.includes(expected), `cross-tenant stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(xBlock.includes('mechanism:'), false, 'cross-tenant entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');

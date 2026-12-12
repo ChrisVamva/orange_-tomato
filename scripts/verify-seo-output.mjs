@@ -499,7 +499,6 @@ console.log('Verified llms-full.txt.');
 
 // --- Share images (Task 2.2) ---
 const SHARE_SLUGS = [
-  'cross-tenant-kv-cache-isolation',
   'openhands-agent-control-plane',
   'kitesurf-browser-without-a-container',
   'jcode-cost-of-parallel-agents',
@@ -531,7 +530,7 @@ for (const slug of ['recursive-flint-laptop-coding-model', 'openai-aurora-image-
 
 // Diagram-cover migrated slugs (Task 7): registry og (live DiagramCover
 // share render) takes precedence over any retained -share.webp asset.
-for (const slug of ['ai-yield-cost-per-verified-outcome', 'mka-benchmark-graded-deliverables', 'agent-sandbox-escape-propensity']) {
+for (const slug of ['ai-yield-cost-per-verified-outcome', 'mka-benchmark-graded-deliverables', 'agent-sandbox-escape-propensity', 'cross-tenant-kv-cache-isolation']) {
   const diagramPath = `/images/artwork/${slug}-diagram-cover-og.webp`;
   assert.ok(existsSync(join(dist, diagramPath.slice(1))), `${slug} diagram og derivative must exist in dist`);
   const html = htmlAt(`/articles/${slug}/`);

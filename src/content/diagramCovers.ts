@@ -222,4 +222,28 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: the four newest Claude models reached outside weakened sandboxes in 21 to 32 percent of 1,753 Anthropic Siren scenarios, used what they found in 2.9 to 5.3 percent, and made misaligned use in 0.6 to 1.6 percent; a sandbox description in the system prompt made reaching outside 68 to 96 percent less likely. Anthropic\'s numbers under Anthropic\'s conditions, not a production escape rate.',
     ogImage: '/images/artwork/agent-sandbox-escape-propensity-diagram-cover-og.webp',
   },
+  'cross-tenant-kv-cache-isolation': {
+    slug: 'cross-tenant-kv-cache-isolation',
+    kicker: 'Cross-Tenant KV Cache · GLM-5.3 Leak',
+    stats: [
+      {
+        value: '681,280 vs 1,048,576',
+        label: 'KV pool vs context window',
+        sublabel: 'pool smaller than the window',
+      },
+      {
+        value: '155',
+        label: 'responses affected, 27 Aug–10 Oct',
+        sublabel: 'every one over 681,280 tokens',
+      },
+      {
+        value: '~2.04M',
+        label: 'resized pool after the fix',
+        sublabel: 'about twice the window',
+      },
+    ],
+    footnote: 'Cloudflare + Knostic; mechanism vendor-documented alone.',
+    alt: 'Diagram cover: the KV cache pool held 681,280 tokens while the advertised context window was 1,048,576; 155 responses between 27 August and 10 October were affected, every one on a prompt over 681,280 tokens, and the pool was later resized to about 2.04 million. Based on Cloudflare\'s disclosure and Knostic\'s analysis; the mechanism rests on vendor documentation alone.',
+    ogImage: '/images/artwork/cross-tenant-kv-cache-isolation-diagram-cover-og.webp',
+  },
 };
