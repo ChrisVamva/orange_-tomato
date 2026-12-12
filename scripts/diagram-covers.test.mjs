@@ -378,6 +378,19 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   }
   assert.equal(cBlock.includes('mechanism:'), false, 'context-compression entry has no mechanism field');
 }
+{
+  const F_SLUG = 'free-tier-depreciation';
+  const fStart = source.indexOf(`'${F_SLUG}': {`);
+  assert.notEqual(fStart, -1, 'free-tier entry present in registry');
+  const fNext = source.indexOf("\n  '", fStart + 1);
+  const fBlock = source.slice(fStart, fNext === -1 ? source.indexOf('\n};', fStart) : fNext);
+  const fSeg = fBlock.slice(fBlock.indexOf('stats:'), fBlock.indexOf('footnote:'));
+  assert.ok(fSeg.length > 0, 'free-tier stats segment located');
+  for (const expected of ['Dec 10', '6 leave', '4 survive']) {
+    assert.ok(fSeg.includes(expected), `free-tier stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(fBlock.includes('mechanism:'), false, 'free-tier entry has no mechanism field');
+}
 
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);

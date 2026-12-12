@@ -534,4 +534,16 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: context-mode reports a median 99.4 percent of output bytes kept out of context on bench rows of 10 KB or more, while its offline replay on real transcripts reports a corpus saving of 1.1 percent; about 2,000 fixed tokens per session bought nothing on small tasks, and headroom totals about 41 percent on four seeded payloads. Vendor-reported figures at pinned commits, desk-only reading.',
     ogImage: '/images/artwork/context-compression-audit-diagram-cover-og.webp',
   },
+  'free-tier-depreciation': {
+    slug: 'free-tier-depreciation',
+    kicker: 'Free Tier Depreciation · 2027',
+    stats: [
+      { value: 'Dec 10', label: 'Val Town code goes read-only', sublabel: 'shutdown January 10, 2027 · six tiers leaving' },
+      { value: '6 leave', label: '2 shutdowns · 2 exits · 2 narrowing', sublabel: 'Val Town to Hugging Face' },
+      { value: '4 survive', label: 'with stated caps and conditions', sublabel: 'Supabase · Neon · Vercel · Gemini' },
+    ],
+    footnote: 'Desk checks on Dec-9 vendor pages; unresolved dates stay unresolved.',
+    alt: 'Diagram cover: six free tiers leave or narrow into 2027, with Val Town code going read-only on January 10, 2027 before full shutdown, Deno Deploy sunsetting in April 2027, Koyeb and CockroachDB free plans gone for new users, and Mistral and Hugging Face narrowing — while Supabase, Neon, Vercel Hobby and Gemini free tiers remain usable under stated caps and conditions. Vendor pages re-checked 2026-12-09; several dates remain unresolved.',
+    ogImage: '/images/artwork/free-tier-depreciation-diagram-cover-og.webp',
+  },
 };
