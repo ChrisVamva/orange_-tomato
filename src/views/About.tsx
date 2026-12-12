@@ -27,6 +27,12 @@ const PORTRAIT_ALT =
 
 const START_HERE: { to: string; title: string; description: string }[] = [
   {
+    to: '/magazine/volume-1/',
+    title: 'Orange Tomato Magazine — Volume 1',
+    description:
+      'The seven chapters in one curated issue, in reader-journey order — how a cited score is judged, what a system carries forward, who authorized it to act, and who must act when it fails. Read the full issue in the Notebook Edition.',
+  },
+  {
     to: '/start-here/',
     title: START_HERE_H1,
     description: START_HERE_INTRO,

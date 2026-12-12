@@ -155,7 +155,9 @@ try {
     const target = entry.redirectTo;
     const absoluteTarget = new URL(`${target.replace(/\/+$/, '')}/`, siteOrigin).href;
     const safeTarget = escapeHtml(target);
-    const linkLabel = 'Read the piece that replaces it';
+    const linkLabel = target.startsWith('/magazine/')
+      ? 'Read the magazine issue'
+      : 'Read the piece that replaces it';
     const description = 'This story is no longer published by Orange Tomato.';
     const metadata = serializeSeoMetadata({
       title: 'This story is no longer published | Orange Tomato',
@@ -244,6 +246,7 @@ ${metadata}
       lastmod: article.updatedAt ?? article.publishedAt ?? article.date,
     })),
     ...['archive', 'essays', 'tags', 'topics', 'about', 'method', 'subscribe', 'start-here'].map((route) => ({ loc: `${siteOrigin}/${route}/` })),
+    { loc: `${siteOrigin}/magazine/volume-1/` },
     { loc: `${siteOrigin}/about/disclosure/` },
     ...TOPIC_HUBS.map((hub) => ({ loc: `${siteOrigin}/topics/${hub.slug}/` })),
     ...tagLabels

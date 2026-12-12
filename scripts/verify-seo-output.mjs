@@ -149,7 +149,7 @@ const fullNav = (homeHtml.match(/data-nav="full"[^>]*>([\s\S]*?)<\/div>/) ?? [])
 const compactNav = (homeHtml.match(/data-nav="compact"[^>]*>([\s\S]*?)<\/div>/) ?? [])[1] ?? '';
 assert.ok(fullNav.length > 0, 'header must render a full desktop nav');
 assert.ok(compactNav.length > 0, 'header must render a compact narrow nav');
-const desktopOrder = ['Home', 'Topics', 'Essays', 'Archive', 'Search', 'Tags', 'About'];
+const desktopOrder = ['Home', 'Magazine', 'Topics', 'Archive', 'Essays', 'Search', 'Tags', 'About'];
 let lastIndex = -1;
 for (const label of desktopOrder) {
   const at = fullNav.indexOf(`>${label}<`);
@@ -168,7 +168,7 @@ assert.ok(moreBlock.includes('<summary'), 'the More disclosure must be a native 
 for (const label of ['Archive', 'Tags', 'About']) {
   assert.ok(moreBlock.includes(`>${label}<`), `More disclosure must contain ${label}`);
 }
-assert.ok(!homeHtml.includes('href="/magazine/volume-1/"'), 'header must not link the retired Magazine issue');
+assert.ok(homeHtml.includes('href="/magazine/volume-1/"'), 'header must link the Magazine issue');
 assert.ok(homeHtml.includes('href="/rss.xml"'), 'footer must link the RSS feed');
 assert.ok(homeHtml.includes('href="/subscribe/"'), 'footer must link the subscribe landing page');
 assert.ok(homeHtml.includes('https://x.com/infosted'), 'footer must link the verified X profile');
@@ -339,22 +339,22 @@ assert.match(retiredHtml, /<meta property="og:title" content=/, 'retired route s
 const retiredMagazinePath = '/articles/when-systems-fail/';
 const retiredMagazineHtml = htmlAt(retiredMagazinePath);
 assert.match(retiredMagazineHtml, /<meta name="robots" content="noindex,follow"/);
-assert.match(retiredMagazineHtml, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/"/);
-assert.match(retiredMagazineHtml, /<meta http-equiv="refresh" content="0; url=\/"/);
-assert.match(retiredMagazineHtml, /<a href="\/">Read the piece that replaces it<\/a>/);
+assert.match(retiredMagazineHtml, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/magazine\/volume-1\/"/);
+assert.match(retiredMagazineHtml, /<meta http-equiv="refresh" content="0; url=\/magazine\/volume-1\/"/);
+assert.match(retiredMagazineHtml, /<a href="\/magazine\/volume-1\/">Read the magazine issue<\/a>/);
 const retiredIssuePath = '/magazine/volume-1/issue/';
 const retiredIssueHtml = htmlAt(retiredIssuePath);
 assert.match(retiredIssueHtml, /<meta name="robots" content="noindex,follow"/);
 assert.match(retiredIssueHtml, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/"/);
 assert.match(retiredIssueHtml, /<meta http-equiv="refresh" content="0; url=\/"/);
 assert.match(retiredIssueHtml, /<a href="\/">Browse the latest posts<\/a>/);
-// Task 3 cutover: 3 absorbed Dives retire to the site home, October to the site home.
+// Vol-1 features absorbed into the live magazine issue (un-retired 2026-12-12): stubs point at it.
 for (const slug of ['agent-runtime-state-and-recovery', 'shell-decides-approval-screens', 'agent-tooling-attack-surface']) {
   const stub = htmlAt(`/articles/${slug}/`);
   assert.match(stub, /<meta name="robots" content="noindex,follow"/, `${slug} stub robots`);
-  assert.match(stub, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/"/, `${slug} stub canonical`);
-  assert.match(stub, /<meta http-equiv="refresh" content="0; url=\/"/, `${slug} stub refresh`);
-  assert.match(stub, /<a href="\/">Read the piece that replaces it<\/a>/, `${slug} stub anchor`);
+  assert.match(stub, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/magazine\/volume-1\/"/, `${slug} stub canonical`);
+  assert.match(stub, /<meta http-equiv="refresh" content="0; url=\/magazine\/volume-1\/"/, `${slug} stub refresh`);
+  assert.match(stub, /<a href="\/magazine\/volume-1\/">Read the magazine issue<\/a>/, `${slug} stub anchor`);
 }
 // October retires in place to a section-free target (the site home).
 const octoberStub = htmlAt('/articles/october-2026-model-releases/');
@@ -391,6 +391,7 @@ const expectedLocs = [
   'https://orange-tomato.com/about/',
   'https://orange-tomato.com/about/disclosure/',
   'https://orange-tomato.com/method/',
+  'https://orange-tomato.com/magazine/volume-1/',
   'https://orange-tomato.com/subscribe/',
   'https://orange-tomato.com/start-here/',
   'https://orange-tomato.com/topics/release-audits/',
@@ -453,13 +454,13 @@ for (const item of rssItems) {
 
 console.log(`Verified RSS feed (${manifest.articles.length} items).`);
 
-// --- Magazine Volume 1 retired (Structure Updates Phase 5) ---
-assert.ok(!existsSync(join(dist, 'magazine', 'volume-1', 'index.html')), 'no live magazine issue page in the build');
+// --- Magazine Volume 1 live (un-retired 2026-12-12, Chris) ---
+assert.ok(existsSync(join(dist, 'magazine', 'volume-1', 'index.html')), 'magazine issue page ships in the build');
 assert.ok(!existsSync(join(dist, 'magazine', 'volume-1', 'volume-1-october-november-2026.pdf')), 'no magazine PDF in the build');
-assert.ok(!locs.some((loc) => loc.includes('/magazine/')), 'the sitemap must not list any magazine URL');
+assert.ok(locs.some((loc) => loc.includes('/magazine/volume-1/')), 'the sitemap must list the magazine issue URL');
 assert.ok(!locs.some((loc) => loc.endsWith('.pdf')), 'the sitemap must not list any PDF');
 
-console.log('Verified the Magazine Volume 1 retirement (no live page, no sitemap URL).');
+console.log('Verified the Magazine Volume 1 issue (live page + sitemap URL, no PDF).');
 
 // --- llms.txt (Task 0.3) ---
 const llms = readFileSync(join(dist, 'llms.txt'), 'utf8');

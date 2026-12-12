@@ -1,4 +1,4 @@
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Logo } from './Logo';
 
 interface HeaderProps {
@@ -8,6 +8,7 @@ interface HeaderProps {
 
 const primaryNavItems = [
   { to: '/', label: 'Home', end: true },
+  { to: '/magazine/volume-1', label: 'Magazine', end: true },
   { to: '/topics', label: 'Topics', end: false },
   { to: '/essays', label: 'Essays', end: false },
   { to: '/search', label: 'Search', end: false },
@@ -28,11 +29,25 @@ const desktopNavItems = [
   ...moreNavItems.slice(1),
 ];
 
-const renderNavItem = (item: {
-  to: string | { pathname: string; hash: string };
-  label: string;
-  end: boolean;
-}) => (
+const renderNavItem = (
+  item: {
+    to: string | { pathname: string; hash: string };
+    label: string;
+    end: boolean;
+  },
+  magazineActive: boolean,
+) =>
+  item.to === '/magazine/volume-1' ? (
+    <a
+      key={item.to}
+      href="/magazine/volume-1/"
+      className={`nav-link-brutalist px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs whitespace-nowrap ${
+        magazineActive ? 'text-orange-500 dark:text-orange-400 border-orange-500' : ''
+      }`}
+    >
+      {item.label}
+    </a>
+  ) : (
   <NavLink
     key={typeof item.to === 'string' ? item.to : `${item.to.pathname}${item.to.hash}`}
     to={item.to}
@@ -45,9 +60,12 @@ const renderNavItem = (item: {
   >
     {item.label}
   </NavLink>
-);
+  )
+;
 
 export const Header = ({ isDarkMode, toggleDarkMode }: HeaderProps) => {
+  const location = useLocation();
+  const magazineActive = location.pathname.startsWith('/magazine');
   return (
     <header className="header-brutalist">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 py-5">
@@ -74,7 +92,7 @@ export const Header = ({ isDarkMode, toggleDarkMode }: HeaderProps) => {
                 destinations visible; Archive, Tags, and About live in a
                 native keyboard-operable More disclosure. */}
             <div data-nav="compact" className="flex sm:hidden flex-wrap items-center gap-1 min-w-0 max-w-full">
-              {primaryNavItems.map((item) => renderNavItem(item))}
+              {primaryNavItems.map((item) => renderNavItem(item, magazineActive))}
               <details>
                 <summary className="nav-link-brutalist px-1.5 py-1 text-[11px] whitespace-nowrap cursor-pointer">
                   More
@@ -85,7 +103,7 @@ export const Header = ({ isDarkMode, toggleDarkMode }: HeaderProps) => {
             {/* Full row: sm and up shows every destination, Home first
                 and About after the content sections. */}
             <div data-nav="full" className="hidden sm:flex flex-wrap items-center gap-1 sm:gap-3">
-              {desktopNavItems.map((item) => renderNavItem(item))}
+              {desktopNavItems.map((item) => renderNavItem(item, magazineActive))}
             </div>
           </nav>
 
