@@ -15,12 +15,17 @@ function MechanismStrip({ data, isDarkMode }: { data: DiagramCoverData; isDarkMo
   const mech = data.mechanism;
   if (!mech) return null;
   const outer = (mech.totalLayers - mech.middleLayers) / 2;
+  const leftPct = (outer / mech.totalLayers) * 100;
+  const widthPct = (mech.middleLayers / mech.totalLayers) * 100;
   const plain = isDarkMode ? 'bg-[#FAF6EE]/30' : 'bg-[#1a1512]/25';
   const bracketBorder = isDarkMode ? 'border-[#FAF6EE]' : 'border-[#1a1512]';
   return (
     <div aria-hidden="true" className="mt-3">
-      <div className="flex px-[25%]">
-        <div className="-mb-px w-full border-t-2 border-x-2 pt-0.5 text-center">
+      <div className="flex">
+        <div
+          className="-mb-px border-t-2 border-x-2 pt-0.5 text-center"
+          style={{ marginLeft: `${leftPct}%`, width: `${widthPct}%` }}
+        >
           <span
             className={`border ${bracketBorder} px-1 font-mono text-[9px] leading-tight sm:text-[10px]`}
             style={{ fontFamily: MONO }}
@@ -50,9 +55,12 @@ function MechanismStrip({ data, isDarkMode }: { data: DiagramCoverData; isDarkMo
  * Visual text is aria-hidden behind the role="img" alt, mirroring the <img> contract.
  */
 export const DiagramCover = ({ data, featured = false, isDarkMode }: DiagramCoverProps) => {
-  const [hook, ...rest] = data.stats;
-  const mechStat = data.mechanism ? rest[0] : undefined;
-  const tailStats = data.mechanism ? rest.slice(1) : rest;
+  const [hook] = data.stats;
+  const mech = data.mechanism;
+  // Mechanism stat bound by value prefix (e.g. "24 → ~48"), never by position.
+  const mechIndex = mech ? data.stats.findIndex((s, i) => i > 0 && s.value.startsWith(`${mech.totalLayers} `)) : -1;
+  const mechStat = mechIndex >= 0 ? data.stats[mechIndex] : undefined;
+  const tailStats = data.stats.filter((_, i) => i !== 0 && i !== mechIndex);
   return (
     <span
       role="img"
@@ -70,7 +78,7 @@ export const DiagramCover = ({ data, featured = false, isDarkMode }: DiagramCove
           <div className="flex items-start justify-between gap-3">
             {data.kicker ? (
               <p
-                className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#0e7490] sm:text-xs"
+                className={`text-[10px] font-bold uppercase tracking-[0.18em] sm:text-xs ${isDarkMode ? 'text-[#8fd8e8]' : 'text-[#0e7490]'}`}
                 style={{ fontFamily: MONO }}
               >
                 {data.kicker}

@@ -24,8 +24,19 @@ const statCount = (block.match(/value:/g) ?? []).length;
 assert.ok(statCount >= 1 && statCount <= 3, `pilot stats count ${statCount} within 1-3`);
 
 // Pilot stat values match the quote-locked inputs (Task 1 fixture values).
+// Final-review I-2: values are bound to the stats segment only — a changed stat
+// value must fail even if the same string survives in alt/footnote prose.
+const statsSegment = block.slice(block.indexOf('stats:'), block.indexOf('mechanism:'));
+assert.ok(statsSegment.length > 0, 'pilot stats segment located');
 for (const expected of ['+38%', '24 → ~48', '152K', '110K', '~20GB', '32GB']) {
-  assert.ok(block.includes(expected), `pilot block contains quote-locked value ${expected}`);
+  assert.ok(statsSegment.includes(expected), `pilot stats segment contains quote-locked value ${expected}`);
+}
+// Final-review I-2/I-3: bracket label must state the registry's replays count.
+{
+  const replays = block.match(/replays:\s*(\d+)/);
+  const bracket = block.match(/bracketLabel:\s*'([^']+)'/);
+  assert.ok(replays && bracket, 'pilot mechanism replays + bracketLabel present');
+  assert.ok(bracket[1].includes(`×${replays[1]}`), `pilot bracketLabel states replays ×${replays[1]} (got "${bracket[1]}")`);
 }
 
 // Quarantined figure never appears in a diagram cover.
@@ -73,6 +84,17 @@ for (const slug of entryKeys) {
     assert.ok(total && middle && replays, `${slug}: mechanism fields present`);
     assert.ok(Number(middle[1]) < Number(total[1]), `${slug}: middleLayers < totalLayers`);
     assert.ok(Number(replays[1]) >= 1, `${slug}: replays >= 1`);
+    // Final-review I-3: outer blocks must split evenly on both sides.
+    assert.equal((Number(total[1]) - Number(middle[1])) % 2, 0, `${slug}: (totalLayers-middleLayers) even`);
+    // Final-review I-2: bracketLabel must state the replays count, not freehand.
+    const bracket = entry.match(/bracketLabel:\s*'([^']+)'/);
+    assert.ok(bracket && bracket[1].includes(`×${replays[1]}`), `${slug}: bracketLabel states replays ×${replays[1]}`);
+    // Final-review I-3: the mechanism stat is identified by value prefix = totalLayers.
+    const segStart = entry.indexOf('stats:');
+    const segEndRel = entry.slice(segStart).search(/\n\s+(mechanism|footnote|annotator|alt):/);
+    const seg = entry.slice(segStart, segEndRel === -1 ? undefined : segStart + segEndRel);
+    const statValues = [...seg.matchAll(/value:\s*'([^']+)'/g)].map((m) => m[1]);
+    assert.ok(statValues.some((v) => v.startsWith(`${total[1]} `)), `${slug}: a stat value starts with totalLayers (${total[1]})`);
   }
   if (entry.includes('footnote:')) {
     const fn = entry.match(/footnote:\s*'([^']+)'/);
@@ -81,4 +103,26 @@ for (const slug of entryKeys) {
   const og = entry.match(/ogImage:\s*'([^']+)'/);
   assert.ok(og && existsSync(join(root, 'public', og[1])), `${slug}: og file exists`);
 }
+// ---- Final whole-branch review fix pass (component binding) ----
+const component = readFileSync(join(root, 'src/components/DiagramCover.tsx'), 'utf8');
+function relLuminance(hex) {
+  const c = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+function contrast(a, b) {
+  const [hi, lo] = [relLuminance(a), relLuminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+// I-1: dark-mode kicker color must clear 4.5:1 on the dark board (#1a1512).
+{
+  const m = component.match(/isDarkMode \? 'text-\[#([0-9a-fA-F]{6})\]'/);
+  assert.ok(m, 'component picks a distinct dark-mode kicker color');
+  const ratio = contrast(m[1], '1a1512');
+  assert.ok(ratio >= 4.5, `dark kicker #${m[1]} contrast ${ratio.toFixed(2)}:1 >= 4.5:1 on #1a1512`);
+}
+// I-3: bracket position computed from mechanism counts, never pilot-hardcoded.
+assert.equal(component.includes('px-[25%]'), false, 'bracket not hardcoded at px-[25%]');
+assert.ok(component.includes('leftPct') && component.includes('widthPct'), 'bracket left/width computed as percentages');
+// I-3: mechanism stat bound by totalLayers value prefix, not stats position.
+assert.ok(/findIndex/.test(component) && /startsWith\(`\$\{mech\.totalLayers\}/.test(component), 'mechStat resolved via totalLayers prefix findIndex');
 console.log(`diagram-covers.test.mjs PASS (${PILOT_SLUG}, ${statCount} stats, og ${ogMatch[1]}; contract entries: ${entryKeys.join(', ')})`);

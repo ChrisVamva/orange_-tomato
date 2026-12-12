@@ -14,6 +14,11 @@ export interface DiagramCoverStat {
   sublabel?: string;
 }
 
+/**
+ * Mechanism binding convention: one stat's value starts with `${totalLayers} `
+ * (e.g. '24 → ~48'); DiagramCover resolves the mechanism stat by that prefix.
+ * bracketLabel must state `×${replays}` (contract-tested).
+ */
 export interface DiagramCoverMechanism {
   totalLayers: number;
   middleLayers: number;
