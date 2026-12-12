@@ -365,6 +365,19 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   }
   assert.equal(tBlock.includes('mechanism:'), false, 'dime-tier entry has no mechanism field');
 }
+{
+  const C_SLUG = 'context-compression-audit';
+  const cStart = source.indexOf(`'${C_SLUG}': {`);
+  assert.notEqual(cStart, -1, 'context-compression entry present in registry');
+  const cNext = source.indexOf("\n  '", cStart + 1);
+  const cBlock = source.slice(cStart, cNext === -1 ? source.indexOf('\n};', cStart) : cNext);
+  const cSeg = cBlock.slice(cBlock.indexOf('stats:'), cBlock.indexOf('footnote:'));
+  assert.ok(cSeg.length > 0, 'context-compression stats segment located');
+  for (const expected of ['99.4% vs 1.1%', '~2,000', '41%']) {
+    assert.ok(cSeg.includes(expected), `context-compression stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(cBlock.includes('mechanism:'), false, 'context-compression entry has no mechanism field');
+}
 
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);

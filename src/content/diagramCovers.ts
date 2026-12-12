@@ -522,4 +522,16 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: Muse Ember 1.1 Max scores about 41 at $0.07 in and $0.35 out against Claude Haiku 5.5 Max at about 37 at $0.10 in and $0.50 out; Haiku charges five times base above 100,000 tokens so no $0.10 Haiku exists above that line, and the $0.14 to $0.15 swarm clusters at 27 to 29 as a tier, not a ranking. December 9 AA pull, desk research.',
     ogImage: '/images/artwork/dime-tier-map-diagram-cover-og.webp',
   },
+  'context-compression-audit': {
+    slug: 'context-compression-audit',
+    kicker: 'Context Compression · Byte vs Token Audit',
+    stats: [
+      { value: '99.4% vs 1.1%', label: 'bytes out vs corpus saving', sublabel: 'context-mode · bench vs replay' },
+      { value: '~2,000', label: 'fixed tokens per session', sublabel: 'small tasks paid it, saved nothing' },
+      { value: '41%', label: 'headroom total, four payloads', sublabel: '178,024 to 104,261 tokens' },
+    ],
+    footnote: 'Vendor-reported at pinned commits; desk-only reading.',
+    alt: 'Diagram cover: context-mode reports a median 99.4 percent of output bytes kept out of context on bench rows of 10 KB or more, while its offline replay on real transcripts reports a corpus saving of 1.1 percent; about 2,000 fixed tokens per session bought nothing on small tasks, and headroom totals about 41 percent on four seeded payloads. Vendor-reported figures at pinned commits, desk-only reading.',
+    ogImage: '/images/artwork/context-compression-audit-diagram-cover-og.webp',
+  },
 };
