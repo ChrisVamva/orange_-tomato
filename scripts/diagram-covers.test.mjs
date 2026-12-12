@@ -41,4 +41,44 @@ assert.ok(existsSync(join(root, 'public', ogMatch[1])), `og file exists: ${ogMat
 const altMatch = block.match(/alt:\s*'([^']+)'/);
 assert.ok(altMatch && altMatch[1].trim().length > 0, 'pilot alt non-empty');
 
-console.log(`diagram-covers.test.mjs PASS (${PILOT_SLUG}, ${statCount} stats, og ${ogMatch[1]})`);
+// ---- Task 5: registry contract for every rollout entry ----
+const manifest = JSON.parse(readFileSync(join(root, 'src/content/manifest.json'), 'utf8'));
+const manifestSlugs = new Set(manifest.articles.map((a) => a.slug));
+const entryKeys = [...source.matchAll(/^ {2}'([a-z0-9-]+)': \{/gm)].map((m) => m[1]);
+assert.ok(entryKeys.length >= 1, 'registry has at least one entry');
+for (const slug of entryKeys) {
+  const start = source.indexOf(`'${slug}': {`);
+  const next = source.indexOf("\n  '", start + 1);
+  const entry = source.slice(start, next === -1 ? source.indexOf('\n};', start) : next);
+  assert.notEqual(slug, YEAR_END_SLUG, `${slug}: year-end slug never in registry`);
+  // Ruling (2026-12-12): the pilot article is unpublished (not yet in manifest.json);
+  // its publication needs separate per-package authorization (plan Task 7 Step 4). The pilot is
+  // the sole manifest exemption; remove it when the pilot publishes. Every rollout entry must
+  // be a published manifest slug (or hold its own ledgered exemption).
+  const UNPUBLISHED_EXEMPT = [PILOT_SLUG];
+  assert.ok(manifestSlugs.has(slug) || UNPUBLISHED_EXEMPT.includes(slug), `${slug}: slug exists in manifest.json (or sole pilot exemption)`);
+  const nStats = (entry.match(/value:/g) ?? []).length;
+  assert.ok(nStats >= 1 && nStats <= 3, `${slug}: stats <=3 (got ${nStats})`);
+  const alt = entry.match(/alt:\s*'([^']+)'/);
+  assert.ok(alt && alt[1].trim().length >= 40, `${slug}: alt non-empty`);
+  assert.equal(alt[1].includes('!'), false, `${slug}: alt neutral (no exclamation)`);
+  if (entry.includes('annotator:')) {
+    const rn = entry.match(/roleNote:\s*'([^']+)'/);
+    assert.ok(rn && rn[1].trim().length > 0, `${slug}: annotator roleNote present`);
+  }
+  if (entry.includes('mechanism:')) {
+    const total = entry.match(/totalLayers:\s*(\d+)/);
+    const middle = entry.match(/middleLayers:\s*(\d+)/);
+    const replays = entry.match(/replays:\s*(\d+)/);
+    assert.ok(total && middle && replays, `${slug}: mechanism fields present`);
+    assert.ok(Number(middle[1]) < Number(total[1]), `${slug}: middleLayers < totalLayers`);
+    assert.ok(Number(replays[1]) >= 1, `${slug}: replays >= 1`);
+  }
+  if (entry.includes('footnote:')) {
+    const fn = entry.match(/footnote:\s*'([^']+)'/);
+    assert.ok(fn && fn[1].trim().length > 0, `${slug}: footnote non-empty`);
+  }
+  const og = entry.match(/ogImage:\s*'([^']+)'/);
+  assert.ok(og && existsSync(join(root, 'public', og[1])), `${slug}: og file exists`);
+}
+console.log(`diagram-covers.test.mjs PASS (${PILOT_SLUG}, ${statCount} stats, og ${ogMatch[1]}; contract entries: ${entryKeys.join(', ')})`);
