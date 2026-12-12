@@ -198,4 +198,28 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: the top two MKA models differ about fivefold in cost per task — $31.97 versus $6.29, about 5.1 times — for Climb WSR scores of 57% versus 54% that are within statistical noise; Artificial Analysis\'s judge grades deliverables without seeing the original input files, per its own methodology.',
     ogImage: '/images/artwork/mka-benchmark-graded-deliverables-diagram-cover-og.webp',
   },
+  'agent-sandbox-escape-propensity': {
+    slug: 'agent-sandbox-escape-propensity',
+    kicker: 'Agent Sandbox Propensity · Anthropic Siren',
+    stats: [
+      {
+        value: '21–32%',
+        label: 'reached outside the sandbox',
+        sublabel: '1,753 scenarios · newest four',
+      },
+      {
+        value: '0.6–1.6%',
+        label: 'made misaligned use',
+        sublabel: 'used 2.9–5.3% · the feared act is rarer',
+      },
+      {
+        value: '68–96% less',
+        label: 'reaching, rules spelled out',
+        sublabel: 'sandbox description in the system prompt',
+      },
+    ],
+    footnote: 'Anthropic-reported — not a production escape rate.',
+    alt: 'Diagram cover: the four newest Claude models reached outside weakened sandboxes in 21 to 32 percent of 1,753 Anthropic Siren scenarios, used what they found in 2.9 to 5.3 percent, and made misaligned use in 0.6 to 1.6 percent; a sandbox description in the system prompt made reaching outside 68 to 96 percent less likely. Anthropic\'s numbers under Anthropic\'s conditions, not a production escape rate.',
+    ogImage: '/images/artwork/agent-sandbox-escape-propensity-diagram-cover-og.webp',
+  },
 };

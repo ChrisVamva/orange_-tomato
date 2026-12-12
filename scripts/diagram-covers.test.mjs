@@ -123,6 +123,22 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(mBlock.includes('mechanism:'), false, 'mka entry has no mechanism field');
 }
 
+// Task 7 package 6 (agent-sandbox, 2026-12-12 exact approval): values bound to its stats
+// segment; no mechanism; published slug, no exemption.
+{
+  const SANDBOX_SLUG = 'agent-sandbox-escape-propensity';
+  const sStart = source.indexOf(`'${SANDBOX_SLUG}': {`);
+  assert.notEqual(sStart, -1, 'agent-sandbox entry present in registry');
+  const sNext = source.indexOf("\n  '", sStart + 1);
+  const sBlock = source.slice(sStart, sNext === -1 ? source.indexOf('\n};', sStart) : sNext);
+  const sSeg = sBlock.slice(sBlock.indexOf('stats:'), sBlock.indexOf('footnote:'));
+  assert.ok(sSeg.length > 0, 'agent-sandbox stats segment located');
+  for (const expected of ['21–32%', '0.6–1.6%', '68–96% less']) {
+    assert.ok(sSeg.includes(expected), `agent-sandbox stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(sBlock.includes('mechanism:'), false, 'agent-sandbox entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');
