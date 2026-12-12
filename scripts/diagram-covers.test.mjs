@@ -339,6 +339,19 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   }
   assert.equal(mBlock.includes('mechanism:'), false, 'minimax entry has no mechanism field');
 }
+{
+  const D_SLUG = 'mid-tier-value-map';
+  const dStart = source.indexOf(`'${D_SLUG}': {`);
+  assert.notEqual(dStart, -1, 'mid-tier entry present in registry');
+  const dNext = source.indexOf("\n  '", dStart + 1);
+  const dBlock = source.slice(dStart, dNext === -1 ? source.indexOf('\n};', dStart) : dNext);
+  const dSeg = dBlock.slice(dBlock.indexOf('stats:'), dBlock.indexOf('footnote:'));
+  assert.ok(dSeg.length > 0, 'mid-tier stats segment located');
+  for (const expected of ['7+ pts', '47 cheaper', '22 models']) {
+    assert.ok(dSeg.includes(expected), `mid-tier stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(dBlock.includes('mechanism:'), false, 'mid-tier entry has no mechanism field');
+}
 
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);

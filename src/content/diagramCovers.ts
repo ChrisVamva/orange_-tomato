@@ -498,4 +498,16 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: Artificial Analysis scores MiniMax M4 at 47 on its Intelligence Index at $1.74 per task in 16.6 minutes, slower than the median; the API costs $0.80 per million input tokens and $3.10 per million output, triple-read across three sources; the open weights and license remain promised, not published. Desk research against the pricing page, the repo, and independent runs.',
     ogImage: '/images/artwork/minimax-m4-pre-release-audit-diagram-cover-og.webp',
   },
+  'mid-tier-value-map': {
+    slug: 'mid-tier-value-map',
+    kicker: 'Mid-Tier Value Map · December Pins',
+    stats: [
+      { value: '7+ pts', label: 'two $0.10 models, above all peers', sublabel: 'Haiku 5.5 · 37 — Ember · 36' },
+      { value: '47 cheaper', label: 'M4 beats Spark 1.3 and Qwen4', sublabel: '$0.80/$3.10 vs $1.25/$4.25 and $1.50/$4.50' },
+      { value: '22 models', label: 'AA Index v5.0.2, Dec-5 pull', sublabel: 'index vs input and output price' },
+    ],
+    footnote: 'AA Dec-5 pull; dominance re-derived. Desk research.',
+    alt: 'Diagram cover: on the December Artificial Analysis map, Haiku 5.5 at index 37 and Ember at 36, both priced at $0.10/$0.50, sit 7 or more index points above every other sub-$0.15 model; MiniMax-M4 at index 47 priced at $0.80/$3.10 beats Muse Spark 1.3 at 37 and Qwen4 Max at 43 while charging less on both input and output price; the map covered 22 mid-tier models. Desk research on December pins; dominance re-derived, index values quoted not re-measured.',
+    ogImage: '/images/artwork/mid-tier-value-map-diagram-cover-og.webp',
+  },
 };
