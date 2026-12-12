@@ -47,6 +47,7 @@ export const KeepReading = ({ entry, isDarkMode }: KeepReadingProps) => {
               >
                 {target.meta.title.replace(' | Orange Tomato', '')}
               </Link>
+              {target.meta.kind === 'essay' ? ' · Essay' : ''}
             </h3>
             <p className={`mt-1.5 text-sm leading-relaxed ${isDarkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
               {reason}

@@ -9,6 +9,7 @@ interface HeaderProps {
 const primaryNavItems = [
   { to: '/', label: 'Home', end: true },
   { to: '/topics', label: 'Topics', end: false },
+  { to: '/essays', label: 'Essays', end: false },
   { to: '/search', label: 'Search', end: false },
   { to: '/start-here', label: 'Start here', end: false },
 ];
@@ -21,10 +22,9 @@ const moreNavItems = [
 
 // Desktop order: Home first, content sections next, About after those sections.
 const desktopNavItems = [
-  ...primaryNavItems.slice(0, 2),
+  ...primaryNavItems.slice(0, 3),
   moreNavItems[0],
-  primaryNavItems[2],
-  primaryNavItems[3],
+  ...primaryNavItems.slice(3),
   ...moreNavItems.slice(1),
 ];
 
@@ -70,7 +70,7 @@ export const Header = ({ isDarkMode, toggleDarkMode }: HeaderProps) => {
           <div className="flex flex-wrap items-center justify-end gap-1 sm:gap-3 ml-auto min-w-0">
           {/* Primary navigation */}
           <nav aria-label="Site" className="flex items-center min-w-0">
-            {/* Compact row: narrow viewports keep the five primary
+            {/* Compact row: narrow viewports keep the six primary
                 destinations visible; Archive, Tags, and About live in a
                 native keyboard-operable More disclosure. */}
             <div data-nav="compact" className="flex sm:hidden flex-wrap items-center gap-1 min-w-0 max-w-full">

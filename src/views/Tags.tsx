@@ -37,7 +37,7 @@ export const Tags = ({ isDarkMode }: TagsProps) => {
                 </Link>
               </h2>
               <p className="mt-2 text-xs font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                {formatDate(entry.meta.date)} · {entry.readTimeMinutes} min read · {entry.meta.tags.join(', ')}
+                {formatDate(entry.meta.date)} · {entry.readTimeMinutes} min read · {entry.meta.tags.join(', ')}{entry.meta.kind === 'essay' ? ' · Essay' : ''}
               </p>
               <p className={`mt-2 leading-relaxed ${isDarkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
                 {entry.meta.excerpt}

@@ -40,6 +40,12 @@ export const Footer = ({ isDarkMode }: FooterProps) => {
               RSS
             </a>
             <Link
+              to="/essays/"
+              className={`text-[10px] font-bold uppercase tracking-widest hover:underline focus-visible:outline-3 focus-visible:outline-orange-500 focus-visible:outline-offset-2 ${isDarkMode ? 'text-zinc-400 hover:text-orange-400' : 'text-zinc-600 hover:text-orange-600'}`}
+            >
+              Essays
+            </Link>
+            <Link
               to="/subscribe/"
               className={`text-[10px] font-bold uppercase tracking-widest hover:underline focus-visible:outline-3 focus-visible:outline-orange-500 focus-visible:outline-offset-2 ${isDarkMode ? 'text-zinc-400 hover:text-orange-400' : 'text-zinc-600 hover:text-orange-600'}`}
             >
