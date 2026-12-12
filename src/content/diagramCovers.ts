@@ -294,4 +294,28 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: the reported RSIAgent OSWorld 2.0 partial credit rises from 71.97 to 78.98, a plus 7.01 move built by replacing 41 of 82 scores with RSI entries while retaining baselines for the rest; ALE Near-term partial credit rises from 83.75 to 84.82 with 19 of 67 entries replaced. Both are author-reported mixed aggregates, not matched reruns, and no independent matched rerun was found.',
     ogImage: '/images/artwork/rsia-agent-training-free-improvement-diagram-cover-og.webp',
   },
+  'branching-brain-shared-gpu-state': {
+    slug: 'branching-brain-shared-gpu-state',
+    kicker: 'Octopus · Shared KV Branching',
+    stats: [
+      {
+        value: '57.9% → 2.7%',
+        label: 'off-task replies, text vs attention mount',
+        sublabel: 'Octopus authors · Qwen3.5-4B',
+      },
+      {
+        value: '48.3% vs 44.9%',
+        label: 'BrowseComp-Plus, Octopus vs single-agent',
+        sublabel: 'author-reported',
+      },
+      {
+        value: '3.4×',
+        label: 'tasks per hour, Hibana on DGX Spark',
+        sublabel: 'hardware-conditional',
+      },
+    ],
+    footnote: 'Author-reported; no independent reproduction as of 2026-09-03.',
+    alt: 'Diagram cover: pasting a sibling branch in as text derailed 57.9 percent of replies on hybrid models, while mounting it into attention layers only cut off-task replies to 2.7 percent; Octopus scored 48.3 percent against 44.9 percent single-agent on BrowseComp-Plus; Hibana reports up to 3.4 times more tasks per hour on DGX Spark hardware. All figures author-reported, no independent reproduction as of 3 September 2026.',
+    ogImage: '/images/artwork/branching-brain-shared-gpu-state-diagram-cover-og.webp',
+  },
 };

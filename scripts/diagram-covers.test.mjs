@@ -187,6 +187,22 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(rBlock.includes('mechanism:'), false, 'rsia entry has no mechanism field');
 }
 
+// Task 7 package 10 (branching-brain, 2026-12-12 exact approval): values bound to its
+// stats segment; no mechanism; published slug, no exemption.
+{
+  const B_SLUG = 'branching-brain-shared-gpu-state';
+  const bStart = source.indexOf(`'${B_SLUG}': {`);
+  assert.notEqual(bStart, -1, 'branching entry present in registry');
+  const bNext = source.indexOf("\n  '", bStart + 1);
+  const bBlock = source.slice(bStart, bNext === -1 ? source.indexOf('\n};', bStart) : bNext);
+  const bSeg = bBlock.slice(bBlock.indexOf('stats:'), bBlock.indexOf('footnote:'));
+  assert.ok(bSeg.length > 0, 'branching stats segment located');
+  for (const expected of ['57.9% → 2.7%', '48.3% vs 44.9%', '3.4×']) {
+    assert.ok(bSeg.includes(expected), `branching stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(bBlock.includes('mechanism:'), false, 'branching entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');
