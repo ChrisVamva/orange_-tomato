@@ -405,6 +405,20 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(wBlock.includes('mechanism:'), false, 'm365 entry has no mechanism field');
 }
 
+{
+  const U_SLUG = 'anthropic-unhobbling';
+  const uStart = source.indexOf(`'${U_SLUG}': {`);
+  assert.notEqual(uStart, -1, 'anthropic-unhobbling entry present in registry');
+  const uNext = source.indexOf("\n  '", uStart + 1);
+  const uBlock = source.slice(uStart, uNext === -1 ? source.indexOf('\n};', uStart) : uNext);
+  const uSeg = uBlock.slice(uBlock.indexOf('stats:'), uBlock.indexOf('footnote:'));
+  assert.ok(uSeg.length > 0, 'anthropic-unhobbling stats segment located');
+  for (const expected of ['+23%', '+89%', '37 of 90']) {
+    assert.ok(uSeg.includes(expected), `anthropic-unhobbling stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(uBlock.includes('mechanism:'), false, 'anthropic-unhobbling entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');

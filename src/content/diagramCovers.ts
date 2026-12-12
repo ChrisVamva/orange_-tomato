@@ -558,4 +558,16 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: on or after December 9, Microsoft 365 write tools still blocked by default were turned on in Needs approval mode unless an admin had set them to Blocked, with HIPAA-enabled organizations excluded from the exceptions; November 9 governs Teams Always-allow history and is context, not the event; no public tenant census and no established misuse incident exist, so this is an unaudited default, not a measured breach.',
     ogImage: '/images/artwork/m365-connector-write-defaults-diagram-cover-og.webp',
   },
+  'anthropic-unhobbling': {
+    slug: 'anthropic-unhobbling',
+    kicker: 'Anthropic Unhobbling · Harness Costs',
+    stats: [
+      { value: '+23%', label: 'verification ritual cost per ticket', sublabel: '44 tickets · Anthropic guide, Dec 8' },
+      { value: '+89%', label: 'per-call reviewer added cost', sublabel: 'no accuracy gain · n unstated' },
+      { value: '37 of 90', label: 'resolved at 6,000-token budget', sublabel: '41% · nothing enforces limit' },
+    ],
+    footnote: 'Vendor guide recomputed; independent rebuild cited. Desk research.',
+    alt: 'Diagram cover: a verification ritual added about 23 percent per ticket across 44 tickets in the Anthropic harness guide; a per-call reviewer added about 89 percent with no accuracy gain; and at a 6,000-token budget Claude resolved only 37 of 90 late-shift tickets, 41 percent, against 90 of 90 with the same countdown from 40,000 tokens. Percentages stay inside the measured toy setups; desk research, no run here.',
+    ogImage: '/images/artwork/anthropic-unhobbling-diagram-cover-og.webp',
+  },
 };
