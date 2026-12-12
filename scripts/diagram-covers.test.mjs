@@ -461,6 +461,20 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(f5Block.includes('mechanism:'), false, 'f5-ai-guardrails-zero-days entry has no mechanism field');
 }
 
+{
+  const A2_SLUG = 'claude-code-auto-mode-tightening';
+  const a2Start = source.indexOf(`'${A2_SLUG}': {`);
+  assert.notEqual(a2Start, -1, 'claude-code-auto-mode-tightening entry present in registry');
+  const a2Next = source.indexOf("\n  '", a2Start + 1);
+  const a2Block = source.slice(a2Start, a2Next === -1 ? source.indexOf('\n};', a2Start) : a2Next);
+  const a2Seg = a2Block.slice(a2Block.indexOf('stats:'), a2Block.indexOf('footnote:'));
+  assert.ok(a2Seg.length > 0, 'claude-code-auto-mode-tightening stats segment located');
+  for (const expected of ['2 paths', 'Bare Bash', 'Dec 9']) {
+    assert.ok(a2Seg.includes(expected), `claude-code-auto-mode-tightening stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(a2Block.includes('mechanism:'), false, 'claude-code-auto-mode-tightening entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');

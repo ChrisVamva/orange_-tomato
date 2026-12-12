@@ -606,4 +606,16 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: Shadowserver counts more than 14,600 internet-facing BIG-IP APM instances exposed (outer bound, not a victim count); both the APM eval-injection RCE and the AI Guardrails SSRF were added to CISA KEV on 9 December 2026 with 15 December deadlines; whether the Guardrails SSRF reaches model endpoints or only local network resources could not be verified.',
     ogImage: '/images/artwork/f5-ai-guardrails-zero-days-diagram-cover-og.webp',
   },
+  'claude-code-auto-mode-tightening': {
+    slug: 'claude-code-auto-mode-tightening',
+    kicker: 'Claude Code · Auto Mode Tightens',
+    stats: [
+      { value: '2 paths', label: 'approval paths narrowed, one release', sublabel: 'v2.1.345 · sandboxed Bash + skill hooks' },
+      { value: 'Bare Bash', label: 'now asks for sandboxed too', sublabel: 'now checked like any other' },
+      { value: 'Dec 9', label: 'release date, confirmed on-page', sublabel: 'desk read · nothing tested here' },
+    ],
+    footnote: 'Vendor changelog v2.1.345; desk research, no runs made.',
+    alt: 'Diagram cover: Claude Code v2.1.345 narrowed two approval paths in auto mode, sandboxed Bash commands checked like any other and skill, command and agent hook approvals ignored, while settings and plugin hooks still approve. Based on the vendor changelog read as desk research; nothing was tested.',
+    ogImage: '/images/artwork/claude-code-auto-mode-tightening-diagram-cover-og.webp',
+  },
 };
