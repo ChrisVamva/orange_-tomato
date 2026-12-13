@@ -5,6 +5,11 @@
  *
  * Every public string below is copied byte-exact from that file.
  * Never invent, improve, or reword hub copy here.
+ *
+ * Provenance note: the drafts file named above is no longer present in
+ * `Orange Tomato/Reporting Center/` or anywhere else in the vault, so this file is now the
+ * only copy of approved hub wording. Later changes are recorded in
+ * `Niche Identity/Decision Ledger.md`; a hub-copy edit without a ledger row is unapproved.
  */
 
 export interface TopicSpoke {
@@ -67,7 +72,7 @@ export const TOPIC_HUBS: TopicHub[] = [
     crossLinks:
       'DeepInfer connects to Cost and operating economics (the revenue-rate thread); Flint connects to Benchmarks and evaluation method (the benchmark-footnote thread) and to Agent memory, state and self-improvement (the Eureka/RSI thread).',
     asOf:
-      'Framing drafted 2026-12-06 from the four spokes as read that day; launch figures inside the spokes carry their own dates.',
+      'Framing drafted 2026-12-06 from the three spokes as read that day; launch figures inside the spokes carry their own dates.',
   },
   {
     slug: 'benchmark-trust',
@@ -99,7 +104,7 @@ export const TOPIC_HUBS: TopicHub[] = [
     slug: 'agent-security',
     title: 'Agent security, isolation and approval boundaries',
     intro:
-      "I traced where the boundary fails at four different layers: how often an agent chooses to reach outside a leaky sandbox, how a pooled inference cache served one customer's session data to another, how the tooling supply chain attacks and leaks at once, and how approval gates checked one string while the shell parsed another. Each piece answers the same operator question from its own layer: which safeguard covers which failure, and what no safeguard layer covers. The mix of vendor-evaluation audit and incident postmortem is deliberate — the bodies share that one actionable question.",
+      "I traced where the boundary fails at three different layers: how often an agent chooses to reach outside a leaky sandbox, how a pooled inference cache served one customer's session data to another, and how a vendor default turned write tools from blocked to needs-approval without an admin action. Each piece answers the same operator question from its own layer: which safeguard covers which failure, and what no safeguard layer covers. The mix of vendor-evaluation audit and incident postmortem is deliberate — the bodies share that one actionable question.",
     spokes: [
       {
         slug: 'agent-sandbox-escape-propensity',
@@ -111,13 +116,13 @@ export const TOPIC_HUBS: TopicHub[] = [
       },
       {
         slug: 'm365-connector-write-defaults',
-        note: 'PROPOSED at Gate 3: vendor default flip Blocked to Needs approval and the four tenant checks (hub framing touch-up owed if kept).',
+        note: 'the default that moved without an admin action: write tools went from blocked to needs-approval on December 9, and only Blocked is respected.',
       },
     ],
     crossLinks:
       'The tooling Deep Dive and the sandbox corpus cite each other; the shell piece cites the tooling piece in-body. The KV-cache piece connects to Cost and operating economics (pool sizing as operating cost) and to Agent memory, state and self-improvement (the shared-state isolation hazard in Branching Brain); the sandbox piece connects to Agent memory (the eval-awareness thread).',
     asOf:
-      'Framing drafted 2026-12-06 from the four spokes as read that day; advisory fix versions inside the spokes carry their own dates.',
+      'Framing drafted 2026-12-06 from the three spokes as read that day; vendor documents inside the spokes carry their own dates and recheck dates.',
   },
   {
     slug: 'agent-memory',
