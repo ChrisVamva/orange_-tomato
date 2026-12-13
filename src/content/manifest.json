@@ -195,10 +195,6 @@
         {
           "slug": "branching-brain-shared-gpu-state",
           "reason": "For the shared-state design that makes isolation a cost line, not an assumption"
-        },
-        {
-          "slug": "mlflow-trace-cross-experiment-leak",
-          "reason": "For the same isolation question on a different surface: a trace tag let an authenticated user read another experiment's trace data, and 3.18.0 now refuses the write."
         }
       ]
     },
@@ -884,29 +880,6 @@
     {
       "slug": "agent-sandbox-escape-propensity",
       "reason": "For the sandbox as a boundary that can be measured: how often agents reach outside a leaky one"
-    }
-  ]
-}
-,
-{
-  "slug": "mlflow-trace-cross-experiment-leak",
-  "title": "MLflow Trace Isolation: The Tag That Crossed Experiments | Orange Tomato",
-  "seoTitle": "MLflow Trace Isolation: What 3.18.0 Fixed | Orange Tomato",
-  "date": "2026-12-13",
-  "publishedAt": "2026-12-13T12:00:00Z",
-  "excerpt": "An authenticated user could repoint a trace tag at another experiment and read its data. MLflow 3.18.0 blocks the write; here is what to check.",
-  "seoDescription": "MLflow 3.18.0 fixes a tracing isolation failure: an authenticated user could read trace data from other experiments. What changed, and what to check.",
-  "tags": [
-    "ai agents"
-  ],
-  "keepReading": [
-    {
-      "slug": "cross-tenant-kv-cache-isolation",
-      "reason": "For the same isolation question at the cache layer: a pooled inference cache served one customer's data to another"
-    },
-    {
-      "slug": "agent-sandbox-escape-propensity",
-      "reason": "For the boundary as something measured rather than assumed: how often agents reach outside a leaky sandbox"
     }
   ]
 }

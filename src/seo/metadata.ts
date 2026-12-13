@@ -49,7 +49,6 @@ const SHARE_IMAGES: Record<string, string> = {
   'gemini-argon-reroute': '/images/artwork/gemini-argon-reroute-share.webp',
   'zyphra-zaya-diffusion-decoding': '/images/artwork/zyphra-zaya-diffusion-decoding-share.webp',
   'claude-code-sandbox-mcp-session': '/images/artwork/claude-code-sandbox-mcp-session-cover-og.webp',
-  'mlflow-trace-cross-experiment-leak': '/images/artwork/mlflow-trace-cross-experiment-leak-cover-og.webp',
 };
 
 function absoluteUrl(path: string): string {
