@@ -824,6 +824,10 @@
     {
       "reason": "For the other half of the harness question: what the layer around the model costs when the model is held fixed",
       "slug": "harness-tax-audit"
+    },
+    {
+      "reason": "For the next release's execution side: which bwrap and socat the sandbox starts, and when commands run unsandboxed",
+      "slug": "claude-code-sandbox-mcp-session"
     }
   ],
   "publishedAt": "2026-12-11T00:00:00Z",
@@ -853,6 +857,29 @@
     {
       "slug": "save-agentic-video-reasoning",
       "reason": "For the machine-side counterpart: agentic video loops priced against native inference, where most loops lost"
+    }
+  ]
+}
+,
+{
+  "slug": "claude-code-sandbox-mcp-session",
+  "title": "Claude Code v2.1.346: Sandbox, MCP Results, and Re-Checks | Orange Tomato",
+  "seoTitle": "Claude Code Sandbox: v2.1.346 MCP Changes | Orange Tomato",
+  "date": "2026-12-13",
+  "publishedAt": "2026-12-13T00:00:00Z",
+  "excerpt": "Claude Code v2.1.346 starts the system's bwrap and socat on Linux, keeps its program read-only, and files large background MCP results. What to check.",
+  "seoDescription": "Claude Code v2.1.346 starts the system's bwrap and socat on Linux and runs commands unsandboxed if the sandbox can't start. What to check.",
+  "tags": [
+    "ai agents"
+  ],
+  "keepReading": [
+    {
+      "slug": "claude-code-auto-mode-tightening",
+      "reason": "For the approval-side predecessor: the previous release's auto-mode tightening, which this piece does not re-report"
+    },
+    {
+      "slug": "agent-sandbox-escape-propensity",
+      "reason": "For the sandbox as a boundary that can be measured: how often agents reach outside a leaky one"
     }
   ]
 }

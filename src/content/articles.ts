@@ -31,6 +31,7 @@ import f5Content from './f5-ai-guardrails-zero-days.md?raw';
 import manifest from './manifest.json';
 import claudeCodeAutoModeTighteningContent from "./claude-code-auto-mode-tightening.md?raw";
 import permissionedRealityContent from './permissioned-reality.md?raw';
+import claudeCodeSandboxMcpSessionContent from "./claude-code-sandbox-mcp-session.md?raw";
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';
@@ -147,6 +148,7 @@ const contentBySlug: Record<string, string> = {
   'f5-ai-guardrails-zero-days': f5Content,
   "claude-code-auto-mode-tightening": claudeCodeAutoModeTighteningContent,
   'permissioned-reality': permissionedRealityContent,
+  "claude-code-sandbox-mcp-session": claudeCodeSandboxMcpSessionContent,
 };
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => {
@@ -235,6 +237,7 @@ export const POST_COVERS: Record<string, string> = {
   'zyphra-zaya-diffusion-decoding': '/images/artwork/zyphra-zaya-diffusion-decoding-cover.webp',
   'f5-ai-guardrails-zero-days': '/images/artwork/f5-ai-guardrails-zero-days-cover.webp',
   "claude-code-auto-mode-tightening": "/images/artwork/claude-code-auto-mode-tightening-cover.webp",
+  "claude-code-sandbox-mcp-session": "/images/artwork/claude-code-sandbox-mcp-session-cover-og.webp",
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -298,6 +301,7 @@ export const POST_COVER_ALT: Record<string, string> = {
   'f5-ai-guardrails-zero-days':
     'Isometric blueprint: a network-edge appliance with red alert trails beside a Kubernetes-operator scan sidecar firing a red arrow that shatters at an amber UNKNOWN boundary, with ghosted model-endpoint and training-data silhouettes beyond it.',
   "claude-code-auto-mode-tightening": "Orange Tomato and Miri the Researcher at a brass sandbox console, its barrier gate lowered across the command slot; token-chips wait at the gate while one is held under a review lamp.",
+  "claude-code-sandbox-mcp-session": "Diagram cover: Claude Code v2.1.346 has one breaking change in its changelog, saves background MCP results over 50,000 characters to a file, and lets a tool declare up to 500,000 characters; on Linux the sandbox now starts the system's bwrap and socat.",
 };
 
 /**
