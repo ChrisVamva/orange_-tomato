@@ -864,6 +864,14 @@ html.dark body {
   overflow-wrap: anywhere;
 }
 
+.article-prose th,
+.article-prose td {
+  /* Long unbreakable tokens, such as code spans and identifiers, must wrap
+     instead of setting a column's minimum width.
+     Presentation only: source text unchanged. */
+  overflow-wrap: anywhere;
+}
+
 .article-page-dark .article-prose a {
   color: #ff9b70;
 }
