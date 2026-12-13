@@ -237,7 +237,7 @@ export const POST_COVERS: Record<string, string> = {
   'zyphra-zaya-diffusion-decoding': '/images/artwork/zyphra-zaya-diffusion-decoding-cover.webp',
   'f5-ai-guardrails-zero-days': '/images/artwork/f5-ai-guardrails-zero-days-cover.webp',
   "claude-code-auto-mode-tightening": "/images/artwork/claude-code-auto-mode-tightening-cover.webp",
-  "claude-code-sandbox-mcp-session": "/images/artwork/claude-code-sandbox-mcp-session-cover-og.webp",
+  "claude-code-sandbox-mcp-session": "/images/artwork/claude-code-sandbox-mcp-session-cover.webp",
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
