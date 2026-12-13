@@ -173,6 +173,10 @@
         {
           "slug": "claude-code-auto-mode-tightening",
           "reason": "For the approval-side sequel: when the sandbox stops implying approval in Claude Code auto mode"
+        },
+        {
+          "slug": "pydantic-ai-code-mode-ssrf",
+          "reason": "For the boundary one layer out: how a harness rebuilt tool data as a file and turned it into a fetch, and which Pydantic AI versions carry the fix"
         }
       ]
     },
@@ -907,6 +911,29 @@
     {
       "slug": "agent-sandbox-escape-propensity",
       "reason": "For the boundary as something measured rather than assumed: how often agents reach outside a leaky sandbox"
+    }
+  ]
+}
+,
+{
+  "slug": "pydantic-ai-code-mode-ssrf",
+  "title": "Pydantic AI CodeMode SSRF: the second fix | Orange Tomato",
+  "seoTitle": "Pydantic AI CodeMode SSRF: the second fix | Orange Tomato",
+  "date": "2026-12-13",
+  "publishedAt": "2026-12-13T12:00:00Z",
+  "excerpt": "A tool result shaped like a file made the next Pydantic AI model request fetch it. The December fix records what the harness handed in. What to move, and what to check.",
+  "seoDescription": "A mapping shaped like a file item made the next Pydantic AI model request fetch a URL or an s3:// object. What 2.80.0 changed, and what 2.81.0 changed.",
+  "tags": [
+    "ai agents"
+  ],
+  "keepReading": [
+    {
+      "slug": "agent-sandbox-escape-propensity",
+      "reason": "For the boundary as something measured rather than promised: how often agents reach outside a leaky sandbox"
+    },
+    {
+      "slug": "cross-tenant-kv-cache-isolation",
+      "reason": "For the same isolation question one layer down: a pooled inference cache serving one customer's data to another"
     }
   ]
 }

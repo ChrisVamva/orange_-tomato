@@ -50,6 +50,7 @@ const SHARE_IMAGES: Record<string, string> = {
   'zyphra-zaya-diffusion-decoding': '/images/artwork/zyphra-zaya-diffusion-decoding-share.webp',
   'claude-code-sandbox-mcp-session': '/images/artwork/claude-code-sandbox-mcp-session-cover-og.webp',
   'mlflow-trace-cross-experiment-leak': '/images/artwork/mlflow-trace-cross-experiment-leak-cover-og.webp',
+  'pydantic-ai-code-mode-ssrf': '/images/artwork/pydantic-ai-code-mode-ssrf-cover-og.webp',
 };
 
 function absoluteUrl(path: string): string {

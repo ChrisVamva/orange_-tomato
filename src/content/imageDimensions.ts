@@ -58,6 +58,7 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
   'claude-code-auto-mode-tightening': { width: 864, height: 1152 },
   'claude-code-sandbox-mcp-session': { width: 2310, height: 1100 },
   'mlflow-trace-cross-experiment-leak': { width: 2310, height: 1100 },
+  'pydantic-ai-code-mode-ssrf': { width: 2310, height: 1100 },
 };
 
 /** Article body images, keyed by exact markdown `src`. */
@@ -91,6 +92,7 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/prime-agent-self-improving-rlm-harness-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/claude-code-sandbox-mcp-session-lead.webp': { width: 1536, height: 1024 },
   '/images/artwork/mlflow-trace-cross-experiment-leak-lead.webp': { width: 1536, height: 1024 },
+  '/images/artwork/pydantic-ai-code-mode-ssrf-lead.webp': { width: 1536, height: 1024 },
   '/images/artwork/save-agentic-video-reasoning-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/when-systems-fail-comic-1.webp': { width: 1200, height: 800 },
   '/images/artwork/when-systems-fail-comic-2.webp': { width: 1200, height: 800 },
