@@ -67,6 +67,7 @@ CLASS1_SLUGS = [
     "f5-ai-guardrails-zero-days",  # addendum 2026-12-11 (5097444)
     "claude-code-auto-mode-tightening",  # Stage 7 2026-12-11 (P03-1)
     "claude-code-sandbox-mcp-session",  # Gate 3 21:10 poster 2026-12-13 (B-Package04-Package04)
+    "mlflow-trace-cross-experiment-leak",  # Stage 7 21:10 poster 2026-12-13 (B-Package04-mlflow)
 ]
 # Measured native dims (table section A.1); mismatch = STOP.
 CLASS1_EXPECTED = {
@@ -101,6 +102,7 @@ CLASS1_EXPECTED = {
     "f5-ai-guardrails-zero-days": (1344, 756),  # addendum 2026-12-11 (5097444)
     "claude-code-auto-mode-tightening": (864, 1152),  # Stage 7 2026-12-11 (P03-1)
     "claude-code-sandbox-mcp-session": (2310, 1100),  # Gate 3 21:10 poster 2026-12-13 (B-Package04-Package04)
+    "mlflow-trace-cross-experiment-leak": (2310, 1100),  # Stage 7 21:10 poster 2026-12-13 (B-Package04-mlflow)
 }
 CLASS1_RUNGS = [480, 800, 1200]
 
@@ -133,6 +135,7 @@ CLASS2_SRCS = [
     "/images/artwork/rsia-agent-training-free-improvement-lead-infographic.webp",
     "/images/artwork/save-agentic-video-reasoning-lead-infographic.webp",
     "/images/artwork/claude-code-sandbox-mcp-session-lead.webp",  # Gate 3 2026-12-13 (B-Package04-Package04)
+    "/images/artwork/mlflow-trace-cross-experiment-leak-lead.webp",  # Stage 7 2026-12-13 (B-Package04-mlflow)
 ]
 CLASS2_EXPECTED = (1536, 1024)  # every live asset measured 1536x1024 (table A.2)
 CLASS2_RUNGS = [480, 800]
