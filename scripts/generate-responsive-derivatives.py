@@ -36,36 +36,9 @@ PUBLIC = ROOT / "public"
 
 # --- Class 1: every POST_COVERS slug (articles.ts), source beside artwork ---
 CLASS1_SLUGS = [
-    "recursive-flint-laptop-coding-model",
-    "deepseek-deepinfer-open-source",
-    "openai-aurora-image-models",
-    "ai-yield-cost-per-verified-outcome",
-    "mka-benchmark-graded-deliverables",
-    "agent-sandbox-escape-propensity",
-    "cross-tenant-kv-cache-isolation",
-    "save-agentic-video-reasoning",
-    "rsia-agent-training-free-improvement",
     "branching-brain-shared-gpu-state",
-    "openhands-agent-control-plane",
-    "letta-persistent-agents-memory",
-    "benchleaking-benchmark-contamination",
-    "jcode-cost-of-parallel-agents",
-    "prime-agent-self-improving-rlm-harness",
-    "kitesurf-browser-without-a-container",
-    "harness-tax-audit",
-    "amazon-ergo-open-weights-audit",
-    "minimax-m4-pre-release-audit",
-    "mid-tier-value-map",
-    "context-compression-audit",
-    "free-tier-depreciation",
-    "anthropic-unhobbling",
-    "dime-tier-map",
-    "gemini-argon-reroute",
-    "m365-connector-write-defaults",
     "2026-model-releases-year-end",
-    "zyphra-zaya-diffusion-decoding",  # addendum 2026-12-11 (c1e6ac8)
     "f5-ai-guardrails-zero-days",  # addendum 2026-12-11 (5097444)
-    "claude-code-auto-mode-tightening",  # Stage 7 2026-12-11 (P03-1)
     "claude-code-sandbox-mcp-session",  # Gate 3 21:10 poster 2026-12-13 (B-Package04-Package04)
     "mlflow-trace-cross-experiment-leak",  # Stage 7 21:10 poster 2026-12-13 (B-Package04-mlflow)
     "pydantic-ai-code-mode-ssrf",  # Stage 7 21:10 poster 2026-12-13 (B-Package04-pydantic)
@@ -75,36 +48,9 @@ CLASS1_SLUGS = [
 ]
 # Measured native dims (table section A.1); mismatch = STOP.
 CLASS1_EXPECTED = {
-    "recursive-flint-laptop-coding-model": (688, 459),
-    "deepseek-deepinfer-open-source": (688, 459),
-    "openai-aurora-image-models": (688, 459),
-    "ai-yield-cost-per-verified-outcome": (688, 459),
-    "mka-benchmark-graded-deliverables": (688, 459),
-    "agent-sandbox-escape-propensity": (688, 459),
-    "cross-tenant-kv-cache-isolation": (688, 459),
-    "save-agentic-video-reasoning": (1376, 768),
-    "rsia-agent-training-free-improvement": (576, 384),
     "branching-brain-shared-gpu-state": (1536, 1024),
-    "openhands-agent-control-plane": (1264, 843),
-    "letta-persistent-agents-memory": (928, 1152),
-    "benchleaking-benchmark-contamination": (928, 1152),
-    "jcode-cost-of-parallel-agents": (448, 298),
-    "prime-agent-self-improving-rlm-harness": (448, 298),
-    "kitesurf-browser-without-a-container": (1536, 1024),
-    "harness-tax-audit": (1536, 1024),
-    "amazon-ergo-open-weights-audit": (1264, 848),
-    "minimax-m4-pre-release-audit": (1264, 848),
-    "mid-tier-value-map": (1264, 848),
-    "context-compression-audit": (1536, 1024),
-    "free-tier-depreciation": (1280, 853),
-    "anthropic-unhobbling": (1536, 1024),
-    "dime-tier-map": (1536, 1024),
-    "gemini-argon-reroute": (1536, 1024),
-    "m365-connector-write-defaults": (1536, 1024),
     "2026-model-releases-year-end": (1536, 1024),
-    "zyphra-zaya-diffusion-decoding": (1248, 832),  # addendum 2026-12-11 (c1e6ac8)
     "f5-ai-guardrails-zero-days": (1344, 756),  # addendum 2026-12-11 (5097444)
-    "claude-code-auto-mode-tightening": (864, 1152),  # Stage 7 2026-12-11 (P03-1)
     "claude-code-sandbox-mcp-session": (2310, 1100),  # Gate 3 21:10 poster 2026-12-13 (B-Package04-Package04)
     "mlflow-trace-cross-experiment-leak": (2310, 1100),  # Stage 7 21:10 poster 2026-12-13 (B-Package04-mlflow)
     "pydantic-ai-code-mode-ssrf": (2310, 1100),  # Stage 7 21:10 poster 2026-12-13 (B-Package04-pydantic)

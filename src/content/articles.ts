@@ -219,36 +219,9 @@ export const FRONTLINE_ALT: Record<string, string> = {};
 
 /** Approved artwork covers for current standard-post home cards. */
 export const POST_COVERS: Record<string, string> = {
-  'recursive-flint-laptop-coding-model': '/images/artwork/recursive-flint-laptop-coding-model-cover.webp',
-  'deepseek-deepinfer-open-source': '/images/artwork/deepseek-deepinfer-open-source-cover.webp',
-  'openai-aurora-image-models': '/images/artwork/openai-aurora-image-models-cover.webp',
-  'ai-yield-cost-per-verified-outcome': '/images/artwork/ai-yield-cost-per-verified-outcome-cover.webp',
-  'mka-benchmark-graded-deliverables': '/images/artwork/mka-benchmark-graded-deliverables-cover.webp',
-  'agent-sandbox-escape-propensity': '/images/artwork/agent-sandbox-escape-propensity-cover.webp',
-  'cross-tenant-kv-cache-isolation': '/images/artwork/cross-tenant-kv-cache-isolation-cover.webp',
-  'save-agentic-video-reasoning': '/images/artwork/save-agentic-video-reasoning-cover.webp',
-  'rsia-agent-training-free-improvement': '/images/artwork/rsia-agent-training-free-improvement-cover.webp',
   'branching-brain-shared-gpu-state': '/images/artwork/branching-brain-shared-gpu-state-cover.webp',
-  'openhands-agent-control-plane': '/images/artwork/openhands-agent-control-plane-cover.webp',
-  'letta-persistent-agents-memory': '/images/artwork/letta-persistent-agents-memory-cover.webp',
-  'benchleaking-benchmark-contamination': '/images/artwork/benchleaking-benchmark-contamination-cover.webp',
-  'jcode-cost-of-parallel-agents': '/images/artwork/jcode-cost-of-parallel-agents-cover.webp',
-  'prime-agent-self-improving-rlm-harness': '/images/artwork/prime-agent-self-improving-rlm-harness-cover.webp',
-  'kitesurf-browser-without-a-container': '/images/artwork/kitesurf-browser-without-a-container-cover.webp',
-  'harness-tax-audit': '/images/artwork/harness-tax-audit-cover.webp',
-  'amazon-ergo-open-weights-audit': '/images/artwork/amazon-ergo-open-weights-audit-cover.webp',
-  'minimax-m4-pre-release-audit': '/images/artwork/minimax-m4-pre-release-audit-cover.webp',
-  'mid-tier-value-map': '/images/artwork/mid-tier-value-map-cover.webp',
-  'context-compression-audit': '/images/artwork/context-compression-audit-cover.webp',
-  'free-tier-depreciation': '/images/artwork/free-tier-depreciation-cover.webp',
-  'anthropic-unhobbling': '/images/artwork/anthropic-unhobbling-cover.webp',
-  'dime-tier-map': '/images/artwork/dime-tier-map-cover.webp',
-  'gemini-argon-reroute': '/images/artwork/gemini-argon-reroute-cover.webp',
-  'm365-connector-write-defaults': '/images/artwork/m365-connector-write-defaults-cover.webp',
   '2026-model-releases-year-end': '/images/artwork/2026-model-releases-year-end-cover.webp',
-  'zyphra-zaya-diffusion-decoding': '/images/artwork/zyphra-zaya-diffusion-decoding-cover.webp',
   'f5-ai-guardrails-zero-days': '/images/artwork/f5-ai-guardrails-zero-days-cover.webp',
-  "claude-code-auto-mode-tightening": "/images/artwork/claude-code-auto-mode-tightening-cover.webp",
   "claude-code-sandbox-mcp-session": "/images/artwork/claude-code-sandbox-mcp-session-cover.webp",
   "mlflow-trace-cross-experiment-leak": "/images/artwork/mlflow-trace-cross-experiment-leak-cover.webp",
   "pydantic-ai-code-mode-ssrf": "/images/artwork/pydantic-ai-code-mode-ssrf-cover.webp",
@@ -259,65 +232,12 @@ export const POST_COVERS: Record<string, string> = {
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
 export const POST_COVER_ALT: Record<string, string> = {
-  'recursive-flint-laptop-coding-model':
-    'A researcher and tomato-headed robot collaborate at a laptop beneath a chalkboard showing a Flint workflow.',
-  'deepseek-deepinfer-open-source':
-    'A tomato-headed robot presents a DeepInfer crate beside a ‘What’s Still Missing?’ board and a ‘Not Included’ stamp.',
-  'openai-aurora-image-models':
-    'A researcher and tomato-headed robot compare three image samples beneath a large question mark.',
-  'ai-yield-cost-per-verified-outcome':
-    'Orange Tomato and Miri the Researcher stand at a workbench of cost tokens — coin, rework loop, plug, server, and reviewed document — above a verified folder.',
-  'mka-benchmark-graded-deliverables':
-    'Orange Tomato and Miri the Researcher lean over a large floor-plan drawing with a magnifying glass in a drawing office.',
-  'agent-sandbox-escape-propensity':
-    'Orange Tomato places a marker flag on a low concrete boundary wall while Miri the Researcher records notes beside a blank signboard.',
-  'cross-tenant-kv-cache-isolation':
-    'Orange Tomato and Miri the Researcher compare strips of blank memory-page tiles at a workbench, server racks behind them.',
-  'save-agentic-video-reasoning':
-    'Orange Tomato and Miri the Researcher at a fork between watching a full filmstrip and inspecting one segment through a lens.',
-  'rsia-agent-training-free-improvement':
-    'Orange Tomato and Miri the Researcher examine a modular frozen-memory system.',
   'branching-brain-shared-gpu-state':
     'Orange Tomato and Miri the Researcher inspect one branch of a shared-memory trunk splitting into workers.',
-  'openhands-agent-control-plane':
-    'Orange Tomato and Miri the Researcher examine six benchmark-component tokens laid out on a workbench.',
-  'letta-persistent-agents-memory':
-    'Orange Tomato holding a paper folder beside Miri the Researcher at a small table with a wooden index-card cabinet, in a retro-futurist study.',
-  'benchleaking-benchmark-contamination':
-    'The Orange Tomato robot holding two colour-swatch cards beside Miri, in a two-page-book illustration.',
-  'jcode-cost-of-parallel-agents':
-    'Orange Tomato and Miri the Researcher examine a central server hub wired to many session terminals.',
-  'prime-agent-self-improving-rlm-harness':
-    'Orange Tomato and Miri the Researcher examine a glowing network hub with branching nodes.',
-  'kitesurf-browser-without-a-container':
-    'Orange Tomato holding a slim featherweight browser card with a DOM diagram; Miri points at it; a heavy fridge stands behind them.',
-  'harness-tax-audit':
-    'Orange Tomato and Miri the Researcher study an overhead conveyor ring carrying a toolbox, a bundle of scrolls, and a glass-cylinder device.',
-  'amazon-ergo-open-weights-audit':
-    'Orange Tomato lifts a glowing core from an open transit case holding three, while Miri the Researcher reads a blank tag tied to the handle.',
-  'minimax-m4-pre-release-audit':
-    'Retro halftone illustration: a tomato-headed robot fills a glass jug from a pump with a blank display while a woman with a clipboard looks on.',
-  'mid-tier-value-map':
-    'Orange Tomato and Miri the Researcher beside a three-step podium with the largest orb on the middle step.',
-  'context-compression-audit':
-    'Orange Tomato and Miri face three filter columns with differently positioned blank gauge needles fed by different parcel types.',
-  'free-tier-depreciation':
-    'Orange Tomato waters seedlings in a greenhouse cold-frame while Miri the Researcher reads a blank sheet beside two empty pots.',
-  'dime-tier-map':
-    'Orange Tomato and Miri the Researcher before a shelf wall of small drawers and cubbies holding identical blank tokens, two drawers open.',
-  'm365-connector-write-defaults':
-    'Orange Tomato and Miri the researcher with notebook standing before a tall four-panel permission gate — email, calendar, files and Teams panels, each with a glowing approval check badge.',
-  'anthropic-unhobbling':
-    'Miri examining a ring-shaped agent loop with a magnifier while Orange Tomato holds a blank audit checklist beside a workbench.',
-  'gemini-argon-reroute':
-    'Orange Tomato working a track-switch lever while Miri the Researcher observes with a notebook, where one rail line splits toward three blank signposts.',
   '2026-model-releases-year-end':
     'Orange Tomato and Miri the researcher before a wall of twelve month panels charting the 2026 model-release year.',
-  'zyphra-zaya-diffusion-decoding':
-    'Orange Tomato and Miri the Researcher at a workbench where a single engine drafts token blocks and verifies them in the same pass.',
   'f5-ai-guardrails-zero-days':
     'Isometric blueprint: a network-edge appliance with red alert trails beside a Kubernetes-operator scan sidecar firing a red arrow that shatters at an amber UNKNOWN boundary, with ghosted model-endpoint and training-data silhouettes beyond it.',
-  "claude-code-auto-mode-tightening": "Orange Tomato and Miri the Researcher at a brass sandbox console, its barrier gate lowered across the command slot; token-chips wait at the gate while one is held under a review lamp.",
   "claude-code-sandbox-mcp-session": "Diagram cover: Claude Code v2.1.346 has one breaking change in its changelog, saves background MCP results over 50,000 characters to a file, and lets a tool declare up to 500,000 characters; on Linux the sandbox now starts the system's bwrap and socat.",
   "mlflow-trace-cross-experiment-leak": "Cover diagram for MLflow trace isolation: the affected line 3.7.0 to 3.17.x, the first fixed release 3.18.0, and 38 days between the fix and the advisory; 3.18.0 blocks client writes to the mlflow.artifactLocation trace tag.",
   "pydantic-ai-code-mode-ssrf": "Code diagram cover: a tool result became a file. Three numbers: 2.68.0, the first affected core release; 2.80.0, the core patch; 0.80.0, the harness patch. The fix records what the harness handed in, not what looks like a file.",
