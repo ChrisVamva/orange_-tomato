@@ -8,6 +8,7 @@ interface HeaderProps {
 
 const primaryNavItems = [
   { to: '/', label: 'Home', end: true },
+  { to: '/deep-dives', label: 'Deep Dives', end: true },
   { to: '/magazine/volume-1', label: 'Magazine', end: true },
   { to: '/topics', label: 'Topics', end: false },
   { to: '/essays', label: 'Essays', end: false },

@@ -17,6 +17,8 @@ const SITE_ORIGIN = 'https://orange-tomato.com';
 const BRAND_IMAGE = '/Logo/retro-sci-fi-tomato-thinkers-og.webp';
 export const POSTS_DESCRIPTION =
   "Orange Tomato publishes finished, evidence-grounded deep-dives about AI and agent systems. Every number traceable. What can't be verified, said so.";
+const DEEP_DIVES_DESCRIPTION =
+  'Deep Dives are the long standalone pieces: 5,000–8,000-word theme reports, every number traceable.';
 const ABOUT_IMAGE = '/ABOUT/Thoughtful-Orange-Tomato-Tech-Portrait-V2.webp';
 
 /** D2 (2026-11-28): social crawlers get the 1200×630 share derivative, not the 688 px card. */
@@ -175,6 +177,9 @@ export function resolveSeoMetadata(pathname: string): SeoMetadata {
   }
   if (path === '/essays') {
     return metadata(path, 'Essays | Orange Tomato', 'Longer Orange Tomato essays on what AI systems mean for energy, work, power, and daily life.');
+  }
+  if (path === '/deep-dives') {
+    return metadata(path, 'Deep Dives | Orange Tomato', DEEP_DIVES_DESCRIPTION);
   }
   if (path === '/search') {
     return metadata(path, 'Search | Orange Tomato', 'Search published Orange Tomato articles about AI and agent systems.', false);

@@ -65,8 +65,8 @@ export interface ArticleMeta {
   tags: string[];
   /**
    * Content kind. Absent or "article" = a post in the primary Posts stream;
-   * "deep-dive" = a Deep Dive: the long piece in the DEEP DIVES stream that
-   * absorbs connected articles (see the vault's Deep Dive Process);
+   * "deep-dive" = a Deep Dive: the standalone long piece in the DEEP DIVES
+   * stream (5,000–8,000-word theme report; no merges, no absorbed articles);
    * "essay" = the long consequence piece in the `/essays/` stream. Essays
    * keep the ordinary article URL shape; only the stream and callout rule change.
    */
@@ -200,7 +200,7 @@ export function getArticle(slug: string | undefined): ArticleEntry | undefined {
   return ARTICLES.find((entry) => entry.meta.slug === slug);
 }
 
-/** Entries tagged `kind: "deep-dive"`, newest first (no dedicated section). */
+/** Entries tagged `kind: "deep-dive"`, newest first (the `/deep-dives/` stream). */
 export const DEEP_DIVES: ArticleEntry[] = ARTICLES.filter((entry) => entry.meta.kind === 'deep-dive');
 
 /** Entries tagged `kind: "essay"`, newest first (the `/essays/` stream). */
