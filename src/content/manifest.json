@@ -476,6 +476,10 @@
         {
           "slug": "surge-effort-vs-harness",
           "reason": "For the fixed-model counterpart: thinking effort against harness tweaks at measured cost"
+        },
+        {
+          "slug": "google-builder-loop",
+          "reason": "For the model-tier half of the cost question: routing Gemini 4 workloads before pricing the harness around them"
         }
       ]
     },
@@ -1059,6 +1063,35 @@
         {
           "slug": "mka-benchmark-graded-deliverables",
           "reason": "For the benchmark-audit bar this piece is held to"
+        }
+      ]
+    },
+    {
+      "slug": "google-builder-loop",
+      "title": "Google's builder loop: route the model, ground the work, govern the fleet, verify in the browser | Orange Tomato",
+      "seoTitle": "Google Builder Loop: Models to Browser | Orange Tomato",
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-14T23:07:00Z",
+      "excerpt": "Route each workload to its Gemini 4 tier, ground work in a source-managed notebook, govern agents as a fleet, and verify every web change live.",
+      "seoDescription": "Google's 2026 builder loop: route Gemini 4 by workload, ground work in Notebook, govern agents, verify in-browser. Spend, policy, pitfalls.",
+      "tags": [
+        "evaluation",
+        "cost",
+        "ai agents"
+      ],
+      "kind": "deep-dive",
+      "keepReading": [
+        {
+          "slug": "harness-tax-audit",
+          "reason": "For the harness cost line item behind the deferred-scheduling math"
+        },
+        {
+          "slug": "jcode-cost-of-parallel-agents",
+          "reason": "For what parallel agents cost per run at measured success rates"
+        },
+        {
+          "slug": "benchleaking-benchmark-contamination",
+          "reason": "For vendor-vs-independent score discipline applied to launch tables"
         }
       ]
     }
