@@ -51,6 +51,9 @@ const SHARE_IMAGES: Record<string, string> = {
   'claude-code-sandbox-mcp-session': '/images/artwork/claude-code-sandbox-mcp-session-cover-og.webp',
   'mlflow-trace-cross-experiment-leak': '/images/artwork/mlflow-trace-cross-experiment-leak-cover-og.webp',
   'pydantic-ai-code-mode-ssrf': '/images/artwork/pydantic-ai-code-mode-ssrf-cover-og.webp',
+  'gpt-6-3-astra-price-parity-audit': '/images/artwork/gpt-6-3-astra-price-parity-audit-cover-og.webp',
+  'minimax-mim-tiering-audit': '/images/artwork/minimax-mim-tiering-audit-cover-og.webp',
+  'surge-effort-vs-harness': '/images/artwork/surge-effort-vs-harness-cover-og.webp',
 };
 
 function absoluteUrl(path: string): string {

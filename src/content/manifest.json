@@ -468,6 +468,14 @@
         {
           "slug": "anthropic-unhobbling",
           "reason": "For which harness habits to strip: the anti-pattern follow-up to this cost audit"
+        },
+        {
+          "slug": "gpt-6-3-astra-price-parity-audit",
+          "reason": "For the price-parity audit built on this method: a 64-vs-65 composite at about 4.3x cheaper cost per task"
+        },
+        {
+          "slug": "surge-effort-vs-harness",
+          "reason": "For the fixed-model counterpart: thinking effort against harness tweaks at measured cost"
         }
       ]
     },
@@ -526,6 +534,10 @@
         {
           "slug": "benchleaking-benchmark-contamination",
           "reason": "For vendor-vs-independent score discipline applied to launch tables"
+        },
+        {
+          "slug": "minimax-mim-tiering-audit",
+          "reason": "For the tier sequel: MIM's missing half — weights, card, and eval delta still absent on 2026-12-14"
         }
       ]
     },
@@ -965,6 +977,88 @@
         {
           "slug": "benchleaking-benchmark-contamination",
           "reason": "For what public leaderboards can hide beneath a clean score"
+        }
+      ]
+    },
+    {
+      "slug": "gpt-6-3-astra-price-parity-audit",
+      "title": "Does GPT-6.3 Astra's \"1 point behind, ~4x cheaper\" survive its own table? | Orange Tomato",
+      "seoTitle": "GPT-6.3 Astra Price-Parity Audit | Orange Tomato",
+      "date": "2026-12-14",
+      "publishedAt": "2026-12-14T14:00:00Z",
+      "excerpt": "I audit GPT-6.3 Astra's price-parity claim against its launch table and the AA index: the composite holds at 64 vs 65, and only there.",
+      "seoDescription": "I read OpenAI's GPT-6.3 Astra launch table against the AA index to test the 1-point gap and ~4x per-task cost claim, and where the saving sits.",
+      "tags": [
+        "evaluation",
+        "cost"
+      ],
+      "keepReading": [
+        {
+          "slug": "harness-tax-audit",
+          "reason": "For the cost-per-task method this audit leans on: the harness as a priced line item from measured work"
+        },
+        {
+          "slug": "amazon-ergo-open-weights-audit",
+          "reason": "For the sibling conditional-open audit: a priced API against license-gated weights"
+        },
+        {
+          "slug": "minimax-m4-pre-release-audit",
+          "reason": "For the sibling launch-table audit: API price rows against still-promised weights"
+        }
+      ]
+    },
+    {
+      "slug": "minimax-mim-tiering-audit",
+      "title": "Can a Tiered Release Be Audited From Outside? | Orange Tomato",
+      "seoTitle": "Can Outsiders Audit MiniMax's M4/MIM Tier? | Orange Tomato",
+      "date": "2026-12-14",
+      "publishedAt": "2026-12-14T15:00:00Z",
+      "excerpt": "MiniMax M4 costs $0.80/$3.10 per million tokens, but only M4's half of the tier is public. MIM's weights, card, and eval delta were still missing on 2026-12-14.",
+      "seoDescription": "MiniMax says internal MIM keeps capabilities cut from public M4, in a vetted beta. I check which tier artifacts exist — and which cells stay empty.",
+      "tags": [
+        "evaluation",
+        "cost"
+      ],
+      "keepReading": [
+        {
+          "slug": "minimax-m4-pre-release-audit",
+          "reason": "For the public-M4 half of this tier: what the API buys while the weights stay promised"
+        },
+        {
+          "slug": "amazon-ergo-open-weights-audit",
+          "reason": "For the conditional-open counterpart: a 1.1T coder gated by a $20M hosted-service clause"
+        },
+        {
+          "slug": "benchleaking-benchmark-contamination",
+          "reason": "For vendor-vs-independent score discipline applied to launch tables"
+        }
+      ]
+    },
+    {
+      "slug": "surge-effort-vs-harness",
+      "title": "Thinking Effort vs Harness: Surge's Test | Orange Tomato",
+      "seoTitle": "Thinking Effort vs Harness: Surge's Test | Orange Tomato",
+      "date": "2026-12-14",
+      "publishedAt": "2026-12-14T16:00:00Z",
+      "excerpt": "Surge held Opus 5.5 fixed in Claude Code and priced both levers: xhigh effort gained +11.3 at ~3.5x cost, ahead of the harness tweaks per run.",
+      "seoDescription": "Surge held Opus 5.5 fixed in Claude Code: xhigh effort gained +11.3 at ~3.5x cost, beating harness tweaks. Why the equal-budget cell stays untested.",
+      "tags": [
+        "ai agents",
+        "evaluation",
+        "cost"
+      ],
+      "keepReading": [
+        {
+          "slug": "harness-tax-audit",
+          "reason": "For the named method debt: the harness priced as a line item from measured work"
+        },
+        {
+          "slug": "jcode-cost-of-parallel-agents",
+          "reason": "For what parallel agents cost per run at measured success rates"
+        },
+        {
+          "slug": "mka-benchmark-graded-deliverables",
+          "reason": "For the benchmark-audit bar this piece is held to"
         }
       ]
     }

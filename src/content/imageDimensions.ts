@@ -59,6 +59,9 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
   'claude-code-sandbox-mcp-session': { width: 2310, height: 1100 },
   'mlflow-trace-cross-experiment-leak': { width: 2310, height: 1100 },
   'pydantic-ai-code-mode-ssrf': { width: 2310, height: 1100 },
+  'gpt-6-3-astra-price-parity-audit': { width: 1200, height: 630 },
+  'minimax-mim-tiering-audit': { width: 1200, height: 630 },
+  'surge-effort-vs-harness': { width: 1600, height: 900 },
 };
 
 /** Article body images, keyed by exact markdown `src`. */
@@ -94,6 +97,9 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/claude-code-sandbox-mcp-session-lead.webp': { width: 1536, height: 1024 },
   '/images/artwork/mlflow-trace-cross-experiment-leak-lead.webp': { width: 1536, height: 1024 },
   '/images/artwork/pydantic-ai-code-mode-ssrf-lead.webp': { width: 1536, height: 1024 },
+  '/images/artwork/gpt-6-3-astra-price-parity-audit-lead.webp': { width: 1170, height: 1680 },
+  '/images/artwork/minimax-mim-tiering-audit-lead.webp': { width: 1536, height: 1024 },
+  '/images/artwork/surge-effort-vs-harness-lead.webp': { width: 1536, height: 1024 },
   '/images/artwork/save-agentic-video-reasoning-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/when-systems-fail-comic-1.webp': { width: 1200, height: 800 },
   '/images/artwork/when-systems-fail-comic-2.webp': { width: 1200, height: 800 },

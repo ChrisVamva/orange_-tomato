@@ -69,6 +69,9 @@ CLASS1_SLUGS = [
     "claude-code-sandbox-mcp-session",  # Gate 3 21:10 poster 2026-12-13 (B-Package04-Package04)
     "mlflow-trace-cross-experiment-leak",  # Stage 7 21:10 poster 2026-12-13 (B-Package04-mlflow)
     "pydantic-ai-code-mode-ssrf",  # Stage 7 21:10 poster 2026-12-13 (B-Package04-pydantic)
+    "gpt-6-3-astra-price-parity-audit",  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
+    "minimax-mim-tiering-audit",  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
+    "surge-effort-vs-harness",  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
 ]
 # Measured native dims (table section A.1); mismatch = STOP.
 CLASS1_EXPECTED = {
@@ -105,6 +108,9 @@ CLASS1_EXPECTED = {
     "claude-code-sandbox-mcp-session": (2310, 1100),  # Gate 3 21:10 poster 2026-12-13 (B-Package04-Package04)
     "mlflow-trace-cross-experiment-leak": (2310, 1100),  # Stage 7 21:10 poster 2026-12-13 (B-Package04-mlflow)
     "pydantic-ai-code-mode-ssrf": (2310, 1100),  # Stage 7 21:10 poster 2026-12-13 (B-Package04-pydantic)
+    "gpt-6-3-astra-price-parity-audit": (1200, 630),  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
+    "minimax-mim-tiering-audit": (1200, 630),  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
+    "surge-effort-vs-harness": (1600, 900),  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
 }
 CLASS1_RUNGS = [480, 800, 1200]
 
@@ -140,6 +146,8 @@ CLASS2_SRCS = [
     "/images/artwork/claude-code-sandbox-mcp-session-lead.webp",  # Gate 3 2026-12-13 (B-Package04-Package04)
     "/images/artwork/mlflow-trace-cross-experiment-leak-lead.webp",  # Stage 7 2026-12-13 (B-Package04-mlflow)
     "/images/artwork/pydantic-ai-code-mode-ssrf-lead.webp",  # Stage 7 2026-12-13 (B-Package04-pydantic)
+    "/images/artwork/minimax-mim-tiering-audit-lead.webp",  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
+    "/images/artwork/surge-effort-vs-harness-lead.webp",  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
 ]
 CLASS2_EXPECTED = (1536, 1024)  # every live asset measured 1536x1024 (table A.2)
 CLASS2_RUNGS = [480, 800]
@@ -161,6 +169,15 @@ ADDENDUM_LEAD2_SRCS = [
 ]
 ADDENDUM_LEAD2_EXPECTED = (1344, 756)
 ADDENDUM_LEAD2_RUNGS = [480, 800]  # Class-2 ladder
+
+# --- Addendum 2026-12-14 (B-2026-12-14-Package06): gpt63 lead (same Class-2
+# ladder, native 1170x1680 portrait differs from CLASS2_EXPECTED, so
+# registered separately like the earlier addendum leads) ---
+ADDENDUM_LEAD3_SRCS = [
+    "/images/artwork/gpt-6-3-astra-price-parity-audit-lead.webp",
+]
+ADDENDUM_LEAD3_EXPECTED = (1170, 1680)
+ADDENDUM_LEAD3_RUNGS = [480, 800]  # Class-2 ladder
 
 # --- Class 3: About portrait (table sections A.3/C.3) ---
 CLASS3_SRC = "/ABOUT/Thoughtful-Orange-Tomato-Tech-Portrait-V2.webp"
@@ -218,6 +235,10 @@ def main() -> int:
     for src in ADDENDUM_LEAD2_SRCS:
         addendum2 += generate(src, ADDENDUM_LEAD2_RUNGS, ADDENDUM_LEAD2_EXPECTED, "addendum-lead2")
     class_totals.append(("Addendum (f5 lead)", len(addendum2), sum(addendum2)))
+    addendum3 = []
+    for src in ADDENDUM_LEAD3_SRCS:
+        addendum3 += generate(src, ADDENDUM_LEAD3_RUNGS, ADDENDUM_LEAD3_EXPECTED, "addendum-lead3")
+    class_totals.append(("Addendum (gpt63 lead)", len(addendum3), sum(addendum3)))
     c3 = generate(CLASS3_SRC, CLASS3_RUNGS, CLASS3_EXPECTED, "class3")
     class_totals.append(("Class 3 (About portrait)", len(c3), sum(c3)))
     for name, count, nbytes in class_totals:
