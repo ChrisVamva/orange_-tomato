@@ -16,14 +16,16 @@ export function shouldShowReadingProgress(readTimeMinutes: number): boolean {
 
 // An article earns one inline subscribe moment at 8 minutes and above,
 // anchored near the midpoint of its H2 sections: the 1-based source line of
-// the middle section, or null when there is nothing to anchor to (below the
-// threshold, or no H2 sections). A single returned line means exactly one
+// the middle section, or null when there is nothing useful to anchor to
+// (below the threshold, zero sections, or a single section — typically a
+// Sources-only essay with no body sections, where anchoring above Sources
+// would misplace the moment). A single returned line means exactly one
 // insertion by construction.
 export function getInlineSubscribeSourceLine(
   sections: ArticleSection[],
   readTimeMinutes: number,
 ): number | null {
-  if (readTimeMinutes < 8 || sections.length === 0) {
+  if (readTimeMinutes < 8 || sections.length <= 1) {
     return null;
   }
   return sections[Math.floor(sections.length / 2)].sourceLine;
