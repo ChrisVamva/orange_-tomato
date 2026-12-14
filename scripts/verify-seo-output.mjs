@@ -673,10 +673,12 @@ const WAIVED = {
   deepdiveFrontline: { reason: 'FRONTLINE_SINGLES is {} and DeepDiveCard is not imported; nothing renders. Waiver lapses if FRONTLINE_SINGLES is populated.' },
   logo: { src: '/Logo/retro-sci-fi-tomato-thinkers.webp', reason: '256w vs <=84px display (>=3.0x).' },
   avatar: { src: '/Author%20image/Chris-avatar.webp', reason: '88w vs 44px byline (2.0x) / 64px author card (1.375x), file 3,320 B.' },
-  nativeOnlyCovers: new Set([
-    '/images/artwork/jcode-cost-of-parallel-agents-cover.webp',
-    '/images/artwork/prime-agent-self-improving-rlm-harness-cover.webp',
-  ]),
+  // nativeOnlyCovers: emptied 2026-12-14 — the two 448w masters were archived
+  // by owner decision (willing deletions, same session as the 129-file artwork
+  // archival) and both slugs render live DiagramCovers (registry precedence),
+  // so no legacy cover img can render for them on any surface. Re-add an entry
+  // here only together with its restored master file.
+  nativeOnlyCovers: new Set([]),
 };
 
 function imgTags(html) {
@@ -719,7 +721,31 @@ function assertWaivedNoSrcset(attrs, surface, cls) {
   const coverTags = imgTags(homeHtml).map(imgAttrs).filter(({ src }) => src && /-cover\.webp$/.test(src));
   assert.ok(coverTags.length > 0, 'homepage must render card cover imgs');
   const featuredTags = coverTags.filter(({ class: cls }) => (cls ?? '').includes('aspect-[21/10]'));
-  assert.equal(featuredTags.length, 1, 'homepage must render exactly one featured (aspect-[21/10]) lead cover');
+  // Code-cover design (2026-12-12): the featured tile may be a live DiagramCover
+  // (role="img" span, aspect-[21/10] on its inner div) instead of a legacy <img>.
+  // Exactly one featured cover surface must render, in either form.
+  const featuredDiagramCount = (homeHtml.match(/aspect-\[21\/10\]/g) ?? []).length - featuredTags.length;
+  assert.equal(
+    featuredTags.length + featuredDiagramCount,
+    1,
+    'homepage must render exactly one featured (aspect-[21/10]) lead cover, img or DiagramCover',
+  );
+  if (featuredTags.length === 0) {
+    const registrySource = readFileSync(join(process.cwd(), 'src', 'content', 'diagramCovers.ts'), 'utf8');
+    const registryAlts = new Set(
+      [...registrySource.matchAll(/alt:\s*'((?:[^'\\]|\\.)*)'/g)].map(([, alt]) => alt.replace(/\\'/g, "'")),
+    );
+    const diagramSpans = [
+      ...homeHtml.matchAll(/<span[^>]*role="img"[^>]*aria-label="([^"]*)"[^>]*>/g),
+    ].map(([, label]) =>
+      label.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&'),
+    );
+    assert.equal(featuredDiagramCount, 1, 'featured DiagramCover tile renders once');
+    assert.equal(diagramSpans.length >= 1, true, 'homepage renders at least one DiagramCover with aria-label');
+    const featuredAlt = diagramSpans.find((label) => registryAlts.has(label));
+    assert.ok(featuredAlt, 'featured DiagramCover aria-label matches a registry-approved alt (mirrors <img> contract)');
+    console.log('Verified C2 homepage featured cover: live DiagramCover with registry-approved alt.');
+  }
   let checked = 0;
   let nativeOnlySeen = 0;
   for (const attrs of coverTags) {

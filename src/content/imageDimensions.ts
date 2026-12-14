@@ -78,6 +78,7 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/claude-code-auto-mode-tightening-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/minimax-m4-pre-release-audit-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/amazon-ergo-open-weights-audit-lead-infographic.webp': { width: 1536, height: 1024 },
+  '/images/artwork/cohere-transcribe-2-open-asr-audit-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/mka-benchmark-graded-deliverables-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/agent-sandbox-escape-propensity-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/benchleaking-benchmark-contamination-lead-infographic.webp': { width: 1536, height: 1024 },

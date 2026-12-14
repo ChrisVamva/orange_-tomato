@@ -495,6 +495,10 @@
         {
           "slug": "mka-benchmark-graded-deliverables",
           "reason": "For the benchmark-audit bar this piece is held to"
+        },
+        {
+          "slug": "cohere-transcribe-2-open-asr-audit",
+          "reason": "For the permissive-licence counterpart to Ergo's $20M hosted-service clause"
         }
       ]
     },
@@ -936,7 +940,34 @@
       "reason": "For the same isolation question one layer down: a pooled inference cache serving one customer's data to another"
     }
   ]
-}
+},
+    {
+      "slug": "cohere-transcribe-2-open-asr-audit",
+      "title": "When Open Ears Beat Closed APIs: What Cohere Transcribe 2 Proves | Orange Tomato",
+      "seoTitle": "Cohere Transcribe 2: Open vs Closed Voice | Orange Tomato",
+      "date": "2026-12-14",
+      "publishedAt": "2026-12-14T13:00:00Z",
+      "excerpt": "Cohere Transcribe 2 claims top open-weight accuracy with a 450M Nano tier. What the numbers verify, what WER hides, and when to self-host.",
+      "seoDescription": "Transcribe 2 claims top open-weight accuracy with a 450M Nano for on-device use. What the leaderboards verify, what WER hides, and when to self-host.",
+      "tags": [
+        "evaluation",
+        "cost"
+      ],
+      "keepReading": [
+        {
+          "slug": "amazon-ergo-open-weights-audit",
+          "reason": "For the conditional-open counterpart: a 1.1T coder gated by a $20M hosted-service clause"
+        },
+        {
+          "slug": "harness-tax-audit",
+          "reason": "For price-per-task thinking applied to measured agent work"
+        },
+        {
+          "slug": "benchleaking-benchmark-contamination",
+          "reason": "For what public leaderboards can hide beneath a clean score"
+        }
+      ]
+    }
 ],
   "retired": [
     {

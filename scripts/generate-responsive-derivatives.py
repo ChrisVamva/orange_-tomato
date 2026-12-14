@@ -114,6 +114,7 @@ CLASS2_SRCS = [
     "/images/artwork/ai-yield-cost-per-verified-outcome-lead-infographic.webp",
     "/images/artwork/amazon-ergo-open-weights-audit-lead-infographic.webp",
     "/images/artwork/anthropic-unhobbling-lead-infographic.webp",
+    "/images/artwork/cohere-transcribe-2-open-asr-audit-lead-infographic.webp",
     "/images/artwork/benchleaking-benchmark-contamination-lead-infographic.webp",
     "/images/artwork/branching-brain-shared-gpu-state-lead-infographic.webp",
     "/images/artwork/context-compression-audit-infographic.webp",

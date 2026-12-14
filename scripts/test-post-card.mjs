@@ -13,6 +13,7 @@ const vite = await createServer({
 });
 const articles = await vite.ssrLoadModule('/src/content/articles.ts');
 const dimensions = await vite.ssrLoadModule('/src/content/imageDimensions.ts');
+const { DIAGRAM_COVERS } = await vite.ssrLoadModule('/src/content/diagramCovers.ts');
 let cardModule = {};
 let cardLoadError;
 try {
@@ -27,23 +28,12 @@ after(async () => {
 });
 
 const expected = {
-  'recursive-flint-laptop-coding-model': {
-    src: '/images/artwork/recursive-flint-laptop-coding-model-cover.webp',
-    alt: 'A researcher and tomato-headed robot collaborate at a laptop beneath a chalkboard showing a Flint workflow.',
-  },
-  'deepseek-deepinfer-open-source': {
-    src: '/images/artwork/deepseek-deepinfer-open-source-cover.webp',
-    alt: 'A tomato-headed robot presents a DeepInfer crate beside a ‘What’s Still Missing?’ board and a ‘Not Included’ stamp.',
-  },
-  'openai-aurora-image-models': {
-    src: '/images/artwork/openai-aurora-image-models-cover.webp',
-    alt: 'A researcher and tomato-headed robot compare three image samples beneath a large question mark.',
-  },
-  'rsia-agent-training-free-improvement': {
-    src: '/images/artwork/rsia-agent-training-free-improvement-cover.webp',
-    alt: 'Orange Tomato and Miri the Researcher examine a modular frozen-memory system.',
-  },
-};
+  // Migrated slugs (code-cover design 2026-12-12): PostCard renders the live
+  // DiagramCover (role="img" + registry-approved aria-label), never the legacy img.
+  'recursive-flint-laptop-coding-model': { diagram: true },
+  'deepseek-deepinfer-open-source': { diagram: true },
+  'openai-aurora-image-models': { diagram: true },
+  'rsia-agent-training-free-improvement': { diagram: true },};
 const expectedDims = Object.fromEntries(
   Object.keys(expected).map((slug) => [
     slug,
@@ -64,29 +54,25 @@ function render(entry, index, isDarkMode = false) {
   );
 }
 
-test('mapped cards render their own approved cover, alt text, and dimensions', () => {
-  for (const [slug, cover] of Object.entries(expected)) {
-    assert.equal(articles.POST_COVERS[slug], cover.src, `cover mapping exists for ${slug}`);
-    assert.equal(articles.POST_COVER_ALT[slug], cover.alt, `approved alt text exists for ${slug}`);
-    assert.deepEqual(dimensions.POST_COVER_DIMS[slug], expectedDims[slug], `dimensions exist for ${slug}`);
+test('migrated cards render the live DiagramCover with registry-approved alt', () => {
+  for (const slug of Object.keys(expected)) {
+    const data = DIAGRAM_COVERS[slug];
+    assert.ok(data, `diagram registry entry exists for ${slug}`);
     const entry = articles.ARTICLES.find((item) => item.meta.slug === slug);
     assert.ok(entry, `article entry exists for ${slug}`);
     const html = render(entry, 1);
-    const image = html.match(/<img\b[^>]*>/)?.[0];
-    assert.ok(image, `mapped image renders for ${slug}`);
-    assert.ok(image.includes(`src="${cover.src}"`), `correct source renders for ${slug}`);
-    assert.ok(image.includes(`alt="${cover.alt}"`), `approved alt text renders for ${slug}`);
-    assert.ok(
-      image.includes(`width="${expectedDims[slug].width}"`) &&
-        image.includes(`height="${expectedDims[slug].height}"`),
-      `intrinsic dimensions render for ${slug}`,
-    );
-    assert.match(image, /aspect-\[16\/10\].*object-cover|object-cover.*aspect-\[16\/10\]/);
+    assert.doesNotMatch(html, new RegExp(`${slug}-cover\\.webp`), `no legacy cover img renders for ${slug}`);
+    const span = html.match(/<span[^>]*role="img"[^>]*>/)?.[0];
+    assert.ok(span, `DiagramCover role="img" renders for ${slug}`);
+    const label = span.match(/aria-label="([^"]*)"/)?.[1];
+    assert.ok(label, `DiagramCover carries aria-label for ${slug}`);
+    const unescaped = label.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&');
+    assert.equal(unescaped, data.alt, `aria-label matches registry-approved alt for ${slug}`);
   }
 });
 
 test('only the first card gets high fetch priority and cards at index three are lazy', () => {
-  const entry = articles.ARTICLES.find((item) => item.meta.slug === 'recursive-flint-laptop-coding-model');
+  const entry = articles.ARTICLES.find((item) => item.meta.slug === '2026-model-releases-year-end');
   assert.ok(entry);
   const firstImage = render(entry, 0).match(/<img\b[^>]*>/)?.[0] ?? '';
   assert.match(firstImage, /fetchPriority="high"|fetchpriority="high"/);

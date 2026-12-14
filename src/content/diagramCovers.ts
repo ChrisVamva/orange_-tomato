@@ -642,4 +642,16 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: the first hundred verified claims this site has put its name to, each numbered and traced to the primary source its article checked, with three to six claims from each of twenty seven articles. A curated launch inventory, not an exhaustive census; figures marked not established, excluded, or constructed never made the list, and a figure repeated across two articles is counted once.',
     ogImage: '/images/artwork/first-100-verified-claims-diagram-cover-og.webp',
   },
+  'cohere-transcribe-2-open-asr-audit': {
+    slug: 'cohere-transcribe-2-open-asr-audit',
+    kicker: 'Cohere Transcribe 2 · Open ASR Audit',
+    stats: [
+      { value: '13.26%', label: 'far-field CHiME-6 WER', sublabel: 'vs Scribe v3 21.50 · recomputed' },
+      { value: '2.55 vs 2.45', label: 'Euro-6 avg — closed wins slice', sublabel: 'Transcribe 2 vs Scribe v3' },
+      { value: '$0.00000833/s', label: 'Nano 450M per audio-second', sublabel: '7 Dec · Apache 2.0 · drift-flagged' },
+    ],
+    footnote: 'Vendor-reported snapshots, 7 Dec 2026; Euro-6 + noisy slices recomputed from dossier.',
+    alt: 'Diagram cover: 13.26 percent word error rate on far-field speech against 21.50 for a closed rival; 2.55 against 2.45 on six European languages where the closed model leads; Nano price of eight ten-thousandths of a cent per audio second under Apache 2.0. Vendor-reported snapshots with Euro-6 and noisy slices recomputed from the dossier.',
+    ogImage: '/images/artwork/cohere-transcribe-2-open-asr-audit-diagram-cover-og.webp',
+  },
 };

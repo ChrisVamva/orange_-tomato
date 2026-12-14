@@ -34,6 +34,7 @@ import permissionedRealityContent from './permissioned-reality.md?raw';
 import claudeCodeSandboxMcpSessionContent from "./claude-code-sandbox-mcp-session.md?raw";
 import mlflowTraceCrossExperimentLeakContent from "./mlflow-trace-cross-experiment-leak.md?raw";
 import pydanticAiCodeModeSsrfContent from "./pydantic-ai-code-mode-ssrf.md?raw";
+import cohereTranscribe2Content from './cohere-transcribe-2-open-asr-audit.md?raw';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';
@@ -153,6 +154,7 @@ const contentBySlug: Record<string, string> = {
   "claude-code-sandbox-mcp-session": claudeCodeSandboxMcpSessionContent,
   "mlflow-trace-cross-experiment-leak": mlflowTraceCrossExperimentLeakContent,
   "pydantic-ai-code-mode-ssrf": pydanticAiCodeModeSsrfContent,
+  'cohere-transcribe-2-open-asr-audit': cohereTranscribe2Content,
 };
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => {
