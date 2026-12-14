@@ -99,13 +99,13 @@ CLASS2_EXPECTED = (1536, 1024)  # every live asset measured 1536x1024 (table A.2
 CLASS2_RUNGS = [480, 800]
 
 # --- Addendum 2026-12-11: zyphra lead (integrating c1e6ac8, Chris ruling) ---
-# Native 1248x832 differs from CLASS2_EXPECTED, so it is registered separately
-# rather than appended to CLASS2_SRCS (whose shared expected-dims guard would STOP).
+# Regenerated at 1536x1024 by 78f3416 (deterministic code artefact); table
+# corrected 2026-12-14 per supervisor ruling (was stale 1248x832).
 ADDENDUM_LEAD_SRCS = [
     "/images/artwork/zyphra-zaya-diffusion-decoding-lead-infographic.webp",
     "/images/artwork/claude-code-auto-mode-tightening-lead-infographic.webp",  # Stage 7 2026-12-11 (P03-1)
 ]
-ADDENDUM_LEAD_EXPECTED = (1248, 832)
+ADDENDUM_LEAD_EXPECTED = (1536, 1024)
 ADDENDUM_LEAD_RUNGS = [480, 800]  # Class-2 ladder
 
 # --- Addendum 2026-12-11 (5097444): F5 lead (same Class-2 ladder, native 1344x756 differs
