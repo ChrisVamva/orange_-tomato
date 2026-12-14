@@ -23,7 +23,7 @@ if (!existsSync(manifestPath)) {
 
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 const articleSlugs = manifest.articles.map((article) => article.slug);
-const topLevelRoutes = ['archive', 'essays', 'search', 'tags', 'topics', 'about', 'method', 'subscribe', 'start-here'];
+const topLevelRoutes = ['archive', 'deep-dives', 'essays', 'search', 'tags', 'topics', 'about', 'method', 'subscribe', 'start-here'];
 const tagLabels = [...new Set(manifest.articles.flatMap((article) => article.tags))];
 
 function tagSlug(tag) {
@@ -201,12 +201,6 @@ ${metadata}
       note: 'The Volume 1 magazine has been retired from Orange Tomato.',
       linkLabel: 'Browse the latest posts',
     },
-    {
-      path: 'deep-dives',
-      redirectTo: '/',
-      note: 'The Deep Dives section has been removed from Orange Tomato.',
-      linkLabel: 'Browse the latest posts',
-    },
   ];
   let removedStubs = 0;
   for (const entry of removedSections) {
@@ -245,7 +239,7 @@ ${metadata}
       loc: `${siteOrigin}/articles/${article.slug}/`,
       lastmod: article.updatedAt ?? article.publishedAt ?? article.date,
     })),
-    ...['archive', 'essays', 'tags', 'topics', 'about', 'method', 'subscribe', 'start-here'].map((route) => ({ loc: `${siteOrigin}/${route}/` })),
+    ...['archive', 'deep-dives', 'essays', 'tags', 'topics', 'about', 'method', 'subscribe', 'start-here'].map((route) => ({ loc: `${siteOrigin}/${route}/` })),
     { loc: `${siteOrigin}/magazine/volume-1/` },
     { loc: `${siteOrigin}/about/disclosure/` },
     ...TOPIC_HUBS.map((hub) => ({ loc: `${siteOrigin}/topics/${hub.slug}/` })),

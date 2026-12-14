@@ -6,6 +6,7 @@ import { RouteMetadata } from './components/RouteMetadata';
 import { Article, ArticleNotFound } from './views/Article';
 import { Posts } from './views/Posts';
 import { Essays } from './views/Essays';
+import { DeepDives } from './views/DeepDives';
 import { Archive } from './views/Archive';
 import { Search } from './views/Search';
 import { Tags } from './views/Tags';
@@ -110,6 +111,7 @@ export function RouteTree() {
             <Route path="/topics" element={<Topics isDarkMode={isDarkMode} />} />
             <Route path="/topics/:hub" element={<Topics isDarkMode={isDarkMode} />} />
             <Route path="/essays" element={<Essays isDarkMode={isDarkMode} />} />
+            <Route path="/deep-dives" element={<DeepDives isDarkMode={isDarkMode} />} />
             <Route path="/about" element={<About />} />
             <Route path="/subscribe" element={<Subscribe />} />
             <Route path="/start-here" element={<StartHere />} />

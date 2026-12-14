@@ -38,6 +38,7 @@ import cohereTranscribe2Content from './cohere-transcribe-2-open-asr-audit.md?ra
 import gpt63AstraContent from './gpt-6-3-astra-price-parity-audit.md?raw';
 import minimaxMimContent from './minimax-mim-tiering-audit.md?raw';
 import surgeEffortContent from './surge-effort-vs-harness.md?raw';
+import builderLoopContent from './google-builder-loop.md?raw';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';
@@ -65,8 +66,8 @@ export interface ArticleMeta {
   tags: string[];
   /**
    * Content kind. Absent or "article" = a post in the primary Posts stream;
-   * "deep-dive" = a Deep Dive: the long piece in the DEEP DIVES stream that
-   * absorbs connected articles (see the vault's Deep Dive Process);
+   * "deep-dive" = a Deep Dive: the standalone long piece in the DEEP DIVES
+   * stream (5,000–8,000-word theme report; no merges, no absorbed articles);
    * "essay" = the long consequence piece in the `/essays/` stream. Essays
    * keep the ordinary article URL shape; only the stream and callout rule change.
    */
@@ -161,6 +162,7 @@ const contentBySlug: Record<string, string> = {
   'gpt-6-3-astra-price-parity-audit': gpt63AstraContent,
   'minimax-mim-tiering-audit': minimaxMimContent,
   'surge-effort-vs-harness': surgeEffortContent,
+  'google-builder-loop': builderLoopContent,
 };
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => {
@@ -200,7 +202,7 @@ export function getArticle(slug: string | undefined): ArticleEntry | undefined {
   return ARTICLES.find((entry) => entry.meta.slug === slug);
 }
 
-/** Entries tagged `kind: "deep-dive"`, newest first (no dedicated section). */
+/** Entries tagged `kind: "deep-dive"`, newest first (the `/deep-dives/` stream). */
 export const DEEP_DIVES: ArticleEntry[] = ARTICLES.filter((entry) => entry.meta.kind === 'deep-dive');
 
 /** Entries tagged `kind: "essay"`, newest first (the `/essays/` stream). */

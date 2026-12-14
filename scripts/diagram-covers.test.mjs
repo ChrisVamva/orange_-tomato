@@ -489,6 +489,22 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(c1Block.includes('mechanism:'), false, 'first-100-verified-claims entry has no mechanism field');
 }
 
+// Gate 3 2026-12-15 (google-builder-loop Deep Dive): stats values bound to segment;
+// values from run inputs (dossier pins PRICE-H/N/C). No mechanism; manifest slug.
+{
+  const GB_SLUG = 'google-builder-loop';
+  const gbStart = source.indexOf(`'${GB_SLUG}': {`);
+  assert.notEqual(gbStart, -1, 'builder-loop entry present in registry');
+  const gbNext = source.indexOf("\n  '", gbStart + 1);
+  const gbBlock = source.slice(gbStart, gbNext === -1 ? source.indexOf('\n};', gbStart) : gbNext);
+  const gbSeg = gbBlock.slice(gbBlock.indexOf('stats:'), gbBlock.indexOf('footnote:'));
+  assert.ok(gbSeg.length > 0, 'builder-loop stats segment located');
+  for (const expected of ['$1.50 / $7.50', '$3.00 / $15.00', '$4.00 / $20.00']) {
+    assert.ok(gbSeg.includes(expected), `builder-loop stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(gbBlock.includes('mechanism:'), false, 'builder-loop entry has no mechanism field');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');

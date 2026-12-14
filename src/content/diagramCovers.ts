@@ -654,4 +654,18 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: 13.26 percent word error rate on far-field speech against 21.50 for a closed rival; 2.55 against 2.45 on six European languages where the closed model leads; Nano price of eight ten-thousandths of a cent per audio second under Apache 2.0. Vendor-reported snapshots with Euro-6 and noisy slices recomputed from the dossier.',
     ogImage: '/images/artwork/cohere-transcribe-2-open-asr-audit-diagram-cover-og.webp',
   },
+  // Gate 3 2026-12-15: values from run inputs google-builder-loop-cover-inputs.json
+  // (sha256 5b698aed; dossier pins PRICE-H/N/C, recompute OK 41 pins).
+  'google-builder-loop': {
+    slug: 'google-builder-loop',
+    kicker: 'Gemini 4 · Builder Loop',
+    stats: [
+      { value: '$1.50 / $7.50', label: 'Hydrogen — fast tier', sublabel: 'per 1M in / out' },
+      { value: '$3.00 / $15.00', label: 'Neon — moderate tier', sublabel: 'per 1M in / out' },
+      { value: '$4.00 / $20.00', label: 'Carbon — deliberate tier', sublabel: 'per 1M in / out' },
+    ],
+    footnote: 'Vendor-listed API prices, 15 Dec 2026 — output is 5x input on every tier; recheck, prices drift.',
+    alt: 'Three price cards: Hydrogen $1.50 in and $7.50 out, Neon $3 and $15, Carbon $4 and $20 per million tokens, with the rule that output costs five times input on every tier.',
+    ogImage: '/images/artwork/google-builder-loop-diagram-cover-og.webp',
+  },
 };

@@ -76,6 +76,11 @@ const routes = [
     description: 'Longer Orange Tomato essays on what AI systems mean for energy, work, power, and daily life.',
     robots: 'index,follow', content: 'Essays',
   }],
+  ['/deep-dives/', {
+    title: 'Deep Dives | Orange Tomato',
+    description: 'Deep Dives are the long standalone pieces: 5,000–8,000-word theme reports, every number traceable.',
+    robots: 'index,follow', content: 'Deep Dives',
+  }],
   ['/articles/recursive-flint-laptop-coding-model/', {
     title: article.seoTitle ?? article.title, description: article.seoDescription ?? article.excerpt, robots: 'index,follow', content: '<h1>Flint: a Laptop Coding Model Built by AI</h1>',
   }],
@@ -152,7 +157,7 @@ const fullNav = (homeHtml.match(/data-nav="full"[^>]*>([\s\S]*?)<\/div>/) ?? [])
 const compactNav = (homeHtml.match(/data-nav="compact"[^>]*>([\s\S]*?)<\/div>/) ?? [])[1] ?? '';
 assert.ok(fullNav.length > 0, 'header must render a full desktop nav');
 assert.ok(compactNav.length > 0, 'header must render a compact narrow nav');
-const desktopOrder = ['Home', 'Magazine', 'Topics', 'Archive', 'Essays', 'Search', 'Tags', 'About'];
+const desktopOrder = ['Home', 'Deep Dives', 'Magazine', 'Archive', 'Topics', 'Essays', 'Search', 'Tags', 'About'];
 let lastIndex = -1;
 for (const label of desktopOrder) {
   const at = fullNav.indexOf(`>${label}<`);
@@ -365,11 +370,6 @@ assert.match(octoberStub, /<meta name="robots" content="noindex,follow"/, 'octob
 assert.match(octoberStub, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/"/, 'october stub canonical');
 assert.match(octoberStub, /<meta http-equiv="refresh" content="0; url=\/"/, 'october stub refresh');
 assert.match(octoberStub, /<a href="\/">Read the piece that replaces it<\/a>/, 'october stub anchor');
-// The removed /deep-dives/ section keeps a static redirect stub for old links.
-const divesStub = htmlAt('/deep-dives/');
-assert.match(divesStub, /<meta name="robots" content="noindex,follow"/, 'deep-dives stub robots');
-assert.match(divesStub, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/"/, 'deep-dives stub canonical');
-assert.match(divesStub, /<meta http-equiv="refresh" content="0; url=\/"/, 'deep-dives stub refresh');
 
 console.log(`Verified ${routes.length} prerendered routes plus the retired and removed-section stubs.`);
 
@@ -389,6 +389,7 @@ const expectedLocs = [
   ...manifest.articles.map(({ slug }) => `https://orange-tomato.com/articles/${slug}/`),
   'https://orange-tomato.com/archive/',
   'https://orange-tomato.com/essays/',
+  'https://orange-tomato.com/deep-dives/',
   'https://orange-tomato.com/tags/',
   'https://orange-tomato.com/topics/',
   'https://orange-tomato.com/about/',
@@ -413,7 +414,6 @@ for (const entry of manifest.articles) {
 const excludedPaths = [
   '/search/',
   '/not-a-route/',
-  '/deep-dives/',
   '/series/',
   '/video-gallery/',
   ...[...tagCounts.entries()]
@@ -485,7 +485,6 @@ for (const slug of ['release-audits', 'benchmark-trust', 'agent-security', 'agen
     `llms.txt must link topic hub ${slug} with its canonical HTTPS URL`,
   );
 }
-assert.ok(!llms.includes('https://orange-tomato.com/deep-dives/'), 'llms.txt must not link the removed Deep Dives section');
 assert.ok(llms.includes('https://orange-tomato.com/method/'), 'llms.txt must link the Method page');
 assert.ok(llms.includes('https://orange-tomato.com/start-here/'), 'llms.txt must link the Start here hub');
 assert.doesNotMatch(llms, /C:\\|C:\/|\/Users\/|\.md\b/i, 'llms.txt must not leak local paths or source filenames');
@@ -532,7 +531,6 @@ for (const entry of manifest.articles) {
     );
   }
 }
-assert.ok(!llmsFull.includes('https://orange-tomato.com/deep-dives/'), 'llms-full.txt must not link the removed Deep Dives section');
 assert.ok(llmsFull.includes('https://orange-tomato.com/method/'), 'llms-full.txt must link the Method page');
 assert.ok(llmsFull.includes('https://orange-tomato.com/start-here/'), 'llms-full.txt must link the Start here hub');
 for (const slug of ['release-audits', 'benchmark-trust', 'agent-security', 'agent-memory', 'operating-costs']) {
@@ -634,6 +632,7 @@ for (const slug of articleLogoFallbacks) {
 const NON_ARTICLE_OG_ROUTES = [
   '/',
   '/archive/',
+  '/deep-dives/',
   '/essays/',
   '/tags/',
   '/topics/',
@@ -670,7 +669,7 @@ const RESPONSIVE_SIZES = {
   about: '(max-width: 639px) calc(100vw - 56px), (max-width: 767px) calc(100vw - 72px), 696px',
 };
 const WAIVED = {
-  deepdiveFrontline: { reason: 'FRONTLINE_SINGLES is {} and DeepDiveCard is not imported; nothing renders. Waiver lapses if FRONTLINE_SINGLES is populated.' },
+  deepdiveFrontline: { reason: 'FRONTLINE_SINGLES is {} and the code-only DeepDiveCard renders registry DiagramCovers only; no image-model img renders. Waiver lapses if FRONTLINE_SINGLES is populated.' },
   logo: { src: '/Logo/retro-sci-fi-tomato-thinkers.webp', reason: '256w vs <=84px display (>=3.0x).' },
   avatar: { src: '/Author%20image/Chris-avatar.webp', reason: '88w vs 44px byline (2.0x) / 64px author card (1.375x), file 3,320 B.' },
   // nativeOnlyCovers: emptied 2026-12-14 — the two 448w masters were archived
