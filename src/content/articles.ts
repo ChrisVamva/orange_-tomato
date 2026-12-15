@@ -30,7 +30,6 @@ import zayaContent from './zyphra-zaya-diffusion-decoding.md?raw';
 import f5Content from './f5-ai-guardrails-zero-days.md?raw';
 import manifest from './manifest.json';
 import claudeCodeAutoModeTighteningContent from "./claude-code-auto-mode-tightening.md?raw";
-import permissionedRealityContent from './permissioned-reality.md?raw';
 import claudeCodeSandboxMcpSessionContent from "./claude-code-sandbox-mcp-session.md?raw";
 import mlflowTraceCrossExperimentLeakContent from "./mlflow-trace-cross-experiment-leak.md?raw";
 import pydanticAiCodeModeSsrfContent from "./pydantic-ai-code-mode-ssrf.md?raw";
@@ -69,11 +68,9 @@ export interface ArticleMeta {
   /**
    * Content kind. Absent or "article" = a post in the primary Posts stream;
    * "deep-dive" = a Deep Dive: the standalone long piece in the DEEP DIVES
-   * stream (5,000–8,000-word theme report; no merges, no absorbed articles);
-   * "essay" = the long consequence piece in the `/essays/` stream. Essays
-   * keep the ordinary article URL shape; only the stream and callout rule change.
+   * stream (5,000–8,000-word theme report; no merges, no absorbed articles).
    */
-  kind?: 'article' | 'deep-dive' | 'essay';
+  kind?: 'article' | 'deep-dive';
   /**
    * Hand-curated "Keep reading" recommendations for the article page, in
    * priority order. Editorial data kept separate from article claims and
@@ -156,7 +153,6 @@ const contentBySlug: Record<string, string> = {
   'zyphra-zaya-diffusion-decoding': zayaContent,
   'f5-ai-guardrails-zero-days': f5Content,
   "claude-code-auto-mode-tightening": claudeCodeAutoModeTighteningContent,
-  'permissioned-reality': permissionedRealityContent,
   "claude-code-sandbox-mcp-session": claudeCodeSandboxMcpSessionContent,
   "mlflow-trace-cross-experiment-leak": mlflowTraceCrossExperimentLeakContent,
   "pydantic-ai-code-mode-ssrf": pydanticAiCodeModeSsrfContent,
@@ -209,9 +205,6 @@ export function getArticle(slug: string | undefined): ArticleEntry | undefined {
 /** Entries tagged `kind: "deep-dive"`, newest first (the `/deep-dives/` stream). */
 export const DEEP_DIVES: ArticleEntry[] = ARTICLES.filter((entry) => entry.meta.kind === 'deep-dive');
 
-/** Entries tagged `kind: "essay"`, newest first (the `/essays/` stream). */
-export const ESSAYS: ArticleEntry[] = ARTICLES.filter((entry) => entry.meta.kind === 'essay');
-
 /**
  * Card images (kept under their original "Frontline Singles" name): the
  * dominant single image per deep-dive entry. Files live in `public/images/`;
@@ -254,8 +247,8 @@ export const POST_COVER_ALT: Record<string, string> = {
 
 /**
  * Posts: the front-page news stream — every published piece with no `kind`
- * or `kind: "article"`, newest first. Deep Dives and Essays live in their
- * own streams.
+ * or `kind: "article"`, newest first. Deep Dives live in their
+ * own stream.
  */
 export const POSTS: ArticleEntry[] = ARTICLES.filter((entry) => entry.meta.kind === undefined || entry.meta.kind === 'article');
 

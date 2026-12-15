@@ -43,7 +43,7 @@ export const Archive = ({ isDarkMode }: ArchiveProps) => {
                       {entry.meta.title.replace(' | Orange Tomato', '')}
                     </Link>
                     <p className="mt-1 text-xs font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                      {formatDate(entry.meta.date)} · {entry.readTimeMinutes} min read{entry.meta.kind === 'essay' ? ' · Essay' : ''}
+                      {formatDate(entry.meta.date)} · {entry.readTimeMinutes} min read
                     </p>
                   </li>
                 ))}

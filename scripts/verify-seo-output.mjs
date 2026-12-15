@@ -6,31 +6,6 @@ const dist = join(process.cwd(), 'dist');
 const manifest = JSON.parse(readFileSync(join(process.cwd(), 'src', 'content', 'manifest.json'), 'utf8'));
 const article = manifest.articles.find(({ slug }) => slug === 'recursive-flint-laptop-coding-model');
 assert.ok(article, 'the SEO fixture article must exist in the manifest');
-// Essay SEO pillar terms (draft; Chris approves the final set at the first essay Gate 1).
-const ESSAY_SEO_TERMS = [
-  'AI energy',
-  'AI work',
-  'AI power',
-  'AI geopolitics',
-  'AI labs',
-  'AI products',
-  'AI art',
-  'AI economy',
-  'agentic economy',
-  'AI daily life',
-  'permissioned reality',
-  'permissioned-reality',
-  'enclosed realities',
-];
-for (const { kind, slug, seoTitle, seoDescription } of manifest.articles) {
-  if (kind !== 'essay') continue;
-  for (const [field, value] of [['seoTitle', seoTitle], ['seoDescription', seoDescription]]) {
-    assert.ok(
-      ESSAY_SEO_TERMS.some((term) => (value ?? '').toLowerCase().includes(term.toLowerCase())),
-      `essay ${slug} ${field} must use an essay-pillar term: ${ESSAY_SEO_TERMS.join(', ')}`,
-    );
-  }
-}
 
 function htmlAt(path) {
   if (path === '/not-a-route/') return readFileSync(join(dist, '404.html'), 'utf8');
@@ -70,11 +45,6 @@ const routes = [
     title: 'Orange Tomato — AI Agent Roadmap',
     description: "Orange Tomato publishes finished, evidence-grounded deep-dives about AI and agent systems. Every number traceable. What can't be verified, said so.",
     robots: 'index,follow', content: '<h1 class="sr-only">Home</h1>',
-  }],
-  ['/essays/', {
-    title: 'Essays | Orange Tomato',
-    description: 'Longer Orange Tomato essays on what AI systems mean for energy, work, power, and daily life.',
-    robots: 'index,follow', content: 'Essays',
   }],
   ['/deep-dives/', {
     title: 'Deep Dives | Orange Tomato',
@@ -157,14 +127,14 @@ const fullNav = (homeHtml.match(/data-nav="full"[^>]*>([\s\S]*?)<\/div>/) ?? [])
 const compactNav = (homeHtml.match(/data-nav="compact"[^>]*>([\s\S]*?)<\/div>/) ?? [])[1] ?? '';
 assert.ok(fullNav.length > 0, 'header must render a full desktop nav');
 assert.ok(compactNav.length > 0, 'header must render a compact narrow nav');
-const desktopOrder = ['Home', 'Deep Dives', 'Magazine', 'Archive', 'Topics', 'Essays', 'Search', 'Tags', 'About'];
+const desktopOrder = ['Home', 'Deep Dives', 'Magazine', 'Archive', 'Topics', 'Search', 'Tags', 'About'];
 let lastIndex = -1;
 for (const label of desktopOrder) {
   const at = fullNav.indexOf(`>${label}<`);
   assert.ok(at > lastIndex, `desktop nav must order ${label} after earlier destinations (Home first, About last)`);
   lastIndex = at;
 }
-for (const label of ['Home', 'Topics', 'Essays', 'Search']) {
+for (const label of ['Home', 'Topics', 'Search']) {
   assert.ok(compactNav.includes(`>${label}<`), `compact nav must keep ${label} visible`);
 }
 for (const label of ['Archive', 'Tags', 'About']) {
@@ -388,7 +358,6 @@ const expectedLocs = [
   'https://orange-tomato.com/',
   ...manifest.articles.map(({ slug }) => `https://orange-tomato.com/articles/${slug}/`),
   'https://orange-tomato.com/archive/',
-  'https://orange-tomato.com/essays/',
   'https://orange-tomato.com/deep-dives/',
   'https://orange-tomato.com/tags/',
   'https://orange-tomato.com/topics/',
@@ -440,20 +409,6 @@ assert.equal([...rss.matchAll(/<item>/g)].length, manifest.articles.length, 'rss
 for (const entry of manifest.articles) {
   assert.ok(rss.includes(`<link>https://orange-tomato.com/articles/${entry.slug}/</link>`), `rss must link ${entry.slug}`);
 }
-// Essays share the feed with news but carry their own item label.
-const rssItems = [...rss.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, body]) => body);
-const isEssayItem = (body) => manifest.articles.some(
-  ({ kind, slug }) => kind === 'essay' && body.includes(`<link>https://orange-tomato.com/articles/${slug}/</link>`),
-);
-for (const { kind, slug } of manifest.articles) {
-  if (kind !== 'essay') continue;
-  const item = rssItems.find((body) => body.includes(`<link>https://orange-tomato.com/articles/${slug}/</link>`));
-  assert.ok(item, `rss must include an item for essay ${slug}`);
-  assert.ok(item.includes('<category>Essay</category>'), `rss item for essay ${slug} must carry <category>Essay</category>`);
-}
-for (const item of rssItems) {
-  assert.ok(isEssayItem(item) || !item.includes('<category>Essay</category>'), 'non-essay rss items must not carry the Essay label');
-}
 
 console.log(`Verified RSS feed (${manifest.articles.length} items).`);
 
@@ -500,13 +455,6 @@ for (const section of ['Articles', 'Topics', 'Method']) {
   assert.match(llmsFull, new RegExp(`^## ${section}$`, 'm'), `llms-full.txt must have a ${section} section`);
 }
 const shortTitleOf = (title) => title.replace(/\s+/g, ' ').trim().replace(' | Orange Tomato', '');
-// Essays share both llms listings with articles but carry an explicit item label.
-for (const { kind, slug, seoTitle, title } of manifest.articles) {
-  if (kind !== 'essay') continue;
-  const labelledTitle = `${shortTitleOf(seoTitle ?? title)} (Essay)`;
-  assert.ok(llms.includes(labelledTitle), `llms.txt must label essay ${slug} as ${labelledTitle}`);
-  assert.ok(llmsFull.includes(labelledTitle), `llms-full.txt must label essay ${slug} as ${labelledTitle}`);
-}
 for (const entry of manifest.articles) {
   assert.ok(
     llmsFull.includes(`https://orange-tomato.com/articles/${entry.slug}/`),
@@ -519,7 +467,7 @@ for (const entry of manifest.articles) {
   const source = readFileSync(join(process.cwd(), 'src', 'content', `${entry.slug}.md`), 'utf8')
     .replace(/^\uFEFF/, '')
     .replace(/\r\n/g, '\n');
-  if (entry.kind !== 'essay') {
+  {
     const shortVersion = source
       .split('\n')
       .map((line) => line.trim())
@@ -633,7 +581,6 @@ const NON_ARTICLE_OG_ROUTES = [
   '/',
   '/archive/',
   '/deep-dives/',
-  '/essays/',
   '/tags/',
   '/topics/',
   '/topics/release-audits/',

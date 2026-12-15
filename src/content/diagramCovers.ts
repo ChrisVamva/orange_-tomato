@@ -618,18 +618,6 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram cover: Claude Code v2.1.345 narrowed two approval paths in auto mode, sandboxed Bash commands checked like any other and skill, command and agent hook approvals ignored, while settings and plugin hooks still approve. Based on the vendor changelog read as desk research; nothing was tested.',
     ogImage: '/images/artwork/claude-code-auto-mode-tightening-diagram-cover-og.webp',
   },
-  'permissioned-reality': {
-    slug: 'permissioned-reality',
-    kicker: 'Permissioned Reality · Essays Pilot',
-    stats: [
-      { value: 'PRESENT → IMMERSED', label: 'crown-class dial, dimming only', sublabel: 'PR-05 · dimming-class only' },
-      { value: 'ENTRY BY REQUEST', label: 'where someone else\'s attention is affected', sublabel: 'Q4 · a norm under negotiation' },
-      { value: 'dimming, not erasure', label: 'one wearer\'s dimming never rewrites another\'s scene', sublabel: 'cross-bubble bound · PR-04 fenced' },
-    ],
-    footnote: 'Evidence PR-01 · PR-02 · PR-05 · PR-06 · PR-07a; lenses attribution only.',
-    alt: 'Diagram cover: three tracks, one direction — audio reshaping ships (PR-06), immersion dial ships dimming-class only (PR-05), full AR gated, not a shipped product (PR-01); presence readout crown-class dial from PRESENT to IMMERSED; entry by request where someone else\'s attention is affected (Q4, a norm under negotiation); dimming, not erasure — no selective erasure of people, no capability past dimming-class.',
-    ogImage: '/images/artwork/permissioned-reality-diagram-cover-og.webp',
-  },
   'first-100-verified-claims': {
     slug: 'first-100-verified-claims',
     kicker: 'First 100 · Verified Claims Inventory',

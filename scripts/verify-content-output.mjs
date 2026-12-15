@@ -24,14 +24,7 @@ const root = process.cwd();
 const dist = join(root, 'dist');
 const failures = [];
 
-const WAIVERS = [
-  // Essays pilot (Chris ruling 2026-12-12): the Gate-2-frozen essay body cites
-  // ledger IDs inline ([PR-01]..[PR-06], [PR-03], [PR-04], [Q5]) and names the
-  // confirming judgment stage ("Stage 5"). Both are approved essay-form
-  // evidence practice, not process leakage.
-  { slug: 'permissioned-reality', kind: 'bracket-id', reason: 'Gate-2-approved inline ledger citations, Chris-ruled essay form' },
-  { slug: 'permissioned-reality', kind: 'pipeline-vocabulary', reason: 'Gate-2-approved Stage 5 judgment references, Chris-ruled essay form' },
-]; // { slug, kind, reason }
+const WAIVERS = []; // { slug, kind, reason }
 
 function isWaived(slug, kind) {
   return WAIVERS.some((w) => w.slug === slug && w.kind === kind);
@@ -64,15 +57,12 @@ const manifestPath = join(root, 'src', 'content', 'manifest.json');
 const manifestText = checkFile(manifestPath, 'manifest');
 const manifest = JSON.parse(manifestText);
 
-for (const { slug, kind } of manifest.articles) {
+for (const { slug } of manifest.articles) {
   const mdPath = join(root, 'src', 'content', `${slug}.md`);
   assert.ok(existsSync(mdPath), `article source must exist: ${mdPath}`);
   const body = checkFile(mdPath, 'article source', slug);
   if (hasYamlFrontmatter(body)) failures.push(`article source [frontmatter-source]: slug "${slug}"`);
-  if (kind === 'essay') {
-    // Essays are exempt from the number callout and, per Chris 2026-12-12,
-    // from the Short version rule; news keeps both rules unchanged.
-  } else {
+  {
     // Updates 1.1 Phase B (Task B2, D-7 merged): exactly one key-number
     // callout block per article, in the mandatory merged shape.
     const calloutStarts = body.match(/^> \*\*The number:/gm) ?? [];
@@ -98,7 +88,7 @@ for (const { slug, kind } of manifest.articles) {
   }
 }
 
-for (const page of ['index.html', join('deep-dives', 'index.html'), join('essays', 'index.html')]) {
+for (const page of ['index.html', join('deep-dives', 'index.html')]) {
   checkFile(join(dist, page), 'generated page');
 }
 

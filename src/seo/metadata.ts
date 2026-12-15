@@ -177,9 +177,6 @@ export function resolveSeoMetadata(pathname: string): SeoMetadata {
   if (path === '/archive') {
     return metadata(path, 'Archive | Orange Tomato', 'Browse every Orange Tomato article in chronological order.');
   }
-  if (path === '/essays') {
-    return metadata(path, 'Essays | Orange Tomato', 'Longer Orange Tomato essays on what AI systems mean for energy, work, power, and daily life.');
-  }
   if (path === '/deep-dives') {
     return metadata(path, 'Deep Dives | Orange Tomato', DEEP_DIVES_DESCRIPTION);
   }

@@ -1,4 +1,4 @@
-import { formatDate, getArticle, type CoverageEvent } from '../content/articles';
+import { formatDate, type CoverageEvent } from '../content/articles';
 
 interface EarlierCoverageProps {
   /** Ordered oldest-first by date; same-day events keep source order. */
@@ -25,14 +25,11 @@ export const EarlierCoverage = ({ events }: EarlierCoverageProps) => {
       <h2 className="earlier-coverage-title">Earlier coverage</h2>
       <ol>
         {ordered.map((event, index) => {
-          const slug = event.href?.match(/^\/articles\/([^/]+)\/?$/)?.[1];
-          const isEssay = slug !== undefined && getArticle(slug)?.meta.kind === 'essay';
           return (
             <li key={`${event.date}-${event.label}-${index}`}>
               <time dateTime={event.date}>{formatDate(event.date)}</time>
               <span aria-hidden="true"> — </span>
               {event.href ? <a href={event.href}>{event.label}</a> : <span>{event.label}</span>}
-              {isEssay ? ' · Essay' : ''}
             </li>
           );
         })}

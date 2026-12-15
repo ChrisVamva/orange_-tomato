@@ -302,11 +302,6 @@ export const Article = ({ isDarkMode }: ArticleProps) => {
         />
         <article className="article-prose" id="article-body">
           <ArticleMarkdownContext.Provider value={markdownContext}>
-            {entry.meta.kind === 'essay' && (
-              <p className="text-xs font-bold uppercase tracking-widest text-orange-500 dark:text-orange-400">
-                Essay
-              </p>
-            )}
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
               rehypePlugins={[rehypeTableStyle, rehypeDiagramStyle]}

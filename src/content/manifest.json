@@ -232,8 +232,8 @@
           "reason": "For the session-level counterpart: what parallel agents bill per session once the loop is only part of the cost"
         },
         {
-          "slug": "permissioned-reality",
-          "reason": "For the human-side counterpart: wearable dials that dim the world and re-mix sound around speech, and who gets those controls"
+          "slug": "letta-persistent-agents-memory",
+          "reason": "For the memory counterpart: what persistent agents retain across sessions, and where that state breaks"
         }
       ]
     },
@@ -868,28 +868,6 @@
   "title": "Claude Code's Auto Mode Got Stricter | Orange Tomato"
 },
 {
-  "slug": "permissioned-reality",
-  "title": "Permissioned Reality Starts With Dimming | Orange Tomato",
-  "seoTitle": "Permissioned Reality Starts With Dimming | Orange Tomato",
-  "date": "2026-12-12",
-  "publishedAt": "2026-12-12T00:00:00Z",
-  "excerpt": "Wearable dials already dim the world and re-mix sound around speech. Who gets the controls, and what happens to the stories we used to share?",
-  "seoDescription": "Headsets already dim the world at the turn of a dial. Who gets that control, what it costs, and which shared stories survive the permissioned-reality age?",
-  "tags": [
-    "essays",
-    "attention",
-    "reality"
-  ],
-  "kind": "essay",
-  "keepReading": [
-    {
-      "slug": "save-agentic-video-reasoning",
-      "reason": "For the machine-side counterpart: agentic video loops priced against native inference, where most loops lost"
-    }
-  ]
-}
-,
-{
   "slug": "claude-code-sandbox-mcp-session",
   "title": "Claude Code v2.1.346: Sandbox, MCP Results, and Re-Checks | Orange Tomato",
   "seoTitle": "Claude Code Sandbox: v2.1.346 MCP Changes | Orange Tomato",
@@ -1276,6 +1254,10 @@
     },
     {
       "slug": "october-2026-model-releases",
+      "redirectTo": "/"
+    },
+    {
+      "slug": "permissioned-reality",
       "redirectTo": "/"
     }
   ]

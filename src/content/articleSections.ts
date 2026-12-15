@@ -17,9 +17,8 @@ export function shouldShowReadingProgress(readTimeMinutes: number): boolean {
 // An article earns one inline subscribe moment at 8 minutes and above,
 // anchored near the midpoint of its H2 sections: the 1-based source line of
 // the middle section, or null when there is nothing useful to anchor to
-// (below the threshold, zero sections, or a single section — typically a
-// Sources-only essay with no body sections, where anchoring above Sources
-// would misplace the moment). A single returned line means exactly one
+// (below the threshold, zero sections, or a single section, where anchoring
+// above the final section would misplace the moment). A single returned line means exactly one
 // insertion by construction.
 export function getInlineSubscribeSourceLine(
   sections: ArticleSection[],

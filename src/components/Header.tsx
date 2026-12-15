@@ -11,7 +11,6 @@ const primaryNavItems = [
   { to: '/deep-dives', label: 'Deep Dives', end: true },
   { to: '/magazine/volume-1', label: 'Magazine', end: true },
   { to: '/topics', label: 'Topics', end: false },
-  { to: '/essays', label: 'Essays', end: false },
   { to: '/search', label: 'Search', end: false },
   { to: '/start-here', label: 'Start here', end: false },
 ];
