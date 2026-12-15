@@ -935,19 +935,19 @@ function assertWaivedNoSrcset(attrs, surface, cls) {
   console.log(`Verified C2 article-body images (${checked} imgs across ${manifest.articles.length} articles).`);
 }
 
-// About class 3: portrait carries the 720w derivative + original, About sizes.
+// About class 3: banner carries the 696w derivative + 1392w original, About sizes. (D1 B 2026-12-16: wide logo replaces portrait.)
 {
   const aboutHtml = htmlAt('/about/');
-  const portrait = imgTags(aboutHtml).map(imgAttrs).find(({ src }) => src === '/ABOUT/Thoughtful-Orange-Tomato-Tech-Portrait-V2.webp');
-  assert.ok(portrait, '/about/: portrait img must render');
-  assert.equal(portrait.sizes, RESPONSIVE_SIZES.about, '/about/: portrait must carry the About sizes string verbatim');
+  const portrait = imgTags(aboutHtml).map(imgAttrs).find(({ src }) => src === '/ABOUT/about-orange-tomato-miri-wide-logo.webp');
+  assert.ok(portrait, '/about/: banner img must render');
+  assert.equal(portrait.sizes, RESPONSIVE_SIZES.about, '/about/: banner must carry the About sizes string verbatim');
   assertSrcsetClean(portrait, '/about/');
   assert.equal(
     portrait.srcset,
-    '/ABOUT/Thoughtful-Orange-Tomato-Tech-Portrait-V2-720w.webp 720w, /ABOUT/Thoughtful-Orange-Tomato-Tech-Portrait-V2.webp 1104w',
-    '/about/: portrait srcset must be the 720w derivative + 1104w original',
+    '/ABOUT/about-orange-tomato-miri-wide-logo-696w.webp 696w, /ABOUT/about-orange-tomato-miri-wide-logo.webp 1392w',
+    '/about/: banner srcset must be the 696w derivative + 1392w original',
   );
-  console.log('Verified C2 About portrait (720w + original).');
+  console.log('Verified C2 About banner (696w + 1392w original).');
 }
 
 // Waived classes: positive assertions (present where expected, without srcset).

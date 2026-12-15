@@ -21,9 +21,8 @@ import { ABOUT_SIZES, responsiveSrcset } from '../content/imageDimensions';
  * 2026-11-19 About Page Copy Revision (archived by Chris; no live copy in the vault)
  */
 
-const PORTRAIT_SRC = '/ABOUT/Thoughtful-Orange-Tomato-Tech-Portrait-V2.webp';
-const PORTRAIT_ALT =
-  'A woman in round green sunglasses and a mustard hoodie and a man in a dark sweater sit chin-on-hand at a book-filled study desk beside a small tomato-headed robot, with an Orange Tomato chalkboard behind them.';
+const BANNER_SRC = '/ABOUT/about-orange-tomato-miri-wide-logo.webp';
+const BANNER_ALT = 'Wide Orange Tomato logo with Miri the Researcher';
 
 const START_HERE: { to: string; title: string; description: string }[] = [
   {
@@ -54,12 +53,12 @@ export const About = () => {
         </h1>
 
         <img
-          src={PORTRAIT_SRC}
-          alt={PORTRAIT_ALT}
+          src={BANNER_SRC}
+          alt={BANNER_ALT}
           className="about-portrait w-full mb-10"
-          width={1104}
-          height={975}
-          srcSet={responsiveSrcset(PORTRAIT_SRC, 1104, [720])}
+          width={1392}
+          height={597}
+          srcSet={responsiveSrcset(BANNER_SRC, 1392, [696])}
           sizes={ABOUT_SIZES}
           fetchPriority="high"
           decoding="async"

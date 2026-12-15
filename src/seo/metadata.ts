@@ -19,7 +19,7 @@ export const POSTS_DESCRIPTION =
   "Orange Tomato publishes finished, evidence-grounded deep-dives about AI and agent systems. Every number traceable. What can't be verified, said so.";
 const DEEP_DIVES_DESCRIPTION =
   'Deep Dives are the long standalone pieces: 5,000–8,000-word theme reports, every number traceable.';
-const ABOUT_IMAGE = '/ABOUT/Thoughtful-Orange-Tomato-Tech-Portrait-V2.webp';
+const ABOUT_IMAGE = '/ABOUT/about-orange-tomato-miri-wide-logo.webp';
 
 /** D2 (2026-11-28): social crawlers get the 1200×630 share derivative, not the 688 px card. */
 /** Task 2.2 (2026-12-08): every approved C1 export wired under its ledger SHA; flint/aurora/deepseek keep the FRONTLINE_SINGLES → BRAND_IMAGE fallback. */
