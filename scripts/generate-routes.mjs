@@ -164,7 +164,7 @@ try {
       description,
       canonicalUrl: absoluteTarget,
       indexable: false,
-      imageUrl: `${siteOrigin}/Logo/retro-sci-fi-tomato-thinkers-og.webp`,
+      imageUrl: `${siteOrigin}/Logo/orange-tomato-orbit-mark-og.webp`,
     });
     const stub = `<!doctype html>
 <html lang="en">

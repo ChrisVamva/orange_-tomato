@@ -583,7 +583,7 @@ const feedXml = readFileSync(join(dist, 'feed.xml'), 'utf8');
 assert.equal(feedXml, rss, '/feed.xml must be an exact mirror of /rss.xml (same generated string, updates 1.1 A3)');
 assert.match(feedXml, /<rss version="2.0">/, '/feed.xml must serve the RSS feed, not a redirect stub');
 
-const BRAND_LOGO_OG = 'https://orange-tomato.com/Logo/retro-sci-fi-tomato-thinkers-og.webp';
+const BRAND_LOGO_OG = 'https://orange-tomato.com/Logo/orange-tomato-orbit-mark-og.webp';
 function ogImageOf(html, path) {
   const og = (html.match(/<meta property="og:image" content="([^"]*)"/) ?? [])[1];
   const twitter = (html.match(/<meta name="twitter:image" content="([^"]*)"/) ?? [])[1];
@@ -670,7 +670,7 @@ const RESPONSIVE_SIZES = {
 };
 const WAIVED = {
   deepdiveFrontline: { reason: 'FRONTLINE_SINGLES is {} and the code-only DeepDiveCard renders registry DiagramCovers only; no image-model img renders. Waiver lapses if FRONTLINE_SINGLES is populated.' },
-  logo: { src: '/Logo/retro-sci-fi-tomato-thinkers.webp', reason: '256w vs <=84px display (>=3.0x).' },
+  logo: { src: '/Logo/orange-tomato-orbit-mark-light-256w.webp', reason: '256w vs <=84px display (>=3.0x).' },
   avatar: { src: '/Author%20image/Chris-avatar.webp', reason: '88w vs 44px byline (2.0x) / 64px author card (1.375x), file 3,320 B.' },
   // nativeOnlyCovers: emptied 2026-12-14 — the two 448w masters were archived
   // by owner decision (willing deletions, same session as the 129-file artwork

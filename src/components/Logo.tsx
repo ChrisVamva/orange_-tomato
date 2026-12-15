@@ -1,13 +1,23 @@
-export const Logo = ({ className = "h-8 aspect-[1287/1222]" }: { className?: string }) => {
+export const Logo = ({ className = "h-8 aspect-square" }: { className?: string }) => {
+  const alt =
+    "Orange Tomato orbit mark: a tomato outline with calyx crossed by an orange orbital swoosh";
   return (
-    <span className={`inline-block aspect-[1287/1222] shrink-0 ${className}`}>
+    <span className={`inline-block aspect-square shrink-0 ${className}`}>
       <img
-        src="/Logo/retro-sci-fi-tomato-thinkers.webp"
-        alt="Orange Tomato logo: a person with braided hair and glasses facing a small tomato-headed robot across a laptop"
-        className="h-full w-full"
+        src="/Logo/orange-tomato-orbit-mark-light-256w.webp"
+        alt={alt}
+        className="h-full w-full dark:hidden"
         loading="lazy"
         width={256}
-        height={243}
+        height={256}
+      />
+      <img
+        src="/Logo/orange-tomato-orbit-mark-dark-256w.webp"
+        alt={alt}
+        className="hidden h-full w-full dark:block"
+        loading="lazy"
+        width={256}
+        height={256}
       />
     </span>
   );
