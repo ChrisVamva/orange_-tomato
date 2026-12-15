@@ -39,6 +39,7 @@ import gpt63AstraContent from './gpt-6-3-astra-price-parity-audit.md?raw';
 import minimaxMimContent from './minimax-mim-tiering-audit.md?raw';
 import surgeEffortContent from './surge-effort-vs-harness.md?raw';
 import builderLoopContent from './google-builder-loop.md?raw';
+import deepseekFlashSwapContent from './deepseek-flash-1214-silent-swap.md?raw';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';
@@ -163,6 +164,7 @@ const contentBySlug: Record<string, string> = {
   'minimax-mim-tiering-audit': minimaxMimContent,
   'surge-effort-vs-harness': surgeEffortContent,
   'google-builder-loop': builderLoopContent,
+  'deepseek-flash-1214-silent-swap': deepseekFlashSwapContent,
 };
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => {

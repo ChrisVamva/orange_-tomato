@@ -77,6 +77,7 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/gpt-6-3-astra-price-parity-audit-lead.webp': { width: 1170, height: 1680 },
   '/images/artwork/minimax-mim-tiering-audit-lead.webp': { width: 1536, height: 1024 },
   '/images/artwork/surge-effort-vs-harness-lead.webp': { width: 1536, height: 1024 },
+  '/images/artwork/deepseek-flash-1214-silent-swap-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/save-agentic-video-reasoning-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/when-systems-fail-comic-1.webp': { width: 1200, height: 800 },
   '/images/artwork/when-systems-fail-comic-2.webp': { width: 1200, height: 800 },

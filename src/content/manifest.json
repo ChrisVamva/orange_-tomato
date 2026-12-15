@@ -1035,6 +1035,10 @@
         {
           "slug": "benchleaking-benchmark-contamination",
           "reason": "For vendor-vs-independent score discipline applied to launch tables"
+        },
+        {
+          "slug": "deepseek-flash-1214-silent-swap",
+          "reason": "For the sibling silent-migration audit: a checkpoint swap under a stable model ID"
         }
       ]
     },
@@ -1092,6 +1096,33 @@
         {
           "slug": "benchleaking-benchmark-contamination",
           "reason": "For vendor-vs-independent score discipline applied to launch tables"
+        }
+      ]
+    },
+    {
+      "slug": "deepseek-flash-1214-silent-swap",
+      "title": "DeepSeek Swapped the Checkpoint Under deepseek-flash | Orange Tomato",
+      "seoTitle": "DeepSeek Flash's Silent Checkpoint Swap | Orange Tomato",
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T15:24:25Z",
+      "excerpt": "DeepSeek moved deepseek-flash to a new checkpoint at the same name and price. What operators should re-run first, and the signal that catches the next silent swap.",
+      "seoDescription": "DeepSeek moved deepseek-flash to a new checkpoint at the same name and price. What to re-run first, and the signal that catches the next silent swap.",
+      "tags": [
+        "evaluation",
+        "cost"
+      ],
+      "keepReading": [
+        {
+          "slug": "harness-tax-audit",
+          "reason": "For vendor-run figure discipline applied to launch tables"
+        },
+        {
+          "slug": "surge-effort-vs-harness",
+          "reason": "For the same-harness caveat behind single-instrument benchmark reads"
+        },
+        {
+          "slug": "minimax-mim-tiering-audit",
+          "reason": "For the sibling audit of a tiered release and what vendors withhold"
         }
       ]
     }

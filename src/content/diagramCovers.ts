@@ -668,4 +668,18 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Three price cards: Hydrogen $1.50 in and $7.50 out, Neon $3 and $15, Carbon $4 and $20 per million tokens, with the rule that output costs five times input on every tier.',
     ogImage: '/images/artwork/google-builder-loop-diagram-cover-og.webp',
   },
+  // Gate 3 2026-12-15: values from run inputs deepseek-flash-1214-silent-swap-inputs.json
+  // (frozen text pins DS-01/DS-03; delta after-values DS-04; before-values brief-carried, never in pixels).
+  'deepseek-flash-1214-silent-swap': {
+    slug: 'deepseek-flash-1214-silent-swap',
+    kicker: 'DeepSeek-V4.1-Flash · Silent Migration Audit',
+    stats: [
+      { value: '1017 -> 1214', label: 'checkpoint now served as deepseek-flash', sublabel: 'Dec 14, 2026 · same ID · same price' },
+      { value: 'vendor-only', label: 'benchmark deltas, no independent rerun', sublabel: 'Claude Code harness · private set cells' },
+      { value: 're-run first', label: 'regression checklist before trusting 1017 numbers', sublabel: 'pin card · rerun evals · review permissions' },
+    ],
+    footnote: 'rates unchanged · re-run evals · watch changelog + stamp + index',
+    alt: 'Diagram: checkpoint 1017 arrow to accent checkpoint 1214 under the unchanged model name deepseek-flash, with three stats — migration date, vendor-only deltas, re-run-first checklist.',
+    ogImage: '/images/artwork/deepseek-flash-1214-silent-swap-diagram-cover-og.webp',
+  },
 };
