@@ -682,4 +682,18 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram: checkpoint 1017 arrow to accent checkpoint 1214 under the unchanged model name deepseek-flash, with three stats — migration date, vendor-only deltas, re-run-first checklist.',
     ogImage: '/images/artwork/deepseek-flash-1214-silent-swap-diagram-cover-og.webp',
   },
+  // Gate 3 2026-12-15: values from run inputs nextcloud-mcp-lan-trust-wave-inputs.json
+  // (frozen text pins NC-BOUND-1/NC-DEF-1; wave scope NC-FULL-1; eighth ID NC-UNVER-1 open).
+  'nextcloud-mcp-lan-trust-wave': {
+    slug: 'nextcloud-mcp-lan-trust-wave',
+    kicker: 'Nextcloud MCP · LAN-Trust Defaults',
+    stats: [
+      { value: '0.263.0 or earlier -> 0.264.0', label: 'affected to first all-eight fix', sublabel: 'partial upgrades leave gaps' },
+      { value: 'browser-reachable by default', label: 'default BasicAuth deployments', sublabel: 'trusted network does not stop it' },
+      { value: 'defaults changed, not documented', label: '0.264.0 is breaking by note', sublabel: 'clients refused, wildcard default gone' },
+    ],
+    footnote: 'Wave: eight advisories Dec 11-12 — 0.264.0 first covers all eight.',
+    alt: 'Diagram: browser page box with an arrow to the MCP server box, with three stats — version boundary, browser reachability, and changed defaults.',
+    ogImage: '/images/artwork/nextcloud-mcp-lan-trust-wave-diagram-cover-og.webp',
+  },
 };

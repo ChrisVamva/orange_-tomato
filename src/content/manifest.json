@@ -908,6 +908,10 @@
     {
       "slug": "agent-sandbox-escape-propensity",
       "reason": "For the sandbox as a boundary that can be measured: how often agents reach outside a leaky one"
+    },
+    {
+      "slug": "nextcloud-mcp-lan-trust-wave",
+      "reason": "For the LAN-side MCP server wave: default CORS and rebinding settings a browser page can drive"
     }
   ]
 }
@@ -1123,6 +1127,32 @@
         {
           "slug": "minimax-mim-tiering-audit",
           "reason": "For the sibling audit of a tiered release and what vendors withhold"
+        }
+      ]
+    },
+    {
+      "slug": "nextcloud-mcp-lan-trust-wave",
+      "title": "The LAN-Trusted MCP Server Your Browser Can Drive | Orange Tomato",
+      "seoTitle": "Nextcloud MCP LAN-Trust Flaw | Orange Tomato",
+      "date": "2026-12-15",
+      "excerpt": "Nextcloud's MCP server shipped an open endpoint with wildcard CORS and no rebinding check. Eight December advisories, one fix boundary — what to check on your deployment.",
+      "seoDescription": "Nextcloud MCP server shipped an open endpoint with wildcard CORS and no rebinding check. 0.264.0 patches all eight advisories. Check your settings.",
+      "tags": [
+        "ai agents",
+        "evaluation"
+      ],
+      "keepReading": [
+        {
+          "slug": "claude-code-sandbox-mcp-session",
+          "reason": "For the published MCP trust-boundary audit in Claude Code"
+        },
+        {
+          "slug": "m365-connector-write-defaults",
+          "reason": "For a second trusted-defaults drift and its verification checklist"
+        },
+        {
+          "slug": "f5-ai-guardrails-zero-days",
+          "reason": "For reading an advisory wave with the exploitability bounds stated"
         }
       ]
     }
