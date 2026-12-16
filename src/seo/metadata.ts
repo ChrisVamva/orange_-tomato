@@ -58,7 +58,9 @@ const SHARE_IMAGES: Record<string, string> = {
   'surge-effort-vs-harness': '/images/artwork/surge-effort-vs-harness-cover-og.webp',
   'deepseek-flash-1214-silent-swap': '/images/artwork/deepseek-flash-1214-silent-swap-share.webp',
   'nextcloud-mcp-lan-trust-wave': '/images/artwork/nextcloud-mcp-lan-trust-wave-share.webp',
+  'codex-0-178-goal-verification-burden': '/images/artwork/codex-0-178-goal-verification-burden-share.webp',
 };
+
 
 function absoluteUrl(path: string): string {
   return new URL(path, SITE_ORIGIN).href;

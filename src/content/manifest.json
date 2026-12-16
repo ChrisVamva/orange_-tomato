@@ -691,6 +691,10 @@
         {
           "reason": "For a sibling audit of what parallel agents cost",
           "slug": "jcode-cost-of-parallel-agents"
+        },
+        {
+          "reason": "For what goal-in-the-loop supervision changes in an operator's verification burden",
+          "slug": "codex-0-178-goal-verification-burden"
         }
       ],
       "publishedAt": "2026-12-10T16:06:12Z",
@@ -1194,6 +1198,28 @@
         {
           "slug": "2026-model-releases-year-end",
           "reason": "For the release catalogue that predates the swap"
+        }
+      ]
+    },
+    {
+      "slug": "codex-0-178-goal-verification-burden",
+      "title": "Codex 0.178.0 Moves Approval to the Goal and Expands the JSON Log | Orange Tomato",
+      "seoTitle": "Codex 0.178.0: Goal Mode, Exec JSON | Orange Tomato",
+      "date": "2026-12-16",
+      "publishedAt": "2026-12-16T18:02:12Z",
+      "excerpt": "Codex 0.178.0 moves approval from each turn to the goal and fills in the JSON log. What operators must still verify before adopting either.",
+      "seoDescription": "Codex CLI 0.178.0 adds autonomous /goal turns and exec --json output. What the release notes establish, and what operators must still verify.",
+      "tags": [
+        "ai agents"
+      ],
+      "keepReading": [
+        {
+          "slug": "anthropic-unhobbling",
+          "reason": "For the harness anti-patterns this goal-in-the-loop change sits beside"
+        },
+        {
+          "slug": "harness-tax-audit",
+          "reason": "For the cost of the loops this supervision change alters"
         }
       ]
     }

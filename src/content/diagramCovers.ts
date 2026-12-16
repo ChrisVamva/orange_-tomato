@@ -712,4 +712,18 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram: checkpoint change from 1017 to 1214 under the unchanged model name deepseek-flash, with three stats — Artificial Analysis index 41, Terminal-Bench comparison, and the vendor-only delta tier.',
     ogImage: '/images/artwork/deepseek-flash-1214-aa-score-diagram-cover-og.webp',
   },
+  // Registered 2026-12-16: values from run inputs codex-0-178-goal-verification-burden-inputs.json
+  // (exact output Chris-approved 2026-12-16 in visual-input/; no cover-tier annotator job).
+  'codex-0-178-goal-verification-burden': {
+    slug: 'codex-0-178-goal-verification-burden',
+    kicker: 'CODEX CLI 0.178.0 — VERIFICATION BURDEN',
+    stats: [
+      { value: '0.178.0', label: 'Latest stable — current pin', sublabel: '15 Dec 22:13 UTC · expires when 0.178.1 or 0.179.0 lands' },
+      { value: '/goal', label: 'approval moves to the goal', sublabel: 'follow-up turns; codex exec waits for them' },
+      { value: 'exec --json', label: 'log gains tool calls, hooks, subagents', sublabel: 'warnings labeled · schema not pinned' },
+    ],
+    footnote: 'vendor notes only · no soak · no schema · no deltas vs 0.177.4',
+    alt: 'Diagram: per-turn approval arrowing to an accent /goal box, with three stats — the 0.178.0 Latest pin and its expiry, approval moving to the goal, and the exec --json log gains.',
+    ogImage: '/images/artwork/codex-0-178-goal-verification-burden-diagram-cover-og.webp',
+  },
 };

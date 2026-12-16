@@ -42,6 +42,7 @@ import openaiHuggingFaceContent from './openai-hugging-face-incident.md?raw';
 import deepseekFlashSwapContent from './deepseek-flash-1214-silent-swap.md?raw';
 import aaScoreContent from './deepseek-flash-1214-aa-score.md?raw';
 import nextcloudLanTrustContent from './nextcloud-mcp-lan-trust-wave.md?raw';
+import codexGoalVerificationContent from './codex-0-178-goal-verification-burden.md?raw';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';
@@ -167,7 +168,9 @@ const contentBySlug: Record<string, string> = {
   'deepseek-flash-1214-silent-swap': deepseekFlashSwapContent,
   'deepseek-flash-1214-aa-score': aaScoreContent,
   'nextcloud-mcp-lan-trust-wave': nextcloudLanTrustContent,
+  'codex-0-178-goal-verification-burden': codexGoalVerificationContent,
 };
+
 
 const entries = (manifest.articles as ArticleMeta[]).map((meta) => {
   const content = contentBySlug[meta.slug] ?? '';
