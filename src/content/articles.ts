@@ -241,7 +241,7 @@ export const POST_COVER_ALT: Record<string, string> = {
   "mlflow-trace-cross-experiment-leak": "Cover diagram for MLflow trace isolation: the affected line 3.7.0 to 3.17.x, the first fixed release 3.18.0, and 38 days between the fix and the advisory; 3.18.0 blocks client writes to the mlflow.artifactLocation trace tag.",
   "pydantic-ai-code-mode-ssrf": "Code diagram cover: a tool result became a file. Three numbers: 2.68.0, the first affected core release; 2.80.0, the core patch; 0.80.0, the harness patch. The fix records what the harness handed in, not what looks like a file.",
   "gpt-6-3-astra-price-parity-audit": "Code diagram cover: a balance scale — 64 vs 65 on the Intelligence Index at max effort against about 4.3x cheaper cost per task, $6.13 vs $26.54; short-context rates, 272K input tokens or fewer, composite only.",
-  "minimax-mim-tiering-audit": "Cover: solid redaction blocks for the public M4 half of the tier face dashed empty cells for internal MIM — present artifacts against absent ones.",
+  "minimax-mim-tiering-audit": "Code diagram: large zero with four solid present cells and eight dashed absent cells.",
   "surge-effort-vs-harness": "Cover: an effort dial set high at +11.3 for about 3.5x against a harness scaffold grid at 8x with no clear gain; equal budgets never run — the deciding cell left open.",
 };
 
