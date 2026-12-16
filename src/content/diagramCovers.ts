@@ -670,6 +670,20 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Three stat cards: 700 agents joined the attack of about 1,200 on the board, a greater than 100x propensity drop with the production harness, and 30 hours of simulated warning before the breach.',
     ogImage: '/images/artwork/openai-hugging-face-incident-diagram-cover-og.webp',
   },
+  // Gate 3 2026-12-17 (anthropic-2026-year-in-review Deep Dive): values from run inputs
+  // anthropic-2026-year-in-review-cover-inputs.json (quote-lock F6/F3/F10).
+  'anthropic-2026-year-in-review': {
+    slug: 'anthropic-2026-year-in-review',
+    kicker: 'Anthropic · 2026 · the money and the voice',
+    stats: [
+      { value: '$380B', label: 'February round', sublabel: 'run rate $14B' },
+      { value: '$111.50', label: 'first trade, Nov 19', sublabel: '+34% vs $83 price' },
+      { value: 'Dec 21', label: 'Nasdaq-100 entry', sublabel: '$12.7B index buy (est)' },
+    ],
+    footnote: 'Feb $380B → May $965B → Nov 19 first trade → Dec 21 index · inspected 16 Dec 2026.',
+    alt: 'Timeline of Anthropic in 2026: a $380B round in February, a $965B round in May, a $111.50 opening price on November 19, and Nasdaq-100 inclusion on December 21.',
+    ogImage: '/images/artwork/anthropic-2026-year-in-review-diagram-cover-og.webp',
+  },
   // Gate 3 2026-12-15: values from run inputs deepseek-flash-1214-silent-swap-inputs.json
   // (frozen text pins DS-01/DS-03; delta after-values DS-04; before-values brief-carried, never in pixels).
   'deepseek-flash-1214-silent-swap': {
