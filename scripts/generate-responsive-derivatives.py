@@ -73,6 +73,7 @@ ADDENDUM_DIVE_INTERIOR_RUNGS = [480, 800]  # Class-2 ladder
 
 # --- Class 2: live article-body assets registered in CLASS2_SRCS only (table sections A.2/C.2) ---
 CLASS2_SRCS = [
+    "/images/artwork/2026-model-releases-year-end-lead.webp",
     "/images/artwork/agent-sandbox-escape-propensity-lead-infographic.webp",
     "/images/artwork/ai-yield-cost-per-verified-outcome-lead-infographic.webp",
     "/images/artwork/amazon-ergo-open-weights-audit-lead-infographic.webp",

@@ -2,6 +2,8 @@
 
 **Short version.** Twenty-eight named 2026 releases earned catalogue rows on independent or documented evidence, led by Gemini 4 Neon at index 62 above a budget tier near the dime price. Five rows carry no verified price, nine are recorded without a rank, and two retired Meta rows remain as dated context only. No model was run for this catalogue; every figure carries an inspection date, and a freeze recheck decides what survives.
 
+![Infographic: five top 2026 model releases ranked by Intelligence Index — Gemini 4 Neon 62, Claude Opus 5.5 59, Meta Muse Wonder Full 56, Claude Sonnet 5.5 55, Kimi K3.1 Pro 55 — with verified list prices and eval notes. Desk audit, no model runs.](/images/artwork/2026-model-releases-year-end-lead.webp)
+
 The question for this Agent Model Comparison: which 2026 releases deserve attention and budget, and what LLM Cost Eval sits behind each verdict, without re-reading twelve months of launches? I read the year's launches as repeating the October pattern: launch sentences outran what a reader could verify on the day.
 
 Prices below are list prices, not bills: OpenRouter captures where available, vendor pages otherwise, each with a read date. Intelligence Index figures are versioned composites — the MiniMax M3.1 Flash rescore from 43 to 29 across the v5.0 change (YR-003) shows why every score travels with its index version and inspection date.
