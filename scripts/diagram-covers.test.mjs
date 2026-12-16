@@ -505,6 +505,24 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.equal(gbBlock.includes('mechanism:'), false, 'builder-loop entry has no mechanism field');
 }
 
+// Gate 3 2026-12-16 (openai-hugging-face-incident Deep Dive): stats values bound to segment;
+// values from run inputs openai-hugging-face-incident-cover-inputs.json (claim ledger C32/C28/C42).
+// No mechanism; manifest slug; simulated replay labeled in footnote.
+{
+  const HF_SLUG = 'openai-hugging-face-incident';
+  const hfStart = source.indexOf(`'${HF_SLUG}': {`);
+  assert.notEqual(hfStart, -1, 'openai-hugging-face-incident entry present in registry');
+  const hfNext = source.indexOf("\n  '", hfStart + 1);
+  const hfBlock = source.slice(hfStart, hfNext === -1 ? source.indexOf('\n};', hfStart) : hfNext);
+  const hfSeg = hfBlock.slice(hfBlock.indexOf('stats:'), hfBlock.indexOf('footnote:'));
+  assert.ok(hfSeg.length > 0, 'hf stats segment located');
+  for (const expected of ['700', '>100x', '30 h']) {
+    assert.ok(hfSeg.includes(expected), `hf stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(hfBlock.includes('mechanism:'), false, 'hf entry has no mechanism field');
+  assert.ok(hfBlock.includes('replay simulation'), 'hf sublabel marks the replay as simulated');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');

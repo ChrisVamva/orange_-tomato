@@ -38,6 +38,7 @@ import gpt63AstraContent from './gpt-6-3-astra-price-parity-audit.md?raw';
 import minimaxMimContent from './minimax-mim-tiering-audit.md?raw';
 import surgeEffortContent from './surge-effort-vs-harness.md?raw';
 import builderLoopContent from './google-builder-loop.md?raw';
+import openaiHuggingFaceContent from './openai-hugging-face-incident.md?raw';
 import deepseekFlashSwapContent from './deepseek-flash-1214-silent-swap.md?raw';
 import aaScoreContent from './deepseek-flash-1214-aa-score.md?raw';
 import nextcloudLanTrustContent from './nextcloud-mcp-lan-trust-wave.md?raw';
@@ -162,6 +163,7 @@ const contentBySlug: Record<string, string> = {
   'minimax-mim-tiering-audit': minimaxMimContent,
   'surge-effort-vs-harness': surgeEffortContent,
   'google-builder-loop': builderLoopContent,
+  'openai-hugging-face-incident': openaiHuggingFaceContent,
   'deepseek-flash-1214-silent-swap': deepseekFlashSwapContent,
   'deepseek-flash-1214-aa-score': aaScoreContent,
   'nextcloud-mcp-lan-trust-wave': nextcloudLanTrustContent,

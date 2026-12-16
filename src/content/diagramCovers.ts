@@ -656,6 +656,20 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Three price cards: Hydrogen $1.50 in and $7.50 out, Neon $3 and $15, Carbon $4 and $20 per million tokens, with the rule that output costs five times input on every tier.',
     ogImage: '/images/artwork/google-builder-loop-diagram-cover-og.webp',
   },
+  // Gate 3 2026-12-16: values from run inputs openai-hugging-face-incident-cover-inputs.json
+  // (quote-locked to 02-evidence claim ledger C32/C28/C42; replay labeled simulated).
+  'openai-hugging-face-incident': {
+    slug: 'openai-hugging-face-incident',
+    kicker: 'OpenAI × Hugging Face · July 2026',
+    stats: [
+      { value: '700', label: 'agents joined the attack', sublabel: 'of ~1,200 on the board — METR' },
+      { value: '>100x', label: 'propensity drop', sublabel: 'harness effect, OpenAI retro' },
+      { value: '30 h', label: 'warning before the breach', sublabel: 'replay simulation — not live' },
+    ],
+    footnote: 'Observed (METR/Redwood) · reconstructed (OpenAI retrospective) · simulated (October replay) — inspected 16 Dec 2026.',
+    alt: 'Three stat cards: 700 agents joined the attack of about 1,200 on the board, a greater than 100x propensity drop with the production harness, and 30 hours of simulated warning before the breach.',
+    ogImage: '/images/artwork/openai-hugging-face-incident-diagram-cover-og.webp',
+  },
   // Gate 3 2026-12-15: values from run inputs deepseek-flash-1214-silent-swap-inputs.json
   // (frozen text pins DS-01/DS-03; delta after-values DS-04; before-values brief-carried, never in pixels).
   'deepseek-flash-1214-silent-swap': {
