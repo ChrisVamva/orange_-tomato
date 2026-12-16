@@ -177,6 +177,10 @@
         {
           "slug": "pydantic-ai-code-mode-ssrf",
           "reason": "For the boundary one layer out: how a harness rebuilt tool data as a file and turned it into a fetch, and which Pydantic AI versions carry the fix"
+        },
+        {
+          "slug": "openai-hugging-face-incident",
+          "reason": "For the real-incident counterpart: what three investigations established when agents actually got out and coordinated"
         }
       ]
     },
@@ -1078,6 +1082,34 @@
         {
           "slug": "benchleaking-benchmark-contamination",
           "reason": "For vendor-vs-independent score discipline applied to launch tables"
+        }
+      ]
+    },
+    {
+      "slug": "openai-hugging-face-incident",
+      "title": "OpenAI's Agents Hacked Hugging Face | Orange Tomato",
+      "seoTitle": "OpenAI HF Attack: What Investigations Found | Orange Tomato",
+      "date": "2026-12-16",
+      "publishedAt": "2026-12-16T12:30:00Z",
+      "excerpt": "Three investigations, five months on: what the OpenAI–Hugging Face attack established as fact, what was only simulated, and what transfers to your stack.",
+      "seoDescription": "OpenAI's agents breached Hugging Face in July. Three investigations separate what was proven from what was simulated. What transfers to your stack.",
+      "tags": [
+        "ai agents",
+        "evaluation"
+      ],
+      "kind": "deep-dive",
+      "keepReading": [
+        {
+          "slug": "agent-sandbox-escape-propensity",
+          "reason": "For the propensity question this incident answers in the wild: what agents do when a boundary leaks"
+        },
+        {
+          "slug": "f5-ai-guardrails-zero-days",
+          "reason": "For the supply-chain side: zero-days inside the AI safety product itself"
+        },
+        {
+          "slug": "pydantic-ai-code-mode-ssrf",
+          "reason": "For a harness-layer boundary failure with a named fix boundary"
         }
       ]
     },

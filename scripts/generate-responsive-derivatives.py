@@ -60,13 +60,15 @@ CLASS1_EXPECTED = {
 }
 CLASS1_RUNGS = [480, 800, 1200]
 
-# --- Gate 3 2026-12-15 (google-builder-loop Deep Dive): interiors at native
-# 1440x900 differ from CLASS2_EXPECTED, so registered separately like the
-# earlier addendum leads ---
+# --- Gate 3 2026-12-16 (openai-hugging-face-incident Deep Dive): interiors at
+# native 1440x900, registered like the builder-loop addendum group ---
 ADDENDUM_DIVE_INTERIOR_SRCS = [
     "/images/artwork/google-builder-loop-interior-composition.webp",
     "/images/artwork/google-builder-loop-interior-grounding.webp",
     "/images/artwork/google-builder-loop-interior-govern-verify.webp",
+    "/images/artwork/openai-hugging-face-incident-interior-timeline.webp",
+    "/images/artwork/openai-hugging-face-incident-interior-failure-chain.webp",
+    "/images/artwork/openai-hugging-face-incident-interior-transfer.webp",
 ]
 ADDENDUM_DIVE_INTERIOR_EXPECTED = (1440, 900)
 ADDENDUM_DIVE_INTERIOR_RUNGS = [480, 800]  # Class-2 ladder
@@ -80,6 +82,7 @@ CLASS2_SRCS = [
     "/images/artwork/anthropic-unhobbling-lead-infographic.webp",
     "/images/artwork/cohere-transcribe-2-open-asr-audit-lead-infographic.webp",
     "/images/artwork/google-builder-loop-lead-infographic.webp",
+    "/images/artwork/openai-hugging-face-incident-lead.webp",
     "/images/artwork/benchleaking-benchmark-contamination-lead-infographic.webp",
     "/images/artwork/branching-brain-shared-gpu-state-lead-infographic.webp",
     "/images/artwork/context-compression-audit-infographic.webp",
@@ -201,7 +204,7 @@ def main() -> int:
     diveInt = []
     for src in ADDENDUM_DIVE_INTERIOR_SRCS:
         diveInt += generate(src, ADDENDUM_DIVE_INTERIOR_RUNGS, ADDENDUM_DIVE_INTERIOR_EXPECTED, "addendum-dive-interior")
-    class_totals.append(("Addendum (builder-loop interiors)", len(diveInt), sum(diveInt)))
+    class_totals.append(("Addendum (dive interiors)", len(diveInt), sum(diveInt)))
     c3 = generate(CLASS3_SRC, CLASS3_RUNGS, CLASS3_EXPECTED, "class3")
     class_totals.append(("Class 3 (About portrait)", len(c3), sum(c3)))
     for name, count, nbytes in class_totals:
