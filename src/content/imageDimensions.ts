@@ -39,6 +39,7 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
 
 /** Article body images, keyed by exact markdown `src`. */
 export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
+  '/images/artwork/2026-model-releases-year-end-lead.webp': { width: 1536, height: 1024 },
   '/images/artwork/context-compression-audit-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/free-tier-depreciation-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/dime-tier-map-lead-infographic.webp': { width: 1536, height: 1024 },

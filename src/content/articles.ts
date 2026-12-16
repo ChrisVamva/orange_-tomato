@@ -234,7 +234,7 @@ export const POST_COVER_ALT: Record<string, string> = {
   'branching-brain-shared-gpu-state':
     'Orange Tomato and Miri the Researcher inspect one branch of a shared-memory trunk splitting into workers.',
   '2026-model-releases-year-end':
-    'Orange Tomato and Miri the researcher before a wall of twelve month panels charting the 2026 model-release year.',
+    'Cover diagram: three stats from the 2026 model-release catalogue — index lead 62 Gemini 4 Neon, 28 catalogue rows (19 ranked, 9 without rank), 5 rows price unverified — over twelve month panels with December lit.',
   'f5-ai-guardrails-zero-days':
     'Isometric blueprint: a network-edge appliance with red alert trails beside a Kubernetes-operator scan sidecar firing a red arrow that shatters at an amber UNKNOWN boundary, with ghosted model-endpoint and training-data silhouettes beyond it.',
   "claude-code-sandbox-mcp-session": "Diagram cover: Claude Code v2.1.346 has one breaking change in its changelog, saves background MCP results over 50,000 characters to a file, and lets a tool declare up to 500,000 characters; on Linux the sandbox now starts the system's bwrap and socat.",
