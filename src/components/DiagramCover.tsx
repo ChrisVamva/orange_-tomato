@@ -95,11 +95,13 @@ export const DiagramCover = ({ data, featured = false, isDarkMode }: DiagramCove
             <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 bg-[#e8602b] px-3 py-2 text-[#FAF6EE] sm:px-4">
               <span
                 className={`${
-                  !hook.value.includes(' ') && hook.value.length > 11
-                    ? 'text-2xl sm:text-4xl'
-                    : !hook.value.includes(' ') && hook.value.length > 9
-                      ? 'text-3xl sm:text-4xl'
-                      : `${featured ? 'text-6xl' : 'text-5xl'} sm:text-6xl`
+                  hook.value.length > 20
+                    ? 'text-2xl sm:text-3xl'
+                    : !hook.value.includes(' ') && hook.value.length > 11
+                      ? 'text-2xl sm:text-4xl'
+                      : !hook.value.includes(' ') && hook.value.length > 9
+                        ? 'text-3xl sm:text-4xl'
+                        : `${featured ? 'text-6xl' : 'text-5xl'} sm:text-6xl`
                 } font-black leading-none`}
                 style={{ fontFamily: DISPLAY }}
               >
@@ -133,7 +135,10 @@ export const DiagramCover = ({ data, featured = false, isDarkMode }: DiagramCove
                 isDarkMode ? 'border-[#FAF6EE]' : 'border-[#1a1512]'
               }`}
             >
-              <span className="text-lg font-black leading-none sm:text-xl" style={{ fontFamily: DISPLAY }}>
+              <span
+                className={`${stat.value.length > 20 ? 'text-base sm:text-lg' : 'text-lg sm:text-xl'} font-black leading-none`}
+                style={{ fontFamily: DISPLAY }}
+              >
                 {stat.value}
               </span>
               <span className="text-[11px] font-bold leading-tight sm:text-xs">{stat.label}</span>
