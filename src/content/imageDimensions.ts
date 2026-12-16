@@ -86,6 +86,7 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/deepseek-flash-1214-aa-score-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/nextcloud-mcp-lan-trust-wave-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/codex-0-178-goal-verification-burden-lead-infographic.webp': { width: 1536, height: 1024 },
+  '/images/artwork/mcp-server-trust-surface-wave-lead-infographic.webp': { width: 1536, height: 1024 },
 
   '/images/artwork/save-agentic-video-reasoning-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/when-systems-fail-comic-1.webp': { width: 1200, height: 800 },

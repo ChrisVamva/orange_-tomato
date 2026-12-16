@@ -1171,6 +1171,10 @@
         {
           "slug": "f5-ai-guardrails-zero-days",
           "reason": "For reading an advisory wave with the exploitability bounds stated"
+        },
+        {
+          "slug": "mcp-server-trust-surface-wave",
+          "reason": "For the pin-or-audit map across ten MCP server components"
         }
       ]
     },
@@ -1220,6 +1224,32 @@
         {
           "slug": "harness-tax-audit",
           "reason": "For the cost of the loops this supervision change alters"
+        }
+      ]
+    },
+    {
+      "slug": "mcp-server-trust-surface-wave",
+      "title": "Which MCP Server CVEs Are Exploitable by Default? | Orange Tomato",
+      "seoTitle": "MCP Server CVEs: What to Pin and Audit | Orange Tomato",
+      "date": "2026-12-16",
+      "excerpt": "Thirty-six CVEs against one MCP server package in one evening; ten components now carry a pin-or-audit decision. Which are exploitable by default?",
+      "seoDescription": "Thirty-six mcp-atlassian CVEs and nine more MCP components in one December wave. Which are exploitable by default, and which pin closes each component?",
+      "tags": [
+        "ai agents",
+        "evaluation"
+      ],
+      "keepReading": [
+        {
+          "slug": "nextcloud-mcp-lan-trust-wave",
+          "reason": "For the sibling MCP-server advisory wave and its settings check"
+        },
+        {
+          "slug": "f5-ai-guardrails-zero-days",
+          "reason": "For a second wave read with its exploitability bounds stated"
+        },
+        {
+          "slug": "claude-code-sandbox-mcp-session",
+          "reason": "For the MCP trust boundary inside a shipping agent tool"
         }
       ]
     }
