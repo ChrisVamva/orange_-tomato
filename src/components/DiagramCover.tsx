@@ -69,7 +69,7 @@ export const DiagramCover = ({ data, featured = false, isDarkMode }: DiagramCove
     >
       <div
         aria-hidden="true"
-        className={`flex aspect-[16/10] w-full flex-col justify-between p-4 sm:p-5 ${
+        className={`flex aspect-[16/10] w-full flex-col p-4 sm:p-5 ${
           featured ? 'aspect-[21/10]' : ''
         } ${isDarkMode ? 'bg-[#1a1512] text-[#FAF6EE]' : 'bg-[#FAF6EE] text-[#1a1512]'}`}
         style={{ fontFamily: BODY }}
@@ -127,25 +127,37 @@ export const DiagramCover = ({ data, featured = false, isDarkMode }: DiagramCove
           ) : null}
         </div>
 
-        <div>
+        <div className="mt-3 flex flex-1 flex-col">
           {tailStats.map((stat) => (
             <div
               key={stat.value}
-              className={`mt-2 inline-flex flex-wrap items-baseline gap-x-2 border-2 px-2 py-1 ${
-                isDarkMode ? 'border-[#FAF6EE]' : 'border-[#1a1512]'
-              }`}
+              className={`mt-2 inline-flex flex-wrap items-baseline gap-x-2 border-2 ${
+                featured ? 'px-3 py-2' : 'px-2 py-1'
+              } ${isDarkMode ? 'border-[#FAF6EE]' : 'border-[#1a1512]'}`}
             >
               <span
-                className={`${stat.value.length > 20 ? 'text-base sm:text-lg' : 'text-lg sm:text-xl'} font-black leading-none`}
+                className={`${
+                  featured
+                    ? stat.value.length > 20
+                      ? 'text-xl sm:text-2xl'
+                      : 'text-3xl sm:text-4xl'
+                    : stat.value.length > 20
+                      ? 'text-base sm:text-lg'
+                      : 'text-lg sm:text-xl'
+                } font-black leading-none`}
                 style={{ fontFamily: DISPLAY }}
               >
                 {stat.value}
               </span>
-              <span className="text-[11px] font-bold leading-tight sm:text-xs">{stat.label}</span>
+              <span
+                className={`font-bold leading-tight ${featured ? 'text-sm sm:text-base' : 'text-[11px] sm:text-xs'}`}
+              >
+                {stat.label}
+              </span>
             </div>
           ))}
           {data.footnote ? (
-            <p className="mt-2 text-[9px] leading-tight opacity-80 sm:text-[10px]">{data.footnote}</p>
+            <p className="mt-auto pt-2 text-[9px] leading-tight opacity-80 sm:text-[10px]">{data.footnote}</p>
           ) : null}
         </div>
       </div>
