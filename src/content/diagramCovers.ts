@@ -684,4 +684,18 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram: browser page box with an arrow to the MCP server box, with three stats — version boundary, browser reachability, and changed defaults.',
     ogImage: '/images/artwork/nextcloud-mcp-lan-trust-wave-diagram-cover-og.webp',
   },
+  // Registered 2026-12-16: values from run inputs deepseek-flash-1214-aa-score-inputs.json
+  // (swap/aa_index/deltas quote-locked; tier words from the approved 2026-12-16 copy).
+  'deepseek-flash-1214-aa-score': {
+    slug: 'deepseek-flash-1214-aa-score',
+    kicker: 'DeepSeek V4.1 Flash · 1017 → 1214 Verification',
+    stats: [
+      { value: '1017 → 1214', label: 'one ID, one price, no documented pin', sublabel: 'Dec 14 · deepseek-flash now serves 1214' },
+      { value: '41', label: 'AA Intelligence Index — 9-eval composite (T2)', sublabel: 'TB 4.1: AA 53.0 vs vendor-claimed 61.1' },
+      { value: 'vendor-only', label: 'five deltas, no independent rerun', sublabel: 'Claude Code harness · private set cells (T3)' },
+    ],
+    footnote: 'AA runs its own harness — direction yes, digits pending',
+    alt: 'Diagram: checkpoint change from 1017 to 1214 under the unchanged model name deepseek-flash, with three stats — Artificial Analysis index 41, Terminal-Bench comparison, and the vendor-only delta tier.',
+    ogImage: '/images/artwork/deepseek-flash-1214-aa-score-diagram-cover-og.webp',
+  },
 };

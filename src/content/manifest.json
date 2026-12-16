@@ -1105,6 +1105,10 @@
         {
           "slug": "minimax-mim-tiering-audit",
           "reason": "For the sibling audit of a tiered release and what vendors withhold"
+        },
+        {
+          "slug": "deepseek-flash-1214-aa-score",
+          "reason": "For the first outside measurement of the swap: AA's 41 read against the vendor's claimed deltas"
         }
       ]
     },
@@ -1131,6 +1135,33 @@
         {
           "slug": "f5-ai-guardrails-zero-days",
           "reason": "For reading an advisory wave with the exploitability bounds stated"
+        }
+      ]
+    },
+    {
+      "slug": "deepseek-flash-1214-aa-score",
+      "title": "What AA's 41 Verifies — and Doesn't — About DeepSeek Flash 1214 | Orange Tomato",
+      "seoTitle": "DeepSeek Flash 1214: AA Score 41 Reviewed | Orange Tomato",
+      "date": "2026-12-16",
+      "publishedAt": "2026-12-16T16:42:05Z",
+      "excerpt": "AA scored the swapped DeepSeek Flash checkpoint at 41 — a nine-evaluation composite. What it verifies, what stays vendor-only, and the pin answer.",
+      "seoDescription": "Artificial Analysis scores DeepSeek V4.1 Flash 1214 at 41. What the independent composite verifies, what stays vendor-only, and whether 1017 is pinnable.",
+      "tags": [
+        "evaluation",
+        "ai agents"
+      ],
+      "keepReading": [
+        {
+          "slug": "deepseek-flash-1214-silent-swap",
+          "reason": "For the silent migration audit this measurement follows up"
+        },
+        {
+          "slug": "minimax-mim-tiering-audit",
+          "reason": "For what a tiered release withholds — the vendor-only cells this piece labels"
+        },
+        {
+          "slug": "2026-model-releases-year-end",
+          "reason": "For the release catalogue that predates the swap"
         }
       ]
     }
