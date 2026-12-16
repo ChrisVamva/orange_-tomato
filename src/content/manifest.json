@@ -691,6 +691,10 @@
         {
           "reason": "For a sibling audit of what parallel agents cost",
           "slug": "jcode-cost-of-parallel-agents"
+        },
+        {
+          "reason": "For what goal-in-the-loop supervision changes in an operator's verification burden",
+          "slug": "codex-0-178-goal-verification-burden"
         }
       ],
       "publishedAt": "2026-12-10T16:06:12Z",
@@ -1171,6 +1175,10 @@
         {
           "slug": "f5-ai-guardrails-zero-days",
           "reason": "For reading an advisory wave with the exploitability bounds stated"
+        },
+        {
+          "slug": "mcp-server-trust-surface-wave",
+          "reason": "For the pin-or-audit map across ten MCP server components"
         }
       ]
     },
@@ -1226,6 +1234,54 @@
         {
           "slug": "2026-model-releases-year-end",
           "reason": "For the cross-company release catalogue this model calendar sits beside"
+        }
+      ]
+    },
+    {
+      "slug": "codex-0-178-goal-verification-burden",
+      "title": "Codex 0.178.0 Moves Approval to the Goal and Expands the JSON Log | Orange Tomato",
+      "seoTitle": "Codex 0.178.0: Goal Mode, Exec JSON | Orange Tomato",
+      "date": "2026-12-16",
+      "publishedAt": "2026-12-16T18:02:12Z",
+      "excerpt": "Codex 0.178.0 moves approval from each turn to the goal and fills in the JSON log. What operators must still verify before adopting either.",
+      "seoDescription": "Codex CLI 0.178.0 adds autonomous /goal turns and exec --json output. What the release notes establish, and what operators must still verify.",
+      "tags": [
+        "ai agents"
+      ],
+      "keepReading": [
+        {
+          "slug": "anthropic-unhobbling",
+          "reason": "For the harness anti-patterns this goal-in-the-loop change sits beside"
+        },
+        {
+          "slug": "harness-tax-audit",
+          "reason": "For the cost of the loops this supervision change alters"
+        }
+      ]
+    },
+    {
+      "slug": "mcp-server-trust-surface-wave",
+      "title": "Which MCP Server CVEs Are Exploitable by Default? | Orange Tomato",
+      "seoTitle": "MCP Server CVEs: What to Pin and Audit | Orange Tomato",
+      "date": "2026-12-16",
+      "excerpt": "Thirty-six CVEs against one MCP server package in one evening; ten components now carry a pin-or-audit decision. Which are exploitable by default?",
+      "seoDescription": "Thirty-six mcp-atlassian CVEs and nine more MCP components in one December wave. Which are exploitable by default, and which pin closes each component?",
+      "tags": [
+        "ai agents",
+        "evaluation"
+      ],
+      "keepReading": [
+        {
+          "slug": "nextcloud-mcp-lan-trust-wave",
+          "reason": "For the sibling MCP-server advisory wave and its settings check"
+        },
+        {
+          "slug": "f5-ai-guardrails-zero-days",
+          "reason": "For a second wave read with its exploitability bounds stated"
+        },
+        {
+          "slug": "claude-code-sandbox-mcp-session",
+          "reason": "For the MCP trust boundary inside a shipping agent tool"
         }
       ]
     }

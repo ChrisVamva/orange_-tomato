@@ -726,4 +726,33 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram: checkpoint change from 1017 to 1214 under the unchanged model name deepseek-flash, with three stats — Artificial Analysis index 41, Terminal-Bench comparison, and the vendor-only delta tier.',
     ogImage: '/images/artwork/deepseek-flash-1214-aa-score-diagram-cover-og.webp',
   },
+  // Registered 2026-12-16: values from run inputs codex-0-178-goal-verification-burden-inputs.json
+  // (exact output Chris-approved 2026-12-16 in visual-input/; no cover-tier annotator job).
+  'codex-0-178-goal-verification-burden': {
+    slug: 'codex-0-178-goal-verification-burden',
+    kicker: 'CODEX CLI 0.178.0 — VERIFICATION BURDEN',
+    stats: [
+      { value: '0.178.0', label: 'Latest stable — current pin', sublabel: '15 Dec 22:13 UTC · expires when 0.178.1 or 0.179.0 lands' },
+      { value: '/goal', label: 'approval moves to the goal', sublabel: 'follow-up turns; codex exec waits for them' },
+      { value: 'exec --json', label: 'log gains tool calls, hooks, subagents', sublabel: 'warnings labeled · schema not pinned' },
+    ],
+    footnote: 'vendor notes only · no soak · no schema · no deltas vs 0.177.4',
+    alt: 'Diagram: per-turn approval arrowing to an accent /goal box, with three stats — the 0.178.0 Latest pin and its expiry, approval moving to the goal, and the exec --json log gains.',
+    ogImage: '/images/artwork/codex-0-178-goal-verification-burden-diagram-cover-og.webp',
+  },
+  // Gate 3 2026-12-16: values from run inputs
+  // mcp-server-trust-surface-wave-inputs.json (stat strips quote-locked to the
+  // approved cover; footnote is cover_footnote verbatim).
+  'mcp-server-trust-surface-wave': {
+    slug: 'mcp-server-trust-surface-wave',
+    kicker: 'MCP Server CVE Wave · Pin or Audit',
+    stats: [
+      { value: '0.24.9', label: 'above every fix floor', sublabel: '36-CVE mcp-atlassian batch' },
+      { value: '10.0', label: 'worst case, not default', sublabel: 'SSE + cred fallback, both off' },
+      { value: 'v2.3.1', label: 'ORBIT fix tag', sublabel: 'sorts below the claimed v2.23.2' },
+    ],
+    footnote: 'Four batch advisories: Aug 19 - Dec 9; CVE indexing Dec 15, 2026.',
+    alt: 'Diagram: client-to-MCP-server path with three gate markers — SSE with credential fallback, operator role, allowed-hosts — and three stats: 0.24.9 above every fix floor, 10.0 worst case not default, v2.3.1 the ORBIT fix tag.',
+    ogImage: '/images/artwork/mcp-server-trust-surface-wave-diagram-cover-og.webp',
+  },
 };
