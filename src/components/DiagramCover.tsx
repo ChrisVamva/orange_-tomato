@@ -132,7 +132,7 @@ export const DiagramCover = ({ data, featured = false, isDarkMode }: DiagramCove
           {tailStats.map((stat) => (
             <div
               key={stat.value}
-              className={`mt-2 inline-flex flex-wrap items-baseline gap-x-2 border-2 ${
+              className={`${featured ? 'mt-2' : 'mt-1.5'} inline-flex flex-wrap items-baseline gap-x-2 border-2 ${
                 featured ? 'px-3 py-2' : 'px-2 py-1'
               } ${isDarkMode ? 'border-[#FAF6EE]' : 'border-[#1a1512]'}`}
             >
@@ -158,7 +158,7 @@ export const DiagramCover = ({ data, featured = false, isDarkMode }: DiagramCove
             </div>
           ))}
           {data.footnote ? (
-            <p className="mt-auto pt-2 text-[9px] leading-tight opacity-80 sm:text-[10px]">{data.footnote}</p>
+            <p className={`mt-auto ${featured ? 'pt-2' : 'pt-1.5'} text-[9px] leading-tight opacity-80 sm:text-[10px]`}>{data.footnote}</p>
           ) : null}
         </div>
       </div>

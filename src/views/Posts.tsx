@@ -51,7 +51,7 @@ export const Posts = ({ isDarkMode }: PostsProps) => {
           <PostCard entry={featuredEntry} index={0} isDarkMode={isDarkMode} featured />
         </div>
       )}
-      <ul className={featuredEntry ? 'posts-article-list max-w-6xl mx-auto grid gap-6 sm:grid-cols-3 mt-6' : 'posts-article-list max-w-6xl mx-auto grid gap-6 sm:grid-cols-3'}>
+      <ul className={featuredEntry ? 'posts-article-list max-w-6xl mx-auto grid gap-6 sm:grid-cols-3 items-start mt-6' : 'posts-article-list max-w-6xl mx-auto grid gap-6 sm:grid-cols-3 items-start'}>
         {gridArticles.map((entry, index) => (
           <li key={entry.meta.slug} className="min-w-0">
             <PostCard entry={entry} index={featuredEntry ? index + 1 : index} isDarkMode={isDarkMode} />

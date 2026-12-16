@@ -29,7 +29,7 @@ export const PostCard = ({ entry, index, isDarkMode, featured = false }: PostCar
   const sizes = srcset ? (featured ? FEATURED_SIZES : CARD_SIZES) : undefined;
 
   return (
-    <article className={`h-full border-2 ${isDarkMode ? 'border-orange-500 bg-black' : 'border-black bg-white'} flex flex-col`}>
+    <article className={`border-2 ${isDarkMode ? 'border-orange-500 bg-black' : 'border-black bg-white'} flex flex-col`}>
       {diagramCover ? (
         <DiagramCover data={diagramCover} featured={featured} isDarkMode={isDarkMode} />
       ) : cover ? (
@@ -72,7 +72,7 @@ export const PostCard = ({ entry, index, isDarkMode, featured = false }: PostCar
             {entry.meta.title.replace(' | Orange Tomato', '')}
           </Link>
         </h2>
-        <p className={`mt-3 text-sm leading-relaxed flex-1 ${featured ? 'max-w-3xl ' : ''}${isDarkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
+        <p className={`mt-3 text-sm leading-relaxed ${featured ? 'max-w-3xl ' : ''}${isDarkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
           {entry.meta.excerpt}
         </p>
         <p className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
