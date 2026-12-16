@@ -65,6 +65,7 @@ export const DiagramCover = ({ data, featured = false, isDarkMode }: DiagramCove
     <span
       role="img"
       aria-label={data.alt}
+      {...(featured ? { 'data-featured-lead': 'true' } : {})}
       className={`block border-b-2 ${isDarkMode ? 'border-orange-500' : 'border-black'}`}
     >
       <div

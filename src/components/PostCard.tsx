@@ -37,6 +37,7 @@ export const PostCard = ({ entry, index, isDarkMode, featured = false }: PostCar
           <img
             src={cover}
             alt={POST_COVER_ALT[slug] ?? ''}
+            data-featured-lead={featured ? 'true' : undefined}
             className={`w-full ${featured ? 'aspect-[21/10]' : 'aspect-[16/10]'} object-cover border-b-2 ${isDarkMode ? 'border-orange-500' : 'border-black'}`}
             loading={featured ? undefined : index >= 3 ? 'lazy' : undefined}
             fetchPriority={featured || index === 0 ? 'high' : undefined}

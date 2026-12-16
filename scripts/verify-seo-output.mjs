@@ -666,15 +666,16 @@ function assertWaivedNoSrcset(attrs, surface, cls) {
 {
   const coverTags = imgTags(homeHtml).map(imgAttrs).filter(({ src }) => src && /-cover\.webp$/.test(src));
   assert.ok(coverTags.length > 0, 'homepage must render card cover imgs');
-  const featuredTags = coverTags.filter(({ class: cls }) => (cls ?? '').includes('aspect-[21/10]'));
-  // Code-cover design (2026-12-12): the featured tile may be a live DiagramCover
-  // (role="img" span, aspect-[21/10] on its inner div) instead of a legacy <img>.
+  // Featured marker (2026-12-16): the featured lead tile carries data-featured-lead,
+  // on the DiagramCover role="img" span or the legacy <img>, whichever renders.
   // Exactly one featured cover surface must render, in either form.
-  const featuredDiagramCount = (homeHtml.match(/aspect-\[21\/10\]/g) ?? []).length - featuredTags.length;
+  const featuredTags = coverTags.filter((attrs) => attrs['data-featured-lead'] === 'true');
+  const featuredDiagramCount =
+    (homeHtml.match(/data-featured-lead="true"/g) ?? []).length - featuredTags.length;
   assert.equal(
     featuredTags.length + featuredDiagramCount,
     1,
-    'homepage must render exactly one featured (aspect-[21/10]) lead cover, img or DiagramCover',
+    'homepage must render exactly one featured lead cover, img or DiagramCover',
   );
   if (featuredTags.length === 0) {
     const registrySource = readFileSync(join(process.cwd(), 'src', 'content', 'diagramCovers.ts'), 'utf8');
