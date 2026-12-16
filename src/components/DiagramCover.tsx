@@ -69,8 +69,8 @@ export const DiagramCover = ({ data, featured = false, isDarkMode }: DiagramCove
     >
       <div
         aria-hidden="true"
-        className={`flex aspect-[16/10] w-full flex-col p-4 sm:p-5 ${
-          featured ? 'aspect-[21/10]' : ''
+        className={`flex w-full flex-col p-4 sm:p-5 ${
+          featured ? '' : 'aspect-[16/10]'
         } ${isDarkMode ? 'bg-[#1a1512] text-[#FAF6EE]' : 'bg-[#FAF6EE] text-[#1a1512]'}`}
         style={{ fontFamily: BODY }}
       >
