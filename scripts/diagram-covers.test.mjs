@@ -523,6 +523,24 @@ assert.equal(block.includes('79.2'), false, 'quarantined 79.2% absent from pilot
   assert.ok(hfBlock.includes('replay simulation'), 'hf sublabel marks the replay as simulated');
 }
 
+// Gate 3 2026-12-17 (anthropic-2026-year-in-review Deep Dive): stats values bound to segment;
+// values from run inputs anthropic-2026-year-in-review-cover-inputs.json (quote-lock F6/F3/F10).
+// No mechanism; manifest slug; timeline dates labelled as inspected.
+{
+  const ANT_SLUG = 'anthropic-2026-year-in-review';
+  const antStart = source.indexOf(`'${ANT_SLUG}': {`);
+  assert.notEqual(antStart, -1, 'anthropic-2026-year-in-review entry present in registry');
+  const antNext = source.indexOf("\n  '", antStart + 1);
+  const antBlock = source.slice(antStart, antNext === -1 ? source.indexOf('\n};', antStart) : antNext);
+  const antSeg = antBlock.slice(antBlock.indexOf('stats:'), antBlock.indexOf('footnote:'));
+  assert.ok(antSeg.length > 0, 'ant stats segment located');
+  for (const expected of ['$380B', '$111.50', 'Dec 21']) {
+    assert.ok(antSeg.includes(expected), `ant stats segment contains quote-locked value ${expected}`);
+  }
+  assert.equal(antBlock.includes('mechanism:'), false, 'ant entry has no mechanism field');
+  assert.ok(antBlock.includes('inspected 16 Dec 2026'), 'ant footnote carries the inspection date');
+}
+
 // og derivative exists under public/images/artwork/.
 const ogMatch = block.match(/ogImage:\s*'([^']+)'/);
 assert.ok(ogMatch, 'pilot entry declares ogImage');

@@ -69,6 +69,8 @@ ADDENDUM_DIVE_INTERIOR_SRCS = [
     "/images/artwork/openai-hugging-face-incident-interior-timeline.webp",
     "/images/artwork/openai-hugging-face-incident-interior-failure-chain.webp",
     "/images/artwork/openai-hugging-face-incident-interior-transfer.webp",
+    "/images/artwork/anthropic-2026-year-in-review-interior-releases.webp",
+    "/images/artwork/anthropic-2026-year-in-review-interior-pacing-audit.webp",
 ]
 ADDENDUM_DIVE_INTERIOR_EXPECTED = (1440, 900)
 ADDENDUM_DIVE_INTERIOR_RUNGS = [480, 800]  # Class-2 ladder
@@ -83,6 +85,7 @@ CLASS2_SRCS = [
     "/images/artwork/cohere-transcribe-2-open-asr-audit-lead-infographic.webp",
     "/images/artwork/google-builder-loop-lead-infographic.webp",
     "/images/artwork/openai-hugging-face-incident-lead.webp",
+    "/images/artwork/anthropic-2026-year-in-review-lead.webp",
     "/images/artwork/benchleaking-benchmark-contamination-lead-infographic.webp",
     "/images/artwork/branching-brain-shared-gpu-state-lead-infographic.webp",
     "/images/artwork/context-compression-audit-infographic.webp",

@@ -750,6 +750,10 @@
         {
           "reason": "For the launch inventory that numbers this catalogue's claims among the first hundred",
           "slug": "first-100-verified-claims"
+        },
+        {
+          "slug": "anthropic-2026-year-in-review",
+          "reason": "For the single-company year audit this catalogue's calendar sits beside"
         }
       ],
       "publishedAt": "2026-12-11T00:00:00Z",
@@ -1196,9 +1200,35 @@
           "reason": "For the release catalogue that predates the swap"
         }
       ]
+    },
+    {
+      "slug": "anthropic-2026-year-in-review",
+      "title": "How Anthropic Did in 2026 | Orange Tomato",
+      "seoTitle": "Anthropic's 2026: IPO, Models, Promises | Orange Tomato",
+      "date": "2026-12-17",
+      "excerpt": "One company, two ledgers: Anthropic's record $119.5B year — the money, the models, the promises, and what the December clocks do next.",
+      "seoDescription": "Anthropic raised $119.5B in a week and asked the industry to pace itself. What 2026 delivered, what it promised, and the dated tripwires to watch.",
+      "tags": [
+        "cost",
+        "evaluation"
+      ],
+      "kind": "deep-dive",
+      "keepReading": [
+        {
+          "slug": "anthropic-unhobbling",
+          "reason": "For the harness token-waste patterns measured on Anthropic's own models"
+        },
+        {
+          "slug": "agent-sandbox-escape-propensity",
+          "reason": "For Anthropic's measurement of what its agents choose to do at a boundary"
+        },
+        {
+          "slug": "2026-model-releases-year-end",
+          "reason": "For the cross-company release catalogue this model calendar sits beside"
+        }
+      ]
     }
-],
-  "retired": [
+],  "retired": [
     {
       "slug": "kimi-k31-pro-capability-removal",
       "redirectTo": "/articles/october-2026-model-releases"
