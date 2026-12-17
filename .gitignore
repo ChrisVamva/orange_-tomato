@@ -26,3 +26,6 @@ src/content/.opencode/
 *.sln
 *.sw?
 .aider*
+
+# Machine-local opencode agent state (never site content)
+.opencode/
