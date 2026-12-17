@@ -695,6 +695,10 @@
         {
           "reason": "For what goal-in-the-loop supervision changes in an operator's verification burden",
           "slug": "codex-0-178-goal-verification-burden"
+        },
+        {
+          "reason": "For the harness claim audited the other way: Microsoft's decide-less bet, its baselines, and the model-tier rule",
+          "slug": "freehand-least-deciding-harness"
         }
       ],
       "publishedAt": "2026-12-10T16:06:12Z",
@@ -1282,6 +1286,34 @@
         {
           "slug": "claude-code-sandbox-mcp-session",
           "reason": "For the MCP trust boundary inside a shipping agent tool"
+        }
+      ]
+    },
+    {
+      "slug": "freehand-least-deciding-harness",
+      "title": "The Harness That Decides the Least | Orange Tomato",
+      "seoTitle": "FreeHand: AI Agent Harness Deciding Less | Orange Tomato",
+      "date": "2026-12-17",
+      "publishedAt": "2026-12-17T00:00:00Z",
+      "excerpt": "Microsoft claims one shell and 200 words beat every first-party harness. The baselines and the tier reversal decide what that is worth.",
+      "seoDescription": "Microsoft's FreeHand claims one shell beats Codex and Claude Code in 11 of 11 benchmark runs. What the open baseline audit and its own tables show.",
+      "tags": [
+        "ai agents",
+        "evaluation",
+        "cost"
+      ],
+      "keepReading": [
+        {
+          "reason": "For the priced-line-item view of harness choice, the cost spread this piece's 45-percent claim sits inside",
+          "slug": "harness-tax-audit"
+        },
+        {
+          "reason": "For effort-versus-harness priced as separate levers, the other half of the tuning decision this piece audits",
+          "slug": "surge-effort-vs-harness"
+        },
+        {
+          "reason": "For the anti-pattern side of the same question: which token-wasting harness habits survive contact with real work",
+          "slug": "anthropic-unhobbling"
         }
       ]
     }

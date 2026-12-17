@@ -35,6 +35,7 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
   'gpt-6-3-astra-price-parity-audit': { width: 1200, height: 630 },
   'minimax-mim-tiering-audit': { width: 1200, height: 630 },
   'surge-effort-vs-harness': { width: 1600, height: 900 },
+  'freehand-least-deciding-harness': { width: 2310, height: 1100 },
 };
 
 /** Article body images, keyed by exact markdown `src`. */
@@ -80,6 +81,7 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/mid-tier-value-map-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/prime-agent-self-improving-rlm-harness-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/claude-code-sandbox-mcp-session-lead.webp': { width: 1536, height: 1024 },
+  '/images/artwork/freehand-least-deciding-harness-lead.webp': { width: 1536, height: 1024 },
   '/images/artwork/mlflow-trace-cross-experiment-leak-lead.webp': { width: 1536, height: 1024 },
   '/images/artwork/pydantic-ai-code-mode-ssrf-lead.webp': { width: 1536, height: 1024 },
   '/images/artwork/gpt-6-3-astra-price-parity-audit-lead.webp': { width: 1170, height: 1680 },

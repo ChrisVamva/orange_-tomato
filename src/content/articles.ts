@@ -31,6 +31,7 @@ import f5Content from './f5-ai-guardrails-zero-days.md?raw';
 import manifest from './manifest.json';
 import claudeCodeAutoModeTighteningContent from "./claude-code-auto-mode-tightening.md?raw";
 import claudeCodeSandboxMcpSessionContent from "./claude-code-sandbox-mcp-session.md?raw";
+import freehandLeastDecidingHarnessContent from "./freehand-least-deciding-harness.md?raw";
 import mlflowTraceCrossExperimentLeakContent from "./mlflow-trace-cross-experiment-leak.md?raw";
 import pydanticAiCodeModeSsrfContent from "./pydantic-ai-code-mode-ssrf.md?raw";
 import cohereTranscribe2Content from './cohere-transcribe-2-open-asr-audit.md?raw';
@@ -159,6 +160,7 @@ const contentBySlug: Record<string, string> = {
   'f5-ai-guardrails-zero-days': f5Content,
   "claude-code-auto-mode-tightening": claudeCodeAutoModeTighteningContent,
   "claude-code-sandbox-mcp-session": claudeCodeSandboxMcpSessionContent,
+  "freehand-least-deciding-harness": freehandLeastDecidingHarnessContent,
   "mlflow-trace-cross-experiment-leak": mlflowTraceCrossExperimentLeakContent,
   "pydantic-ai-code-mode-ssrf": pydanticAiCodeModeSsrfContent,
   'cohere-transcribe-2-open-asr-audit': cohereTranscribe2Content,
@@ -233,6 +235,7 @@ export const POST_COVERS: Record<string, string> = {
   '2026-model-releases-year-end': '/images/artwork/2026-model-releases-year-end-cover.webp',
   'f5-ai-guardrails-zero-days': '/images/artwork/f5-ai-guardrails-zero-days-cover.webp',
   "claude-code-sandbox-mcp-session": "/images/artwork/claude-code-sandbox-mcp-session-cover.webp",
+  "freehand-least-deciding-harness": "/images/artwork/freehand-least-deciding-harness-cover.webp",
   "mlflow-trace-cross-experiment-leak": "/images/artwork/mlflow-trace-cross-experiment-leak-cover.webp",
   "pydantic-ai-code-mode-ssrf": "/images/artwork/pydantic-ai-code-mode-ssrf-cover.webp",
   "gpt-6-3-astra-price-parity-audit": "/images/artwork/gpt-6-3-astra-price-parity-audit-cover.webp",

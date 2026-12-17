@@ -56,6 +56,7 @@ const SHARE_IMAGES: Record<string, string> = {
   'gpt-6-3-astra-price-parity-audit': '/images/artwork/gpt-6-3-astra-price-parity-audit-cover-og.webp',
   'minimax-mim-tiering-audit': '/images/artwork/minimax-mim-tiering-audit-cover-og.webp',
   'surge-effort-vs-harness': '/images/artwork/surge-effort-vs-harness-cover-og.webp',
+  'freehand-least-deciding-harness': '/images/artwork/freehand-least-deciding-harness-cover-og.webp',
   'deepseek-flash-1214-silent-swap': '/images/artwork/deepseek-flash-1214-silent-swap-share.webp',
   'nextcloud-mcp-lan-trust-wave': '/images/artwork/nextcloud-mcp-lan-trust-wave-share.webp',
   'codex-0-178-goal-verification-burden': '/images/artwork/codex-0-178-goal-verification-burden-share.webp',

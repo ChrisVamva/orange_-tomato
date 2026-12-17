@@ -45,6 +45,7 @@ CLASS1_SLUGS = [
     "gpt-6-3-astra-price-parity-audit",  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
     "minimax-mim-tiering-audit",  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
     "surge-effort-vs-harness",  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
+    "freehand-least-deciding-harness",  # Stage 8 2026-12-17 (freehand-least-deciding-harness)
 ]
 # Measured native dims (table section A.1); mismatch = STOP.
 CLASS1_EXPECTED = {
@@ -57,6 +58,7 @@ CLASS1_EXPECTED = {
     "gpt-6-3-astra-price-parity-audit": (1200, 630),  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
     "minimax-mim-tiering-audit": (1200, 630),  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
     "surge-effort-vs-harness": (1600, 900),  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
+    "freehand-least-deciding-harness": (2310, 1100),  # Stage 8 2026-12-17 (freehand-least-deciding-harness)
 }
 CLASS1_RUNGS = [480, 800, 1200]
 
@@ -109,6 +111,7 @@ CLASS2_SRCS = [
     "/images/artwork/rsia-agent-training-free-improvement-lead-infographic.webp",
     "/images/artwork/save-agentic-video-reasoning-lead-infographic.webp",
     "/images/artwork/claude-code-sandbox-mcp-session-lead.webp",  # Gate 3 2026-12-13 (B-Package04-Package04)
+    "/images/artwork/freehand-least-deciding-harness-lead.webp",  # Stage 8 2026-12-17 (freehand-least-deciding-harness)
     "/images/artwork/mlflow-trace-cross-experiment-leak-lead.webp",  # Stage 7 2026-12-13 (B-Package04-mlflow)
     "/images/artwork/pydantic-ai-code-mode-ssrf-lead.webp",  # Stage 7 2026-12-13 (B-Package04-pydantic)
     "/images/artwork/minimax-mim-tiering-audit-lead.webp",  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
