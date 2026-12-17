@@ -73,9 +73,19 @@ ADDENDUM_DIVE_INTERIOR_SRCS = [
     "/images/artwork/openai-hugging-face-incident-interior-transfer.webp",
     "/images/artwork/anthropic-2026-year-in-review-interior-releases.webp",
     "/images/artwork/anthropic-2026-year-in-review-interior-pacing-audit.webp",
+    "/images/artwork/orca-herdr-agent-workspaces-interior-state.webp",  # Gate 2 2026-12-17 (orca-herdr-agent-workspaces Deep Dive)
 ]
 ADDENDUM_DIVE_INTERIOR_EXPECTED = (1440, 900)
 ADDENDUM_DIVE_INTERIOR_RUNGS = [480, 800]  # Class-2 ladder
+
+# --- Gate 2 2026-12-17 (orca-herdr-agent-workspaces Deep Dive): permission interior
+# native 1440x960 (seven-row grid + footnote), registered separately like the f5/gpt63
+# leads because its native dims differ from the 1440x900 dive-interior table row ---
+ADDENDUM_DIVE_INTERIOR960_SRCS = [
+    "/images/artwork/orca-herdr-agent-workspaces-interior-permission.webp",
+]
+ADDENDUM_DIVE_INTERIOR960_EXPECTED = (1440, 960)
+ADDENDUM_DIVE_INTERIOR960_RUNGS = [480, 800]  # Class-2 ladder
 
 # --- Class 2: live article-body assets registered in CLASS2_SRCS only (table sections A.2/C.2) ---
 CLASS2_SRCS = [
@@ -88,6 +98,7 @@ CLASS2_SRCS = [
     "/images/artwork/google-builder-loop-lead-infographic.webp",
     "/images/artwork/openai-hugging-face-incident-lead.webp",
     "/images/artwork/anthropic-2026-year-in-review-lead.webp",
+    "/images/artwork/orca-herdr-agent-workspaces-lead.webp",  # Gate 2 2026-12-17 (orca-herdr-agent-workspaces Deep Dive)
     "/images/artwork/benchleaking-benchmark-contamination-lead-infographic.webp",
     "/images/artwork/branching-brain-shared-gpu-state-lead-infographic.webp",
     "/images/artwork/context-compression-audit-infographic.webp",
@@ -212,6 +223,10 @@ def main() -> int:
     for src in ADDENDUM_DIVE_INTERIOR_SRCS:
         diveInt += generate(src, ADDENDUM_DIVE_INTERIOR_RUNGS, ADDENDUM_DIVE_INTERIOR_EXPECTED, "addendum-dive-interior")
     class_totals.append(("Addendum (dive interiors)", len(diveInt), sum(diveInt)))
+    diveInt960 = []
+    for src in ADDENDUM_DIVE_INTERIOR960_SRCS:
+        diveInt960 += generate(src, ADDENDUM_DIVE_INTERIOR960_RUNGS, ADDENDUM_DIVE_INTERIOR960_EXPECTED, "addendum-dive-interior960")
+    class_totals.append(("Addendum (orca-herdr permission interior)", len(diveInt960), sum(diveInt960)))
     c3 = generate(CLASS3_SRC, CLASS3_RUNGS, CLASS3_EXPECTED, "class3")
     class_totals.append(("Class 3 (About portrait)", len(c3), sum(c3)))
     for name, count, nbytes in class_totals:

@@ -310,6 +310,10 @@
         {
           "slug": "ai-yield-cost-per-verified-outcome",
           "reason": "For the price-per-solve method behind the table: cost per verified outcome, not per token"
+        },
+        {
+          "slug": "orca-herdr-agent-workspaces",
+          "reason": "For the two-tool audit of who owns orchestration state and which defaults hold your credentials"
         }
       ]
     },
@@ -1345,6 +1349,33 @@
         {
           "reason": "For the video-cost side of the same beat: which loops paid their way, priced like this piece's per-clip math",
           "slug": "save-agentic-video-reasoning"
+        }
+      ]
+    },
+    {
+      "slug": "orca-herdr-agent-workspaces",
+      "title": "Orca and Herdr Both Orchestrate Agents. Only One of Them Holds Your Inbox. | Orange Tomato",
+      "seoTitle": "Orca vs Herdr: Agent Workspace Trust Surface | Orange Tomato",
+      "date": "2026-12-17",
+      "publishedAt": "2026-12-17T13:31:48Z",
+      "excerpt": "Both tools orchestrate agents; only one can hold your inbox. A primary-source audit of Orca and Herdr: launch defaults, bot permissions, and who owns the state.",
+      "seoDescription": "Both tools orchestrate agents; only one can hold your inbox. What Orca and Herdr defaults hide, who owns the state, and the rule that decides your layer.",
+      "tags": [
+        "ai agents"
+      ],
+      "kind": "deep-dive",
+      "keepReading": [
+        {
+          "slug": "openhands-agent-control-plane",
+          "reason": "For the control-plane framing this audit pushes from features to trust surfaces"
+        },
+        {
+          "slug": "jcode-cost-of-parallel-agents",
+          "reason": "For the fleet-cost side of running many agent sessions at once"
+        },
+        {
+          "slug": "harness-tax-audit",
+          "reason": "For the harness-layer costs this piece leaves outside its scope"
         }
       ]
     }
