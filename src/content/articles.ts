@@ -46,6 +46,7 @@ import nextcloudLanTrustContent from './nextcloud-mcp-lan-trust-wave.md?raw';
 import anthropicYearContent from './anthropic-2026-year-in-review.md?raw';
 import codexGoalVerificationContent from './codex-0-178-goal-verification-burden.md?raw';
 import mcpServerTrustWaveContent from './mcp-server-trust-surface-wave.md?raw';
+import museVideo2LeaderboardAuditContent from './muse-video-2-leaderboard-audit.md?raw';
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';
@@ -175,6 +176,7 @@ const contentBySlug: Record<string, string> = {
   'anthropic-2026-year-in-review': anthropicYearContent,
   'codex-0-178-goal-verification-burden': codexGoalVerificationContent,
   'mcp-server-trust-surface-wave': mcpServerTrustWaveContent,
+  'muse-video-2-leaderboard-audit': museVideo2LeaderboardAuditContent,
 };
 
 

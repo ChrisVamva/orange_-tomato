@@ -755,4 +755,19 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Diagram: client-to-MCP-server path with three gate markers — SSE with credential fallback, operator role, allowed-hosts — and three stats: 0.24.9 above every fix floor, 10.0 worst case not default, v2.3.1 the ORBIT fix tag.',
     ogImage: '/images/artwork/mcp-server-trust-surface-wave-diagram-cover-og.webp',
   },
+  // Registered 2026-12-17: values from run inputs muse-video-2-leaderboard-audit-inputs.json
+  // (cover_stats / cover_kicker / cover_footnote / alt.cover quote-locked; exact output
+  // Chris-approved 2026-12-17 in visual-input/).
+  'muse-video-2-leaderboard-audit': {
+    slug: 'muse-video-2-leaderboard-audit',
+    kicker: 'MUSE VIDEO 2  ·  LEADERBOARD AUDIT',
+    stats: [
+      { value: '6', label: 'documented #1s' },
+      { value: '2nd', label: 'Higgsfield overall' },
+      { value: '$2.40', label: 'per 30-second clip' },
+    ],
+    footnote: 'Positions are within-board  ·  snapshots Dec 16-17, 2026',
+    alt: 'Diagram cover listing four AI video leaderboards with the rank of Muse Video 2 on each - first on Arena, first on Intelligence.AI, first and third on Artificial Analysis, first and second on Higgsfield Arena - plus three stats: six documented number-one ranks, second on Higgsfield overall, and $2.40 per 30-second clip.',
+    ogImage: '/images/artwork/muse-video-2-leaderboard-audit-diagram-cover-og.webp',
+  },
 };

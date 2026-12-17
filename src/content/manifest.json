@@ -577,6 +577,10 @@
         {
           "slug": "dime-tier-map",
           "reason": "For the budget-tier sequel: the $0.07-vs-$0.10 remap after Ember's retirement"
+        },
+        {
+          "reason": "For the four-board reconciliation of one headline superlative, applied to AI video leaderboards",
+          "slug": "muse-video-2-leaderboard-audit"
         }
       ]
     },
@@ -1314,6 +1318,33 @@
         {
           "reason": "For the anti-pattern side of the same question: which token-wasting harness habits survive contact with real work",
           "slug": "anthropic-unhobbling"
+        }
+      ]
+    },
+    {
+      "slug": "muse-video-2-leaderboard-audit",
+      "title": "Muse Video 2 Benchmarks: Which #1 Counts? | Orange Tomato",
+      "seoTitle": "Muse Video 2 Benchmarks: Which #1 Counts | Orange Tomato",
+      "date": "2026-12-17",
+      "publishedAt": "2026-12-17T00:00:00Z",
+      "excerpt": "Muse Video 2 tops Arena, Intelligence.AI and Artificial Analysis text-to-video. What each #1 verifies — and where four boards disagree — before you budget $2.40 for 30 seconds.",
+      "seoDescription": "Meta's Muse Video 2 tops the AI video leaderboards. What its number-one rank verifies, where the four boards disagree, and what 30 seconds really costs.",
+      "tags": [
+        "evaluation",
+        "cost"
+      ],
+      "keepReading": [
+        {
+          "reason": "For the first-outside-number sibling: what an independent composite verifies and what stays vendor-only",
+          "slug": "deepseek-flash-1214-aa-score"
+        },
+        {
+          "reason": "For the same board-reading discipline applied to where models actually sit on a leaderboard",
+          "slug": "mid-tier-value-map"
+        },
+        {
+          "reason": "For the video-cost side of the same beat: which loops paid their way, priced like this piece's per-clip math",
+          "slug": "save-agentic-video-reasoning"
         }
       ]
     }

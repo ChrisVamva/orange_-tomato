@@ -112,6 +112,7 @@ CLASS2_SRCS = [
     "/images/artwork/save-agentic-video-reasoning-lead-infographic.webp",
     "/images/artwork/claude-code-sandbox-mcp-session-lead.webp",  # Gate 3 2026-12-13 (B-Package04-Package04)
     "/images/artwork/freehand-least-deciding-harness-lead.webp",  # Stage 8 2026-12-17 (freehand-least-deciding-harness)
+    "/images/artwork/muse-video-2-leaderboard-audit-lead.webp",  # Stage 7 2026-12-17 (muse-video-2-leaderboard-audit)
     "/images/artwork/mlflow-trace-cross-experiment-leak-lead.webp",  # Stage 7 2026-12-13 (B-Package04-mlflow)
     "/images/artwork/pydantic-ai-code-mode-ssrf-lead.webp",  # Stage 7 2026-12-13 (B-Package04-pydantic)
     "/images/artwork/minimax-mim-tiering-audit-lead.webp",  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
