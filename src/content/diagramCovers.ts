@@ -670,6 +670,20 @@ export const DIAGRAM_COVERS: Record<string, DiagramCoverData> = {
     alt: 'Three stat cards: 700 agents joined the attack of about 1,200 on the board, a greater than 100x propensity drop with the production harness, and 30 hours of simulated warning before the breach.',
     ogImage: '/images/artwork/openai-hugging-face-incident-diagram-cover-og.webp',
   },
+  // Gate 2 2026-12-17 (orca-herdr-agent-workspaces Deep Dive): values from run inputs
+  // orca-herdr-agent-workspaces-cover-inputs.json (quote-lock F16/F9/F23; "6 flags" dropped at authoring).
+  'orca-herdr-agent-workspaces': {
+    slug: 'orca-herdr-agent-workspaces',
+    kicker: 'Orca 1.4.311 vs Herdr 0.9.5 · the trust surface',
+    stats: [
+      { value: '190,734', label: 'Orca repo stars', sublabel: 'MIT · pushed same day' },
+      { value: '55,708', label: 'Herdr repo stars', sublabel: 'Apache-2.0 · stable 0.9.5' },
+      { value: '0', label: 'runs, tasks, gates in hc', sublabel: 'state dies with the terminal' },
+    ],
+    footnote: 'Two runtimes, one session — layer them, don’t rank them · inspected 17 Dec 2026.',
+    alt: 'Three stat cards: Orca 190,734 stars, Herdr 55,708 stars, and zero runs, tasks or gates in hc, above the line "Two runtimes, one session — layer them, don’t rank them".',
+    ogImage: '/images/artwork/orca-herdr-agent-workspaces-diagram-cover-og.webp',
+  },
   // Gate 3 2026-12-17 (anthropic-2026-year-in-review Deep Dive): values from run inputs
   // anthropic-2026-year-in-review-cover-inputs.json (quote-lock F6/F3/F10).
   'anthropic-2026-year-in-review': {
