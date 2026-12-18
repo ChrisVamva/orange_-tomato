@@ -45,6 +45,7 @@ CLASS1_SLUGS = [
     "gpt-6-3-astra-price-parity-audit",  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
     "minimax-mim-tiering-audit",  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
     "surge-effort-vs-harness",  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
+    "tern-daemon-field-audit",  # Stage 7 2026-12-19 (exact-output approved 1536x1024 cover)
     "freehand-least-deciding-harness",  # Stage 8 2026-12-17 (freehand-least-deciding-harness)
     "codex-0-178-goal-verification-burden",  # Task 5 batch 1 2026-12-17 poster standard
     "muse-video-2-leaderboard-audit",  # Task 5 batch 1 2026-12-17 poster standard
@@ -100,6 +101,7 @@ CLASS1_EXPECTED = {
     "gpt-6-3-astra-price-parity-audit": (2310, 1100),  # Stage 9 2026-12-14 (B-2026-12-14-Package06); poster standard 2026-12-18
     "minimax-mim-tiering-audit": (2310, 1100),  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
     "surge-effort-vs-harness": (2310, 1100),  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
+    "tern-daemon-field-audit": (1536, 1024),  # Stage 7 2026-12-19 measured native dims
     "freehand-least-deciding-harness": (2310, 1100),  # Stage 8 2026-12-17 (freehand-least-deciding-harness)
     "codex-0-178-goal-verification-burden": (2310, 1100),  # Task 5 batch 1 2026-12-17 poster standard
     "muse-video-2-leaderboard-audit": (2310, 1100),  # Task 5 batch 1 2026-12-17 poster standard
@@ -213,6 +215,7 @@ CLASS2_SRCS = [
     "/images/artwork/pydantic-ai-code-mode-ssrf-lead.webp",  # Stage 7 2026-12-13 (B-Package04-pydantic)
     "/images/artwork/minimax-mim-tiering-audit-lead.webp",  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
     "/images/artwork/surge-effort-vs-harness-lead.webp",  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
+    "/images/artwork/tern-daemon-field-audit-lead-infographic.webp",  # Stage 7 2026-12-19
 ]
 CLASS2_EXPECTED = (1536, 1024)  # every live asset measured 1536x1024 (table A.2)
 CLASS2_RUNGS = [480, 800]

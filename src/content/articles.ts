@@ -50,6 +50,7 @@ import museVideo2LeaderboardAuditContent from './muse-video-2-leaderboard-audit.
 import orcaHerdrContent from './orca-herdr-agent-workspaces.md?raw';
 import googleAdkAppMcpExportContent from "./google-adk-app-mcp-export.md?raw";
 import claudeCodeMcpEventsPinContent from "./claude-code-mcp-events-subagent-pin.md?raw";
+import ternDaemonFieldAuditContent from "./tern-daemon-field-audit.md?raw";
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';
@@ -183,6 +184,7 @@ const contentBySlug: Record<string, string> = {
   'orca-herdr-agent-workspaces': orcaHerdrContent,
   "google-adk-app-mcp-export": googleAdkAppMcpExportContent,
   "claude-code-mcp-events-subagent-pin": claudeCodeMcpEventsPinContent,
+  "tern-daemon-field-audit": ternDaemonFieldAuditContent,
 };
 
 
@@ -291,6 +293,7 @@ export const POST_COVERS: Record<string, string> = {
   "mcp-server-trust-surface-wave": "/images/artwork/mcp-server-trust-surface-wave-cover.webp",
   "google-adk-app-mcp-export": "/images/artwork/google-adk-app-mcp-export-cover.webp",
   "claude-code-mcp-events-subagent-pin": "/images/artwork/claude-code-mcp-events-subagent-pin-cover.webp",
+  "tern-daemon-field-audit": "/images/artwork/tern-daemon-field-audit-cover.webp",
 };
 
 /**
@@ -436,6 +439,7 @@ export const POST_COVER_ALT: Record<string, string> = {
   // 2026-12-18 by the authored poster alt above.
   "google-adk-app-mcp-export": "Typographic ADK export poster: three date markers, one MCP tool, and the 2026.12.0 GCS save floor, with an operator inspection takeaway.",
   "claude-code-mcp-events-subagent-pin": "Typographic Claude Code poster: 30-minute MCP cap, 64 concurrent subagents claimed, and 2.1.352 latest checked, with a no-universal-pin takeaway.",
+  "tern-daemon-field-audit": "Cover poster: 'Quit it. Reboot it. Does Tern never lose your work?' — a Windows field audit of the daemon promise, Orange Tomato.",
 };
 
 /**

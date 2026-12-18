@@ -1384,6 +1384,10 @@
         {
           "slug": "harness-tax-audit",
           "reason": "For the harness-layer costs this piece leaves outside its scope"
+        },
+        {
+          "slug": "tern-daemon-field-audit",
+          "reason": "For the terminal daemon underneath agent workspaces: what survives a restart and what it costs in trust"
         }
       ]
     }
@@ -1438,6 +1442,29 @@
     {
       "slug": "mcp-server-trust-surface-wave",
       "reason": "For the wider MCP trust-surface context behind the events beta"
+    }
+  ]
+}
+,
+{
+  "slug": "tern-daemon-field-audit",
+  "title": "Quit it. Reboot it. Does Tern actually never lose your work? | Orange Tomato",
+  "seoTitle": "Tern: Quit It, Reboot It, Lose Nothing? | Orange Tomato",
+  "date": "2026-12-19",
+  "publishedAt": "2026-12-18T23:23:54Z",
+  "excerpt": "A daemon-kept session survived an app restart on Windows. What held, what stayed vendor-reported, and the trust persistence costs.",
+  "seoDescription": "Stencil says Tern sessions outlive the window. We audited the daemon on Windows: what survives, what the 151 ms claim needs, and the trust it asks for.",
+  "tags": [
+    "ai agents"
+  ],
+  "keepReading": [
+    {
+      "slug": "orca-herdr-agent-workspaces",
+      "reason": "For the terminal-side view: agent workspaces built around the same panes-and-sessions problem"
+    },
+    {
+      "slug": "anthropic-unhobbling",
+      "reason": "For the harness-cost audit on the other side of the same agent loop"
     }
   ]
 }
