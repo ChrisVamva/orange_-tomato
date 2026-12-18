@@ -54,6 +54,14 @@ The timings I ran cannot settle the claim, and the reason is instructive. Five r
 | `tern inspect` | 1,917 ms | 1,842–1,965 ms |
 | `tern --version` | 1,805 ms | 1,694–2,025 ms |
 
+> **The number: 9h25m → 9m40s.**
+>
+> **What it means:** The app restarted and the one live pane — pane 16, mid-conversation in omp — came back under a fresh window, while the daemon processes from the previous day never stopped.
+>
+> **What it doesn't mean:** An app restart is not a machine reboot: daemon death and reboot survival remain untested, and the 151 ms cold-launch figure stays the vendor's, unmeasured externally.
+>
+> **Takeaways:** 1) Test survival by event class, separately. 2) Enumerate who can write to your panes before enabling plugins or remote serving. 3) Measure cold launch from outside the harness that spawns it.
+
 ## The trust price of never losing work
 
 Persistence concentrates authority, and Stencil's security page prices that concentration plainly. "There is no review, no signing, no list of permissions in `plugin.toml`, and no prompt before a plugin does something". A plugin's host half runs in the daemon with the daemon user's rights — files, programs, network, and the ability to type into panes; a window half reaches every pane in its window, remote hosts' panes included: "Install a window plugin as if it could type into every shell you have open, because it can". The Luau sandbox protects the terminal from a buggy plugin; the page is explicit that it does not protect the user from a hostile one. The vendor frames the no-prompt model as deliberate — a terminal plugin is useful because it can run programs and type into shells, following the Neovim/WezTerm precedent the page names. This machine carried no plugins during testing (`tern plugin list` returned "no plugins"), so the exposure assessed here is prospective, priced from the primary document rather than from an incident.
