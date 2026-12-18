@@ -77,6 +77,7 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
   "deepseek-flash-1214-aa-score": { width: 2310, height: 1100 },
   "mcp-server-trust-surface-wave": { width: 2310, height: 1100 },
   "google-adk-app-mcp-export": { width: 2310, height: 1100 },
+  "claude-code-mcp-events-subagent-pin": { width: 2310, height: 1100 },
 
 };
 
@@ -139,6 +140,8 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/mcp-server-trust-surface-wave-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/google-adk-app-mcp-export-lead-v2-light-lossless.webp': { width: 1344, height: 1900 },
   '/images/artwork/google-adk-app-mcp-export-lead-v2-dark-lossless.webp': { width: 1344, height: 1900 },
+  '/images/artwork/claude-code-mcp-events-subagent-pin-lead-v2-light-lossless.webp': { width: 1344, height: 1900 },
+  '/images/artwork/claude-code-mcp-events-subagent-pin-lead-v2-dark-lossless.webp': { width: 1344, height: 1900 },
   '/images/artwork/muse-video-2-leaderboard-audit-lead.webp': { width: 1536, height: 1024 },
 
   '/images/artwork/save-agentic-video-reasoning-lead-infographic.webp': { width: 1536, height: 1024 },

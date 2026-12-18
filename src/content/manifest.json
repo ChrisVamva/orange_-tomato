@@ -914,6 +914,10 @@
     {
       "slug": "nextcloud-mcp-lan-trust-wave",
       "reason": "For the LAN-side MCP server wave: default CORS and rebinding settings a browser page can drive"
+    },
+    {
+      "slug": "claude-code-mcp-events-subagent-pin",
+      "reason": "For the next release's pin check: MCP events, subagent fixes, and runner trust"
     }
   ]
 }
@@ -1404,9 +1408,36 @@
       "slug": "nextcloud-mcp-lan-trust-wave",
       "reason": "For another MCP-server trust boundary and deployment check"
     },
+      {
+          "slug": "google-builder-loop",
+          "reason": "For Google’s agent tooling and workflow context"
+    }
+  ]
+}
+,
+{
+  "slug": "claude-code-mcp-events-subagent-pin",
+  "title": "Claude Code v2.1.349: Operator Pin Check | Orange Tomato",
+  "seoTitle": "Claude Code v2.1.349: Verification & Pin | Orange Tomato",
+  "date": "2026-12-18",
+  "excerpt": "Claude Code v2.1.349 changes MCP events, subagents, and runner trust, but the timeline establishes no universal pin. Verify before choosing.",
+  "seoDescription": "Claude Code v2.1.349: what operators must verify across MCP events, subagents, and self-hosted runners before choosing a release pin.",
+  "tags": [
+    "ai agents",
+    "evaluation"
+  ],
+  "keepReading": [
     {
-      "slug": "google-builder-loop",
-      "reason": "For Google’s agent tooling and workflow context"
+      "slug": "claude-code-sandbox-mcp-session",
+      "reason": "For the adjacent MCP session and sandbox checks in this release line"
+    },
+    {
+      "slug": "claude-code-auto-mode-tightening",
+      "reason": "For another Claude Code release where operator verification decides the pin"
+    },
+    {
+      "slug": "mcp-server-trust-surface-wave",
+      "reason": "For the wider MCP trust-surface context behind the events beta"
     }
   ]
 }
