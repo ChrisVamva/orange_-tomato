@@ -514,14 +514,15 @@ for (const slug of ['recursive-flint-laptop-coding-model', 'openai-aurora-image-
   assert.match(html, /<meta property="og:image" content="https:\/\/orange-tomato\.com\//, `${slug} fallback og:image must be a canonical absolute URL`);
 }
 
-// Diagram-cover migrated slugs (Task 7): registry og (live DiagramCover
-// share render) takes precedence over any retained -share.webp asset.
+// Former diagram-cover slugs (Task 7): their og now comes from SHARE_IMAGES
+// (the poster -cover-og.webp), since Task 6 removed the diagram registry from
+// the metadata og chain. Pin the exact og + twitter pair at the poster URL.
 for (const slug of ['ai-yield-cost-per-verified-outcome', 'mka-benchmark-graded-deliverables', 'agent-sandbox-escape-propensity', 'cross-tenant-kv-cache-isolation', 'save-agentic-video-reasoning', 'rsia-agent-training-free-improvement', 'branching-brain-shared-gpu-state', 'openhands-agent-control-plane', 'letta-persistent-agents-memory', 'benchleaking-benchmark-contamination', 'jcode-cost-of-parallel-agents', 'prime-agent-self-improving-rlm-harness', 'kitesurf-browser-without-a-container', 'harness-tax-audit', 'amazon-ergo-open-weights-audit', 'minimax-m4-pre-release-audit', 'mid-tier-value-map', 'dime-tier-map', 'context-compression-audit', 'free-tier-depreciation', 'm365-connector-write-defaults', 'anthropic-unhobbling', 'gemini-argon-reroute', 'zyphra-zaya-diffusion-decoding', 'f5-ai-guardrails-zero-days', 'claude-code-auto-mode-tightening', 'first-100-verified-claims']) {
-  const diagramPath = `/images/artwork/${slug}-diagram-cover-og.webp`;
-  assert.ok(existsSync(join(dist, diagramPath.slice(1))), `${slug} diagram og derivative must exist in dist`);
+  const posterOgPath = `/images/artwork/${slug}-cover-og.webp`;
+  assert.ok(existsSync(join(dist, posterOgPath.slice(1))), `${slug} poster og derivative must exist in dist`);
   const html = htmlAt(`/articles/${slug}/`);
-  assert.ok(html.includes(`<meta property="og:image" content="https://orange-tomato.com${diagramPath}"`), `${slug} og:image must be the canonical diagram-cover URL`);
-  assert.ok(html.includes(`<meta name="twitter:image" content="https://orange-tomato.com${diagramPath}"`), `${slug} twitter:image must be the canonical diagram-cover URL`);
+  assert.ok(html.includes(`<meta property="og:image" content="https://orange-tomato.com${posterOgPath}"`), `${slug} og:image must be the canonical poster-cover URL`);
+  assert.ok(html.includes(`<meta name="twitter:image" content="https://orange-tomato.com${posterOgPath}"`), `${slug} twitter:image must be the canonical poster-cover URL`);
 }
 
 console.log(`Verified Task 2.2 share images (${SHARE_SLUGS.length} mapped, 3 fallbacks).`);
@@ -616,12 +617,12 @@ const RESPONSIVE_SIZES = {
   about: '(max-width: 639px) calc(100vw - 56px), (max-width: 767px) calc(100vw - 72px), 696px',
 };
 const WAIVED = {
-  deepdiveFrontline: { reason: 'FRONTLINE_SINGLES is {} and the code-only DeepDiveCard renders registry DiagramCovers only; no image-model img renders. Waiver lapses if FRONTLINE_SINGLES is populated.' },
+  deepdiveFrontline: { reason: 'FRONTLINE_SINGLES is {} and DeepDiveCard renders only the registered poster raster (or nothing when unregistered); no image-model img renders. Waiver lapses if FRONTLINE_SINGLES is populated.' },
   logo: { src: '/Logo/orange-tomato-orbit-mark-light-256w.webp', reason: '256w vs <=84px display (>=3.0x).' },
   avatar: { src: '/Author%20image/Chris-avatar.webp', reason: '88w vs 44px byline (2.0x) / 64px author card (1.375x), file 3,320 B.' },
   // nativeOnlyCovers: emptied 2026-12-14 — the two 448w masters were archived
   // by owner decision (willing deletions, same session as the 129-file artwork
-  // archival) and both slugs render live DiagramCovers (registry precedence),
+  // archival) and both slugs are registered poster slugs (POST_COVERS),
   // so no legacy cover img can render for them on any surface. Re-add an entry
   // here only together with its restored master file.
   nativeOnlyCovers: new Set([]),
@@ -666,33 +667,16 @@ function assertWaivedNoSrcset(attrs, surface, cls) {
 {
   const coverTags = imgTags(homeHtml).map(imgAttrs).filter(({ src }) => src && /-cover\.webp$/.test(src));
   assert.ok(coverTags.length > 0, 'homepage must render card cover imgs');
-  // Featured marker (2026-12-16): the featured lead tile carries data-featured-lead,
-  // on the DiagramCover role="img" span or the legacy <img>, whichever renders.
-  // Exactly one featured cover surface must render, in either form.
+  // Featured marker (2026-12-16): the featured lead tile carries
+  // data-featured-lead. Task 6 makes every card poster-only, so exactly one
+  // featured <img> must render on the homepage.
   const featuredTags = coverTags.filter((attrs) => attrs['data-featured-lead'] === 'true');
-  const featuredDiagramCount =
-    (homeHtml.match(/data-featured-lead="true"/g) ?? []).length - featuredTags.length;
   assert.equal(
-    featuredTags.length + featuredDiagramCount,
+    featuredTags.length,
     1,
-    'homepage must render exactly one featured lead cover, img or DiagramCover',
+    'homepage must render exactly one featured lead cover <img>',
   );
-  if (featuredTags.length === 0) {
-    const registrySource = readFileSync(join(process.cwd(), 'src', 'content', 'diagramCovers.ts'), 'utf8');
-    const registryAlts = new Set(
-      [...registrySource.matchAll(/alt:\s*'((?:[^'\\]|\\.)*)'/g)].map(([, alt]) => alt.replace(/\\'/g, "'")),
-    );
-    const diagramSpans = [
-      ...homeHtml.matchAll(/<span[^>]*role="img"[^>]*aria-label="([^"]*)"[^>]*>/g),
-    ].map(([, label]) =>
-      label.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&'),
-    );
-    assert.equal(featuredDiagramCount, 1, 'featured DiagramCover tile renders once');
-    assert.equal(diagramSpans.length >= 1, true, 'homepage renders at least one DiagramCover with aria-label');
-    const featuredAlt = diagramSpans.find((label) => registryAlts.has(label));
-    assert.ok(featuredAlt, 'featured DiagramCover aria-label matches a registry-approved alt (mirrors <img> contract)');
-    console.log('Verified C2 homepage featured cover: live DiagramCover with registry-approved alt.');
-  }
+  console.log('Verified C2 homepage featured cover: single poster <img> lead tile.');
   let checked = 0;
   let nativeOnlySeen = 0;
   for (const attrs of coverTags) {
@@ -886,13 +870,15 @@ function assertWaivedNoSrcset(attrs, surface, cls) {
     );
   }
 
-  // Hygiene3 sole-consumer pin: PostCard.tsx is the only consumer of
-  // POST_COVERS under src/components/** and src/views/** (the definition
-  // lives in src/content/articles.ts, outside both dirs). Any other file
-  // referencing POST_COVERS fails here — a second consumer could emit a
-  // srcset outside the pinned PostCard call site.
+  // Hygiene3 consumer pin: PostCard.tsx and DeepDiveCard.tsx are the only
+  // consumers of POST_COVERS under src/components/** and src/views/** (the
+  // definition lives in src/content/articles.ts, outside both dirs). Any
+  // other file referencing POST_COVERS fails here — a consumer outside the
+  // pair could emit a srcset outside the pinned call sites. Both pinned
+  // components must feed the same disciplined call (dims from
+  // POST_COVER_DIMS, Class-1 rungs [480, 800, 1200], sizes gated on srcset).
   {
-    const soleConsumer = 'src/components/PostCard.tsx';
+    const allowedConsumers = new Set(['src/components/PostCard.tsx', 'src/components/DeepDiveCard.tsx']);
     const scanned = [];
     const walkSources = (dir) => {
       for (const name of readdirSync(dir)) {
@@ -904,14 +890,50 @@ function assertWaivedNoSrcset(attrs, surface, cls) {
     for (const dir of ['src/components', 'src/views']) walkSources(join(process.cwd(), dir));
     for (const file of scanned) {
       const rel = file.slice(process.cwd().length + 1).split('\\').join('/');
-      if (rel === soleConsumer) continue;
+      if (allowedConsumers.has(rel)) continue;
       assert.ok(
         !readFileSync(file, 'utf8').includes('POST_COVERS'),
-        `responsiveSrcset rule: POST_COVERS sole-consumer violated — ${rel} references POST_COVERS; only ${soleConsumer} may consume it (definition in src/content/articles.ts)`,
+        `responsiveSrcset rule: POST_COVERS consumer pin violated — ${rel} references POST_COVERS; only PostCard.tsx and DeepDiveCard.tsx may consume it (definition in src/content/articles.ts)`,
       );
     }
+    // DeepDiveCard carries the same pinned call-site discipline as PostCard.
+    const deepDiveSource = readFileSync(join(process.cwd(), 'src', 'components', 'DeepDiveCard.tsx'), 'utf8');
+    const deepDiveSpan = extractSpan(
+      deepDiveSource,
+      /export\s+const\s+DeepDiveCard/,
+      (rest) => rest.length,
+      'DeepDiveCard component in src/components/DeepDiveCard.tsx',
+    );
+    assert.match(
+      deepDiveSpan,
+      /const\s+dimensions\s*=\s*POST_COVER_DIMS\[slug\]/,
+      'responsiveSrcset rule: DeepDiveCard must feed native width from POST_COVER_DIMS[slug] — src/components/DeepDiveCard.tsx',
+    );
+    const deepDiveRungMatch = deepDiveSpan.match(/responsiveSrcset\(\s*cover\s*,\s*dimensions\.width\s*,\s*\[\s*([\d\s,]+)\]/);
+    assert.ok(
+      deepDiveRungMatch,
+      'responsiveSrcset rule: DeepDiveCard must call responsiveSrcset(cover, dimensions.width, [...rungs]) — src/components/DeepDiveCard.tsx',
+    );
+    const deepDiveRungs = deepDiveRungMatch[1].split(',').map((part) => Number(part.trim())).filter(Number.isFinite);
+    assert.deepEqual(
+      deepDiveRungs,
+      [480, 800, 1200],
+      'responsiveSrcset rule: DeepDiveCard Class-1 rungs must be exactly [480, 800, 1200] — src/components/DeepDiveCard.tsx',
+    );
+    assert.match(
+      deepDiveSpan,
+      /const\s+sizes\s*=\s*srcset\s*\?\s*\(featured\s*\?\s*FEATURED_SIZES\s*:\s*CARD_SIZES\)\s*:\s*undefined/,
+      'responsiveSrcset rule: DeepDiveCard sizes must be undefined whenever srcset is undefined — src/components/DeepDiveCard.tsx',
+    );
+    assert.equal(
+      [...deepDiveSpan.matchAll(/srcSet=\{/g)].length,
+      1,
+      'responsiveSrcset rule: DeepDiveCard must carry exactly one srcSet prop (no hardcoded cover srcset) — src/components/DeepDiveCard.tsx',
+    );
+    assert.match(deepDiveSpan, /srcSet=\{srcset\}/, 'responsiveSrcset rule: DeepDiveCard img srcSet must be fed by the responsiveSrcset result — src/components/DeepDiveCard.tsx');
+    assert.match(deepDiveSpan, /sizes=\{sizes\}/, 'responsiveSrcset rule: DeepDiveCard img sizes must be fed by the srcset-gated sizes value — src/components/DeepDiveCard.tsx');
   }
-  console.log('Verified responsiveSrcset rule pin (helper w < nativeWidth guard + empty→undefined, PostCard dims-fed [480, 800, 1200] call, native-only widths below smallest rung; all tokens anchored to their spans, POST_COVERS sole-consumer enforced).');
+  console.log('Verified responsiveSrcset rule pin (helper w < nativeWidth guard + empty→undefined, PostCard + DeepDiveCard dims-fed [480, 800, 1200] calls, native-only widths below smallest rung; all tokens anchored to their spans, POST_COVERS consumer pair enforced).');
 }
 
 // Article pages class 2: every raster img inside #article-body carries the

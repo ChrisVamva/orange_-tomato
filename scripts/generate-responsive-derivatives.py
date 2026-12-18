@@ -46,19 +46,100 @@ CLASS1_SLUGS = [
     "minimax-mim-tiering-audit",  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
     "surge-effort-vs-harness",  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
     "freehand-least-deciding-harness",  # Stage 8 2026-12-17 (freehand-least-deciding-harness)
+    "codex-0-178-goal-verification-burden",  # Task 5 batch 1 2026-12-17 poster standard
+    "muse-video-2-leaderboard-audit",  # Task 5 batch 1 2026-12-17 poster standard
+    "orca-herdr-agent-workspaces",  # Task 5 batch 1 2026-12-17 poster standard
+    "deepseek-flash-1214-silent-swap",  # Task 5 batch 1 2026-12-17 poster standard
+    "looped-transformers-inkling2",  # Task 5 end pass 2026-12-18 poster standard
+    "recursive-flint-laptop-coding-model",  # Task 5 end pass 2026-12-18 poster standard
+    "openai-aurora-image-models",  # Task 5 end pass 2026-12-18 poster standard
+    "deepseek-deepinfer-open-source",  # Task 5 end pass 2026-12-18 poster standard
+    "ai-yield-cost-per-verified-outcome",  # Task 5 end pass 2026-12-18 poster standard
+    "mka-benchmark-graded-deliverables",  # Task 5 end pass 2026-12-18 poster standard
+    "agent-sandbox-escape-propensity",  # Task 5 end pass 2026-12-18 poster standard
+    "cross-tenant-kv-cache-isolation",  # Task 5 end pass 2026-12-18 poster standard
+    "save-agentic-video-reasoning",  # Task 5 end pass 2026-12-18 poster standard
+    "rsia-agent-training-free-improvement",  # Task 5 end pass 2026-12-18 poster standard
+    "openhands-agent-control-plane",  # Task 5 end pass 2026-12-18 poster standard
+    "letta-persistent-agents-memory",  # Task 5 end pass 2026-12-18 poster standard
+    "benchleaking-benchmark-contamination",  # Task 5 end pass 2026-12-18 poster standard
+    "jcode-cost-of-parallel-agents",  # Task 5 end pass 2026-12-18 poster standard
+    "prime-agent-self-improving-rlm-harness",  # Task 5 end pass 2026-12-18 poster standard
+    "kitesurf-browser-without-a-container",  # Task 5 end pass 2026-12-18 poster standard
+    "harness-tax-audit",  # Task 5 end pass 2026-12-18 poster standard
+    "amazon-ergo-open-weights-audit",  # Task 5 end pass 2026-12-18 poster standard
+    "minimax-m4-pre-release-audit",  # Task 5 end pass 2026-12-18 poster standard
+    "mid-tier-value-map",  # Task 5 end pass 2026-12-18 poster standard
+    "dime-tier-map",  # Task 5 end pass 2026-12-18 poster standard
+    "context-compression-audit",  # Task 5 end pass 2026-12-18 poster standard
+    "free-tier-depreciation",  # Task 5 end pass 2026-12-18 poster standard
+    "m365-connector-write-defaults",  # Task 5 end pass 2026-12-18 poster standard
+    "anthropic-unhobbling",  # Task 5 end pass 2026-12-18 poster standard
+    "gemini-argon-reroute",  # Task 5 end pass 2026-12-18 poster standard
+    "zyphra-zaya-diffusion-decoding",  # Task 5 end pass 2026-12-18 poster standard
+    "claude-code-auto-mode-tightening",  # Task 5 end pass 2026-12-18 poster standard
+    "first-100-verified-claims",  # Task 5 end pass 2026-12-18 poster standard
+    "cohere-transcribe-2-open-asr-audit",  # Task 5 end pass 2026-12-18 poster standard
+    "google-builder-loop",  # Task 5 end pass 2026-12-18 poster standard
+    "openai-hugging-face-incident",  # Task 5 end pass 2026-12-18 poster standard
+    "anthropic-2026-year-in-review",  # Task 5 end pass 2026-12-18 poster standard
+    "nextcloud-mcp-lan-trust-wave",  # Task 5 end pass 2026-12-18 poster standard
+    "deepseek-flash-1214-aa-score",  # Task 5 end pass 2026-12-18 poster standard
+    "mcp-server-trust-surface-wave",  # Task 5 end pass 2026-12-18 poster standard
 ]
 # Measured native dims (table section A.1); mismatch = STOP.
 CLASS1_EXPECTED = {
-    "branching-brain-shared-gpu-state": (1536, 1024),
+    "branching-brain-shared-gpu-state": (2310, 1100),
     "2026-model-releases-year-end": (1536, 1024),
-    "f5-ai-guardrails-zero-days": (1344, 756),  # addendum 2026-12-11 (5097444)
+    "f5-ai-guardrails-zero-days": (2310, 1100),  # addendum 2026-12-11 (5097444)
     "claude-code-sandbox-mcp-session": (2310, 1100),  # Gate 3 21:10 poster 2026-12-13 (B-Package04-Package04)
     "mlflow-trace-cross-experiment-leak": (2310, 1100),  # Stage 7 21:10 poster 2026-12-13 (B-Package04-mlflow)
     "pydantic-ai-code-mode-ssrf": (2310, 1100),  # Stage 7 21:10 poster 2026-12-13 (B-Package04-pydantic)
-    "gpt-6-3-astra-price-parity-audit": (1200, 630),  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
-    "minimax-mim-tiering-audit": (1200, 630),  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
-    "surge-effort-vs-harness": (1600, 900),  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
+    "gpt-6-3-astra-price-parity-audit": (2310, 1100),  # Stage 9 2026-12-14 (B-2026-12-14-Package06); poster standard 2026-12-18
+    "minimax-mim-tiering-audit": (2310, 1100),  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
+    "surge-effort-vs-harness": (2310, 1100),  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
     "freehand-least-deciding-harness": (2310, 1100),  # Stage 8 2026-12-17 (freehand-least-deciding-harness)
+    "codex-0-178-goal-verification-burden": (2310, 1100),  # Task 5 batch 1 2026-12-17 poster standard
+    "muse-video-2-leaderboard-audit": (2310, 1100),  # Task 5 batch 1 2026-12-17 poster standard
+    "orca-herdr-agent-workspaces": (2310, 1100),  # Task 5 batch 1 2026-12-17 poster standard
+    "deepseek-flash-1214-silent-swap": (2310, 1100),  # Task 5 batch 1 2026-12-17 poster standard
+    "looped-transformers-inkling2": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "recursive-flint-laptop-coding-model": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "openai-aurora-image-models": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "deepseek-deepinfer-open-source": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "ai-yield-cost-per-verified-outcome": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "mka-benchmark-graded-deliverables": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "agent-sandbox-escape-propensity": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "cross-tenant-kv-cache-isolation": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "save-agentic-video-reasoning": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "rsia-agent-training-free-improvement": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "openhands-agent-control-plane": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "letta-persistent-agents-memory": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "benchleaking-benchmark-contamination": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "jcode-cost-of-parallel-agents": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "prime-agent-self-improving-rlm-harness": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "kitesurf-browser-without-a-container": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "harness-tax-audit": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "amazon-ergo-open-weights-audit": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "minimax-m4-pre-release-audit": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "mid-tier-value-map": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "dime-tier-map": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "context-compression-audit": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "free-tier-depreciation": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "m365-connector-write-defaults": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "anthropic-unhobbling": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "gemini-argon-reroute": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "zyphra-zaya-diffusion-decoding": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "claude-code-auto-mode-tightening": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "first-100-verified-claims": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "cohere-transcribe-2-open-asr-audit": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "google-builder-loop": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "openai-hugging-face-incident": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "anthropic-2026-year-in-review": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "nextcloud-mcp-lan-trust-wave": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "deepseek-flash-1214-aa-score": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "mcp-server-trust-surface-wave": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+
 }
 CLASS1_RUNGS = [480, 800, 1200]
 

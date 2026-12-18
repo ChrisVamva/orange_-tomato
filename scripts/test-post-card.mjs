@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -13,7 +15,7 @@ const vite = await createServer({
 });
 const articles = await vite.ssrLoadModule('/src/content/articles.ts');
 const dimensions = await vite.ssrLoadModule('/src/content/imageDimensions.ts');
-const { DIAGRAM_COVERS } = await vite.ssrLoadModule('/src/content/diagramCovers.ts');
+const { SHARE_IMAGES } = await vite.ssrLoadModule('/src/seo/metadata.ts');
 let cardModule = {};
 let cardLoadError;
 try {
@@ -28,20 +30,13 @@ after(async () => {
 });
 
 const expected = {
-  // Migrated slugs (code-cover design 2026-12-12): PostCard renders the live
-  // DiagramCover (role="img" + registry-approved aria-label), never the legacy img.
-  'recursive-flint-laptop-coding-model': { diagram: true },
-  'deepseek-deepinfer-open-source': { diagram: true },
-  'openai-aurora-image-models': { diagram: true },
-  'rsia-agent-training-free-improvement': { diagram: true },};
-const expectedDims = Object.fromEntries(
-  Object.keys(expected).map((slug) => [
-    slug,
-    slug === 'rsia-agent-training-free-improvement'
-      ? { width: 576, height: 384 }
-      : { width: 688, height: 459 },
-  ]),
-);
+  // Former diagram-cover slugs (Task 6 removed the live diagram component):
+  // PostCard must now render the registered poster <img> for each of them.
+  'recursive-flint-laptop-coding-model': { poster: true },
+  'deepseek-deepinfer-open-source': { poster: true },
+  'openai-aurora-image-models': { poster: true },
+  'rsia-agent-training-free-improvement': { poster: true },
+};
 
 function render(entry, index, isDarkMode = false) {
   assert.equal(
@@ -54,20 +49,23 @@ function render(entry, index, isDarkMode = false) {
   );
 }
 
-test('migrated cards render the live DiagramCover with registry-approved alt', () => {
+test('former diagram-cover cards render the registered poster path', () => {
   for (const slug of Object.keys(expected)) {
-    const data = DIAGRAM_COVERS[slug];
-    assert.ok(data, `diagram registry entry exists for ${slug}`);
     const entry = articles.ARTICLES.find((item) => item.meta.slug === slug);
     assert.ok(entry, `article entry exists for ${slug}`);
+    const cover = articles.POST_COVERS[slug];
+    assert.equal(typeof cover, 'string', `POST_COVERS entry exists for ${slug}`);
     const html = render(entry, 1);
-    assert.doesNotMatch(html, new RegExp(`${slug}-cover\\.webp`), `no legacy cover img renders for ${slug}`);
-    const span = html.match(/<span[^>]*role="img"[^>]*>/)?.[0];
-    assert.ok(span, `DiagramCover role="img" renders for ${slug}`);
-    const label = span.match(/aria-label="([^"]*)"/)?.[1];
-    assert.ok(label, `DiagramCover carries aria-label for ${slug}`);
-    const unescaped = label.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&');
-    assert.equal(unescaped, data.alt, `aria-label matches registry-approved alt for ${slug}`);
+    const img = html.match(/<img\b[^>]*>/)?.[0];
+    assert.ok(img, `poster <img> renders for ${slug}`);
+    assert.match(img, new RegExp(cover.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), `img src is the registered poster for ${slug}`);
+    assert.match(img, /class="[^"]*aspect-\[21\/10\]/, `poster carries aspect-[21/10] for ${slug}`);
+    assert.doesNotMatch(html, /role="img"/, `no live diagram span renders for ${slug}`);
+    const textContainer = html.match(/<div class="([^"]*flex flex-col flex-1[^"]*)"/)?.[1] ?? '';
+    assert.match(textContainer, /\bp-4\b/, `text container carries p-4 for ${slug}`);
+    const excerpt = html.match(/<p class="([^"]*mt-2 text-sm[^"]*)"/)?.[1] ?? '';
+    assert.match(excerpt, /line-clamp-3/, `excerpt carries line-clamp-3 for ${slug}`);
+    assert.match(excerpt, /min-h-\[4\.5em\]/, `excerpt carries min-h-[4.5em] for ${slug}`);
   }
 });
 
@@ -120,4 +118,68 @@ test('an unmapped future post stays text-only and preserves its card information
   assert.match(html, /href="\/articles\/future-unmapped-post"/);
   assert.match(html, /href="\/tags\/research"/);
   assert.match(html, /href="\/tags\/model-safety"/);
+});
+
+// --- Task 4 guard (Q9/Q10/Q11=B): poster ratio, tight text box, registration completeness ---
+
+test('non-featured standard card renders the 21:10 poster cover and the tight text box', () => {
+  const entry = articles.ARTICLES.find((item) => item.meta.slug === '2026-model-releases-year-end');
+  assert.ok(entry, 'year-end entry exists');
+  // Every card is poster-only after Task 6, so the raster branch renders the <img>.
+  const html = render(entry, 1, false);
+  const img = html.match(/<img\b[^>]*>/)?.[0] ?? '';
+  assert.ok(img, 'raster cover img renders');
+  assert.match(img, /class="[^"]*aspect-\[21\/10\]/, 'cover img carries aspect-[21/10] (Q9=A)');
+  assert.doesNotMatch(img, /aspect-\[16\/10\]/, 'no 16:10 cover class remains (Q9=A)');
+  const textContainer = html.match(/<div class="([^"]*flex flex-col flex-1[^"]*)"/)?.[1] ?? '';
+  assert.match(textContainer, /\bp-4\b/, 'text container carries p-4 (Q10=A)');
+  assert.doesNotMatch(textContainer, /\bp-6\b/, 'text container no longer carries p-6 (Q10=A)');
+  const excerpt = html.match(/<p class="([^"]*mt-2 text-sm[^"]*)"/)?.[1] ?? '';
+  assert.ok(excerpt, 'excerpt paragraph renders');
+  assert.match(excerpt, /line-clamp-3/, 'excerpt carries line-clamp-3 (Q10=A)');
+  assert.match(excerpt, /min-h-\[4\.5em\]/, 'excerpt carries min-h-[4.5em] (Q10=A)');
+  assert.doesNotMatch(excerpt, /line-clamp-4|min-h-\[6\.5em\]/, 'excerpt no longer carries the 6.5em/4-line floor (Q10=A)');
+  assert.match(html, /mt-auto pt-3/, 'footer carries mt-auto pt-3 (Q10=A)');
+});
+
+test('every POST_COVERS slug is fully registered: dims, alt, SHARE_IMAGES og, and files on disk', () => {
+  const rungs = [480, 800, 1200];
+  const covers = Object.entries(articles.POST_COVERS);
+  assert.ok(covers.length > 0, 'POST_COVERS is populated');
+  for (const [slug, coverPath] of covers) {
+    const dims = dimensions.POST_COVER_DIMS[slug];
+    assert.ok(dims && Number.isFinite(dims.width) && Number.isFinite(dims.height), `${slug}: POST_COVER_DIMS entry`);
+    const alt = articles.POST_COVER_ALT[slug];
+    assert.equal(typeof alt, 'string', `${slug}: POST_COVER_ALT entry`);
+    assert.ok(alt.trim().length > 0, `${slug}: POST_COVER_ALT is non-empty`);
+    const ogPath = SHARE_IMAGES[slug];
+    assert.equal(typeof ogPath, 'string', `${slug}: SHARE_IMAGES og entry in src/seo/metadata.ts`);
+    // Cover master on disk.
+    const coverFile = join(process.cwd(), 'public', coverPath.replace(/^\//, ''));
+    assert.ok(existsSync(coverFile), `${slug}: cover file exists under public/ (${coverPath})`);
+    // The og entry's file on disk.
+    const ogFile = join(process.cwd(), 'public', ogPath.replace(/^\//, ''));
+    assert.ok(existsSync(ogFile), `${slug}: og file exists under public/ (${ogPath})`);
+    // Responsive derivatives the srcset relies on: every rung strictly below
+    // native width (mirrors responsiveSrcset's w < nativeWidth filter).
+    const stem = coverPath.replace(/\.webp$/, '');
+    for (const rung of rungs.filter((w) => w < dims.width)) {
+      const derivative = `${stem}-${rung}w.webp`;
+      const derivativeFile = join(process.cwd(), 'public', derivative.replace(/^\//, ''));
+      assert.ok(existsSync(derivativeFile), `${slug}: srcset derivative exists under public/ (${derivative})`);
+    }
+    // Dark rungs mirror the light rule: responsiveSrcset derives them from
+    // whichever path is active, so a registered dark cover needs its own
+    // -480w/-800w/-1200w derivatives or dark mode 404s.
+    const darkPath = articles.POST_COVER_DARK[slug];
+    if (darkPath) {
+      assert.match(darkPath, /\.webp$/, `${slug}: POST_COVER_DARK entry must be .webp`);
+      const darkStem = darkPath.replace(/\.webp$/, '');
+      for (const rung of rungs.filter((w) => w < dims.width)) {
+        const darkDerivative = `${darkStem}-${rung}w.webp`;
+        const darkFile = join(process.cwd(), 'public', darkDerivative.replace(/^\//, ''));
+        assert.ok(existsSync(darkFile), `${slug}: dark srcset derivative exists under public/ (${darkDerivative})`);
+      }
+    }
+  }
 });

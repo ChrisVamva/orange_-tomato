@@ -50,12 +50,12 @@ test('articleMetadataUsesManifest', () => {
   // metadata.ts:15,52-59,71 — canonicalPath + absoluteUrl against SITE_ORIGIN.
   assert.equal(metadata.canonicalUrl, `https://orange-tomato.com/articles/${ARTICLE_SLUG}/`);
   assert.equal(metadata.indexable, true);
-  // metadata.ts og chain — DIAGRAM_COVERS[slug].ogImage wins (Task 7 package 4,
-  // 2026-12-12 exact approval), absolutised against SITE_ORIGIN. The retained
-  // -share.webp asset stays on disk but no longer serves as og for this slug.
+  // metadata.ts og chain — SHARE_IMAGES[slug] (Task 6 removed the diagram
+  // registry from the chain, 2026-12-18), absolutised against SITE_ORIGIN: the poster
+  // -cover-og.webp now serves as og for this slug.
   assert.equal(
     metadata.imageUrl,
-    'https://orange-tomato.com/images/artwork/ai-yield-cost-per-verified-outcome-diagram-cover-og.webp',
+    'https://orange-tomato.com/images/artwork/ai-yield-cost-per-verified-outcome-cover-og.webp',
   );
 });
 

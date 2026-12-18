@@ -1,7 +1,6 @@
 import { FRONTLINE_SINGLES, getArticle, getTags, tagSlug, AUTHOR_BIO, AUTHOR_NAME } from '../content/articles';
 import { getHub } from '../content/topics';
 import { START_HERE_INTRO } from '../content/start-here';
-import { DIAGRAM_COVERS } from '../content/diagramCovers';
 
 export interface SeoMetadata {
   title: string;
@@ -23,33 +22,39 @@ const ABOUT_IMAGE = '/ABOUT/about-orange-tomato-miri-wide-logo.webp';
 
 /** D2 (2026-11-28): social crawlers get the 1200×630 share derivative, not the 688 px card. */
 /** Task 2.2 (2026-12-08): every approved C1 export wired under its ledger SHA; flint/aurora/deepseek keep the FRONTLINE_SINGLES → BRAND_IMAGE fallback. */
-const SHARE_IMAGES: Record<string, string> = {
+// Task 4 (2026-12-17): year-end + f5 had no SHARE_IMAGES entry and
+// branching-brain pointed at the `-share.webp` deleted in d9c6412 — all
+// three now name the file that actually serves as og (registry precedence
+// unchanged; Task 5 re-registers poster og files for the 42).
+export const SHARE_IMAGES: Record<string, string> = {
   'october-2026-model-releases': '/images/artwork/october-2026-model-releases-share.webp',
-  'mka-benchmark-graded-deliverables': '/images/artwork/mka-benchmark-graded-deliverables-share.webp',
-  'agent-sandbox-escape-propensity': '/images/artwork/agent-sandbox-escape-propensity-share.webp',
-  'cross-tenant-kv-cache-isolation': '/images/artwork/cross-tenant-kv-cache-isolation-share.webp',
-  'ai-yield-cost-per-verified-outcome': '/images/artwork/ai-yield-cost-per-verified-outcome-share.webp',
+  'mka-benchmark-graded-deliverables': "/images/artwork/mka-benchmark-graded-deliverables-cover-og.webp",
+  'agent-sandbox-escape-propensity': "/images/artwork/agent-sandbox-escape-propensity-cover-og.webp",
+  'cross-tenant-kv-cache-isolation': "/images/artwork/cross-tenant-kv-cache-isolation-cover-og.webp",
+  'ai-yield-cost-per-verified-outcome': "/images/artwork/ai-yield-cost-per-verified-outcome-cover-og.webp",
   'agent-runtime-state-and-recovery': '/images/artwork/agent-runtime-state-and-recovery-share.webp',
-  'openhands-agent-control-plane': '/images/artwork/openhands-agent-control-plane-share.webp',
-  'kitesurf-browser-without-a-container': '/images/artwork/kitesurf-browser-without-a-container-share.webp',
-  'jcode-cost-of-parallel-agents': '/images/artwork/jcode-cost-of-parallel-agents-share.webp',
-  'prime-agent-self-improving-rlm-harness': '/images/artwork/prime-agent-self-improving-rlm-harness-share.webp',
-  'rsia-agent-training-free-improvement': '/images/artwork/rsia-agent-training-free-improvement-share.webp',
-  'harness-tax-audit': '/images/artwork/harness-tax-audit-share.webp',
+  'openhands-agent-control-plane': "/images/artwork/openhands-agent-control-plane-cover-og.webp",
+  'kitesurf-browser-without-a-container': "/images/artwork/kitesurf-browser-without-a-container-cover-og.webp",
+  'jcode-cost-of-parallel-agents': "/images/artwork/jcode-cost-of-parallel-agents-cover-og.webp",
+  'prime-agent-self-improving-rlm-harness': "/images/artwork/prime-agent-self-improving-rlm-harness-cover-og.webp",
+  'rsia-agent-training-free-improvement': "/images/artwork/rsia-agent-training-free-improvement-cover-og.webp",
+  'harness-tax-audit': "/images/artwork/harness-tax-audit-cover-og.webp",
   'agent-tooling-attack-surface': '/images/artwork/agent-tooling-attack-surface-share.webp',
-  'minimax-m4-pre-release-audit': '/images/artwork/minimax-m4-pre-release-audit-share.webp',
-  'mid-tier-value-map': '/images/artwork/mid-tier-value-map-share.webp',
-  'amazon-ergo-open-weights-audit': '/images/artwork/amazon-ergo-open-weights-audit-share.webp',
-  'letta-persistent-agents-memory': '/images/artwork/letta-persistent-agents-memory-share.webp',
-  'benchleaking-benchmark-contamination': '/images/artwork/benchleaking-benchmark-contamination-share.webp',
-  'save-agentic-video-reasoning': '/images/artwork/save-agentic-video-reasoning-share.webp',
-  'branching-brain-shared-gpu-state': '/images/artwork/branching-brain-shared-gpu-state-share.webp',
+  'minimax-m4-pre-release-audit': "/images/artwork/minimax-m4-pre-release-audit-cover-og.webp",
+  'mid-tier-value-map': "/images/artwork/mid-tier-value-map-cover-og.webp",
+  'amazon-ergo-open-weights-audit': "/images/artwork/amazon-ergo-open-weights-audit-cover-og.webp",
+  'letta-persistent-agents-memory': "/images/artwork/letta-persistent-agents-memory-cover-og.webp",
+  'benchleaking-benchmark-contamination': "/images/artwork/benchleaking-benchmark-contamination-cover-og.webp",
+  'save-agentic-video-reasoning': "/images/artwork/save-agentic-video-reasoning-cover-og.webp",
+  'branching-brain-shared-gpu-state': "/images/artwork/branching-brain-shared-gpu-state-cover-og.webp",
+  '2026-model-releases-year-end': '/images/artwork/2026-model-releases-year-end-cover.webp',
+  'f5-ai-guardrails-zero-days': "/images/artwork/f5-ai-guardrails-zero-days-cover-og.webp",
   'shell-decides-approval-screens': '/images/artwork/shell-decides-approval-screens-share.webp',
-  'context-compression-audit': '/images/artwork/context-compression-audit-share.webp',
-  'free-tier-depreciation': '/images/artwork/free-tier-depreciation-share.webp',
-  'dime-tier-map': '/images/artwork/dime-tier-map-share.webp',
-  'gemini-argon-reroute': '/images/artwork/gemini-argon-reroute-share.webp',
-  'zyphra-zaya-diffusion-decoding': '/images/artwork/zyphra-zaya-diffusion-decoding-share.webp',
+  'context-compression-audit': "/images/artwork/context-compression-audit-cover-og.webp",
+  'free-tier-depreciation': "/images/artwork/free-tier-depreciation-cover-og.webp",
+  'dime-tier-map': "/images/artwork/dime-tier-map-cover-og.webp",
+  'gemini-argon-reroute': "/images/artwork/gemini-argon-reroute-cover-og.webp",
+  'zyphra-zaya-diffusion-decoding': "/images/artwork/zyphra-zaya-diffusion-decoding-cover-og.webp",
   'claude-code-sandbox-mcp-session': '/images/artwork/claude-code-sandbox-mcp-session-cover-og.webp',
   'mlflow-trace-cross-experiment-leak': '/images/artwork/mlflow-trace-cross-experiment-leak-cover-og.webp',
   'pydantic-ai-code-mode-ssrf': '/images/artwork/pydantic-ai-code-mode-ssrf-cover-og.webp',
@@ -57,11 +62,26 @@ const SHARE_IMAGES: Record<string, string> = {
   'minimax-mim-tiering-audit': '/images/artwork/minimax-mim-tiering-audit-cover-og.webp',
   'surge-effort-vs-harness': '/images/artwork/surge-effort-vs-harness-cover-og.webp',
   'freehand-least-deciding-harness': '/images/artwork/freehand-least-deciding-harness-cover-og.webp',
-  'muse-video-2-leaderboard-audit': '/images/artwork/muse-video-2-leaderboard-audit-diagram-cover-og.webp',
-  'deepseek-flash-1214-silent-swap': '/images/artwork/deepseek-flash-1214-silent-swap-share.webp',
-  'nextcloud-mcp-lan-trust-wave': '/images/artwork/nextcloud-mcp-lan-trust-wave-share.webp',
-  'codex-0-178-goal-verification-burden': '/images/artwork/codex-0-178-goal-verification-burden-share.webp',
-  'mcp-server-trust-surface-wave': '/images/artwork/mcp-server-trust-surface-wave-share.webp',
+  'muse-video-2-leaderboard-audit': '/images/artwork/muse-video-2-leaderboard-audit-cover-og.webp',
+  'deepseek-flash-1214-silent-swap': '/images/artwork/deepseek-flash-1214-silent-swap-cover-og.webp',
+  'nextcloud-mcp-lan-trust-wave': "/images/artwork/nextcloud-mcp-lan-trust-wave-cover-og.webp",
+  'codex-0-178-goal-verification-burden': '/images/artwork/codex-0-178-goal-verification-burden-cover-og.webp',
+  'orca-herdr-agent-workspaces': '/images/artwork/orca-herdr-agent-workspaces-cover-og.webp',
+  'mcp-server-trust-surface-wave': "/images/artwork/mcp-server-trust-surface-wave-cover-og.webp",
+  "looped-transformers-inkling2": "/images/artwork/looped-transformers-inkling2-cover-og.webp",
+  "recursive-flint-laptop-coding-model": "/images/artwork/recursive-flint-laptop-coding-model-cover-og.webp",
+  "openai-aurora-image-models": "/images/artwork/openai-aurora-image-models-cover-og.webp",
+  "deepseek-deepinfer-open-source": "/images/artwork/deepseek-deepinfer-open-source-cover-og.webp",
+  "m365-connector-write-defaults": "/images/artwork/m365-connector-write-defaults-cover-og.webp",
+  "anthropic-unhobbling": "/images/artwork/anthropic-unhobbling-cover-og.webp",
+  "claude-code-auto-mode-tightening": "/images/artwork/claude-code-auto-mode-tightening-cover-og.webp",
+  "first-100-verified-claims": "/images/artwork/first-100-verified-claims-cover-og.webp",
+  "cohere-transcribe-2-open-asr-audit": "/images/artwork/cohere-transcribe-2-open-asr-audit-cover-og.webp",
+  "google-builder-loop": "/images/artwork/google-builder-loop-cover-og.webp",
+  "openai-hugging-face-incident": "/images/artwork/openai-hugging-face-incident-cover-og.webp",
+  "anthropic-2026-year-in-review": "/images/artwork/anthropic-2026-year-in-review-cover-og.webp",
+  "deepseek-flash-1214-aa-score": "/images/artwork/deepseek-flash-1214-aa-score-cover-og.webp",
+
 };
 
 
@@ -164,7 +184,7 @@ export function resolveSeoMetadata(pathname: string): SeoMetadata {
     if (entry) {
       const title = entry.meta.seoTitle ?? entry.meta.title;
       const description = entry.meta.seoDescription ?? entry.meta.excerpt;
-      const base = metadata(path, title, description, true, DIAGRAM_COVERS[slug]?.ogImage ?? SHARE_IMAGES[slug] ?? FRONTLINE_SINGLES[slug] ?? BRAND_IMAGE);
+      const base = metadata(path, title, description, true, SHARE_IMAGES[slug] ?? FRONTLINE_SINGLES[slug] ?? BRAND_IMAGE);
       return {
         ...base,
         jsonLd: buildArticleJsonLd({
