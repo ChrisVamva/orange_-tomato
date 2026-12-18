@@ -86,6 +86,7 @@ CLASS1_SLUGS = [
     "nextcloud-mcp-lan-trust-wave",  # Task 5 end pass 2026-12-18 poster standard
     "deepseek-flash-1214-aa-score",  # Task 5 end pass 2026-12-18 poster standard
     "mcp-server-trust-surface-wave",  # Task 5 end pass 2026-12-18 poster standard
+    "google-adk-app-mcp-export",  # B-2026-12-18-Package09
 ]
 # Measured native dims (table section A.1); mismatch = STOP.
 CLASS1_EXPECTED = {
@@ -139,6 +140,7 @@ CLASS1_EXPECTED = {
     "nextcloud-mcp-lan-trust-wave": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
     "deepseek-flash-1214-aa-score": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
     "mcp-server-trust-surface-wave": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
+    "google-adk-app-mcp-export": (2310, 1100),  # B-2026-12-18-Package09
 
 }
 CLASS1_RUNGS = [480, 800, 1200]
@@ -240,6 +242,14 @@ ADDENDUM_LEAD3_SRCS = [
 ADDENDUM_LEAD3_EXPECTED = (1170, 1680)
 ADDENDUM_LEAD3_RUNGS = [480, 800]  # Class-2 ladder
 
+# --- B-2026-12-18-Package09: ADK lead light/dark lossless sources (1344x1900) ---
+ADDENDUM_LEAD4_SRCS = [
+    "/images/artwork/google-adk-app-mcp-export-lead-v2-light-lossless.webp",
+    "/images/artwork/google-adk-app-mcp-export-lead-v2-dark-lossless.webp",
+]
+ADDENDUM_LEAD4_EXPECTED = (1344, 1900)
+ADDENDUM_LEAD4_RUNGS = [480, 800]  # Class-2 ladder
+
 # --- Class 3: About portrait (table sections A.3/C.3) ---
 CLASS3_SRC = "/ABOUT/Thoughtful-Orange-Tomato-Tech-Portrait-V2.webp"
 CLASS3_EXPECTED = (1104, 975)
@@ -300,6 +310,10 @@ def main() -> int:
     for src in ADDENDUM_LEAD3_SRCS:
         addendum3 += generate(src, ADDENDUM_LEAD3_RUNGS, ADDENDUM_LEAD3_EXPECTED, "addendum-lead3")
     class_totals.append(("Addendum (gpt63 lead)", len(addendum3), sum(addendum3)))
+    addendum4 = []
+    for src in ADDENDUM_LEAD4_SRCS:
+        addendum4 += generate(src, ADDENDUM_LEAD4_RUNGS, ADDENDUM_LEAD4_EXPECTED, "addendum-lead4")
+    class_totals.append(("Addendum (ADK lead light/dark)", len(addendum4), sum(addendum4)))
     diveInt = []
     for src in ADDENDUM_DIVE_INTERIOR_SRCS:
         diveInt += generate(src, ADDENDUM_DIVE_INTERIOR_RUNGS, ADDENDUM_DIVE_INTERIOR_EXPECTED, "addendum-dive-interior")

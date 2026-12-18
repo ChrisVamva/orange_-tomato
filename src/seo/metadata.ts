@@ -68,6 +68,7 @@ export const SHARE_IMAGES: Record<string, string> = {
   'codex-0-178-goal-verification-burden': '/images/artwork/codex-0-178-goal-verification-burden-cover-og.webp',
   'orca-herdr-agent-workspaces': '/images/artwork/orca-herdr-agent-workspaces-cover-og.webp',
   'mcp-server-trust-surface-wave': "/images/artwork/mcp-server-trust-surface-wave-cover-og.webp",
+  'google-adk-app-mcp-export': "/images/artwork/google-adk-app-mcp-export-cover-og-light-lossless.webp",
   "looped-transformers-inkling2": "/images/artwork/looped-transformers-inkling2-cover-og.webp",
   "recursive-flint-laptop-coding-model": "/images/artwork/recursive-flint-laptop-coding-model-cover-og.webp",
   "openai-aurora-image-models": "/images/artwork/openai-aurora-image-models-cover-og.webp",

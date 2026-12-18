@@ -48,6 +48,7 @@ import codexGoalVerificationContent from './codex-0-178-goal-verification-burden
 import mcpServerTrustWaveContent from './mcp-server-trust-surface-wave.md?raw';
 import museVideo2LeaderboardAuditContent from './muse-video-2-leaderboard-audit.md?raw';
 import orcaHerdrContent from './orca-herdr-agent-workspaces.md?raw';
+import googleAdkAppMcpExportContent from "./google-adk-app-mcp-export.md?raw";
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';
@@ -179,6 +180,7 @@ const contentBySlug: Record<string, string> = {
   'mcp-server-trust-surface-wave': mcpServerTrustWaveContent,
   'muse-video-2-leaderboard-audit': museVideo2LeaderboardAuditContent,
   'orca-herdr-agent-workspaces': orcaHerdrContent,
+  "google-adk-app-mcp-export": googleAdkAppMcpExportContent,
 };
 
 
@@ -285,7 +287,7 @@ export const POST_COVERS: Record<string, string> = {
   "nextcloud-mcp-lan-trust-wave": "/images/artwork/nextcloud-mcp-lan-trust-wave-cover.webp",
   "deepseek-flash-1214-aa-score": "/images/artwork/deepseek-flash-1214-aa-score-cover.webp",
   "mcp-server-trust-surface-wave": "/images/artwork/mcp-server-trust-surface-wave-cover.webp",
-
+  "google-adk-app-mcp-export": "/images/artwork/google-adk-app-mcp-export-cover.webp",
 };
 
 /**
@@ -347,7 +349,19 @@ export const POST_COVER_DARK: Record<string, string> = {
   "freehand-least-deciding-harness": "/images/artwork/freehand-least-deciding-harness-cover-dark.webp",
   // Task 5 48th (last) unconverted cover, 2026-12-18: dark master + 480/800/1200 rungs exported.
   "gpt-6-3-astra-price-parity-audit": "/images/artwork/gpt-6-3-astra-price-parity-audit-cover-dark.webp",
+  "google-adk-app-mcp-export": "/images/artwork/google-adk-app-mcp-export-cover-dark.webp",
 
+};
+
+/** Dark article-lead variants keyed by the original light Markdown src. */
+export const ARTICLE_LEAD_DARK: Record<string, string> = {
+  "/images/artwork/google-adk-app-mcp-export-lead-v2-light-lossless.webp": "/images/artwork/google-adk-app-mcp-export-lead-v2-dark-lossless.webp",
+};
+
+/** Exact approved alt text keyed by the selected article lead source. */
+export const ARTICLE_LEAD_ALT: Record<string, string> = {
+  "/images/artwork/google-adk-app-mcp-export-lead-v2-light-lossless.webp": "ADK export inspection map: one MCP tool, in-memory service defaults, classifier and live-context caveats, and the GCS save floor and later-release recheck.",
+  "/images/artwork/google-adk-app-mcp-export-lead-v2-dark-lossless.webp": "Dark ADK export inspection map with three stat chips — 3 date markers, 1 MCP tool, 2026.12.0 GCS save floor — and rows for export, services, classifier, live context, and artifacts/pin.",
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -413,7 +427,7 @@ export const POST_COVER_ALT: Record<string, string> = {
   // open-source L148, agent-sandbox-escape-propensity L222. The sixth was
   // anthropic-2026-year-in-review L698 (timeline diagram alt); replaced
   // 2026-12-18 by the authored poster alt above.
-
+  "google-adk-app-mcp-export": "Typographic ADK export poster: three date markers, one MCP tool, and the 2026.12.0 GCS save floor, with an operator inspection takeaway.",
 };
 
 /**

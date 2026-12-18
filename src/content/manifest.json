@@ -1294,6 +1294,10 @@
         {
           "slug": "claude-code-sandbox-mcp-session",
           "reason": "For the MCP trust boundary inside a shipping agent tool"
+        },
+        {
+          "slug": "google-adk-app-mcp-export",
+          "reason": "For the ADK App-to-MCP export and gcsfs pin check"
         }
       ]
     },
@@ -1379,6 +1383,33 @@
         }
       ]
     }
+,
+{
+  "slug": "google-adk-app-mcp-export",
+  "title": "Google ADK’s MCP Export: Operator Checks | Orange Tomato",
+  "seoTitle": "Google ADK: AI Agent MCP Export Review | Orange Tomato",
+  "date": "2026-12-18",
+  "excerpt": "Google ADK’s App-to-MCP export exposes one MCP tool with in-memory defaults; the gcsfs check applies to GCS saves, not every ADK user.",
+  "seoDescription": "Google ADK’s MCP export exposes one tool with in-memory defaults; gcsfs 2026.12.0 is required only for GCS saves, not every AI Agent user.",
+  "tags": [
+    "ai agents",
+    "evaluation"
+  ],
+  "keepReading": [
+    {
+      "slug": "mcp-server-trust-surface-wave",
+      "reason": "For the wider MCP trust-surface and pin-or-audit context"
+    },
+    {
+      "slug": "nextcloud-mcp-lan-trust-wave",
+      "reason": "For another MCP-server trust boundary and deployment check"
+    },
+    {
+      "slug": "google-builder-loop",
+      "reason": "For Google’s agent tooling and workflow context"
+    }
+  ]
+}
 ],  "retired": [
     {
       "slug": "kimi-k31-pro-capability-removal",

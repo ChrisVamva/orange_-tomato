@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { getArticle } from '../content/articles';
+import { ARTICLE_LEAD_ALT, ARTICLE_LEAD_DARK, getArticle } from '../content/articles';
 import { getArticleSections, getInlineSubscribeSourceLine, shouldShowReadingProgress } from '../content/articleSections';
 import { ARTICLE_IMAGE_DIMS, ARTICLE_SIZES, responsiveSrcset } from '../content/imageDimensions';
 import { rehypeTableStyle } from '../rehypeTableStyle';
@@ -76,6 +76,7 @@ interface ArticleMarkdownContextValue {
   sectionIdByLine: Map<number, string>;
   inlineSubscribeLine: number | null;
   leadImageSrc: string | null;
+  isDarkMode: boolean;
   activeFootnoteId: string | null;
   onToggleFootnote: (targetId: string) => void;
   onCollapseFootnote: (refId: string) => void;
@@ -202,14 +203,25 @@ const MdLi: Components['li'] = ({ children, id, node: _node, ...rest }) => {
 
 const MdImg: Components['img'] = ({ src, alt }) => {
   const ctx = useContext(ArticleMarkdownContext);
-  const dims = src ? ARTICLE_IMAGE_DIMS[src] : undefined;
-  const srcset = src && dims ? responsiveSrcset(src, dims.width, [480, 800]) : undefined;
+  const originalSrc = typeof src === 'string' ? src : undefined;
+  // Theme D: select the registered dark lead only when the existing Article
+  // prop is dark and the dark entry exists; otherwise keep the Markdown src.
+  const darkSrc = ctx?.isDarkMode && originalSrc ? ARTICLE_LEAD_DARK[originalSrc] : undefined;
+  const selectedSrc = darkSrc ?? originalSrc;
+  const dims = selectedSrc ? ARTICLE_IMAGE_DIMS[selectedSrc] : undefined;
+  const srcset = selectedSrc && dims ? responsiveSrcset(selectedSrc, dims.width, [480, 800]) : undefined;
+  // Both the original Markdown lead and its selected dark variant count as the
+  // single LCP candidate in either theme; a missing dark entry falls back to
+  // the original light src without losing priority or eager loading.
+  const darkLeadSrc = ctx?.leadImageSrc ? ARTICLE_LEAD_DARK[ctx.leadImageSrc] : undefined;
+  const isLead = originalSrc === ctx?.leadImageSrc || (darkLeadSrc !== undefined && selectedSrc === darkLeadSrc);
+  const selectedAlt = selectedSrc ? ARTICLE_LEAD_ALT[selectedSrc] ?? alt : alt;
   return (
     <img
-      src={src ?? ''}
-      alt={alt ?? ''}
-      fetchPriority={src === ctx?.leadImageSrc ? 'high' : undefined}
-      loading={src === ctx?.leadImageSrc ? undefined : 'lazy'}
+      src={selectedSrc ?? ''}
+      alt={selectedAlt ?? ''}
+      fetchPriority={isLead ? 'high' : undefined}
+      loading={isLead ? undefined : 'lazy'}
       width={dims?.width}
       height={dims?.height}
       srcSet={srcset}
@@ -283,6 +295,7 @@ export const Article = ({ isDarkMode }: ArticleProps) => {
     sectionIdByLine,
     inlineSubscribeLine,
     leadImageSrc,
+    isDarkMode,
     activeFootnoteId,
     onToggleFootnote: (targetId) =>
       setActiveFootnoteId((prev) => (prev === targetId ? null : targetId)),
