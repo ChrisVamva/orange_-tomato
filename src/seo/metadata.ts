@@ -65,6 +65,7 @@ export const SHARE_IMAGES: Record<string, string> = {
   'tern-product-map': '/images/artwork/tern-product-map-cover-og.webp',
   'whiskers-spotlight-audit': '/images/artwork/whiskers-spotlight-audit-cover-og.webp',
   'gpt-6-3-astra-spireclimb-dread-mode-audit': '/images/artwork/gpt-6-3-astra-spireclimb-dread-mode-audit-cover-og.webp',
+  'meta-muse-glimmer-1-5-open-weights-audit': '/images/artwork/meta-muse-glimmer-1-5-open-weights-audit-cover-og.webp',
   'freehand-least-deciding-harness': '/images/artwork/freehand-least-deciding-harness-cover-og.webp',
   'muse-video-2-leaderboard-audit': '/images/artwork/muse-video-2-leaderboard-audit-cover-og.webp',
   'deepseek-flash-1214-silent-swap': '/images/artwork/deepseek-flash-1214-silent-swap-cover-og.webp',

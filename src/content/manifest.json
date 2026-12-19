@@ -519,6 +519,10 @@
         {
           "slug": "cohere-transcribe-2-open-asr-audit",
           "reason": "For the permissive-licence counterpart to Ergo's $20M hosted-service clause"
+        },
+        {
+          "slug": "meta-muse-glimmer-1-5-open-weights-audit",
+          "reason": "The clean-Apache counterpart: Glimmer's license with no revenue gate, against Ergo's $20M hosted-service clause"
         }
       ]
     },
@@ -1562,6 +1566,29 @@
         {
           "slug": "tern-daemon-field-audit",
           "reason": "The companion persistence audit: what survives a restart, and what the demo frame leaves out"
+        }
+      ]
+    },
+    {
+      "slug": "meta-muse-glimmer-1-5-open-weights-audit",
+      "title": "Meta Muse Glimmer 1.5: A Local Coder With Vendor Numbers | Orange Tomato",
+      "seoTitle": "Muse Glimmer 1.5: Local and Unverified | Orange Tomato",
+      "date": "2026-12-19",
+      "publishedAt": "2026-12-19T16:42:59Z",
+      "excerpt": "Meta's 30B Glimmer 1.5 is Apache-2.0 clean and fits a 24GB GPU — but its 74.1 DeepSWE headline is Meta's own number, unreplicated.",
+      "seoDescription": "Meta's 30B Glimmer 1.5 runs on a 24GB GPU under Apache 2.0, and AA scores it 31 — but its headline coding numbers are Meta's own, unreplicated.",
+      "tags": [
+        "evaluation",
+        "cost"
+      ],
+      "keepReading": [
+        {
+          "slug": "amazon-ergo-open-weights-audit",
+          "reason": "The license counterpart: Ergo's $20M hosted-service gate against Glimmer's clean Apache text"
+        },
+        {
+          "slug": "ai-yield-cost-per-verified-outcome",
+          "reason": "For cost-per-task thinking applied to measured agent work"
         }
       ]
     }
