@@ -357,6 +357,7 @@ export const POST_COVER_DARK: Record<string, string> = {
   "gpt-6-3-astra-price-parity-audit": "/images/artwork/gpt-6-3-astra-price-parity-audit-cover-dark.webp",
   "google-adk-app-mcp-export": "/images/artwork/google-adk-app-mcp-export-cover-dark.webp",
   "claude-code-mcp-events-subagent-pin": "/images/artwork/claude-code-mcp-events-subagent-pin-cover-dark.webp",
+  "tern-daemon-field-audit": "/images/artwork/tern-daemon-field-audit-cover-dark.webp",  // 2026-12-19 dark-parity fix (Chris-approved v2 pair)
 
 };
 
@@ -364,6 +365,7 @@ export const POST_COVER_DARK: Record<string, string> = {
 export const ARTICLE_LEAD_DARK: Record<string, string> = {
   "/images/artwork/google-adk-app-mcp-export-lead-v2-light-lossless.webp": "/images/artwork/google-adk-app-mcp-export-lead-v2-dark-lossless.webp",
   "/images/artwork/claude-code-mcp-events-subagent-pin-lead-v2-light-lossless.webp": "/images/artwork/claude-code-mcp-events-subagent-pin-lead-v2-dark-lossless.webp",
+  "/images/artwork/tern-daemon-field-audit-lead-infographic.webp": "/images/artwork/tern-daemon-field-audit-lead-infographic-dark.webp",  // 2026-12-19 dark-parity fix
 };
 
 /** Exact approved alt text keyed by the selected article lead source. */
@@ -372,6 +374,8 @@ export const ARTICLE_LEAD_ALT: Record<string, string> = {
   "/images/artwork/google-adk-app-mcp-export-lead-v2-dark-lossless.webp": "Dark ADK export inspection map with three stat chips — 3 date markers, 1 MCP tool, 2026.12.0 GCS save floor — and rows for export, services, classifier, live context, and artifacts/pin.",
   "/images/artwork/claude-code-mcp-events-subagent-pin-lead-v2-light-lossless.webp": "Claude Code pin inspection map: MCP events beta with a 30-minute cap, vendor-claimed subagent fixes, self-hosted runner trust, and the 2.1.352 timeline.",
   "/images/artwork/claude-code-mcp-events-subagent-pin-lead-v2-dark-lossless.webp": "Dark Claude Code pin inspection map with three stat chips — 30-minute MCP cap, 64 concurrent subagents claimed, 2.1.352 latest checked — and rows for MCP events, background subagents, self-hosted runners, and the release timeline.",
+  "/images/artwork/tern-daemon-field-audit-lead-infographic.webp": "Tern daemon inspection map: session daemon keeps running from Dec 18 with pane 16 live at the Dec 19 app restart while panes 5, 9 and 11 had finished; fresh window re-attaches pane 16, client timer 9h25m to 9m40s; 151 ms cold launch vendor-reported, reboot survival untested.",
+  "/images/artwork/tern-daemon-field-audit-lead-infographic-dark.webp": "Dark Tern daemon inspection map with the same restart sequence: daemon started Dec 18, app restart Dec 19 with a fresh window at 12:53, pane 16 re-attached, and the vendor-reported 151 ms figure marked not measured here.",
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */

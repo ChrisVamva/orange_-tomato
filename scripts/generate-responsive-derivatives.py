@@ -216,6 +216,7 @@ CLASS2_SRCS = [
     "/images/artwork/minimax-mim-tiering-audit-lead.webp",  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
     "/images/artwork/surge-effort-vs-harness-lead.webp",  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
     "/images/artwork/tern-daemon-field-audit-lead-infographic.webp",  # Stage 7 2026-12-19
+    "/images/artwork/tern-daemon-field-audit-lead-infographic-dark.webp",  # 2026-12-19 dark-parity fix (dark master; rungs 480/800)
 ]
 CLASS2_EXPECTED = (1536, 1024)  # every live asset measured 1536x1024 (table A.2)
 CLASS2_RUNGS = [480, 800]
