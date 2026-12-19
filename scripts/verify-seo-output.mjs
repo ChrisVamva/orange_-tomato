@@ -532,7 +532,7 @@ const feedXml = readFileSync(join(dist, 'feed.xml'), 'utf8');
 assert.equal(feedXml, rss, '/feed.xml must be an exact mirror of /rss.xml (same generated string, updates 1.1 A3)');
 assert.match(feedXml, /<rss version="2.0">/, '/feed.xml must serve the RSS feed, not a redirect stub');
 
-const BRAND_LOGO_OG = 'https://orange-tomato.com/Logo/orange-tomato-orbit-mark-og.webp';
+const BRAND_LOGO_OG = 'https://orange-tomato.com/Logo/orange-tomato-orbit-mark-og-1200x630.webp';
 function ogImageOf(html, path) {
   const og = (html.match(/<meta property="og:image" content="([^"]*)"/) ?? [])[1];
   const twitter = (html.match(/<meta name="twitter:image" content="([^"]*)"/) ?? [])[1];

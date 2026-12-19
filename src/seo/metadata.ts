@@ -13,7 +13,7 @@ export interface SeoMetadata {
 }
 
 const SITE_ORIGIN = 'https://orange-tomato.com';
-const BRAND_IMAGE = '/Logo/orange-tomato-orbit-mark-og.webp';
+const BRAND_IMAGE = '/Logo/orange-tomato-orbit-mark-og-1200x630.webp';
 export const POSTS_DESCRIPTION =
   "Orange Tomato publishes finished, evidence-grounded deep-dives about AI and agent systems. Every number traceable. What can't be verified, said so.";
 const DEEP_DIVES_DESCRIPTION =
