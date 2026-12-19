@@ -1018,6 +1018,10 @@
         {
           "slug": "minimax-m4-pre-release-audit",
           "reason": "For the sibling launch-table audit: API price rows against still-promised weights"
+        },
+        {
+          "slug": "gpt-6-3-astra-spireclimb-dread-mode-audit",
+          "reason": "The capability half of the same launch: what beating average players and building video in code actually establishes"
         }
       ]
     },
@@ -1533,8 +1537,35 @@
       "reason": "For the harness-cost audit on the other side of the same agent loop"
     }
   ]
-}
-],  "retired": [
+},
+    {
+      "slug": "gpt-6-3-astra-spireclimb-dread-mode-audit",
+      "title": "GPT-6.3 Astra Beats the Average Player. What Did It Actually Beat? | Orange Tomato",
+      "seoTitle": "GPT-6.3 Astra Beats Average Players | Orange Tomato",
+      "date": "2026-12-19",
+      "publishedAt": "2026-12-19T14:05:35Z",
+      "excerpt": "Epoch puts Astra at 16.7% in Dread Mode against 34.8% for the best human; repo proves the video was code. What 'beats average players' establishes.",
+      "seoDescription": "I read Epoch win rates and Willison code artefacts to test what beating average players and building video in code actually proves.",
+      "tags": [
+        "evaluation",
+        "generative AI"
+      ],
+      "keepReading": [
+        {
+          "slug": "gpt-6-3-astra-price-parity-audit",
+          "reason": "The price half of the same launch: whether 1 point behind and ~4x cheaper survives its own table"
+        },
+        {
+          "slug": "whiskers-spotlight-audit",
+          "reason": "Same-day denominator audit: what a vendor savings claim looks like once the maths is opened"
+        },
+        {
+          "slug": "tern-daemon-field-audit",
+          "reason": "The companion persistence audit: what survives a restart, and what the demo frame leaves out"
+        }
+      ]
+    }
+  ],  "retired": [
     {
       "slug": "kimi-k31-pro-capability-removal",
       "redirectTo": "/articles/october-2026-model-releases"

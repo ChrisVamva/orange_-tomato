@@ -53,6 +53,7 @@ import claudeCodeMcpEventsPinContent from "./claude-code-mcp-events-subagent-pin
 import ternDaemonFieldAuditContent from "./tern-daemon-field-audit.md?raw";
 import ternProductMapContent from "./tern-product-map.md?raw";
 import whiskersSpotlightAuditContent from "./whiskers-spotlight-audit.md?raw";
+import gpt63AstraSpireclimbDreadModeAuditContent from "./gpt-6-3-astra-spireclimb-dread-mode-audit.md?raw";
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';
@@ -189,6 +190,7 @@ const contentBySlug: Record<string, string> = {
   "tern-daemon-field-audit": ternDaemonFieldAuditContent,
   "tern-product-map": ternProductMapContent,
   "whiskers-spotlight-audit": whiskersSpotlightAuditContent,
+  "gpt-6-3-astra-spireclimb-dread-mode-audit": gpt63AstraSpireclimbDreadModeAuditContent,
 };
 
 
@@ -300,6 +302,7 @@ export const POST_COVERS: Record<string, string> = {
   "tern-daemon-field-audit": "/images/artwork/tern-daemon-field-audit-cover.webp",
   "tern-product-map": "/images/artwork/tern-product-map-cover.webp",
   "whiskers-spotlight-audit": "/images/artwork/whiskers-spotlight-audit-cover.webp",
+  "gpt-6-3-astra-spireclimb-dread-mode-audit": "/images/artwork/gpt-6-3-astra-spireclimb-dread-mode-audit-cover.webp",
 };
 
 /**
@@ -366,6 +369,7 @@ export const POST_COVER_DARK: Record<string, string> = {
   "tern-daemon-field-audit": "/images/artwork/tern-daemon-field-audit-cover-dark.webp",  // 2026-12-19 dark-parity fix (Chris-approved v2 pair)
   "tern-product-map": "/images/artwork/tern-product-map-cover-dark.webp",  // Stage 7 2026-12-19 (exact-output approved pair)
   "whiskers-spotlight-audit": "/images/artwork/whiskers-spotlight-audit-cover-dark.webp",  // Stage 7 2026-12-19 (exact-output approved pair)
+  "gpt-6-3-astra-spireclimb-dread-mode-audit": "/images/artwork/gpt-6-3-astra-spireclimb-dread-mode-audit-cover-dark.webp",  // Stage 7 2026-12-19 (exact-output approved pair)
 
 };
 
@@ -376,6 +380,7 @@ export const ARTICLE_LEAD_DARK: Record<string, string> = {
   "/images/artwork/tern-daemon-field-audit-lead-infographic.webp": "/images/artwork/tern-daemon-field-audit-lead-infographic-dark.webp",  // 2026-12-19 dark-parity fix
   "/images/artwork/tern-product-map-lead-infographic.webp": "/images/artwork/tern-product-map-lead-infographic-dark.webp",  // Stage 7 2026-12-19
   "/images/artwork/whiskers-spotlight-audit-lead-infographic.webp": "/images/artwork/whiskers-spotlight-audit-lead-infographic-dark.webp",  // Stage 7 2026-12-19
+  "/images/artwork/gpt-6-3-astra-spireclimb-dread-mode-audit-lead.webp": "/images/artwork/gpt-6-3-astra-spireclimb-dread-mode-audit-lead-dark.webp",  // Stage 7 2026-12-19 theme-pair (Spec §6.3)
 };
 
 /** Exact approved alt text keyed by the selected article lead source. */
@@ -390,6 +395,8 @@ export const ARTICLE_LEAD_ALT: Record<string, string> = {
   "/images/artwork/tern-product-map-lead-infographic-dark.webp": "Dark diagram with the same Tern product map: session daemon bar, six surface panels with tested/documented stamps, and the access strip (Cloud granted but unenumerated, Live and Skills waitlisted, Disassembler unexplained).",
   "/images/artwork/whiskers-spotlight-audit-lead-infographic.webp": "Chart: needed-line recall by method — head plus tail 48.0 percent, Whiskers low 56.4 percent, Whiskers max 60.1 percent (vendor-reported, judged omp sessions); below, three denominator chips: minus 47 percent tool-output tokens, minus 27 percent agent-model cost (2,268-task batch), and 20 to 30 percent total usage (live A/B volunteers).",
   "/images/artwork/whiskers-spotlight-audit-lead-infographic-dark.webp": "Dark chart with the same Spotlight audit numbers: needed-line recall bars at 48.0, 56.4, and 60.1 percent, and the three denominator chips (minus 47 percent tool-output tokens, minus 27 percent agent-model cost, 20 to 30 percent total usage).",
+  "/images/artwork/gpt-6-3-astra-spireclimb-dread-mode-audit-lead.webp": "Infographic: Slay the Spire 2 Dread Mode win rates with 90% interval whiskers — top human 34.8%, GPT-6.3 Astra 16.7%, Gemini 4 Neon 6.7%, Fable 5.2 0.0%; a dashed open marker at 6.1% for the Spire Codex average sample, labelled as having no published interval; Astra intervals overlap Neon by 1.18 points and are disjoint from the top human by 1.89 points; below, Zero-Likes artefact line counts 1,635 C++, 660 Python, 158 JavaScript, counted at e73f43f.",
+  "/images/artwork/gpt-6-3-astra-spireclimb-dread-mode-audit-lead-dark.webp": "Dark infographic with the same Dread Mode numbers: win-rate bars and 90% whiskers for top human 34.8%, Astra 16.7%, Neon 6.7% and Fable 5.2 0.0%, dashed 6.1% average marker with no interval, and the Zero-Likes line counts 1,635 C++, 660 Python, 158 JavaScript.",
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -460,6 +467,7 @@ export const POST_COVER_ALT: Record<string, string> = {
   "tern-daemon-field-audit": "Cover poster: 'Quit it. Reboot it. Does Tern never lose your work?' — a Windows field audit of the daemon promise, Orange Tomato.",
   "tern-product-map": "Poster reading 'Beyond the terminal.' — what Tern actually is: editor, agents, blocks; 17 surfaces, 2 tested, 1 unexplained. Orange Tomato.",
   "whiskers-spotlight-audit": "Poster reading 'Attention is all you read.' Auditing Spotlight's 27% claim, line by line: minus 47% tokens, minus 27% cost, ~60% recall. Orange Tomato.",
+  "gpt-6-3-astra-spireclimb-dread-mode-audit": "Poster reading 'Beats the Average.' Dread Mode audit: 16.7% Astra win rate against 34.8% top human, 1,635 lines of C++ code. Orange Tomato.",
 };
 
 /**

@@ -48,6 +48,7 @@ CLASS1_SLUGS = [
     "tern-daemon-field-audit",  # Stage 7 2026-12-19 (exact-output approved 1536x1024 cover)
     "tern-product-map",  # Stage 7 2026-12-19 (exact-output approved 1536x1024 cover)
     "whiskers-spotlight-audit",  # Stage 7 2026-12-19 (exact-output approved 1536x1024 cover)
+    "gpt-6-3-astra-spireclimb-dread-mode-audit",  # Stage 7 2026-12-19 poster standard 2310x1100
     "freehand-least-deciding-harness",  # Stage 8 2026-12-17 (freehand-least-deciding-harness)
     "codex-0-178-goal-verification-burden",  # Task 5 batch 1 2026-12-17 poster standard
     "muse-video-2-leaderboard-audit",  # Task 5 batch 1 2026-12-17 poster standard
@@ -106,6 +107,7 @@ CLASS1_EXPECTED = {
     "tern-daemon-field-audit": (1536, 1024),  # Stage 7 2026-12-19 measured native dims
     "tern-product-map": (1536, 1024),  # Stage 7 2026-12-19 measured native dims
     "whiskers-spotlight-audit": (1536, 1024),  # Stage 7 2026-12-19 measured native dims
+    "gpt-6-3-astra-spireclimb-dread-mode-audit": (2310, 1100),  # Stage 7 2026-12-19 poster standard
     "freehand-least-deciding-harness": (2310, 1100),  # Stage 8 2026-12-17 (freehand-least-deciding-harness)
     "codex-0-178-goal-verification-burden": (2310, 1100),  # Task 5 batch 1 2026-12-17 poster standard
     "muse-video-2-leaderboard-audit": (2310, 1100),  # Task 5 batch 1 2026-12-17 poster standard
@@ -256,6 +258,14 @@ ADDENDUM_LEAD3_SRCS = [
 ADDENDUM_LEAD3_EXPECTED = (1170, 1680)
 ADDENDUM_LEAD3_RUNGS = [480, 800]  # Class-2 ladder
 
+# --- Stage 7 2026-12-19: GPT-6.3 Astra Dread Mode lead light/dark pair (1170x1410) ---
+ADDENDUM_LEAD6_SRCS = [
+    "/images/artwork/gpt-6-3-astra-spireclimb-dread-mode-audit-lead.webp",
+    "/images/artwork/gpt-6-3-astra-spireclimb-dread-mode-audit-lead-dark.webp",
+]
+ADDENDUM_LEAD6_EXPECTED = (1170, 1410)
+ADDENDUM_LEAD6_RUNGS = [480, 800]  # Class-2 ladder
+
 # --- B-2026-12-18-Package09: ADK lead light/dark lossless sources (1344x1900) ---
 ADDENDUM_LEAD4_SRCS = [
     "/images/artwork/google-adk-app-mcp-export-lead-v2-light-lossless.webp",
@@ -340,6 +350,10 @@ def main() -> int:
     for src in ADDENDUM_LEAD5_SRCS:
         addendum5 += generate(src, ADDENDUM_LEAD5_RUNGS, ADDENDUM_LEAD5_EXPECTED, "addendum-lead5")
     class_totals.append(("Addendum (Claude lead light/dark)", len(addendum5), sum(addendum5)))
+    addendum6 = []
+    for src in ADDENDUM_LEAD6_SRCS:
+        addendum6 += generate(src, ADDENDUM_LEAD6_RUNGS, ADDENDUM_LEAD6_EXPECTED, "addendum-lead6")
+    class_totals.append(("Addendum (GPT-6.3 Dread Mode lead light/dark)", len(addendum6), sum(addendum6)))
     diveInt = []
     for src in ADDENDUM_DIVE_INTERIOR_SRCS:
         diveInt += generate(src, ADDENDUM_DIVE_INTERIOR_RUNGS, ADDENDUM_DIVE_INTERIOR_EXPECTED, "addendum-dive-interior")
