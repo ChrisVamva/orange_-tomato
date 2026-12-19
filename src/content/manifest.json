@@ -1459,6 +1459,37 @@
   ],
   "keepReading": [
     {
+      "slug": "tern-product-map",
+      "reason": "The companion map: editor, agents, browser blocks, Git, plugins — what Tern is beyond the surviving session"
+    },
+    {
+      "slug": "orca-herdr-agent-workspaces",
+      "reason": "For the terminal-side view: agent workspaces built around the same panes-and-sessions problem"
+    },
+    {
+      "slug": "anthropic-unhobbling",
+      "reason": "For the harness-cost audit on the other side of the same agent loop"
+    }
+  ]
+}
+,
+{
+  "slug": "tern-product-map",
+  "title": "What Tern is beyond the terminal | Orange Tomato",
+  "seoTitle": "What Tern Is Beyond the Terminal | Orange Tomato",
+  "date": "2026-12-19",
+  "publishedAt": "2026-12-19T10:20:30Z",
+  "excerpt": "Seventeen surfaces over one daemon: editor, agents, browser blocks, Git, plugins. What runs today, what's documented, what's gated.",
+  "seoDescription": "Tern lists editor, agents, browser blocks, Git and plugins as surfaces. We mapped the manual and tested what actually runs on Windows build 0.9.60.",
+  "tags": [
+    "ai agents"
+  ],
+  "keepReading": [
+    {
+      "slug": "tern-daemon-field-audit",
+      "reason": "The companion audit: what survives a restart on the same daemon, and the trust persistence costs"
+    },
+    {
       "slug": "orca-herdr-agent-workspaces",
       "reason": "For the terminal-side view: agent workspaces built around the same panes-and-sessions problem"
     },

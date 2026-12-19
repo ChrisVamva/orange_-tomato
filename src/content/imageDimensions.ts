@@ -36,6 +36,7 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
   'minimax-mim-tiering-audit': { width: 2310, height: 1100 },
   'surge-effort-vs-harness': { width: 2310, height: 1100 },
   'tern-daemon-field-audit': { width: 1536, height: 1024 },  // Stage 7 2026-12-19 exact-output approved cover
+  'tern-product-map': { width: 1536, height: 1024 },  // Stage 7 2026-12-19 exact-output approved cover
   'freehand-least-deciding-harness': { width: 2310, height: 1100 },
   'codex-0-178-goal-verification-burden': { width: 2310, height: 1100 },
   'muse-video-2-leaderboard-audit': { width: 2310, height: 1100 },
@@ -136,6 +137,8 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/surge-effort-vs-harness-lead.webp': { width: 1536, height: 1024 },
   '/images/artwork/tern-daemon-field-audit-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/tern-daemon-field-audit-lead-infographic-dark.webp': { width: 1536, height: 1024 },  // 2026-12-19 dark-parity fix
+  '/images/artwork/tern-product-map-lead-infographic.webp': { width: 1536, height: 1024 },  // Stage 7 2026-12-19
+  '/images/artwork/tern-product-map-lead-infographic-dark.webp': { width: 1536, height: 1024 },  // Stage 7 2026-12-19
   '/images/artwork/deepseek-flash-1214-silent-swap-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/deepseek-flash-1214-aa-score-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/nextcloud-mcp-lan-trust-wave-lead-infographic.webp': { width: 1536, height: 1024 },

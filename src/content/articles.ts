@@ -51,6 +51,7 @@ import orcaHerdrContent from './orca-herdr-agent-workspaces.md?raw';
 import googleAdkAppMcpExportContent from "./google-adk-app-mcp-export.md?raw";
 import claudeCodeMcpEventsPinContent from "./claude-code-mcp-events-subagent-pin.md?raw";
 import ternDaemonFieldAuditContent from "./tern-daemon-field-audit.md?raw";
+import ternProductMapContent from "./tern-product-map.md?raw";
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';
@@ -185,6 +186,7 @@ const contentBySlug: Record<string, string> = {
   "google-adk-app-mcp-export": googleAdkAppMcpExportContent,
   "claude-code-mcp-events-subagent-pin": claudeCodeMcpEventsPinContent,
   "tern-daemon-field-audit": ternDaemonFieldAuditContent,
+  "tern-product-map": ternProductMapContent,
 };
 
 
@@ -294,6 +296,7 @@ export const POST_COVERS: Record<string, string> = {
   "google-adk-app-mcp-export": "/images/artwork/google-adk-app-mcp-export-cover.webp",
   "claude-code-mcp-events-subagent-pin": "/images/artwork/claude-code-mcp-events-subagent-pin-cover.webp",
   "tern-daemon-field-audit": "/images/artwork/tern-daemon-field-audit-cover.webp",
+  "tern-product-map": "/images/artwork/tern-product-map-cover.webp",
 };
 
 /**
@@ -358,6 +361,7 @@ export const POST_COVER_DARK: Record<string, string> = {
   "google-adk-app-mcp-export": "/images/artwork/google-adk-app-mcp-export-cover-dark.webp",
   "claude-code-mcp-events-subagent-pin": "/images/artwork/claude-code-mcp-events-subagent-pin-cover-dark.webp",
   "tern-daemon-field-audit": "/images/artwork/tern-daemon-field-audit-cover-dark.webp",  // 2026-12-19 dark-parity fix (Chris-approved v2 pair)
+  "tern-product-map": "/images/artwork/tern-product-map-cover-dark.webp",  // Stage 7 2026-12-19 (exact-output approved pair)
 
 };
 
@@ -366,6 +370,7 @@ export const ARTICLE_LEAD_DARK: Record<string, string> = {
   "/images/artwork/google-adk-app-mcp-export-lead-v2-light-lossless.webp": "/images/artwork/google-adk-app-mcp-export-lead-v2-dark-lossless.webp",
   "/images/artwork/claude-code-mcp-events-subagent-pin-lead-v2-light-lossless.webp": "/images/artwork/claude-code-mcp-events-subagent-pin-lead-v2-dark-lossless.webp",
   "/images/artwork/tern-daemon-field-audit-lead-infographic.webp": "/images/artwork/tern-daemon-field-audit-lead-infographic-dark.webp",  // 2026-12-19 dark-parity fix
+  "/images/artwork/tern-product-map-lead-infographic.webp": "/images/artwork/tern-product-map-lead-infographic-dark.webp",  // Stage 7 2026-12-19
 };
 
 /** Exact approved alt text keyed by the selected article lead source. */
@@ -376,6 +381,8 @@ export const ARTICLE_LEAD_ALT: Record<string, string> = {
   "/images/artwork/claude-code-mcp-events-subagent-pin-lead-v2-dark-lossless.webp": "Dark Claude Code pin inspection map with three stat chips — 30-minute MCP cap, 64 concurrent subagents claimed, 2.1.352 latest checked — and rows for MCP events, background subagents, self-hosted runners, and the release timeline.",
   "/images/artwork/tern-daemon-field-audit-lead-infographic.webp": "Tern daemon inspection map: session daemon keeps running from Dec 18 with pane 16 live at the Dec 19 app restart while panes 5, 9 and 11 had finished; fresh window re-attaches pane 16, client timer 9h25m to 9m40s; 151 ms cold launch vendor-reported, reboot survival untested.",
   "/images/artwork/tern-daemon-field-audit-lead-infographic-dark.webp": "Dark Tern daemon inspection map with the same restart sequence: daemon started Dec 18, app restart Dec 19 with a fresh window at 12:53, pane 16 re-attached, and the vendor-reported 151 ms figure marked not measured here.",
+  "/images/artwork/tern-product-map-lead-infographic.webp": "Diagram: session daemon bar over six surface panels — Editor and Browser blocks stamped tested, Agents plus omp stamped observed core, Git views, Lenses, and Plugins documented — above an access strip: Cloud granted but unenumerated, Live and Skills waitlisted, Disassembler unexplained.",
+  "/images/artwork/tern-product-map-lead-infographic-dark.webp": "Dark diagram with the same Tern product map: session daemon bar, six surface panels with tested/documented stamps, and the access strip (Cloud granted but unenumerated, Live and Skills waitlisted, Disassembler unexplained).",
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -444,6 +451,7 @@ export const POST_COVER_ALT: Record<string, string> = {
   "google-adk-app-mcp-export": "Typographic ADK export poster: three date markers, one MCP tool, and the 2026.12.0 GCS save floor, with an operator inspection takeaway.",
   "claude-code-mcp-events-subagent-pin": "Typographic Claude Code poster: 30-minute MCP cap, 64 concurrent subagents claimed, and 2.1.352 latest checked, with a no-universal-pin takeaway.",
   "tern-daemon-field-audit": "Cover poster: 'Quit it. Reboot it. Does Tern never lose your work?' — a Windows field audit of the daemon promise, Orange Tomato.",
+  "tern-product-map": "Poster reading 'Beyond the terminal.' — what Tern actually is: editor, agents, blocks; 17 surfaces, 2 tested, 1 unexplained. Orange Tomato.",
 };
 
 /**
