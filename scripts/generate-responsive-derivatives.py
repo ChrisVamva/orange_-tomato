@@ -47,6 +47,7 @@ CLASS1_SLUGS = [
     "surge-effort-vs-harness",  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
     "tern-daemon-field-audit",  # Stage 7 2026-12-19 (exact-output approved 1536x1024 cover)
     "tern-product-map",  # Stage 7 2026-12-19 (exact-output approved 1536x1024 cover)
+    "whiskers-spotlight-audit",  # Stage 7 2026-12-19 (exact-output approved 1536x1024 cover)
     "freehand-least-deciding-harness",  # Stage 8 2026-12-17 (freehand-least-deciding-harness)
     "codex-0-178-goal-verification-burden",  # Task 5 batch 1 2026-12-17 poster standard
     "muse-video-2-leaderboard-audit",  # Task 5 batch 1 2026-12-17 poster standard
@@ -104,6 +105,7 @@ CLASS1_EXPECTED = {
     "surge-effort-vs-harness": (2310, 1100),  # Stage 9 2026-12-14 (B-2026-12-14-Package06)
     "tern-daemon-field-audit": (1536, 1024),  # Stage 7 2026-12-19 measured native dims
     "tern-product-map": (1536, 1024),  # Stage 7 2026-12-19 measured native dims
+    "whiskers-spotlight-audit": (1536, 1024),  # Stage 7 2026-12-19 measured native dims
     "freehand-least-deciding-harness": (2310, 1100),  # Stage 8 2026-12-17 (freehand-least-deciding-harness)
     "codex-0-178-goal-verification-burden": (2310, 1100),  # Task 5 batch 1 2026-12-17 poster standard
     "muse-video-2-leaderboard-audit": (2310, 1100),  # Task 5 batch 1 2026-12-17 poster standard
@@ -221,6 +223,8 @@ CLASS2_SRCS = [
     "/images/artwork/tern-daemon-field-audit-lead-infographic-dark.webp",  # 2026-12-19 dark-parity fix (dark master; rungs 480/800)
     "/images/artwork/tern-product-map-lead-infographic.webp",  # Stage 7 2026-12-19
     "/images/artwork/tern-product-map-lead-infographic-dark.webp",  # Stage 7 2026-12-19 (dark master; rungs 480/800)
+    "/images/artwork/whiskers-spotlight-audit-lead-infographic.webp",  # Stage 7 2026-12-19
+    "/images/artwork/whiskers-spotlight-audit-lead-infographic-dark.webp",  # Stage 7 2026-12-19 (dark master; rungs 480/800)
 ]
 CLASS2_EXPECTED = (1536, 1024)  # every live asset measured 1536x1024 (table A.2)
 CLASS2_RUNGS = [480, 800]

@@ -2,6 +2,9 @@
 
 **Short version.** Stencil's Tern promises that terminal sessions outlive the window: panes keep running in a daemon, and "you never lose work". Tested on a Windows machine running the closed-beta build 0.9.60, the mechanism held for the event class actually exercised — an app restart left the live pane and its omp conversation intact, under a daemon that never stopped. The 151 ms cold-launch figure remains the vendor's, unmeasured externally, and persistence carries a documented trust price in plugins and remote serving.
 
+**Editor's note — December 19, 2026.** Stencil Labs announced on December 17, 2026 that fal had acquired the company ("Stencil Is Joining fal"). That postdates the research for this article; the companion audit of the same day's Spotlight launch covers what the acquisition does and does not yet change: [Attention is all you read](/articles/whiskers-spotlight-audit/).
+
+---
 ![Diagram: daemon panel with panes 5, 9 and 11 finished before the restart and pane 16 live; app-restart band; fresh window re-attaching pane 16 with client timer reset from 9h25m to 9m40s; callout marking 151 ms vendor-reported and reboot survival untested.](/images/artwork/tern-daemon-field-audit-lead-infographic.webp)
 
 

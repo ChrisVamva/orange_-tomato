@@ -1469,6 +1469,10 @@
     {
       "slug": "anthropic-unhobbling",
       "reason": "For the harness-cost audit on the other side of the same agent loop"
+    },
+    {
+      "slug": "whiskers-spotlight-audit",
+      "reason": "The same-day sequel: Spotlight's 27% cost claim audited, denominators and recall price included"
     }
   ]
 }
@@ -1492,6 +1496,37 @@
     {
       "slug": "orca-herdr-agent-workspaces",
       "reason": "For the terminal-side view: agent workspaces built around the same panes-and-sessions problem"
+    },
+    {
+      "slug": "anthropic-unhobbling",
+      "reason": "For the harness-cost audit on the other side of the same agent loop"
+    },
+    {
+      "slug": "whiskers-spotlight-audit",
+      "reason": "The same-day sequel: Spotlight's 27% cost claim audited, denominators and recall price included"
+    }
+  ]
+}
+,
+{
+  "slug": "whiskers-spotlight-audit",
+  "title": "Attention is all you read | Orange Tomato",
+  "seoTitle": "Whiskers Spotlight: 27% Cheaper Agents? | Orange Tomato",
+  "date": "2026-12-19",
+  "publishedAt": "2026-12-19T12:11:19Z",
+  "excerpt": "Spotlight claims 27% cheaper agent runs at the same solve rate. We audit the denominators, the recall price, and the entitlement gate.",
+  "seoDescription": "Spotlight claims 27% cheaper agent runs at the same solve rate. We audit the numbers and test its line-ranking on logs with known answers.",
+  "tags": [
+    "ai agents"
+  ],
+  "keepReading": [
+    {
+      "slug": "tern-daemon-field-audit",
+      "reason": "The companion audit: what survives a restart on the same daemon, and the trust persistence costs"
+    },
+    {
+      "slug": "tern-product-map",
+      "reason": "The product map: what Tern is beyond the surviving session — editor, agents, blocks, Git, plugins"
     },
     {
       "slug": "anthropic-unhobbling",

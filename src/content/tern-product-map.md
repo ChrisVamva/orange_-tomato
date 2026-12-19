@@ -2,6 +2,9 @@
 
 **Short version.** A companion audit asked whether Tern's sessions survive a restart; the answer held for the event class tested. The larger question is what Tern is: its Settings list some seventeen surfaces — editor, agents, browser blocks, Git, databases, notebooks, plugins — over one session daemon. On this admitted Windows build (0.9.60), the terminal core and omp-in-pane workflow are observed working (carried from the companion audit), a CLI-driven browser block ran end to end, and editor opens route to file blocks. Around that tested core sits a documented ring (Git views, command lenses, plugins, canvas/board/notebook/database blocks) and a gated edge: Live and Skills waitlisted, the Workplane confined to development builds, and one Settings page — Disassembler — with no manual presence at all.
 
+**Editor's note — December 19, 2026.** Stencil Labs announced on December 17, 2026 that fal had acquired the company ("Stencil Is Joining fal"). That postdates the research for this article; the companion audit of the same day's Spotlight launch covers what the acquisition does and does not yet change: [Attention is all you read](/articles/whiskers-spotlight-audit/).
+
+---
 ![Diagram: session daemon bar over six surface panels — Editor and Browser blocks stamped tested, Agents plus omp stamped observed core, Git views, Lenses, and Plugins documented — above an access strip: Cloud granted but unenumerated, Live and Skills waitlisted, Disassembler unexplained.](/images/artwork/tern-product-map-lead-infographic.webp)
 
 ## What I checked

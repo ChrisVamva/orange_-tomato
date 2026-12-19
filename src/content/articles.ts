@@ -52,6 +52,7 @@ import googleAdkAppMcpExportContent from "./google-adk-app-mcp-export.md?raw";
 import claudeCodeMcpEventsPinContent from "./claude-code-mcp-events-subagent-pin.md?raw";
 import ternDaemonFieldAuditContent from "./tern-daemon-field-audit.md?raw";
 import ternProductMapContent from "./tern-product-map.md?raw";
+import whiskersSpotlightAuditContent from "./whiskers-spotlight-audit.md?raw";
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';
@@ -187,6 +188,7 @@ const contentBySlug: Record<string, string> = {
   "claude-code-mcp-events-subagent-pin": claudeCodeMcpEventsPinContent,
   "tern-daemon-field-audit": ternDaemonFieldAuditContent,
   "tern-product-map": ternProductMapContent,
+  "whiskers-spotlight-audit": whiskersSpotlightAuditContent,
 };
 
 
@@ -297,6 +299,7 @@ export const POST_COVERS: Record<string, string> = {
   "claude-code-mcp-events-subagent-pin": "/images/artwork/claude-code-mcp-events-subagent-pin-cover.webp",
   "tern-daemon-field-audit": "/images/artwork/tern-daemon-field-audit-cover.webp",
   "tern-product-map": "/images/artwork/tern-product-map-cover.webp",
+  "whiskers-spotlight-audit": "/images/artwork/whiskers-spotlight-audit-cover.webp",
 };
 
 /**
@@ -362,6 +365,7 @@ export const POST_COVER_DARK: Record<string, string> = {
   "claude-code-mcp-events-subagent-pin": "/images/artwork/claude-code-mcp-events-subagent-pin-cover-dark.webp",
   "tern-daemon-field-audit": "/images/artwork/tern-daemon-field-audit-cover-dark.webp",  // 2026-12-19 dark-parity fix (Chris-approved v2 pair)
   "tern-product-map": "/images/artwork/tern-product-map-cover-dark.webp",  // Stage 7 2026-12-19 (exact-output approved pair)
+  "whiskers-spotlight-audit": "/images/artwork/whiskers-spotlight-audit-cover-dark.webp",  // Stage 7 2026-12-19 (exact-output approved pair)
 
 };
 
@@ -371,6 +375,7 @@ export const ARTICLE_LEAD_DARK: Record<string, string> = {
   "/images/artwork/claude-code-mcp-events-subagent-pin-lead-v2-light-lossless.webp": "/images/artwork/claude-code-mcp-events-subagent-pin-lead-v2-dark-lossless.webp",
   "/images/artwork/tern-daemon-field-audit-lead-infographic.webp": "/images/artwork/tern-daemon-field-audit-lead-infographic-dark.webp",  // 2026-12-19 dark-parity fix
   "/images/artwork/tern-product-map-lead-infographic.webp": "/images/artwork/tern-product-map-lead-infographic-dark.webp",  // Stage 7 2026-12-19
+  "/images/artwork/whiskers-spotlight-audit-lead-infographic.webp": "/images/artwork/whiskers-spotlight-audit-lead-infographic-dark.webp",  // Stage 7 2026-12-19
 };
 
 /** Exact approved alt text keyed by the selected article lead source. */
@@ -383,6 +388,8 @@ export const ARTICLE_LEAD_ALT: Record<string, string> = {
   "/images/artwork/tern-daemon-field-audit-lead-infographic-dark.webp": "Dark Tern daemon inspection map with the same restart sequence: daemon started Dec 18, app restart Dec 19 with a fresh window at 12:53, pane 16 re-attached, and the vendor-reported 151 ms figure marked not measured here.",
   "/images/artwork/tern-product-map-lead-infographic.webp": "Diagram: session daemon bar over six surface panels — Editor and Browser blocks stamped tested, Agents plus omp stamped observed core, Git views, Lenses, and Plugins documented — above an access strip: Cloud granted but unenumerated, Live and Skills waitlisted, Disassembler unexplained.",
   "/images/artwork/tern-product-map-lead-infographic-dark.webp": "Dark diagram with the same Tern product map: session daemon bar, six surface panels with tested/documented stamps, and the access strip (Cloud granted but unenumerated, Live and Skills waitlisted, Disassembler unexplained).",
+  "/images/artwork/whiskers-spotlight-audit-lead-infographic.webp": "Chart: needed-line recall by method — head plus tail 48.0 percent, Whiskers low 56.4 percent, Whiskers max 60.1 percent (vendor-reported, judged omp sessions); below, three denominator chips: minus 47 percent tool-output tokens, minus 27 percent agent-model cost (2,268-task batch), and 20 to 30 percent total usage (live A/B volunteers).",
+  "/images/artwork/whiskers-spotlight-audit-lead-infographic-dark.webp": "Dark chart with the same Spotlight audit numbers: needed-line recall bars at 48.0, 56.4, and 60.1 percent, and the three denominator chips (minus 47 percent tool-output tokens, minus 27 percent agent-model cost, 20 to 30 percent total usage).",
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -452,6 +459,7 @@ export const POST_COVER_ALT: Record<string, string> = {
   "claude-code-mcp-events-subagent-pin": "Typographic Claude Code poster: 30-minute MCP cap, 64 concurrent subagents claimed, and 2.1.352 latest checked, with a no-universal-pin takeaway.",
   "tern-daemon-field-audit": "Cover poster: 'Quit it. Reboot it. Does Tern never lose your work?' — a Windows field audit of the daemon promise, Orange Tomato.",
   "tern-product-map": "Poster reading 'Beyond the terminal.' — what Tern actually is: editor, agents, blocks; 17 surfaces, 2 tested, 1 unexplained. Orange Tomato.",
+  "whiskers-spotlight-audit": "Poster reading 'Attention is all you read.' Auditing Spotlight's 27% claim, line by line: minus 47% tokens, minus 27% cost, ~60% recall. Orange Tomato.",
 };
 
 /**
