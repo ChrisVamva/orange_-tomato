@@ -475,7 +475,7 @@ export const POST_COVER_ALT: Record<string, string> = {
   "tern-product-map": "Poster reading 'Beyond the terminal.' — what Tern actually is: editor, agents, blocks; 17 surfaces, 2 tested, 1 unexplained. Orange Tomato.",
   "whiskers-spotlight-audit": "Poster reading 'Attention is all you read.' Auditing Spotlight's 27% claim, line by line: minus 47% tokens, minus 27% cost, ~60% recall. Orange Tomato.",
   "gpt-6-3-astra-spireclimb-dread-mode-audit": "Poster reading 'Beats the Average.' Dread Mode audit: 16.7% Astra win rate against 34.8% top human, 1,635 lines of C++ code. Orange Tomato.",
-  "meta-muse-glimmer-1-5-open-weights-audit": "Poster reading 'Local. Unverified.' Muse Glimmer 1.5 audit: DeepSWE 74.1 Meta-reported, AA Index v5.1 score 31 independent, ~22 GiB INT4 footprint. Orange Tomato.",
+  "meta-muse-glimmer-1-5-open-weights-audit": "Poster reading 'Muse Glimmer 1.5.' Open-weights audit: DeepSWE 74.1 Meta-reported, AA Index v5.1 score 31 independent, ~22 GiB INT4 footprint. Orange Tomato.",
 };
 
 /**
