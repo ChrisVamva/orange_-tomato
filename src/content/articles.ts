@@ -55,6 +55,7 @@ import ternProductMapContent from "./tern-product-map.md?raw";
 import whiskersSpotlightAuditContent from "./whiskers-spotlight-audit.md?raw";
 import gpt63AstraSpireclimbDreadModeAuditContent from "./gpt-6-3-astra-spireclimb-dread-mode-audit.md?raw";
 import metaMuseGlimmer15OpenWeightsAuditContent from "./meta-muse-glimmer-1-5-open-weights-audit.md?raw";
+import anthropicReleasedVsInternalModelContent from "./anthropic-released-vs-internal-model.md?raw";
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';
@@ -193,6 +194,7 @@ const contentBySlug: Record<string, string> = {
   "whiskers-spotlight-audit": whiskersSpotlightAuditContent,
   "gpt-6-3-astra-spireclimb-dread-mode-audit": gpt63AstraSpireclimbDreadModeAuditContent,
   "meta-muse-glimmer-1-5-open-weights-audit": metaMuseGlimmer15OpenWeightsAuditContent,
+  "anthropic-released-vs-internal-model": anthropicReleasedVsInternalModelContent,
 };
 
 
@@ -306,6 +308,7 @@ export const POST_COVERS: Record<string, string> = {
   "whiskers-spotlight-audit": "/images/artwork/whiskers-spotlight-audit-cover.webp",
   "gpt-6-3-astra-spireclimb-dread-mode-audit": "/images/artwork/gpt-6-3-astra-spireclimb-dread-mode-audit-cover.webp",
   "meta-muse-glimmer-1-5-open-weights-audit": "/images/artwork/meta-muse-glimmer-1-5-open-weights-audit-cover.webp",
+  "anthropic-released-vs-internal-model": "/images/artwork/anthropic-released-vs-internal-model-cover.webp",
 };
 
 /**
@@ -374,6 +377,7 @@ export const POST_COVER_DARK: Record<string, string> = {
   "whiskers-spotlight-audit": "/images/artwork/whiskers-spotlight-audit-cover-dark.webp",  // Stage 7 2026-12-19 (exact-output approved pair)
   "gpt-6-3-astra-spireclimb-dread-mode-audit": "/images/artwork/gpt-6-3-astra-spireclimb-dread-mode-audit-cover-dark.webp",  // Stage 7 2026-12-19 (exact-output approved pair)
   "meta-muse-glimmer-1-5-open-weights-audit": "/images/artwork/meta-muse-glimmer-1-5-open-weights-audit-cover-dark.webp",  // Gate 3 prep 2026-12-19 (exact-output approval owed at Gate 3)
+  "anthropic-released-vs-internal-model": "/images/artwork/anthropic-released-vs-internal-model-cover-dark.webp",  // Stage 7 prep 2026-12-20 (exact-output approval owed at Gate 3)
 
 };
 
@@ -386,6 +390,7 @@ export const ARTICLE_LEAD_DARK: Record<string, string> = {
   "/images/artwork/whiskers-spotlight-audit-lead-infographic.webp": "/images/artwork/whiskers-spotlight-audit-lead-infographic-dark.webp",  // Stage 7 2026-12-19
   "/images/artwork/gpt-6-3-astra-spireclimb-dread-mode-audit-lead.webp": "/images/artwork/gpt-6-3-astra-spireclimb-dread-mode-audit-lead-dark.webp",  // Stage 7 2026-12-19 theme-pair (Spec §6.3)
   "/images/artwork/meta-muse-glimmer-1-5-open-weights-audit-lead.webp": "/images/artwork/meta-muse-glimmer-1-5-open-weights-audit-lead-dark.webp",  // Gate 3 prep 2026-12-19 theme-pair (Spec §6.3; exact-output approval owed at Gate 3)
+  "/images/artwork/anthropic-released-vs-internal-model-lead.webp": "/images/artwork/anthropic-released-vs-internal-model-lead-dark.webp",  // Stage 7 prep 2026-12-20 theme-pair (Spec §6.3; exact-output approval owed at Gate 3)
 };
 
 /** Exact approved alt text keyed by the selected article lead source. */
@@ -404,6 +409,8 @@ export const ARTICLE_LEAD_ALT: Record<string, string> = {
   "/images/artwork/gpt-6-3-astra-spireclimb-dread-mode-audit-lead-dark.webp": "Dark infographic with the same Dread Mode numbers: win-rate bars and 90% whiskers for top human 34.8%, Astra 16.7%, Neon 6.7% and Fable 5.2 0.0%, dashed 6.1% average marker with no interval, and the Zero-Likes line counts 1,635 C++, 660 Python, 158 JavaScript.",
   "/images/artwork/meta-muse-glimmer-1-5-open-weights-audit-lead.webp": "Infographic: Muse Glimmer 1.5 coding scores (Meta-reported: DeepSWE v1.1 74.1 vs Qwen4 63.0; Terminal-Bench 4.1 34.9 vs 21.2), Artificial Analysis Index v5.1 score 31 against a class median of 17, and fact boxes for the Apache 2.0 license with a separate Usage Policy, INT4 ~22.1 GiB and NVFP4 ~21.8 GiB footprint excluding buffers, and engine platforms macOS 26.2+ and x86-64 Linux CUDA 13.2 / ROCm 10.",
   "/images/artwork/meta-muse-glimmer-1-5-open-weights-audit-lead-dark.webp": "Dark infographic with the same Glimmer 1.5 numbers: Meta-reported DeepSWE 74.1 and Terminal-Bench 34.9 bars against Qwen4, AA Index v5.1 score 31 against a class median of 17, and the same Apache 2.0, footprint, and engine-platform fact boxes.",
+  "/images/artwork/anthropic-released-vs-internal-model-lead.webp": "Infographic: Anthropic's two public-model limits — visible pretraining blocks with fallback from the next Opus, training-time caps holding kernel and architecture work at about Opus 5.5, internal models exempt — beside the 2.17x internal acceleration estimate and the gap between voluntary safeguards and the law Anthropic prefers.",
+  "/images/artwork/anthropic-released-vs-internal-model-lead-dark.webp": "Dark infographic with the same Anthropic numbers: the three tier panels (public runtime blocks, public training caps at about Opus 5.5, internal models exempt), the 2.17x acceleration estimate with 1.74-2.67 interval, and the voluntary-today versus law-preferred strip.",
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -476,6 +483,7 @@ export const POST_COVER_ALT: Record<string, string> = {
   "whiskers-spotlight-audit": "Poster reading 'Attention is all you read.' Auditing Spotlight's 27% claim, line by line: minus 47% tokens, minus 27% cost, ~60% recall. Orange Tomato.",
   "gpt-6-3-astra-spireclimb-dread-mode-audit": "Poster reading 'Beats the Average.' Dread Mode audit: 16.7% Astra win rate against 34.8% top human, 1,635 lines of C++ code. Orange Tomato.",
   "meta-muse-glimmer-1-5-open-weights-audit": "Poster reading 'Muse Glimmer 1.5.' Open-weights audit: DeepSWE 74.1 Meta-reported, AA Index v5.1 score 31 independent, ~22 GiB INT4 footprint. Orange Tomato.",
+  "anthropic-released-vs-internal-model": "Poster reading 'Capped in Public.' Anthropic document audit: next-Opus pretraining blocks, Opus 5.5 training-capped kernels, 2.17x internal acceleration estimate. Orange Tomato.",
 };
 
 /**

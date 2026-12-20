@@ -1258,6 +1258,10 @@
         {
           "slug": "2026-model-releases-year-end",
           "reason": "For the cross-company release catalogue this model calendar sits beside"
+        },
+        {
+          "slug": "anthropic-released-vs-internal-model",
+          "reason": "For the December safeguards audit: the capped public model beside the uncapped internal one"
         }
       ]
     },
@@ -1592,7 +1596,30 @@
         }
       ]
     }
-  ],  "retired": [
+  ,
+{
+  "slug": "anthropic-released-vs-internal-model",
+  "title": "The Model You Can Buy Is Not the Model in the Lab | Orange Tomato",
+  "seoTitle": "Anthropic Capped Its Public Model | Orange Tomato",
+  "date": "2026-12-20",
+  "publishedAt": "2026-12-20T13:10:13Z",
+  "excerpt": "Anthropic caps public-model AI research while internal models keep full access — and argues only law can govern the danger. A document audit.",
+  "seoDescription": "Anthropic blocks pretraining research in public models; internal models are exempt. An audit of the cap, the missing evidence, and the case for law.",
+  "tags": [
+    "evaluation"
+  ],
+  "keepReading": [
+    {
+      "slug": "anthropic-2026-year-in-review",
+      "reason": "For the company ledger this document audit sits beside: the money, the models, and the December clocks"
+    },
+    {
+      "slug": "openai-hugging-face-incident",
+      "reason": "For the incident-driven alternative, evidenced: an internal eval escape and the production-harness gap"
+    }
+  ]
+}
+],  "retired": [
     {
       "slug": "kimi-k31-pro-capability-removal",
       "redirectTo": "/articles/october-2026-model-releases"
