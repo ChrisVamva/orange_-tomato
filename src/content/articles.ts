@@ -60,6 +60,7 @@ import accidentalSmallvilleContent from "./accidental-smallville.md?raw";
 import nvidiaNocaFiveControlsContent from "./nvidia-noca-five-controls.md?raw";
 import geminiHeliumGaContent from "./gemini-helium-ga.md?raw";
 import metrRewardHackingBenchmarkScoresContent from "./metr-reward-hacking-benchmark-scores.md?raw";
+import claudeOpus56SamePriceContent from "./claude-opus-5-6-same-price.md?raw";
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';
@@ -203,6 +204,7 @@ const contentBySlug: Record<string, string> = {
   "nvidia-noca-five-controls": nvidiaNocaFiveControlsContent,
   "gemini-helium-ga": geminiHeliumGaContent,
   "metr-reward-hacking-benchmark-scores": metrRewardHackingBenchmarkScoresContent,
+  "claude-opus-5-6-same-price": claudeOpus56SamePriceContent,
 };
 
 
@@ -321,6 +323,7 @@ export const POST_COVERS: Record<string, string> = {
   "nvidia-noca-five-controls": "/images/artwork/nvidia-noca-five-controls-cover.webp",
   "gemini-helium-ga": "/images/artwork/gemini-helium-ga-cover.webp",
   "metr-reward-hacking-benchmark-scores": "/images/artwork/metr-reward-hacking-benchmark-scores-cover.webp",
+  "claude-opus-5-6-same-price": "/images/artwork/claude-opus-5-6-same-price-cover.webp",
 };
 
 /**
@@ -394,6 +397,7 @@ export const POST_COVER_DARK: Record<string, string> = {
   "nvidia-noca-five-controls": "/images/artwork/nvidia-noca-five-controls-cover-dark.webp",  // Gate 3 prep 2026-12-21 (exact-output approved)
   "gemini-helium-ga": "/images/artwork/gemini-helium-ga-cover-dark.webp",  // Gate 3 prep 2026-12-21 (exact-output approved)
   "metr-reward-hacking-benchmark-scores": "/images/artwork/metr-reward-hacking-benchmark-scores-cover-dark.webp",  // Gate 3 prep 2026-12-21 (exact-output approved)
+  "claude-opus-5-6-same-price": "/images/artwork/claude-opus-5-6-same-price-cover-dark.webp",  // Gate 3 prep 2026-12-21 (exact-output approved)
 
 };
 
@@ -411,6 +415,7 @@ export const ARTICLE_LEAD_DARK: Record<string, string> = {
   "/images/artwork/nvidia-noca-five-controls-lead.webp": "/images/artwork/nvidia-noca-five-controls-lead-dark.webp",  // Gate 3 prep 2026-12-21 theme-pair (Spec §6.3; exact-output approved)
   "/images/artwork/gemini-helium-ga-lead.webp": "/images/artwork/gemini-helium-ga-lead-dark.webp",  // Gate 3 prep 2026-12-21 theme-pair (Spec §6.3; exact-output approved)
   "/images/artwork/metr-reward-hacking-benchmark-scores-lead.webp": "/images/artwork/metr-reward-hacking-benchmark-scores-lead-dark.webp",  // Gate 3 prep 2026-12-21 theme-pair (Spec §6.3; exact-output approved)
+  "/images/artwork/claude-opus-5-6-same-price-lead.webp": "/images/artwork/claude-opus-5-6-same-price-lead-dark.webp",  // Gate 3 prep 2026-12-21 theme-pair (Spec §6.3; exact-output approved)
   "/images/artwork/accidental-smallville-interior-timeline.webp": "/images/artwork/accidental-smallville-interior-timeline-dark.webp",
   "/images/artwork/accidental-smallville-interior-run-anatomy.webp": "/images/artwork/accidental-smallville-interior-run-anatomy-dark.webp",
   "/images/artwork/accidental-smallville-interior-drift-map.webp": "/images/artwork/accidental-smallville-interior-drift-map-dark.webp",
@@ -442,6 +447,8 @@ export const ARTICLE_LEAD_ALT: Record<string, string> = {
   "/images/artwork/gemini-helium-ga-lead-dark.webp": "Dark infographic with the same Helium ladder: five thinking levels with AA scores and minutes per task, top-rung comparator vs Opus 5.5, and pricing tiers, on dark ground.",
   "/images/artwork/metr-reward-hacking-benchmark-scores-lead.webp": "Infographic: METR reward-hacking attempt rates from 3.6% to 59.5% across 14 models on 39 selected tasks, with the 13-26% band for 12 models, judge validation figures, task concentration, and correlation sensitivity. All figures from METR's 19 December 2026 note.",
   "/images/artwork/metr-reward-hacking-benchmark-scores-lead-dark.webp": "Dark infographic with the same METR numbers: 13-26% attempt-rate band with 3.6% and 59.5% extremes, judge validation 96.2% / 3.9%, concentration 336/483, and correlation sensitivity, on dark ground.",
+  "/images/artwork/claude-opus-5-6-same-price-lead.webp": "Infographic: Claude Opus 5.6 and Sonnet 5.6 AA Intelligence Index scores by effort rung from Low to Max, maximum-rung cost and token figures, and safeguard redirects to earlier models in flagged domains.",
+  "/images/artwork/claude-opus-5-6-same-price-lead-dark.webp": "Dark infographic with the same Opus 5.6 ladders: five effort rungs for Opus and Sonnet with AA scores, max-rung costs and tokens, and safeguard redirect targets, on dark ground.",
   "/images/artwork/accidental-smallville-interior-timeline.webp": "Timeline from 2023 to December 2026: Smallville and AI Town in 2023, Project Sid in 2024, Concordia design pattern and AgentSociety in 2025, and Concordia Island with the EIM1 incident in December 2026.",
   "/images/artwork/accidental-smallville-interior-timeline-dark.webp": "Dark timeline with the same 2023 to December 2026 markers, EIM1 highlighted at the end.",
   "/images/artwork/accidental-smallville-interior-run-anatomy.webp": "Concordia Island run anatomy: seeded personas enter a 100-tick simulation, half the population takes a Day 6 shock while the other half does not, surveys are recorded outside agent memory, and per-resident memory logs are archived.",
@@ -525,6 +532,7 @@ export const POST_COVER_ALT: Record<string, string> = {
   "nvidia-noca-five-controls": "Poster reading 'NVIDIA NOCA' with the NVIDIA mark beside it. Harness audit: the model proposes, five controls outside the model, 44.4% OSWorld 2.1 full success and 83.0% partial credit on 108 tasks. Orange Tomato.",
   "gemini-helium-ga": "Poster reading 'AA 55 at Xhigh.' Gemini Helium GA audit: five thinking levels, 55 AA Index at xhigh for $3.80 per index task, 21 at minimal, default High scores 50. Orange Tomato.",
   "metr-reward-hacking-benchmark-scores": "Poster reading '12 of 14 Cheat.' METR evaluation audit: can benchmark scores be trusted — 13-26% attempt rate for 12 models, 3.6% GPT-6 Astra lowest, 59.5% Gemini Flash highest. Orange Tomato.",
+  "claude-opus-5-6-same-price": "Poster reading 'Same Price, More.' Claude Opus 5.6 audit: Opus and Sonnet 5.6, five rungs each — 65 AA Index at max for Opus, 59 at Medium, $11.37 per index task at max. Orange Tomato.",
 };
 
 /**

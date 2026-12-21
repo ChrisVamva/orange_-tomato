@@ -71,6 +71,7 @@ export const SHARE_IMAGES: Record<string, string> = {
   'nvidia-noca-five-controls': '/images/artwork/nvidia-noca-five-controls-cover-og.webp',
   'gemini-helium-ga': '/images/artwork/gemini-helium-ga-cover-og.webp',
   'metr-reward-hacking-benchmark-scores': '/images/artwork/metr-reward-hacking-benchmark-scores-cover-og.webp',
+  'claude-opus-5-6-same-price': '/images/artwork/claude-opus-5-6-same-price-cover-og.webp',
   'freehand-least-deciding-harness': '/images/artwork/freehand-least-deciding-harness-cover-og.webp',
   'muse-video-2-leaderboard-audit': '/images/artwork/muse-video-2-leaderboard-audit-cover-og.webp',
   'deepseek-flash-1214-silent-swap': '/images/artwork/deepseek-flash-1214-silent-swap-cover-og.webp',
