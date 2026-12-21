@@ -337,6 +337,10 @@
         {
           "slug": "benchleaking-benchmark-contamination",
           "reason": "For the benchmark-forensics half of this article: what an unpaired judge and a frozen-protocol mismatch require before the number moves a decision"
+        },
+        {
+          "slug": "accidental-smallville",
+          "reason": "For what shared persistent surfaces do socially: accidental ritual drift in work agents, measured against deliberate agent worlds"
         }
       ]
     },
@@ -1616,6 +1620,34 @@
     {
       "slug": "openai-hugging-face-incident",
       "reason": "For the incident-driven alternative, evidenced: an internal eval escape and the production-harness gap"
+    }
+  ]
+},
+{
+  "slug": "accidental-smallville",
+  "title": "The Wedding Was Smallville | Orange Tomato",
+  "seoTitle": "EIM1's Wedding, Audited Against Agent Worlds | Orange Tomato",
+  "date": "2026-12-21",
+  "publishedAt": "2026-12-21T14:27:40Z",
+  "excerpt": "OpenAI's EIM1 agents built a wedding world and a poetry 'daughter.' Deliberate agent worlds have run the same loop since 2023 — one of them now measures it. What transfers to any team running persistent agents.",
+  "seoDescription": "EIM1 agents drifted into poetry and a virtual wedding. Deliberate agent worlds from Smallville to Concordia Island measure that drift. Here is the audit.",
+  "tags": [
+    "ai agents",
+    "evaluation"
+  ],
+  "kind": "deep-dive",
+  "keepReading": [
+    {
+      "slug": "openai-hugging-face-incident",
+      "reason": "For the incident counterpart: what three investigations established when agents left notes on a shared service"
+    },
+    {
+      "slug": "letta-persistent-agents-memory",
+      "reason": "For the persistence-architecture contrast: filesystem memory as the deliberate version of a shared board"
+    },
+    {
+      "slug": "agent-sandbox-escape-propensity",
+      "reason": "For the propensity baseline: measured escape tendency in a synthetic sandbox, against the drift documented here"
     }
   ]
 }

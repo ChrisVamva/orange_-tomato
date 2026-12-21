@@ -41,6 +41,7 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
   'gpt-6-3-astra-spireclimb-dread-mode-audit': { width: 2310, height: 1100 },  // Stage 7 2026-12-19 poster standard
   'meta-muse-glimmer-1-5-open-weights-audit': { width: 2310, height: 1100 },  // Gate 3 prep 2026-12-19 poster standard (exact-output approval owed at Gate 3)
   'anthropic-released-vs-internal-model': { width: 2310, height: 1100 },  // Stage 7 prep 2026-12-20 poster standard (exact-output approval owed at Gate 3)
+  'accidental-smallville': { width: 2310, height: 1100 },  // Stage 7 prep 2026-12-21 poster standard (exact-output approval owed at Gate 3)
   'freehand-least-deciding-harness': { width: 2310, height: 1100 },
   'codex-0-178-goal-verification-burden': { width: 2310, height: 1100 },
   'muse-video-2-leaderboard-audit': { width: 2310, height: 1100 },
@@ -151,6 +152,14 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/meta-muse-glimmer-1-5-open-weights-audit-lead-dark.webp': { width: 1536, height: 1024 },  // Gate 3 prep 2026-12-19 theme pair
   '/images/artwork/anthropic-released-vs-internal-model-lead.webp': { width: 1536, height: 1024 },  // Stage 7 prep 2026-12-20
   '/images/artwork/anthropic-released-vs-internal-model-lead-dark.webp': { width: 1536, height: 1024 },  // Stage 7 prep 2026-12-20 theme pair
+  '/images/artwork/accidental-smallville-lead.webp': { width: 1536, height: 1024 },  // Stage 7 prep 2026-12-21
+  '/images/artwork/accidental-smallville-lead-dark.webp': { width: 1536, height: 1024 },  // Stage 7 prep 2026-12-21 theme pair
+  '/images/artwork/accidental-smallville-interior-timeline.webp': { width: 1440, height: 900 },
+  '/images/artwork/accidental-smallville-interior-timeline-dark.webp': { width: 1440, height: 900 },
+  '/images/artwork/accidental-smallville-interior-run-anatomy.webp': { width: 1440, height: 900 },
+  '/images/artwork/accidental-smallville-interior-run-anatomy-dark.webp': { width: 1440, height: 900 },
+  '/images/artwork/accidental-smallville-interior-drift-map.webp': { width: 1440, height: 900 },
+  '/images/artwork/accidental-smallville-interior-drift-map-dark.webp': { width: 1440, height: 900 },
   '/images/artwork/deepseek-flash-1214-silent-swap-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/deepseek-flash-1214-aa-score-lead-infographic.webp': { width: 1536, height: 1024 },
   '/images/artwork/nextcloud-mcp-lan-trust-wave-lead-infographic.webp': { width: 1536, height: 1024 },

@@ -67,6 +67,7 @@ export const SHARE_IMAGES: Record<string, string> = {
   'gpt-6-3-astra-spireclimb-dread-mode-audit': '/images/artwork/gpt-6-3-astra-spireclimb-dread-mode-audit-cover-og.webp',
   'meta-muse-glimmer-1-5-open-weights-audit': '/images/artwork/meta-muse-glimmer-1-5-open-weights-audit-cover-og.webp',
   'anthropic-released-vs-internal-model': '/images/artwork/anthropic-released-vs-internal-model-cover-og.webp',
+  'accidental-smallville': '/images/artwork/accidental-smallville-cover-og.webp',
   'freehand-least-deciding-harness': '/images/artwork/freehand-least-deciding-harness-cover-og.webp',
   'muse-video-2-leaderboard-audit': '/images/artwork/muse-video-2-leaderboard-audit-cover-og.webp',
   'deepseek-flash-1214-silent-swap': '/images/artwork/deepseek-flash-1214-silent-swap-cover-og.webp',

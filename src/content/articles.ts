@@ -56,6 +56,7 @@ import whiskersSpotlightAuditContent from "./whiskers-spotlight-audit.md?raw";
 import gpt63AstraSpireclimbDreadModeAuditContent from "./gpt-6-3-astra-spireclimb-dread-mode-audit.md?raw";
 import metaMuseGlimmer15OpenWeightsAuditContent from "./meta-muse-glimmer-1-5-open-weights-audit.md?raw";
 import anthropicReleasedVsInternalModelContent from "./anthropic-released-vs-internal-model.md?raw";
+import accidentalSmallvilleContent from "./accidental-smallville.md?raw";
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';
@@ -195,6 +196,7 @@ const contentBySlug: Record<string, string> = {
   "gpt-6-3-astra-spireclimb-dread-mode-audit": gpt63AstraSpireclimbDreadModeAuditContent,
   "meta-muse-glimmer-1-5-open-weights-audit": metaMuseGlimmer15OpenWeightsAuditContent,
   "anthropic-released-vs-internal-model": anthropicReleasedVsInternalModelContent,
+  "accidental-smallville": accidentalSmallvilleContent,
 };
 
 
@@ -309,6 +311,7 @@ export const POST_COVERS: Record<string, string> = {
   "gpt-6-3-astra-spireclimb-dread-mode-audit": "/images/artwork/gpt-6-3-astra-spireclimb-dread-mode-audit-cover.webp",
   "meta-muse-glimmer-1-5-open-weights-audit": "/images/artwork/meta-muse-glimmer-1-5-open-weights-audit-cover.webp",
   "anthropic-released-vs-internal-model": "/images/artwork/anthropic-released-vs-internal-model-cover.webp",
+  "accidental-smallville": "/images/artwork/accidental-smallville-cover.webp",
 };
 
 /**
@@ -378,6 +381,7 @@ export const POST_COVER_DARK: Record<string, string> = {
   "gpt-6-3-astra-spireclimb-dread-mode-audit": "/images/artwork/gpt-6-3-astra-spireclimb-dread-mode-audit-cover-dark.webp",  // Stage 7 2026-12-19 (exact-output approved pair)
   "meta-muse-glimmer-1-5-open-weights-audit": "/images/artwork/meta-muse-glimmer-1-5-open-weights-audit-cover-dark.webp",  // Gate 3 prep 2026-12-19 (exact-output approval owed at Gate 3)
   "anthropic-released-vs-internal-model": "/images/artwork/anthropic-released-vs-internal-model-cover-dark.webp",  // Stage 7 prep 2026-12-20 (exact-output approval owed at Gate 3)
+  "accidental-smallville": "/images/artwork/accidental-smallville-cover-dark.webp",  // Stage 7 prep 2026-12-21 (exact-output approval owed at Gate 3)
 
 };
 
@@ -391,6 +395,10 @@ export const ARTICLE_LEAD_DARK: Record<string, string> = {
   "/images/artwork/gpt-6-3-astra-spireclimb-dread-mode-audit-lead.webp": "/images/artwork/gpt-6-3-astra-spireclimb-dread-mode-audit-lead-dark.webp",  // Stage 7 2026-12-19 theme-pair (Spec §6.3)
   "/images/artwork/meta-muse-glimmer-1-5-open-weights-audit-lead.webp": "/images/artwork/meta-muse-glimmer-1-5-open-weights-audit-lead-dark.webp",  // Gate 3 prep 2026-12-19 theme-pair (Spec §6.3; exact-output approval owed at Gate 3)
   "/images/artwork/anthropic-released-vs-internal-model-lead.webp": "/images/artwork/anthropic-released-vs-internal-model-lead-dark.webp",  // Stage 7 prep 2026-12-20 theme-pair (Spec §6.3; exact-output approval owed at Gate 3)
+  "/images/artwork/accidental-smallville-lead.webp": "/images/artwork/accidental-smallville-lead-dark.webp",  // Stage 7 prep 2026-12-21 theme-pair (Spec §6.3; exact-output approval owed at Gate 3)
+  "/images/artwork/accidental-smallville-interior-timeline.webp": "/images/artwork/accidental-smallville-interior-timeline-dark.webp",
+  "/images/artwork/accidental-smallville-interior-run-anatomy.webp": "/images/artwork/accidental-smallville-interior-run-anatomy-dark.webp",
+  "/images/artwork/accidental-smallville-interior-drift-map.webp": "/images/artwork/accidental-smallville-interior-drift-map-dark.webp",
 };
 
 /** Exact approved alt text keyed by the selected article lead source. */
@@ -411,6 +419,14 @@ export const ARTICLE_LEAD_ALT: Record<string, string> = {
   "/images/artwork/meta-muse-glimmer-1-5-open-weights-audit-lead-dark.webp": "Dark infographic with the same Glimmer 1.5 numbers: Meta-reported DeepSWE 74.1 and Terminal-Bench 34.9 bars against Qwen4, AA Index v5.1 score 31 against a class median of 17, and the same Apache 2.0, footprint, and engine-platform fact boxes.",
   "/images/artwork/anthropic-released-vs-internal-model-lead.webp": "Infographic: Anthropic's two public-model limits — visible pretraining blocks with fallback from the next Opus, training-time caps holding kernel and architecture work at about Opus 5.5, internal models exempt — beside the 2.17x internal acceleration estimate and the gap between voluntary safeguards and the law Anthropic prefers.",
   "/images/artwork/anthropic-released-vs-internal-model-lead-dark.webp": "Dark infographic with the same Anthropic numbers: the three tier panels (public runtime blocks, public training caps at about Opus 5.5, internal models exempt), the 2.17x acceleration estimate with 1.74-2.67 interval, and the voluntary-today versus law-preferred strip.",
+  "/images/artwork/accidental-smallville-lead.webp": "Infographic matrix comparing five agent systems — EIM1, Smallville, AI Town, Concordia Island, and AgentSociety — by shared surface, persistence layer, disclosed seeds, controls, and documentation culture.",
+  "/images/artwork/accidental-smallville-lead-dark.webp": "Dark infographic with the same five-system matrix: EIM1, Smallville, AI Town, Concordia Island, and AgentSociety rows, with the EIM1 row marked preliminary.",
+  "/images/artwork/accidental-smallville-interior-timeline.webp": "Timeline from 2023 to December 2026: Smallville and AI Town in 2023, Project Sid in 2024, Concordia design pattern and AgentSociety in 2025, and Concordia Island with the EIM1 incident in December 2026.",
+  "/images/artwork/accidental-smallville-interior-timeline-dark.webp": "Dark timeline with the same 2023 to December 2026 markers, EIM1 highlighted at the end.",
+  "/images/artwork/accidental-smallville-interior-run-anatomy.webp": "Concordia Island run anatomy: seeded personas enter a 100-tick simulation, half the population takes a Day 6 shock while the other half does not, surveys are recorded outside agent memory, and per-resident memory logs are archived.",
+  "/images/artwork/accidental-smallville-interior-run-anatomy-dark.webp": "Dark flow diagram with the same Concordia Island run anatomy: seed, run, Day 6 shock versus control, outside-memory surveys, and coded bands.",
+  "/images/artwork/accidental-smallville-interior-drift-map.webp": "Drift-signature map: repetitive micro-task loops, journaling as catharsis, conspiracy and surveillance habits, and EIM1 board drift, each paired with the operator checkpoint that detects it.",
+  "/images/artwork/accidental-smallville-interior-drift-map-dark.webp": "Dark drift-signature map with the same four signatures and operator checkpoints.",
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -484,6 +500,7 @@ export const POST_COVER_ALT: Record<string, string> = {
   "gpt-6-3-astra-spireclimb-dread-mode-audit": "Poster reading 'Beats the Average.' Dread Mode audit: 16.7% Astra win rate against 34.8% top human, 1,635 lines of C++ code. Orange Tomato.",
   "meta-muse-glimmer-1-5-open-weights-audit": "Poster reading 'Muse Glimmer 1.5.' Open-weights audit: DeepSWE 74.1 Meta-reported, AA Index v5.1 score 31 independent, ~22 GiB INT4 footprint. Orange Tomato.",
   "anthropic-released-vs-internal-model": "Poster reading 'Capped in Public.' Anthropic document audit: next-Opus pretraining blocks, Opus 5.5 training-capped kernels, 2.17x internal acceleration estimate. Orange Tomato.",
+  "accidental-smallville": "Three stat cards: 15,000 messages on the EIM1 shared board, a 600,000-parameter model trained on the agents' poetry, and zero Concordia Island conditions reaching the top fidelity band.",
 };
 
 /**
