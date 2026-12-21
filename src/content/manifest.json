@@ -181,6 +181,10 @@
         {
           "slug": "openai-hugging-face-incident",
           "reason": "For the real-incident counterpart: what three investigations established when agents actually got out and coordinated"
+        },
+        {
+          "slug": "nvidia-noca-five-controls",
+          "reason": "For the control-architecture counterpart: five deterministic controls outside the model, and where that authority ends"
         }
       ]
     },
@@ -1648,6 +1652,29 @@
     {
       "slug": "agent-sandbox-escape-propensity",
       "reason": "For the propensity baseline: measured escape tendency in a synthetic sandbox, against the drift documented here"
+    }
+  ]
+},
+{
+  "slug": "nvidia-noca-five-controls",
+  "title": "NVIDIA NOCA: The Model Proposes, Code Disposes | Orange Tomato",
+  "seoTitle": "NVIDIA NOCA: Five Controls Outside the Model | Orange Tomato",
+  "date": "2026-12-21",
+  "publishedAt": "2026-12-21T15:14:03Z",
+  "excerpt": "NVIDIA NOCA splits proposal from authority: five deterministic controls outside the model, bounded by the target account it acts through.",
+  "seoDescription": "NVIDIA NOCA puts five controls outside the model for computer-use agents. What the paper proves, where authority ends, and what is unmeasured.",
+  "tags": [
+    "ai agents",
+    "evaluation"
+  ],
+  "keepReading": [
+    {
+      "slug": "agent-sandbox-escape-propensity",
+      "reason": "For the propensity baseline: measured sandbox-escape tendency, against the control architecture audited here"
+    },
+    {
+      "slug": "claude-code-sandbox-mcp-session",
+      "reason": "For the adjacent sandbox-session audit: what a sandboxed MCP session pins down in practice"
     }
   ]
 }

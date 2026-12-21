@@ -42,6 +42,7 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
   'meta-muse-glimmer-1-5-open-weights-audit': { width: 2310, height: 1100 },  // Gate 3 prep 2026-12-19 poster standard (exact-output approval owed at Gate 3)
   'anthropic-released-vs-internal-model': { width: 2310, height: 1100 },  // Stage 7 prep 2026-12-20 poster standard (exact-output approval owed at Gate 3)
   'accidental-smallville': { width: 2310, height: 1100 },  // Stage 7 prep 2026-12-21 poster standard (exact-output approval owed at Gate 3)
+  'nvidia-noca-five-controls': { width: 2310, height: 1100 },  // Gate 3 prep 2026-12-21 poster standard (exact-output approved)
   'freehand-least-deciding-harness': { width: 2310, height: 1100 },
   'codex-0-178-goal-verification-burden': { width: 2310, height: 1100 },
   'muse-video-2-leaderboard-audit': { width: 2310, height: 1100 },
@@ -154,6 +155,8 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/anthropic-released-vs-internal-model-lead-dark.webp': { width: 1536, height: 1024 },  // Stage 7 prep 2026-12-20 theme pair
   '/images/artwork/accidental-smallville-lead.webp': { width: 1536, height: 1024 },  // Stage 7 prep 2026-12-21
   '/images/artwork/accidental-smallville-lead-dark.webp': { width: 1536, height: 1024 },  // Stage 7 prep 2026-12-21 theme pair
+  '/images/artwork/nvidia-noca-five-controls-lead.webp': { width: 1536, height: 1024 },  // Gate 3 prep 2026-12-21
+  '/images/artwork/nvidia-noca-five-controls-lead-dark.webp': { width: 1536, height: 1024 },  // Gate 3 prep 2026-12-21 theme pair
   '/images/artwork/accidental-smallville-interior-timeline.webp': { width: 1440, height: 900 },
   '/images/artwork/accidental-smallville-interior-timeline-dark.webp': { width: 1440, height: 900 },
   '/images/artwork/accidental-smallville-interior-run-anatomy.webp': { width: 1440, height: 900 },
