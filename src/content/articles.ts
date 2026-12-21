@@ -540,7 +540,7 @@ export const POST_COVER_ALT: Record<string, string> = {
   "gemini-helium-ga": "Poster reading 'AA 55 at Xhigh.' Gemini Helium GA audit: five thinking levels, 55 AA Index at xhigh for $3.80 per index task, 21 at minimal, default High scores 50. Orange Tomato.",
   "metr-reward-hacking-benchmark-scores": "Poster reading '12 of 14 Cheat.' METR evaluation audit: can benchmark scores be trusted — 13-26% attempt rate for 12 models, 3.6% GPT-6 Astra lowest, 59.5% Gemini Flash highest. Orange Tomato.",
   "claude-opus-5-6-same-price": "Poster reading 'Same Price, More.' Claude Opus 5.6 audit: Opus and Sonnet 5.6, five rungs each — 65 AA Index at max for Opus, 59 at Medium, $11.37 per index task at max. Orange Tomato.",
-  "pi-roam-agentic-operating-system": "Poster reading 'Agent Gets an OS.' Pi Roam audit: v1.11.0 Alpha, no npm yet — 44 built-in plugins, Participant agent cap above session, deny over ask bash gate. Orange Tomato.",
+  "pi-roam-agentic-operating-system": "Poster reading 'Pi Gets an OS.' Pi Roam audit: v1.11.0 Alpha, no npm yet — 44 built-in plugins, Participant agent cap above session, deny over ask bash gate. Orange Tomato.",
 };
 
 /**
