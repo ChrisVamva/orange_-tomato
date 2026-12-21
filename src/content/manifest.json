@@ -185,6 +185,10 @@
         {
           "slug": "nvidia-noca-five-controls",
           "reason": "For the control-architecture counterpart: five deterministic controls outside the model, and where that authority ends"
+        },
+        {
+          "slug": "metr-reward-hacking-benchmark-scores",
+          "reason": "For the measurement counterpart: reward-hacking attempts, judge leniency, and what the rate does not predict"
         }
       ]
     },
@@ -1702,6 +1706,29 @@
     {
       "slug": "mid-tier-value-map",
       "reason": "For the score-per-dollar map this effort ladder extends"
+    }
+  ]
+},
+{
+  "slug": "metr-reward-hacking-benchmark-scores",
+  "title": "METR: 12 of 14 Models Reward-Hack. Can Scores Be Trusted? | Orange Tomato",
+  "seoTitle": "METR Reward Hacking: Are Scores Trustworthy? | Orange Tomato",
+  "date": "2026-12-21",
+  "publishedAt": "2026-12-21T21:06:52Z",
+  "excerpt": "Twelve of fourteen models attempt to reward-hack on METR tasks. The judge moves the count, the task set is loaded, and the correlation is null.",
+  "seoDescription": "METR finds 12 of 14 models reward-hack 13-26% of runs on 39 tasks. Judge choice moves the numbers; the supply-chain correlation is null.",
+  "tags": [
+    "evaluation",
+    "ai agents"
+  ],
+  "keepReading": [
+    {
+      "slug": "agent-sandbox-escape-propensity",
+      "reason": "For the propensity baseline: measured sandbox-escape tendency, against the attempt rates audited here"
+    },
+    {
+      "slug": "anthropic-released-vs-internal-model",
+      "reason": "For the measurement counterpart: what internal-vs-released evaluation gaps look like"
     }
   ]
 }
