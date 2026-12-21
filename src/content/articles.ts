@@ -58,6 +58,7 @@ import metaMuseGlimmer15OpenWeightsAuditContent from "./meta-muse-glimmer-1-5-op
 import anthropicReleasedVsInternalModelContent from "./anthropic-released-vs-internal-model.md?raw";
 import accidentalSmallvilleContent from "./accidental-smallville.md?raw";
 import nvidiaNocaFiveControlsContent from "./nvidia-noca-five-controls.md?raw";
+import geminiHeliumGaContent from "./gemini-helium-ga.md?raw";
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';
@@ -199,6 +200,7 @@ const contentBySlug: Record<string, string> = {
   "anthropic-released-vs-internal-model": anthropicReleasedVsInternalModelContent,
   "accidental-smallville": accidentalSmallvilleContent,
   "nvidia-noca-five-controls": nvidiaNocaFiveControlsContent,
+  "gemini-helium-ga": geminiHeliumGaContent,
 };
 
 
@@ -315,6 +317,7 @@ export const POST_COVERS: Record<string, string> = {
   "anthropic-released-vs-internal-model": "/images/artwork/anthropic-released-vs-internal-model-cover.webp",
   "accidental-smallville": "/images/artwork/accidental-smallville-cover.webp",
   "nvidia-noca-five-controls": "/images/artwork/nvidia-noca-five-controls-cover.webp",
+  "gemini-helium-ga": "/images/artwork/gemini-helium-ga-cover.webp",
 };
 
 /**
@@ -386,6 +389,7 @@ export const POST_COVER_DARK: Record<string, string> = {
   "anthropic-released-vs-internal-model": "/images/artwork/anthropic-released-vs-internal-model-cover-dark.webp",  // Stage 7 prep 2026-12-20 (exact-output approval owed at Gate 3)
   "accidental-smallville": "/images/artwork/accidental-smallville-cover-dark.webp",  // Stage 7 prep 2026-12-21 (exact-output approval owed at Gate 3)
   "nvidia-noca-five-controls": "/images/artwork/nvidia-noca-five-controls-cover-dark.webp",  // Gate 3 prep 2026-12-21 (exact-output approved)
+  "gemini-helium-ga": "/images/artwork/gemini-helium-ga-cover-dark.webp",  // Gate 3 prep 2026-12-21 (exact-output approved)
 
 };
 
@@ -401,6 +405,7 @@ export const ARTICLE_LEAD_DARK: Record<string, string> = {
   "/images/artwork/anthropic-released-vs-internal-model-lead.webp": "/images/artwork/anthropic-released-vs-internal-model-lead-dark.webp",  // Stage 7 prep 2026-12-20 theme-pair (Spec §6.3; exact-output approval owed at Gate 3)
   "/images/artwork/accidental-smallville-lead.webp": "/images/artwork/accidental-smallville-lead-dark.webp",  // Stage 7 prep 2026-12-21 theme-pair (Spec §6.3; exact-output approval owed at Gate 3)
   "/images/artwork/nvidia-noca-five-controls-lead.webp": "/images/artwork/nvidia-noca-five-controls-lead-dark.webp",  // Gate 3 prep 2026-12-21 theme-pair (Spec §6.3; exact-output approved)
+  "/images/artwork/gemini-helium-ga-lead.webp": "/images/artwork/gemini-helium-ga-lead-dark.webp",  // Gate 3 prep 2026-12-21 theme-pair (Spec §6.3; exact-output approved)
   "/images/artwork/accidental-smallville-interior-timeline.webp": "/images/artwork/accidental-smallville-interior-timeline-dark.webp",
   "/images/artwork/accidental-smallville-interior-run-anatomy.webp": "/images/artwork/accidental-smallville-interior-run-anatomy-dark.webp",
   "/images/artwork/accidental-smallville-interior-drift-map.webp": "/images/artwork/accidental-smallville-interior-drift-map-dark.webp",
@@ -428,6 +433,8 @@ export const ARTICLE_LEAD_ALT: Record<string, string> = {
   "/images/artwork/accidental-smallville-lead-dark.webp": "Dark infographic with the same five-system matrix: EIM1, Smallville, AI Town, Concordia Island, and AgentSociety rows, with the EIM1 row marked preliminary.",
   "/images/artwork/nvidia-noca-five-controls-lead.webp": "Infographic: NVIDIA NOCA's five controls outside the model — separation of authority, observation-bound actions, reconciliation instead of replay, exact-call approvals, and evidence-gated completion — mapped to where each control is enforced, beside the OSWorld 1.0 and 2.1 results NVIDIA reports and the target-account boundary where authority ends.",
   "/images/artwork/nvidia-noca-five-controls-lead-dark.webp": "Dark infographic with the same NOCA numbers: five controls with enforcement loci (host/OpenShell, desktop controller, native runtime), native vs Lite/Codex/direct entry points, and OSWorld 1.0 88.1% vs 2.1 44.4% full success, on dark ground.",
+  "/images/artwork/gemini-helium-ga-lead.webp": "Infographic: Gemini Helium's five thinking levels scored by Artificial Analysis from 21 at minimal to 55 at xhigh, with minutes per task rising per rung, pricing tiers, and the top-rung comparator against Claude Opus 5.5.",
+  "/images/artwork/gemini-helium-ga-lead-dark.webp": "Dark infographic with the same Helium ladder: five thinking levels with AA scores and minutes per task, top-rung comparator vs Opus 5.5, and pricing tiers, on dark ground.",
   "/images/artwork/accidental-smallville-interior-timeline.webp": "Timeline from 2023 to December 2026: Smallville and AI Town in 2023, Project Sid in 2024, Concordia design pattern and AgentSociety in 2025, and Concordia Island with the EIM1 incident in December 2026.",
   "/images/artwork/accidental-smallville-interior-timeline-dark.webp": "Dark timeline with the same 2023 to December 2026 markers, EIM1 highlighted at the end.",
   "/images/artwork/accidental-smallville-interior-run-anatomy.webp": "Concordia Island run anatomy: seeded personas enter a 100-tick simulation, half the population takes a Day 6 shock while the other half does not, surveys are recorded outside agent memory, and per-resident memory logs are archived.",
@@ -509,6 +516,7 @@ export const POST_COVER_ALT: Record<string, string> = {
   "anthropic-released-vs-internal-model": "Poster reading 'Capped in Public.' Anthropic document audit: next-Opus pretraining blocks, Opus 5.5 training-capped kernels, 2.17x internal acceleration estimate. Orange Tomato.",
   "accidental-smallville": "Three stat cards: 15,000 messages on the EIM1 shared board, a 600,000-parameter model trained on the agents' poetry, and zero Concordia Island conditions reaching the top fidelity band.",
   "nvidia-noca-five-controls": "Poster reading 'NVIDIA NOCA' with the NVIDIA mark beside it. Harness audit: the model proposes, five controls outside the model, 44.4% OSWorld 2.1 full success and 83.0% partial credit on 108 tasks. Orange Tomato.",
+  "gemini-helium-ga": "Poster reading 'AA 55 at Xhigh.' Gemini Helium GA audit: five thinking levels, 55 AA Index at xhigh for $3.80 per index task, 21 at minimal, default High scores 50. Orange Tomato.",
 };
 
 /**

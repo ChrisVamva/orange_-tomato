@@ -747,6 +747,10 @@
         {
           "reason": "For how model tiers price against each other",
           "slug": "mid-tier-value-map"
+        },
+        {
+          "reason": "For the successor economics: Helium's effort ladder and what each rung costs",
+          "slug": "gemini-helium-ga"
         }
       ],
       "publishedAt": "2026-12-10T16:06:49Z",
@@ -1675,6 +1679,29 @@
     {
       "slug": "claude-code-sandbox-mcp-session",
       "reason": "For the adjacent sandbox-session audit: what a sandboxed MCP session pins down in practice"
+    }
+  ]
+},
+{
+  "slug": "gemini-helium-ga",
+  "title": "Gemini Helium GA: The 55 Is Bought at Maximum Thinking | Orange Tomato",
+  "seoTitle": "Gemini Helium GA: AA 55 at What Price? | Orange Tomato",
+  "date": "2026-12-21",
+  "publishedAt": "2026-12-21T16:35:41Z",
+  "excerpt": "Gemini Helium GA: AA scores span 21 to 55 across five thinking levels. The efficiency claims are Google-internal; the ladder is measured.",
+  "seoDescription": "Gemini Helium scores 55 on AA Intelligence Index v5.1 at xhigh. What each thinking level costs, and which efficiency claims are still Google-internal.",
+  "tags": [
+    "evaluation",
+    "cost"
+  ],
+  "keepReading": [
+    {
+      "slug": "gemini-argon-reroute",
+      "reason": "For the adjacent Gemini routing economics: what a reroute does to your bill"
+    },
+    {
+      "slug": "mid-tier-value-map",
+      "reason": "For the score-per-dollar map this effort ladder extends"
     }
   ]
 }
