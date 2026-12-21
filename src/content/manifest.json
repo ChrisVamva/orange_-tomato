@@ -500,6 +500,10 @@
         {
           "slug": "google-builder-loop",
           "reason": "For the model-tier half of the cost question: routing Gemini 4 workloads before pricing the harness around them"
+        },
+        {
+          "slug": "pi-roam-agentic-operating-system",
+          "reason": "For the harness as server state: Pi Roam's places, roles, and parked approvals"
         }
       ]
     },
@@ -1636,6 +1640,29 @@
     {
       "slug": "claude-opus-5-6-same-price",
       "reason": "For the successor audit: same prices, effort ladders, and safeguard redirects to earlier models"
+    }
+  ]
+},
+{
+  "slug": "pi-roam-agentic-operating-system",
+  "title": "Pi Roam: The Agent Gets an Operating System | Orange Tomato",
+  "seoTitle": "Pi Roam: The Coding Agent Gets an OS | Orange Tomato",
+  "date": "2026-12-22",
+  "publishedAt": "2026-12-21T23:24:46Z",
+  "excerpt": "Pi Roam moves the harness out of the CLI: one server per person, places with roles, agents capped below the level above, approvals that park calls.",
+  "seoDescription": "Pi Roam shipped as an Alpha on 2026-12-21: a personal server with places, roles, and plugins, plus an approval gate. What the docs establish — and don't.",
+  "tags": [
+    "ai agents",
+    "evaluation"
+  ],
+  "keepReading": [
+    {
+      "slug": "harness-tax-audit",
+      "reason": "For the priced-harness audit this server-side model answers"
+    },
+    {
+      "slug": "anthropic-unhobbling",
+      "reason": "For the harness habits held against production work"
     }
   ]
 },
