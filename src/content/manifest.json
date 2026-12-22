@@ -1744,6 +1744,33 @@
     {
       "slug": "meta-muse-glimmer-1-5-open-weights-audit",
       "reason": "For the Apache full-model contrast: open finish versus gated base"
+    },
+    {
+      "slug": "kimi-k3-2-flash-verbosity",
+      "reason": "For the same-day verbosity economics: 45.4M input tokens a task against cached-input list prices"
+    }
+  ]
+},
+{
+  "slug": "kimi-k3-2-flash-verbosity",
+  "title": "Kimi K3.2 Flash: 45M Tokens a Task | Orange Tomato",
+  "seoTitle": "Kimi K3.2 Flash: 45M Tokens a Task | Orange Tomato",
+  "date": "2026-12-22",
+  "publishedAt": "2026-12-22T11:49:19Z",
+  "excerpt": "Flash in name, verbose in practice: 43 on AA's Index at 45.4M input tokens a task, sales-only access, $0.30/$1.20 list. Caching decides the bill.",
+  "seoDescription": "Kimi K3.2 Flash scores 43 on AA's Index, burns 45.4M input tokens a task, and isn't on the API yet — contact sales. List prices and the caching math.",
+  "tags": [
+    "ai agents",
+    "evaluation"
+  ],
+  "keepReading": [
+    {
+      "slug": "gpt-ada-voyager-physics",
+      "reason": "For the same-day gated-model receipts: preprints over benchmarks"
+    },
+    {
+      "slug": "claude-opus-5-6-same-price",
+      "reason": "For the priced-ladder contrast: buying intelligence at Medium versus caching at scale"
     }
   ]
 },

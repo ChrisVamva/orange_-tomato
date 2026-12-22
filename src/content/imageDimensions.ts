@@ -50,6 +50,7 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
   'muse-network-agents-talk': { width: 2310, height: 1100 },  // Gate 3 prep 2026-12-22 poster standard (exact-output approved)
   'gpt-ada-voyager-physics': { width: 2310, height: 1100 },  // Gate 3 prep 2026-12-22 poster standard (exact-output approved)
   'reflection-beam-2-base-access': { width: 2310, height: 1100 },  // Gate 3 prep 2026-12-22 poster standard (exact-output approved)
+  'kimi-k3-2-flash-verbosity': { width: 2310, height: 1100 },  // Gate 3 prep 2026-12-22 poster standard (exact-output approved)
   'freehand-least-deciding-harness': { width: 2310, height: 1100 },
   'codex-0-178-goal-verification-burden': { width: 2310, height: 1100 },
   'muse-video-2-leaderboard-audit': { width: 2310, height: 1100 },
@@ -178,6 +179,8 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/gpt-ada-voyager-physics-lead-dark.webp': { width: 1536, height: 1024 },  // Gate 3 prep 2026-12-22 theme pair
   '/images/artwork/reflection-beam-2-base-access-lead.webp': { width: 1536, height: 1024 },  // Gate 3 prep 2026-12-22
   '/images/artwork/reflection-beam-2-base-access-lead-dark.webp': { width: 1536, height: 1024 },  // Gate 3 prep 2026-12-22 theme pair
+  '/images/artwork/kimi-k3-2-flash-verbosity-lead.webp': { width: 1536, height: 1024 },  // Gate 3 prep 2026-12-22
+  '/images/artwork/kimi-k3-2-flash-verbosity-lead-dark.webp': { width: 1536, height: 1024 },  // Gate 3 prep 2026-12-22 theme pair
   '/images/artwork/accidental-smallville-interior-timeline.webp': { width: 1440, height: 900 },
   '/images/artwork/accidental-smallville-interior-timeline-dark.webp': { width: 1440, height: 900 },
   '/images/artwork/accidental-smallville-interior-run-anatomy.webp': { width: 1440, height: 900 },
