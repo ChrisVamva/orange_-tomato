@@ -92,6 +92,7 @@ CLASS1_SLUGS = [
     "mcp-server-trust-surface-wave",  # Task 5 end pass 2026-12-18 poster standard
     "google-adk-app-mcp-export",  # B-2026-12-18-Package09
     "claude-code-mcp-events-subagent-pin",  # B-2026-12-18-Package09
+    "capy-swarms-audit",  # Stage 7 prep 2026-12-22 poster standard
 ]
 # Measured native dims (table section A.1); mismatch = STOP.
 CLASS1_EXPECTED = {
@@ -151,6 +152,7 @@ CLASS1_EXPECTED = {
     "mcp-server-trust-surface-wave": (2310, 1100),  # Task 5 end pass 2026-12-18 poster standard
     "google-adk-app-mcp-export": (2310, 1100),  # B-2026-12-18-Package09
     "claude-code-mcp-events-subagent-pin": (2310, 1100),  # B-2026-12-18-Package09
+    "capy-swarms-audit": (2310, 1100),  # Stage 7 prep 2026-12-22 poster standard
 
 }
 CLASS1_RUNGS = [480, 800, 1200]
@@ -227,6 +229,8 @@ CLASS2_SRCS = [
     "/images/artwork/tern-product-map-lead-infographic-dark.webp",  # Stage 7 2026-12-19 (dark master; rungs 480/800)
     "/images/artwork/whiskers-spotlight-audit-lead-infographic.webp",  # Stage 7 2026-12-19
     "/images/artwork/whiskers-spotlight-audit-lead-infographic-dark.webp",  # Stage 7 2026-12-19 (dark master; rungs 480/800)
+    "/images/artwork/capy-swarms-audit-lead.webp",  # Stage 7 prep 2026-12-22
+    "/images/artwork/capy-swarms-audit-lead-dark.webp",  # Stage 7 prep 2026-12-22 (dark master; rungs 480/800)
 ]
 CLASS2_EXPECTED = (1536, 1024)  # every live asset measured 1536x1024 (table A.2)
 CLASS2_RUNGS = [480, 800]

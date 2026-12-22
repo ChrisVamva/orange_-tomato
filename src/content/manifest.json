@@ -403,6 +403,10 @@
         {
           "slug": "kitesurf-browser-without-a-container",
           "reason": "For the per-page counterpart: memory per render against time per render, and which meter the invoice uses"
+        },
+        {
+          "slug": "capy-swarms-audit",
+          "reason": "For the verification side of a fleet: what blind checks and hard caps do to the bill a per-session table cannot see"
         }
       ]
     },
@@ -1918,6 +1922,35 @@
     {
       "slug": "gpt-ada-voyager-physics",
       "reason": "For the same-week receipts pattern: preprints and reports over benchmark claims"
+    }
+  ]
+}
+,
+{
+  "slug": "capy-swarms-audit",
+  "title": "Capy's Swarm That Burned $18,000 | Orange Tomato",
+  "seoTitle": "Capy Swarms: Agent Fleet Claims Reviewed | Orange Tomato",
+  "date": "2026-12-22",
+  "publishedAt": "2026-12-22T14:30:00Z",
+  "excerpt": "Capy's swarm audit holds up where it counts — naive parallelism degraded both models — but two headline percentages do not recompute.",
+  "seoDescription": "Capy triaged 1,498 vulnerabilities with 104,397 agent runs and verified 990 — but naive swarms burned $18,000 for two bugs. What the ablation proves.",
+  "tags": [
+    "ai agents",
+    "cost",
+    "evaluation"
+  ],
+  "keepReading": [
+    {
+      "slug": "jcode-cost-of-parallel-agents",
+      "reason": "For the per-session fleet budget this verification audit sits beside"
+    },
+    {
+      "slug": "anthropic-unhobbling",
+      "reason": "For the harness token habits underneath any fleet's bill"
+    },
+    {
+      "slug": "orca-herdr-agent-workspaces",
+      "reason": "For who owns the state when many agents run at once"
     }
   ]
 }

@@ -67,6 +67,7 @@ import gptAdaContent from "./gpt-ada-voyager-physics.md?raw";
 import beamContent from "./reflection-beam-2-base-access.md?raw";
 import kimiContent from "./kimi-k3-2-flash-verbosity.md?raw";
 import martelContent from "./world-labs-martel-persistent-3d.md?raw";
+import capySwarmsAuditContent from "./capy-swarms-audit.md?raw";
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';
@@ -217,6 +218,7 @@ const contentBySlug: Record<string, string> = {
   "reflection-beam-2-base-access": beamContent,
   "kimi-k3-2-flash-verbosity": kimiContent,
   "world-labs-martel-persistent-3d": martelContent,
+  "capy-swarms-audit": capySwarmsAuditContent,
 };
 
 
@@ -342,6 +344,7 @@ export const POST_COVERS: Record<string, string> = {
   "reflection-beam-2-base-access": "/images/artwork/reflection-beam-2-base-access-cover.webp",
   "kimi-k3-2-flash-verbosity": "/images/artwork/kimi-k3-2-flash-verbosity-cover.webp",
   "world-labs-martel-persistent-3d": "/images/artwork/world-labs-martel-persistent-3d-cover.webp",
+  "capy-swarms-audit": "/images/artwork/capy-swarms-audit-cover.webp",
 };
 
 /**
@@ -422,6 +425,7 @@ export const POST_COVER_DARK: Record<string, string> = {
   "reflection-beam-2-base-access": "/images/artwork/reflection-beam-2-base-access-cover-dark.webp",  // Gate 3 prep 2026-12-22 (exact-output approved)
   "kimi-k3-2-flash-verbosity": "/images/artwork/kimi-k3-2-flash-verbosity-cover-dark.webp",  // Gate 3 prep 2026-12-22 (exact-output approved)
   "world-labs-martel-persistent-3d": "/images/artwork/world-labs-martel-persistent-3d-cover-dark.webp",  // Gate 3 prep 2026-12-22 (exact-output approved)
+  "capy-swarms-audit": "/images/artwork/capy-swarms-audit-cover-dark.webp",  // Stage 7 prep 2026-12-22 (exact-output approval owed at Gate 3)
 
 };
 
@@ -446,6 +450,7 @@ export const ARTICLE_LEAD_DARK: Record<string, string> = {
   "/images/artwork/reflection-beam-2-base-access-lead.webp": "/images/artwork/reflection-beam-2-base-access-lead-dark.webp",  // Gate 3 prep 2026-12-22 theme-pair (Spec §6.3; exact-output approved)
   "/images/artwork/kimi-k3-2-flash-verbosity-lead.webp": "/images/artwork/kimi-k3-2-flash-verbosity-lead-dark.webp",  // Gate 3 prep 2026-12-22 theme-pair (Spec §6.3; exact-output approved)
   "/images/artwork/world-labs-martel-persistent-3d-lead.webp": "/images/artwork/world-labs-martel-persistent-3d-lead-dark.webp",  // Gate 3 prep 2026-12-22 theme-pair (Spec §6.3; exact-output approved)
+  "/images/artwork/capy-swarms-audit-lead.webp": "/images/artwork/capy-swarms-audit-lead-dark.webp",  // Stage 7 prep 2026-12-22 theme-pair (Spec §6.3; exact-output approval owed at Gate 3)
   "/images/artwork/accidental-smallville-interior-timeline.webp": "/images/artwork/accidental-smallville-interior-timeline-dark.webp",
   "/images/artwork/accidental-smallville-interior-run-anatomy.webp": "/images/artwork/accidental-smallville-interior-run-anatomy-dark.webp",
   "/images/artwork/accidental-smallville-interior-drift-map.webp": "/images/artwork/accidental-smallville-interior-drift-map-dark.webp",
@@ -491,6 +496,8 @@ export const ARTICLE_LEAD_ALT: Record<string, string> = {
   "/images/artwork/kimi-k3-2-flash-verbosity-lead-dark.webp": "Dark infographic with the same AA measurements, Moonshot list prices, and cache bounds strip, on dark ground.",
   "/images/artwork/world-labs-martel-persistent-3d-lead.webp": "Infographic: three ways to keep a world — views, code, and native 3D. Scale ladder from 10m block to 80m world to 360m tiled scene. Zero reported generation-quality scores in the tech report: mechanism documented, quality unmeasured. World Labs, 21 Dec 2026.",
   "/images/artwork/world-labs-martel-persistent-3d-lead-dark.webp": "Dark infographic with the same three routes, scale ladder, and zero-scores strip, on dark ground.",
+  "/images/artwork/capy-swarms-audit-lead.webp": "Infographic: Capy Swarms ablation spend multiples against Mythos solo (naive 2.94× with 11 unverified claims; structured 3.76×; structured-plus-Flash 1.42×; Ergo structured-plus-Flash 0.45× at 5/5 targets), fact boxes for the vendor-reported sweep (104,397 runs, 990 verified PoCs of 1,498 triaged), cache tokens (113.7B cached plus 4.2B fresh of 117.9B; stated 96.95% against recomputed 96.44%), and verification cost (Lite $20/mo, 125 Large-hours, 50 Medium reviews).",
+  "/images/artwork/capy-swarms-audit-lead-dark.webp": "Dark infographic with the same Capy Swarms numbers: ablation spend multiples against Mythos solo, the vendor-reported sweep fact boxes (104,397 runs, 990 verified PoCs of 1,498 triaged), cache tokens with the stated-versus-recomputed rate, and the Lite verification-cost box.",
   "/images/artwork/accidental-smallville-interior-timeline.webp": "Timeline from 2023 to December 2026: Smallville and AI Town in 2023, Project Sid in 2024, Concordia design pattern and AgentSociety in 2025, and Concordia Island with the EIM1 incident in December 2026.",
   "/images/artwork/accidental-smallville-interior-timeline-dark.webp": "Dark timeline with the same 2023 to December 2026 markers, EIM1 highlighted at the end.",
   "/images/artwork/accidental-smallville-interior-run-anatomy.webp": "Concordia Island run anatomy: seeded personas enter a 100-tick simulation, half the population takes a Day 6 shock while the other half does not, surveys are recorded outside agent memory, and per-resident memory logs are archived.",
@@ -581,6 +588,7 @@ export const POST_COVER_ALT: Record<string, string> = {
   "reflection-beam-2-base-access": "Poster reading 'Gated, Then Open.' Beam 2.0 Base audit: Reflection AI, applications December 2026 — 839B total parameters, 39B active per token, weights early 2027 after review. Orange Tomato.",
   "kimi-k3-2-flash-verbosity": "Poster reading '45M Tokens a Task.' Kimi K3.2 Flash audit: Index 43, verbosity rank 106 of 110, cached input $0.006 per MTok, sales-only access December 2026. Orange Tomato.",
   "world-labs-martel-persistent-3d": "Poster reading 'Committed Worlds.' World Labs' Martel, 21 Dec 2026: zero scores in report, 80m world from one image, three routes — views, code, native 3D. Consistency by construction; correctness unmeasured. Orange Tomato.",
+  "capy-swarms-audit": "Poster reading 'Capy Swarms.' Agent swarm audit: 104,397 runs vendor-reported, 990 verified with PoCs, $18,000 naive burst with 2 viable bugs. Orange Tomato.",
 };
 
 /**

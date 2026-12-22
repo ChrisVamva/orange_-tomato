@@ -52,6 +52,7 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
   'reflection-beam-2-base-access': { width: 2310, height: 1100 },  // Gate 3 prep 2026-12-22 poster standard (exact-output approved)
   'kimi-k3-2-flash-verbosity': { width: 2310, height: 1100 },  // Gate 3 prep 2026-12-22 poster standard (exact-output approved)
   'world-labs-martel-persistent-3d': { width: 2310, height: 1100 },  // Gate 3 prep 2026-12-22 poster standard (exact-output approved)
+  'capy-swarms-audit': { width: 2310, height: 1100 },  // Stage 7 prep 2026-12-22 poster standard (exact-output approval owed at Gate 3)
   'freehand-least-deciding-harness': { width: 2310, height: 1100 },
   'codex-0-178-goal-verification-burden': { width: 2310, height: 1100 },
   'muse-video-2-leaderboard-audit': { width: 2310, height: 1100 },
@@ -184,6 +185,8 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/kimi-k3-2-flash-verbosity-lead-dark.webp': { width: 1536, height: 1024 },  // Gate 3 prep 2026-12-22 theme pair
   '/images/artwork/world-labs-martel-persistent-3d-lead.webp': { width: 1536, height: 1024 },  // Gate 3 prep 2026-12-22
   '/images/artwork/world-labs-martel-persistent-3d-lead-dark.webp': { width: 1536, height: 1024 },  // Gate 3 prep 2026-12-22 theme pair
+  '/images/artwork/capy-swarms-audit-lead.webp': { width: 1536, height: 1024 },  // Stage 7 prep 2026-12-22
+  '/images/artwork/capy-swarms-audit-lead-dark.webp': { width: 1536, height: 1024 },  // Stage 7 prep 2026-12-22 theme pair
   '/images/artwork/accidental-smallville-interior-timeline.webp': { width: 1440, height: 900 },
   '/images/artwork/accidental-smallville-interior-timeline-dark.webp': { width: 1440, height: 900 },
   '/images/artwork/accidental-smallville-interior-run-anatomy.webp': { width: 1440, height: 900 },
