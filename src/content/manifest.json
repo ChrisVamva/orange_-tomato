@@ -1049,7 +1049,11 @@
         },
         {
           "slug": "gpt-6-3-astra-spireclimb-dread-mode-audit",
-          "reason": "The capability half of the same launch: what beating average players and building video in code actually establishes"
+          "reason": "The capability half of the same launch: what beating average players and video in code actually establishes"
+        },
+        {
+          "slug": "gpt-6-2-cyber-daybreak-red",
+          "reason": "For the gated-premium counterpart: Astra capability repriced at $40/$200 behind Daybreak Red"
         }
       ]
     },
@@ -1951,6 +1955,34 @@
     {
       "slug": "orca-herdr-agent-workspaces",
       "reason": "For who owns the state when many agents run at once"
+    }
+  ]
+}
+,
+{
+  "slug": "gpt-6-2-cyber-daybreak-red",
+  "title": "GPT-6.2 Cyber Puts Exploit Capability Behind Daybreak Red | Orange Tomato",
+  "seoTitle": "GPT-6.2 Cyber Price and Daybreak Red Access | Orange Tomato",
+  "date": "2026-12-22",
+  "publishedAt": "2026-12-22T16:01:55Z",
+  "excerpt": "At $40/$200, twice its predecessor, behind invitation-only Daybreak Red: the exploit scores check out. Testing them yourself is the hard part.",
+  "seoDescription": "GPT-6.2 Cyber costs $40/$200 per 1M tokens, twice GPT-6 Cyber, behind Daybreak Red approval. What its exploit scores prove — and who can test them.",
+  "tags": [
+    "cost",
+    "evaluation"
+  ],
+  "keepReading": [
+    {
+      "slug": "gpt-6-3-astra-price-parity-audit",
+      "reason": "For the general-model price ladder Cyber prices itself against"
+    },
+    {
+      "slug": "f5-ai-guardrails-zero-days",
+      "reason": "For the guardrail-bypass side of the same refusal question"
+    },
+    {
+      "slug": "gpt-ada-voyager-physics",
+      "reason": "For the other gated model where receipts replace benchmarks"
     }
   ]
 }

@@ -79,6 +79,7 @@ export const SHARE_IMAGES: Record<string, string> = {
   'kimi-k3-2-flash-verbosity': '/images/artwork/kimi-k3-2-flash-verbosity-cover-og.webp',
   'world-labs-martel-persistent-3d': '/images/artwork/world-labs-martel-persistent-3d-cover-og.webp',
   'capy-swarms-audit': '/images/artwork/capy-swarms-audit-cover-og.webp',
+  'gpt-6-2-cyber-daybreak-red': '/images/artwork/gpt-6-2-cyber-daybreak-red-cover-og.webp',
   'freehand-least-deciding-harness': '/images/artwork/freehand-least-deciding-harness-cover-og.webp',
   'muse-video-2-leaderboard-audit': '/images/artwork/muse-video-2-leaderboard-audit-cover-og.webp',
   'deepseek-flash-1214-silent-swap': '/images/artwork/deepseek-flash-1214-silent-swap-cover-og.webp',
