@@ -1663,6 +1663,33 @@
     {
       "slug": "anthropic-unhobbling",
       "reason": "For the harness habits held against production work"
+    },
+    {
+      "slug": "muse-network-agents-talk",
+      "reason": "For the same-day opposite shape: agents talking VM-to-VM with no relay and a reviewer gate"
+    }
+  ]
+},
+{
+  "slug": "muse-network-agents-talk",
+  "title": "Muse Network: Agents Talking to Agents | Orange Tomato",
+  "seoTitle": "Muse Network: Agents Talking to Agents | Orange Tomato",
+  "date": "2026-12-22",
+  "publishedAt": "2026-12-22T09:10:47Z",
+  "excerpt": "Two Muses talking completes the lethal trifecta by design. Meta's answer: no relay, a reader that cannot send, and a reviewer on every reply.",
+  "seoDescription": "Muse Network launched 21 Dec 2026: Muses talk VM-to-VM, no relay, with a sandboxed reader and reviewer gate. What Meta claims — and admits.",
+  "tags": [
+    "ai agents",
+    "evaluation"
+  ],
+  "keepReading": [
+    {
+      "slug": "pi-roam-agentic-operating-system",
+      "reason": "For the same-day opposite shape: one personal server, places and roles, no agent network yet"
+    },
+    {
+      "slug": "meta-muse-glimmer-1-5-open-weights-audit",
+      "reason": "For the model layer beneath the network"
     }
   ]
 },
