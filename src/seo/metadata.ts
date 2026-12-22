@@ -74,6 +74,7 @@ export const SHARE_IMAGES: Record<string, string> = {
   'claude-opus-5-6-same-price': '/images/artwork/claude-opus-5-6-same-price-cover-og.webp',
   'pi-roam-agentic-operating-system': '/images/artwork/pi-roam-agentic-operating-system-cover-og.webp',
   'muse-network-agents-talk': '/images/artwork/muse-network-agents-talk-cover-og.webp',
+  'gpt-ada-voyager-physics': '/images/artwork/gpt-ada-voyager-physics-cover-og.webp',
   'freehand-least-deciding-harness': '/images/artwork/freehand-least-deciding-harness-cover-og.webp',
   'muse-video-2-leaderboard-audit': '/images/artwork/muse-video-2-leaderboard-audit-cover-og.webp',
   'deepseek-flash-1214-silent-swap': '/images/artwork/deepseek-flash-1214-silent-swap-cover-og.webp',

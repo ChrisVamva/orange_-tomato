@@ -63,6 +63,7 @@ import metrRewardHackingBenchmarkScoresContent from "./metr-reward-hacking-bench
 import claudeOpus56SamePriceContent from "./claude-opus-5-6-same-price.md?raw";
 import piRoamContent from "./pi-roam-agentic-operating-system.md?raw";
 import museNetworkContent from "./muse-network-agents-talk.md?raw";
+import gptAdaContent from "./gpt-ada-voyager-physics.md?raw";
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';
@@ -209,6 +210,7 @@ const contentBySlug: Record<string, string> = {
   "claude-opus-5-6-same-price": claudeOpus56SamePriceContent,
   "pi-roam-agentic-operating-system": piRoamContent,
   "muse-network-agents-talk": museNetworkContent,
+  "gpt-ada-voyager-physics": gptAdaContent,
 };
 
 
@@ -330,6 +332,7 @@ export const POST_COVERS: Record<string, string> = {
   "claude-opus-5-6-same-price": "/images/artwork/claude-opus-5-6-same-price-cover.webp",
   "pi-roam-agentic-operating-system": "/images/artwork/pi-roam-agentic-operating-system-cover.webp",
   "muse-network-agents-talk": "/images/artwork/muse-network-agents-talk-cover.webp",
+  "gpt-ada-voyager-physics": "/images/artwork/gpt-ada-voyager-physics-cover.webp",
 };
 
 /**
@@ -406,6 +409,7 @@ export const POST_COVER_DARK: Record<string, string> = {
   "claude-opus-5-6-same-price": "/images/artwork/claude-opus-5-6-same-price-cover-dark.webp",  // Gate 3 prep 2026-12-21 (exact-output approved)
   "pi-roam-agentic-operating-system": "/images/artwork/pi-roam-agentic-operating-system-cover-dark.webp",  // Gate 3 prep 2026-12-22 (exact-output approved)
   "muse-network-agents-talk": "/images/artwork/muse-network-agents-talk-cover-dark.webp",  // Gate 3 prep 2026-12-22 (exact-output approved)
+  "gpt-ada-voyager-physics": "/images/artwork/gpt-ada-voyager-physics-cover-dark.webp",  // Gate 3 prep 2026-12-22 (exact-output approved)
 
 };
 
@@ -426,6 +430,7 @@ export const ARTICLE_LEAD_DARK: Record<string, string> = {
   "/images/artwork/claude-opus-5-6-same-price-lead.webp": "/images/artwork/claude-opus-5-6-same-price-lead-dark.webp",  // Gate 3 prep 2026-12-21 theme-pair (Spec §6.3; exact-output approved)
   "/images/artwork/pi-roam-agentic-operating-system-lead.webp": "/images/artwork/pi-roam-agentic-operating-system-lead-dark.webp",  // Gate 3 prep 2026-12-22 theme-pair (Spec §6.3; exact-output approved)
   "/images/artwork/muse-network-agents-talk-lead.webp": "/images/artwork/muse-network-agents-talk-lead-dark.webp",  // Gate 3 prep 2026-12-22 theme-pair (Spec §6.3; exact-output approved)
+  "/images/artwork/gpt-ada-voyager-physics-lead.webp": "/images/artwork/gpt-ada-voyager-physics-lead-dark.webp",  // Gate 3 prep 2026-12-22 theme-pair (Spec §6.3; exact-output approved)
   "/images/artwork/accidental-smallville-interior-timeline.webp": "/images/artwork/accidental-smallville-interior-timeline-dark.webp",
   "/images/artwork/accidental-smallville-interior-run-anatomy.webp": "/images/artwork/accidental-smallville-interior-run-anatomy-dark.webp",
   "/images/artwork/accidental-smallville-interior-drift-map.webp": "/images/artwork/accidental-smallville-interior-drift-map-dark.webp",
@@ -463,6 +468,8 @@ export const ARTICLE_LEAD_ALT: Record<string, string> = {
   "/images/artwork/pi-roam-agentic-operating-system-lead-dark.webp": "Dark infographic with the same Pi Roam role ladder and confinement, counted plugin stats, and approvals strip, on dark ground.",
   "/images/artwork/muse-network-agents-talk-lead.webp": "Infographic: the lethal trifecta every Muse-to-Muse conversation completes (private data, untrusted content, ability to communicate externally) beside Meta's published answer (no messaging service in the middle, a reader that can only propose a reply, a separate reviewer checking sharing rules and your request), with the conceded DNS metadata visibility and a seven-day invitation expiry.",
   "/images/artwork/muse-network-agents-talk-lead-dark.webp": "Dark infographic with the same trifecta legs, published answer, and conceded metadata strip, on dark ground.",
+  "/images/artwork/gpt-ada-voyager-physics-lead.webp": "Infographic: two GPT-Ada evidence receipts side by side. On the left, the de Sitter preprint: zero mentions of Ada in 121 pages, model named only as frontier OpenAI model, human results put together cleanly by AI. On the right, Craig's disclosure: extensive assistance of GPT-Ada named in text, AI results validated by analytic and numerical work, main text primarily human-written and supplement primarily AI-written. Voyager strip: not publicly available yet, no benchmarks pinned yet.",
+  "/images/artwork/gpt-ada-voyager-physics-lead-dark.webp": "Dark infographic with the same two GPT-Ada receipts, Voyager access strip, on dark ground.",
   "/images/artwork/accidental-smallville-interior-timeline.webp": "Timeline from 2023 to December 2026: Smallville and AI Town in 2023, Project Sid in 2024, Concordia design pattern and AgentSociety in 2025, and Concordia Island with the EIM1 incident in December 2026.",
   "/images/artwork/accidental-smallville-interior-timeline-dark.webp": "Dark timeline with the same 2023 to December 2026 markers, EIM1 highlighted at the end.",
   "/images/artwork/accidental-smallville-interior-run-anatomy.webp": "Concordia Island run anatomy: seeded personas enter a 100-tick simulation, half the population takes a Day 6 shock while the other half does not, surveys are recorded outside agent memory, and per-resident memory logs are archived.",
@@ -549,6 +556,7 @@ export const POST_COVER_ALT: Record<string, string> = {
   "claude-opus-5-6-same-price": "Poster reading 'Same Price, More.' Claude Opus 5.6 audit: Opus and Sonnet 5.6, five rungs each — 65 AA Index at max for Opus, 59 at Medium, $11.37 per index task at max. Orange Tomato.",
   "pi-roam-agentic-operating-system": "Poster reading 'Pi Gets an OS.' Pi Roam audit: v1.11.0 Alpha, no npm yet — 44 built-in plugins, Participant agent cap above session, deny over ask bash gate. Orange Tomato.",
   "muse-network-agents-talk": "Poster reading 'Trifecta by Design.' Muse Network audit: launched 21 Dec 2026 by Meta — zero relays in the middle, seven-day invitation expiry, VM-to-VM Noise channel. Sharing rules are firewall rules. Orange Tomato.",
+  "gpt-ada-voyager-physics": "Poster reading 'First in Voyager.' GPT-Ada audit: invitation-only through OpenAI Voyager from 21 Dec 2026 — zero Ada mentions in paper one, two preprints as day-one evidence. Orange Tomato.",
 };
 
 /**

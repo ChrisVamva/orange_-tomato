@@ -1690,6 +1690,33 @@
     {
       "slug": "meta-muse-glimmer-1-5-open-weights-audit",
       "reason": "For the model layer beneath the network"
+    },
+    {
+      "slug": "gpt-ada-voyager-physics",
+      "reason": "For the same-day gated-model receipts: preprints with stated human/AI division of labour"
+    }
+  ]
+},
+{
+  "slug": "gpt-ada-voyager-physics",
+  "title": "GPT-Ada: First Through OpenAI Voyager | Orange Tomato",
+  "seoTitle": "GPT-Ada: First Through OpenAI Voyager | Orange Tomato",
+  "date": "2026-12-22",
+  "publishedAt": "2026-12-22T09:30:17Z",
+  "excerpt": "OpenAI's GPT-Ada reaches vetted partners first. The evidence on day one is two physics preprints, not benchmarks. One preprint never names it.",
+  "seoDescription": "GPT-Ada is OpenAI's first Voyager model, invitation-only. Day-one evidence is two physics preprints and a game demo. What each preprint actually claims.",
+  "tags": [
+    "ai agents",
+    "evaluation"
+  ],
+  "keepReading": [
+    {
+      "slug": "muse-network-agents-talk",
+      "reason": "For the same-day vendor-attested design receipts, threat table included"
+    },
+    {
+      "slug": "pi-roam-agentic-operating-system",
+      "reason": "For the same-day opposite shape: one personal server, places and roles"
     }
   ]
 },
