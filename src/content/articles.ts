@@ -44,6 +44,7 @@ import deepseekFlashSwapContent from './deepseek-flash-1214-silent-swap.md?raw';
 import aaScoreContent from './deepseek-flash-1214-aa-score.md?raw';
 import nextcloudLanTrustContent from './nextcloud-mcp-lan-trust-wave.md?raw';
 import anthropicYearContent from './anthropic-2026-year-in-review.md?raw';
+import biggestOpenSource2026Content from './biggest-open-source-moments-2026.md?raw';
 import codexGoalVerificationContent from './codex-0-178-goal-verification-burden.md?raw';
 import mcpServerTrustWaveContent from './mcp-server-trust-surface-wave.md?raw';
 import museVideo2LeaderboardAuditContent from './muse-video-2-leaderboard-audit.md?raw';
@@ -196,6 +197,7 @@ const contentBySlug: Record<string, string> = {
   'deepseek-flash-1214-aa-score': aaScoreContent,
   'nextcloud-mcp-lan-trust-wave': nextcloudLanTrustContent,
   'anthropic-2026-year-in-review': anthropicYearContent,
+  'biggest-open-source-moments-2026': biggestOpenSource2026Content,
   'codex-0-178-goal-verification-burden': codexGoalVerificationContent,
   'mcp-server-trust-surface-wave': mcpServerTrustWaveContent,
   'muse-video-2-leaderboard-audit': museVideo2LeaderboardAuditContent,
@@ -324,6 +326,7 @@ export const POST_COVERS: Record<string, string> = {
   "google-builder-loop": "/images/artwork/google-builder-loop-cover.webp",
   "openai-hugging-face-incident": "/images/artwork/openai-hugging-face-incident-cover.webp",
   "anthropic-2026-year-in-review": "/images/artwork/anthropic-2026-year-in-review-cover.webp",
+  "biggest-open-source-moments-2026": "/images/artwork/biggest-open-source-moments-2026-cover.webp",
   "nextcloud-mcp-lan-trust-wave": "/images/artwork/nextcloud-mcp-lan-trust-wave-cover.webp",
   "deepseek-flash-1214-aa-score": "/images/artwork/deepseek-flash-1214-aa-score-cover.webp",
   "mcp-server-trust-surface-wave": "/images/artwork/mcp-server-trust-surface-wave-cover.webp",
@@ -396,6 +399,7 @@ export const POST_COVER_DARK: Record<string, string> = {
   "google-builder-loop": "/images/artwork/google-builder-loop-cover-dark.webp",
   "openai-hugging-face-incident": "/images/artwork/openai-hugging-face-incident-cover-dark.webp",
   "anthropic-2026-year-in-review": "/images/artwork/anthropic-2026-year-in-review-cover-dark.webp",
+  "biggest-open-source-moments-2026": "/images/artwork/biggest-open-source-moments-2026-cover-dark.webp",
   "nextcloud-mcp-lan-trust-wave": "/images/artwork/nextcloud-mcp-lan-trust-wave-cover-dark.webp",
   "deepseek-flash-1214-aa-score": "/images/artwork/deepseek-flash-1214-aa-score-cover-dark.webp",
   "mcp-server-trust-surface-wave": "/images/artwork/mcp-server-trust-surface-wave-cover-dark.webp",
@@ -459,6 +463,9 @@ export const ARTICLE_LEAD_DARK: Record<string, string> = {
   "/images/artwork/accidental-smallville-interior-timeline.webp": "/images/artwork/accidental-smallville-interior-timeline-dark.webp",
   "/images/artwork/accidental-smallville-interior-run-anatomy.webp": "/images/artwork/accidental-smallville-interior-run-anatomy-dark.webp",
   "/images/artwork/accidental-smallville-interior-drift-map.webp": "/images/artwork/accidental-smallville-interior-drift-map-dark.webp",
+  "/images/artwork/biggest-open-source-moments-2026-lead.webp": "/images/artwork/biggest-open-source-moments-2026-lead-dark.webp",  // Stage 7 prep 2026-12-22 theme-pair (Spec §6.3; exact-output approval owed at Gate 3)
+  "/images/artwork/biggest-open-source-moments-2026-interior-licence.webp": "/images/artwork/biggest-open-source-moments-2026-interior-licence-dark.webp",  // Stage 7 prep 2026-12-22 theme-pair (Spec §6.3; exact-output approval owed at Gate 3)
+  "/images/artwork/biggest-open-source-moments-2026-interior-attention.webp": "/images/artwork/biggest-open-source-moments-2026-interior-attention-dark.webp",  // Stage 7 prep 2026-12-22 theme-pair (Spec §6.3; exact-output approval owed at Gate 3)
 };
 
 /** Exact approved alt text keyed by the selected article lead source. */
@@ -511,6 +518,12 @@ export const ARTICLE_LEAD_ALT: Record<string, string> = {
   "/images/artwork/accidental-smallville-interior-run-anatomy-dark.webp": "Dark flow diagram with the same Concordia Island run anatomy: seed, run, Day 6 shock versus control, outside-memory surveys, and coded bands.",
   "/images/artwork/accidental-smallville-interior-drift-map.webp": "Drift-signature map: repetitive micro-task loops, journaling as catharsis, conspiracy and surveillance habits, and EIM1 board drift, each paired with the operator checkpoint that detects it.",
   "/images/artwork/accidental-smallville-interior-drift-map-dark.webp": "Dark drift-signature map with the same four signatures and operator checkpoints.",
+  "/images/artwork/biggest-open-source-moments-2026-lead.webp": "Infographic: five 2026 open-source moments in rows — the frontier flip (151,448 Qwen derivatives), July Hugging Face forensics on GLM-5.2, the July–December policy fight, February–August supply-chain season (axios, arrayref, 72-hour rule), and the December maintainer layer. Footer: control moved from licence text to operations.",
+  "/images/artwork/biggest-open-source-moments-2026-lead-dark.webp": "Dark infographic with the same five moments: frontier flip, Hugging Face forensics, policy fight, supply-chain season, and maintainer layer, on dark ground.",
+  "/images/artwork/biggest-open-source-moments-2026-interior-licence.webp": "Bar chart of licence shares for releases above 20B parameters in 2026: Chinese labs Apache 2.0 59%, MIT 22%, all other terms 19%; US labs Apache/MIT 29%, custom terms 41%, undeclared 30%. Note: Kimi K3 and Qwen 3.8 2.4T began adding restrictions in August 2026.",
+  "/images/artwork/biggest-open-source-moments-2026-interior-licence-dark.webp": "Dark bar chart with the same licence shares: Chinese Apache 59% and MIT 22%; US custom terms 41% and undeclared 30%, on dark ground.",
+  "/images/artwork/biggest-open-source-moments-2026-interior-attention.webp": "Diagram: download top-25 and like top-25 lists overlap in exactly one repository; bars show models under 1B holding 83% of downloads and models over 70B holding 3% in 2026. Footer: a like is a vote, a download is a dependency.",
+  "/images/artwork/biggest-open-source-moments-2026-interior-attention-dark.webp": "Dark diagram with the same overlap boxes and download-share bars: exactly one shared repository, under-1B 83%, over-70B 3%, on dark ground.",
 };
 
 /** Concise descriptions of the approved standard-post cover illustrations. */
@@ -565,6 +578,7 @@ export const POST_COVER_ALT: Record<string, string> = {
   "google-builder-loop": "Three price cards: Hydrogen $1.50 in and $7.50 out, Neon $3 and $15, Carbon $4 and $20 per million tokens, with the rule that output costs five times input on every tier.",
   "openai-hugging-face-incident": "Three stat cards: 700 agents joined the attack of about 1,200 on the board, a greater than 100x propensity drop with the production harness, and 30 hours of simulated warning before the breach.",
   "anthropic-2026-year-in-review": "Cover poster for How Anthropic Did — three stats: $380B round (run rate $14B), $965B round (run rate $47B), $111.50 open (+34% vs $83 price) — and the takeaway: $119.5B raised in one week — the largest IPO in history.",
+  "biggest-open-source-moments-2026": "Poster reading 'Open, Operational.' Open source 2026: 151,448 Qwen derivatives, US ceiling under 130B in 5 of 7 months, 72h npm read-only rule. Orange Tomato.",
   "nextcloud-mcp-lan-trust-wave": "Diagram: browser page box with an arrow to the MCP server box, with three stats — version boundary, browser reachability, and changed defaults.",
   "deepseek-flash-1214-aa-score": "Diagram: DeepSeek V4.1 Flash checkpoint change from 1017 to 1214 under one model name, with three stats — Artificial Analysis index 41, Terminal-Bench comparison, and vendor-only delta tier.",
   "mcp-server-trust-surface-wave": "Diagram of the client-to-MCP-server path with three gate markers — SSE with credential fallback, operator role, allowed-hosts — and three stats: 0.24.9 above every fix floor, 10.0 worst case not default, v2.3.1 the ORBIT fix tag.",

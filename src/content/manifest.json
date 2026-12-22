@@ -1170,6 +1170,10 @@
         {
           "slug": "pydantic-ai-code-mode-ssrf",
           "reason": "For a harness-layer boundary failure with a named fix boundary"
+        },
+        {
+          "slug": "biggest-open-source-moments-2026",
+          "reason": "For the 2026 open-source year this incident anchors, and what changed around it"
         }
       ]
     },
@@ -1983,6 +1987,35 @@
     {
       "slug": "gpt-ada-voyager-physics",
       "reason": "For the other gated model where receipts replace benchmarks"
+    }
+  ]
+}
+,
+{
+  "slug": "biggest-open-source-moments-2026",
+  "title": "Open Source in 2026: The Year Open Became Operational | Orange Tomato",
+  "seoTitle": "Biggest Open Source Moments of 2026 | Orange Tomato",
+  "date": "2026-12-22",
+  "publishedAt": "2026-12-22T16:50:04Z",
+  "excerpt": "Open became operational in 2026: GLM-5.2 at Hugging Face, the frontier flip, the policy fight, supply-chain season, and the maintainers underneath it all.",
+  "seoDescription": "Five 2026 open-source moments: GLM-5.2 forensics at Hugging Face, China's frontier flip, US policy fight, supply-chain season, and the maintainer layer.",
+  "tags": [
+    "ai agents",
+    "evaluation"
+  ],
+  "kind": "deep-dive",
+  "keepReading": [
+    {
+      "slug": "openai-hugging-face-incident",
+      "reason": "For the full audit of the July intrusion this survey draws on"
+    },
+    {
+      "slug": "anthropic-2026-year-in-review",
+      "reason": "For Anthropic's own 2026 ledger beside its open-weights position here"
+    },
+    {
+      "slug": "2026-model-releases-year-end",
+      "reason": "For the cross-company release catalogue this year sits beside"
     }
   ]
 }
