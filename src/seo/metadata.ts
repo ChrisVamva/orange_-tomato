@@ -77,6 +77,7 @@ export const SHARE_IMAGES: Record<string, string> = {
   'gpt-ada-voyager-physics': '/images/artwork/gpt-ada-voyager-physics-cover-og.webp',
   'reflection-beam-2-base-access': '/images/artwork/reflection-beam-2-base-access-cover-og.webp',
   'kimi-k3-2-flash-verbosity': '/images/artwork/kimi-k3-2-flash-verbosity-cover-og.webp',
+  'world-labs-martel-persistent-3d': '/images/artwork/world-labs-martel-persistent-3d-cover-og.webp',
   'freehand-least-deciding-harness': '/images/artwork/freehand-least-deciding-harness-cover-og.webp',
   'muse-video-2-leaderboard-audit': '/images/artwork/muse-video-2-leaderboard-audit-cover-og.webp',
   'deepseek-flash-1214-silent-swap': '/images/artwork/deepseek-flash-1214-silent-swap-cover-og.webp',

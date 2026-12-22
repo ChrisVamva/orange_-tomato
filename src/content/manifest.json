@@ -1799,6 +1799,10 @@
     {
       "slug": "agent-sandbox-escape-propensity",
       "reason": "For the propensity baseline: measured escape tendency in a synthetic sandbox, against the drift documented here"
+    },
+    {
+      "slug": "world-labs-martel-persistent-3d",
+      "reason": "For the representation counterpart: one committed 3D scene instead of a persistent agent memory"
     }
   ]
 },
@@ -1891,6 +1895,29 @@
     {
       "slug": "gemini-helium-ga",
       "reason": "For the ladder economics beside it: Helium's five rungs priced by effort"
+    }
+  ]
+},
+{
+  "slug": "world-labs-martel-persistent-3d",
+  "title": "Martel: Persistence by Construction | Orange Tomato",
+  "seoTitle": "Martel: Persistence by Construction | Orange Tomato",
+  "date": "2026-12-22",
+  "publishedAt": "2026-12-22T12:39:42Z",
+  "excerpt": "World Labs commits to one 3D world per image, then freezes it. Martel documents the mechanism and leaves the quality unmeasured. The gap matters.",
+  "seoDescription": "World Labs Martel generates one persistent 3D world from a single image. The mechanism is documented, the quality is not measured. What that means.",
+  "tags": [
+    "generative AI",
+    "ai agents"
+  ],
+  "keepReading": [
+    {
+      "slug": "accidental-smallville",
+      "reason": "For the agent-side counterpart: persistent agents in worlds that drift, against a world committed in 3D"
+    },
+    {
+      "slug": "gpt-ada-voyager-physics",
+      "reason": "For the same-week receipts pattern: preprints and reports over benchmark claims"
     }
   ]
 }
