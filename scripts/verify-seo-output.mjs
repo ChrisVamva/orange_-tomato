@@ -15,10 +15,11 @@ function htmlAt(path) {
 
 function assertRoute(path, { title, description, robots, content }) {
   const html = htmlAt(path);
+  const expectedRobots = robots === 'index,follow' ? 'index,follow,max-image-preview:large' : robots;
   assert.match(html, new RegExp(`<title>${escapeRegExp(escapeHtml(title))}</title>`), `${path} title`);
   assert.match(html, new RegExp(`<meta name="description" content="${escapeRegExp(escapeHtml(description))}"`), `${path} description`);
   assert.match(html, new RegExp(`<link rel="canonical" href="https://orange-tomato\\.com${escapeRegExp(path)}"`), `${path} canonical`);
-  assert.match(html, new RegExp(`<meta name="robots" content="${robots}"`), `${path} robots`);
+  assert.match(html, new RegExp(`<meta name="robots" content="${escapeRegExp(expectedRobots)}"`), `${path} robots`);
   assert.match(html, /<meta property="og:title" content=/, `${path} Open Graph title`);
   assert.match(html, /<meta property="og:description" content=/, `${path} Open Graph description`);
   assert.match(html, /<meta property="og:url" content=/, `${path} Open Graph URL`);
@@ -400,6 +401,29 @@ const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');
 assert.match(robots, /^User-agent: \*$/m, 'robots User-agent');
 assert.match(robots, /^Allow: \/$/m, 'robots Allow');
 assert.match(robots, /^Sitemap: https:\/\/orange-tomato\.com\/sitemap\.xml$/m, 'robots Sitemap');
+// --- Discover/News metadata (2026-12-23): max-image-preview:large on every
+// indexable route; Article JSON-LD carries author.url always and
+// dateModified exactly when the manifest records updatedAt. ---
+for (const [path, spec] of routes) {
+  const html = htmlAt(path);
+  const expected = spec.robots === 'index,follow'
+    ? /<meta name="robots" content="index,follow,max-image-preview:large"/
+    : /<meta name="robots" content="noindex,follow"/;
+  assert.match(html, expected, `${path} robots directive (max-image-preview:large only when indexable)`);
+}
+for (const entry of manifest.articles) {
+  const html = htmlAt(`/articles/${entry.slug}/`);
+  const ldMatch = html.match(/<script type="application\/ld\+json" data-ot-jsonld>(.*?)<\/script>/s);
+  assert.ok(ldMatch, `${entry.slug} must carry Article JSON-LD`);
+  const ld = JSON.parse(ldMatch[1].replace(/\\u003c/g, '<').replace(/\\u003e/g, '>').replace(/\\u0026/g, '&'));
+  assert.equal(ld.author?.url, 'https://orange-tomato.com/about/', `${entry.slug} JSON-LD author.url`);
+  if (entry.updatedAt) {
+    assert.equal(ld.dateModified, entry.updatedAt, `${entry.slug} JSON-LD dateModified must equal manifest updatedAt`);
+  } else {
+    assert.equal(ld.dateModified, undefined, `${entry.slug} JSON-LD must omit dateModified without updatedAt (no artificial freshness)`);
+  }
+}
+console.log('Verified max-image-preview:large, author.url, and dateModified discipline.');
 
 console.log(`Verified sitemap (${locs.length} URLs) and robots.txt.`);
 

@@ -175,6 +175,7 @@ function buildArticleJsonLd(input: {
   canonicalUrl: string;
   imageUrl?: string;
   datePublished: string;
+  dateModified?: string;
 }): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
@@ -183,7 +184,8 @@ function buildArticleJsonLd(input: {
     description: input.description,
     image: input.imageUrl,
     datePublished: input.datePublished,
-    author: { '@type': 'Person', name: AUTHOR_NAME },
+    ...(input.dateModified ? { dateModified: input.dateModified } : {}),
+    author: { '@type': 'Person', name: AUTHOR_NAME, url: `${SITE_ORIGIN}/about/` },
     publisher: { '@type': 'Organization', name: 'Orange Tomato', url: SITE_ORIGIN },
     mainEntityOfPage: { '@type': 'WebPage', '@id': input.canonicalUrl },
     url: input.canonicalUrl,
@@ -215,6 +217,9 @@ export function resolveSeoMetadata(pathname: string): SeoMetadata {
           canonicalUrl: base.canonicalUrl,
           imageUrl: base.imageUrl,
           datePublished: entry.meta.publishedAt ?? entry.meta.date,
+          // dateModified only when the manifest records a substantive edit
+          // (updatedAt); never freshen unchanged pages (Google News policy).
+          dateModified: entry.meta.updatedAt,
         }),
       };
     }
@@ -313,7 +318,7 @@ export function serializeSeoMetadata(metadata: SeoMetadata): string {
   return `    <title>${title}</title>
     <meta name="description" content="${description}" />
     <link rel="canonical" href="${canonicalUrl}" />
-    <meta name="robots" content="${metadata.indexable ? 'index,follow' : 'noindex,follow'}" />${rssLink}
+    <meta name="robots" content="${metadata.indexable ? 'index,follow,max-image-preview:large' : 'noindex,follow'}" />${rssLink}
     <meta property="og:type" content="website" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
