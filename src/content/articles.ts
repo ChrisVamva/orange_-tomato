@@ -70,6 +70,7 @@ import kimiContent from "./kimi-k3-2-flash-verbosity.md?raw";
 import martelContent from "./world-labs-martel-persistent-3d.md?raw";
 import capySwarmsAuditContent from "./capy-swarms-audit.md?raw";
 import gptCyberContent from "./gpt-6-2-cyber-daybreak-red.md?raw";
+import perplexityEngineeringContent from "./perplexity-for-engineering.md?raw";
 
 /** Site author name, used by the byline and by structured data (JSON-LD). */
 export const AUTHOR_NAME = 'Chris Vam';
@@ -223,6 +224,7 @@ const contentBySlug: Record<string, string> = {
   "world-labs-martel-persistent-3d": martelContent,
   "capy-swarms-audit": capySwarmsAuditContent,
   "gpt-6-2-cyber-daybreak-red": gptCyberContent,
+  "perplexity-for-engineering": perplexityEngineeringContent,
 };
 
 
@@ -351,6 +353,7 @@ export const POST_COVERS: Record<string, string> = {
   "world-labs-martel-persistent-3d": "/images/artwork/world-labs-martel-persistent-3d-cover.webp",
   "capy-swarms-audit": "/images/artwork/capy-swarms-audit-cover.webp",
   "gpt-6-2-cyber-daybreak-red": "/images/artwork/gpt-6-2-cyber-daybreak-red-cover.webp",
+  "perplexity-for-engineering": "/images/artwork/perplexity-for-engineering-cover.webp",
 };
 
 /**
@@ -434,6 +437,7 @@ export const POST_COVER_DARK: Record<string, string> = {
   "world-labs-martel-persistent-3d": "/images/artwork/world-labs-martel-persistent-3d-cover-dark.webp",  // Gate 3 prep 2026-12-22 (exact-output approved)
   "capy-swarms-audit": "/images/artwork/capy-swarms-audit-cover-dark.webp",  // Stage 7 prep 2026-12-22 (exact-output approval owed at Gate 3)
   "gpt-6-2-cyber-daybreak-red": "/images/artwork/gpt-6-2-cyber-daybreak-red-cover-dark.webp",  // Stage 7 prep 2026-12-22 (exact-output approval owed at Gate 3)
+  "perplexity-for-engineering": "/images/artwork/perplexity-for-engineering-cover-dark.webp",  // Gate 3 prep 2026-12-23 (exact-output approved)
 
 };
 
@@ -460,6 +464,7 @@ export const ARTICLE_LEAD_DARK: Record<string, string> = {
   "/images/artwork/world-labs-martel-persistent-3d-lead.webp": "/images/artwork/world-labs-martel-persistent-3d-lead-dark.webp",  // Gate 3 prep 2026-12-22 theme-pair (Spec §6.3; exact-output approved)
   "/images/artwork/capy-swarms-audit-lead.webp": "/images/artwork/capy-swarms-audit-lead-dark.webp",  // Stage 7 prep 2026-12-22 theme-pair (Spec §6.3; exact-output approval owed at Gate 3)
   "/images/artwork/gpt-6-2-cyber-daybreak-red-lead.webp": "/images/artwork/gpt-6-2-cyber-daybreak-red-lead-dark.webp",  // Stage 7 prep 2026-12-22 theme-pair (Spec §6.3; exact-output approval owed at Gate 3)
+  "/images/artwork/perplexity-for-engineering-lead.webp": "/images/artwork/perplexity-for-engineering-lead-dark.webp",  // Gate 3 prep 2026-12-23 theme-pair (Spec §6.3; exact-output approved)
   "/images/artwork/accidental-smallville-interior-timeline.webp": "/images/artwork/accidental-smallville-interior-timeline-dark.webp",
   "/images/artwork/accidental-smallville-interior-run-anatomy.webp": "/images/artwork/accidental-smallville-interior-run-anatomy-dark.webp",
   "/images/artwork/accidental-smallville-interior-drift-map.webp": "/images/artwork/accidental-smallville-interior-drift-map-dark.webp",
@@ -512,6 +517,8 @@ export const ARTICLE_LEAD_ALT: Record<string, string> = {
   "/images/artwork/capy-swarms-audit-lead-dark.webp": "Dark infographic with the same Capy Swarms numbers: ablation spend multiples against Mythos solo, the vendor-reported sweep fact boxes (104,397 runs, 990 verified PoCs of 1,498 triaged), cache tokens with the stated-versus-recomputed rate, and the Lite verification-cost box.",
   "/images/artwork/gpt-6-2-cyber-daybreak-red-lead.webp": "Infographic: OpenAI's price ladder per 1M tokens (short context) from GPT-6.2 Sol at $2/$10 through GPT-6.2 Astra at $8/$40 and GPT-6 Cyber at $20/$100 to GPT-6.2 Cyber at $40/$200, beside ExploitBench Plus Chrome arbitrary-code-execution results (GPT-6.2 Cyber 43 of 52, 82.7%; GPT-6.3 Astra 37 of 52, 71.2%; Gemini Titanium 33 of 52, 63.5%; Claude Mythos 5.2 19 of 52, 36.5%), and a gate strip: Daybreak Red invitation-only, separate model approval, no downstream use.",
   "/images/artwork/gpt-6-2-cyber-daybreak-red-lead-dark.webp": "Dark infographic with the same GPT-6.2 Cyber price ladder, ExploitBench Plus results, and Daybreak Red gate strip, on dark ground.",
+  "/images/artwork/perplexity-for-engineering-lead.webp": "Infographic: Artificial Analysis Coding Agent Index score bars tied at 60.2 for Perplexity CLI and 60.1 for GitHub Copilot Fusion, beside modelled cost per task of $10.92 for Perplexity CLI (including $2.79 for its Claude Opus 5.5 critic) against $4.13 for Copilot Fusion, with the note that costs are modelled pay-per-token API prices, not subscription credits.",
+  "/images/artwork/perplexity-for-engineering-lead-dark.webp": "Dark infographic with the same tied score bars and modelled cost bars, on dark ground.",
   "/images/artwork/accidental-smallville-interior-timeline.webp": "Timeline from 2023 to December 2026: Smallville and AI Town in 2023, Project Sid in 2024, Concordia design pattern and AgentSociety in 2025, and Concordia Island with the EIM1 incident in December 2026.",
   "/images/artwork/accidental-smallville-interior-timeline-dark.webp": "Dark timeline with the same 2023 to December 2026 markers, EIM1 highlighted at the end.",
   "/images/artwork/accidental-smallville-interior-run-anatomy.webp": "Concordia Island run anatomy: seeded personas enter a 100-tick simulation, half the population takes a Day 6 shock while the other half does not, surveys are recorded outside agent memory, and per-resident memory logs are archived.",
@@ -611,6 +618,7 @@ export const POST_COVER_ALT: Record<string, string> = {
   "world-labs-martel-persistent-3d": "Poster reading 'Committed Worlds.' World Labs' Martel, 21 Dec 2026: zero scores in report, 80m world from one image, three routes — views, code, native 3D. Consistency by construction; correctness unmeasured. Orange Tomato.",
   "capy-swarms-audit": "Poster reading 'Capy Swarms.' Agent swarm audit: 104,397 runs vendor-reported, 990 verified with PoCs, $18,000 naive burst with 2 viable bugs. Orange Tomato.",
   "gpt-6-2-cyber-daybreak-red": "Poster reading 'Priced and Gated.' GPT-6.2 Cyber: $40/$200 per 1M tokens short context, 43 of 52 on ExploitBench Plus, twice GPT-6 Cyber's price, behind Daybreak Red approval, December 2026. Orange Tomato.",
+  "perplexity-for-engineering": "Poster reading 'The Context Stays.' Perplexity for Engineering: tied at 60 on the Coding Agent Index (charted 60.2 vs 60.1), $10.92 modelled cost per task against $4.13, and 10,000 Max credits per month, December 2026. Orange Tomato.",
 };
 
 /**

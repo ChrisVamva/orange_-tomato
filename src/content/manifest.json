@@ -2016,6 +2016,38 @@
     {
       "slug": "2026-model-releases-year-end",
       "reason": "For the cross-company release catalogue this year sits beside"
+    },
+    {
+      "slug": "perplexity-for-engineering",
+      "reason": "For the harness-custody case of the control-moved thesis: who holds the context when models swap"
+    }
+  ]
+}
+,
+{
+  "slug": "perplexity-for-engineering",
+  "title": "The Model Is Interchangeable. The Context Isn't. | Orange Tomato",
+  "seoTitle": "Perplexity's Harness Holds the Context | Orange Tomato",
+  "date": "2026-12-23",
+  "publishedAt": "2026-12-23T11:04:57Z",
+  "excerpt": "Models swap between messages; context stays on Perplexity's servers. A tied score at 2.6x cost, and credits the agent cannot see, frame the choice.",
+  "seoDescription": "Perplexity for Engineering swaps models mid-task while its harness holds the context. A tied benchmark score at 2.6x the cost asks who owns the work.",
+  "tags": [
+    "cost",
+    "evaluation"
+  ],
+  "keepReading": [
+    {
+      "slug": "gpt-6-2-cyber-daybreak-red",
+      "reason": "For the same harness-pricing question from the buyer side: what a gated premium actually buys"
+    },
+    {
+      "slug": "biggest-open-source-moments-2026",
+      "reason": "For the control-moved-to-operations thesis this piece applies to harness custody"
+    },
+    {
+      "slug": "anthropic-released-vs-internal-model",
+      "reason": "For the parallel case where the public surface and the internal system are different products"
     }
   ]
 }

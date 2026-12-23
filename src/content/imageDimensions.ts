@@ -54,6 +54,7 @@ export const POST_COVER_DIMS: Record<string, ImageDims> = {
   'world-labs-martel-persistent-3d': { width: 2310, height: 1100 },  // Gate 3 prep 2026-12-22 poster standard (exact-output approved)
   'capy-swarms-audit': { width: 2310, height: 1100 },  // Stage 7 prep 2026-12-22 poster standard (exact-output approval owed at Gate 3)
   'gpt-6-2-cyber-daybreak-red': { width: 2310, height: 1100 },  // Stage 7 prep 2026-12-22 poster standard (exact-output approval owed at Gate 3)
+  'perplexity-for-engineering': { width: 2310, height: 1100 },  // Gate 3 prep 2026-12-23 poster standard (exact-output approved)
   'freehand-least-deciding-harness': { width: 2310, height: 1100 },
   'codex-0-178-goal-verification-burden': { width: 2310, height: 1100 },
   'muse-video-2-leaderboard-audit': { width: 2310, height: 1100 },
@@ -194,6 +195,8 @@ export const ARTICLE_IMAGE_DIMS: Record<string, ImageDims> = {
   '/images/artwork/capy-swarms-audit-lead-dark.webp': { width: 1536, height: 1024 },  // Stage 7 prep 2026-12-22 theme pair
   '/images/artwork/gpt-6-2-cyber-daybreak-red-lead.webp': { width: 1536, height: 1024 },  // Stage 7 prep 2026-12-22
   '/images/artwork/gpt-6-2-cyber-daybreak-red-lead-dark.webp': { width: 1536, height: 1024 },  // Stage 7 prep 2026-12-22 theme pair
+  '/images/artwork/perplexity-for-engineering-lead.webp': { width: 1536, height: 1024 },  // Gate 3 prep 2026-12-23
+  '/images/artwork/perplexity-for-engineering-lead-dark.webp': { width: 1536, height: 1024 },  // Gate 3 prep 2026-12-23 theme pair
   '/images/artwork/accidental-smallville-interior-timeline.webp': { width: 1440, height: 900 },
   '/images/artwork/accidental-smallville-interior-timeline-dark.webp': { width: 1440, height: 900 },
   '/images/artwork/accidental-smallville-interior-run-anatomy.webp': { width: 1440, height: 900 },
