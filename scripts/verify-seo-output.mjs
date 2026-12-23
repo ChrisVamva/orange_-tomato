@@ -428,12 +428,21 @@ console.log('Verified max-image-preview:large, author.url, and dateModified disc
 console.log(`Verified sitemap (${locs.length} URLs) and robots.txt.`);
 
 // --- Google News sitemap (2026-12-23): rolling 48h window, newest first ---
+// Namespace must be the http:// form and every entry must carry news:title
+// (GSC reported 15 errors on the first live read: 14 missing-tag + 1 namespace).
 const newsSitemap = readFileSync(join(dist, 'news-sitemap.xml'), 'utf8');
-assert.match(newsSitemap, /xmlns:news="https:\/\/www\.google\.com\/schemas\/sitemap-news\/0\.9"/, 'news sitemap must declare the news namespace');
+assert.match(newsSitemap, /xmlns:news="http:\/\/www\.google\.com\/schemas\/sitemap-news\/0\.9"/, 'news sitemap must declare the http news namespace');
+assert.doesNotMatch(newsSitemap, /xmlns:news="https:\/\//, 'news sitemap must not use the https namespace form');
 assert.match(newsSitemap, /<news:name>Orange Tomato<\/news:name>/, 'news sitemap publication name');
 assert.match(newsSitemap, /<news:language>en<\/news:language>/, 'news sitemap publication language');
-const newsEntries = [...newsSitemap.matchAll(/<loc>https:\/\/orange-tomato\.com\/articles\/([^<]+)\/<\/loc>\s*<news:news>[\s\S]*?<news:publication_date>([^<]+)<\/news:publication_date>/g)]
-  .map((m) => ({ slug: m[1], at: Date.parse(m[2]) }));
+const escapeXmlForCheck = (value) => value
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;')
+  .replace(/'/g, '&apos;');
+const newsEntries = [...newsSitemap.matchAll(/<loc>https:\/\/orange-tomato\.com\/articles\/([^<]+)\/<\/loc>\s*<news:news>[\s\S]*?<news:publication_date>([^<]+)<\/news:publication_date>\s*<news:title>([^<]*)<\/news:title>/g)]
+  .map((m) => ({ slug: m[1], at: Date.parse(m[2]), title: m[3] }));
 assert.ok(newsEntries.length <= 1000, 'news sitemap must stay within the 1,000-URL cap');
 const newsCutoffMs = Date.now() - 48 * 60 * 60 * 1000;
 const manifestBySlug = new Map(manifest.articles.map((entry) => [entry.slug, entry]));
@@ -442,6 +451,7 @@ for (const entry of newsEntries) {
   assert.ok(record, `news sitemap slug ${entry.slug} must be a live article`);
   const expectedAt = Date.parse(record.publishedAt ?? `${record.date}T00:00:00Z`);
   assert.equal(entry.at, expectedAt, `news sitemap date for ${entry.slug} must equal its publication timestamp`);
+  assert.equal(entry.title, escapeXmlForCheck(record.title.replace(' | Orange Tomato', '')), `news sitemap title for ${entry.slug} must equal its headline without the site suffix`);
   assert.ok(entry.at >= newsCutoffMs, `news sitemap entry ${entry.slug} must be inside the 48h window`);
 }
 for (let i = 1; i < newsEntries.length; i += 1) {
