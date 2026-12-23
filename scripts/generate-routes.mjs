@@ -327,6 +327,11 @@ ${metadata}
   // and 404'd while /rss.xml worked. Mirror the identical generated string
   // so the alias can never drift from the feed content.
   writeFileSync(join(dist, 'feed.xml'), rss);
+  // /feed/ is the directory-style path readers and aggregators probe for
+  // (WordPress/Substack habit); it 404'd while /rss.xml and /feed worked.
+  // Serve the identical feed at feed/index.html so no probe lands on a 404.
+  mkdirSync(join(dist, 'feed'), { recursive: true });
+  writeFileSync(join(dist, 'feed', 'index.html'), rss);
 
   // llms.txt: deterministic public-URL index built from the manifest and
   // topic-hub data already in the build. Public links and existing summaries

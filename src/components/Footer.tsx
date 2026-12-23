@@ -45,6 +45,12 @@ export const Footer = ({ isDarkMode }: FooterProps) => {
             >
               Subscribe
             </Link>
+            <Link
+              to="/start-here/"
+              className={`text-[10px] font-bold uppercase tracking-widest hover:underline focus-visible:outline-3 focus-visible:outline-orange-500 focus-visible:outline-offset-2 ${isDarkMode ? 'text-zinc-400 hover:text-orange-400' : 'text-zinc-600 hover:text-orange-600'}`}
+            >
+              Start here
+            </Link>
             <a
               href="https://x.com/infosted"
               target="_blank"

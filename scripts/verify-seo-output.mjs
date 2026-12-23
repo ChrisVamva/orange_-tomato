@@ -309,9 +309,9 @@ assert.match(
 const retiredPath = '/articles/kimi-k31-pro-capability-removal/';
 const retiredHtml = htmlAt(retiredPath);
 assert.match(retiredHtml, /<meta name="robots" content="noindex,follow"/);
-assert.match(retiredHtml, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/articles\/october-2026-model-releases\/"/);
-assert.match(retiredHtml, /<meta http-equiv="refresh" content="0; url=\/articles\/october-2026-model-releases"/);
-assert.match(retiredHtml, /<a href="\/articles\/october-2026-model-releases">/);
+assert.match(retiredHtml, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/articles\/2026-model-releases-year-end\/"/);
+assert.match(retiredHtml, /<meta http-equiv="refresh" content="0; url=\/articles\/2026-model-releases-year-end"/);
+assert.match(retiredHtml, /<a href="\/articles\/2026-model-releases-year-end">/);
 assert.match(retiredHtml, /<meta property="og:title" content=/, 'retired route social tags');
 
 const retiredMagazinePath = '/articles/when-systems-fail/';
@@ -334,12 +334,14 @@ for (const slug of ['agent-runtime-state-and-recovery', 'shell-decides-approval-
   assert.match(stub, /<meta http-equiv="refresh" content="0; url=\/magazine\/volume-1\/"/, `${slug} stub refresh`);
   assert.match(stub, /<a href="\/magazine\/volume-1\/">Read the magazine issue<\/a>/, `${slug} stub anchor`);
 }
-// October retires in place to a section-free target (the site home).
+// October retires to its year-end successor (2026-12-23 harvest pass):
+// the October piece was the site's top impression page (108, GSC Nov 9–Dec 21)
+// but retired in place to "/", so its demand landed on the home page.
 const octoberStub = htmlAt('/articles/october-2026-model-releases/');
 assert.match(octoberStub, /<meta name="robots" content="noindex,follow"/, 'october stub robots');
-assert.match(octoberStub, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/"/, 'october stub canonical');
-assert.match(octoberStub, /<meta http-equiv="refresh" content="0; url=\/"/, 'october stub refresh');
-assert.match(octoberStub, /<a href="\/">Read the piece that replaces it<\/a>/, 'october stub anchor');
+assert.match(octoberStub, /<link rel="canonical" href="https:\/\/orange-tomato\.com\/articles\/2026-model-releases-year-end\/"/, 'october stub canonical');
+assert.match(octoberStub, /<meta http-equiv="refresh" content="0; url=\/articles\/2026-model-releases-year-end"/, 'october stub refresh');
+assert.match(octoberStub, /<a href="\/articles\/2026-model-releases-year-end">Read the piece that replaces it<\/a>/, 'october stub anchor');
 
 console.log(`Verified ${routes.length} prerendered routes plus the retired and removed-section stubs.`);
 
@@ -531,6 +533,9 @@ console.log(`Verified Task 2.2 share images (${SHARE_SLUGS.length} mapped, 3 fal
 const feedXml = readFileSync(join(dist, 'feed.xml'), 'utf8');
 assert.equal(feedXml, rss, '/feed.xml must be an exact mirror of /rss.xml (same generated string, updates 1.1 A3)');
 assert.match(feedXml, /<rss version="2.0">/, '/feed.xml must serve the RSS feed, not a redirect stub');
+// /feed/ directory path (2026-12-23 harvest): readers probe it and it 404'd.
+const feedDir = readFileSync(join(dist, 'feed', 'index.html'), 'utf8');
+assert.equal(feedDir, rss, '/feed/ must serve the identical RSS string (no aggregator probe 404)');
 
 const BRAND_LOGO_OG = 'https://orange-tomato.com/Logo/orange-tomato-orbit-mark-og-1200x630.webp';
 function ogImageOf(html, path) {
