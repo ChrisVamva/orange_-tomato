@@ -260,6 +260,26 @@ ${metadata}
     .join('\n')}\n</urlset>\n`;
   writeFileSync(join(dist, 'sitemap.xml'), sitemap);
 
+  // Google News sitemap (2026-12-23): rolling 48-hour window of articles
+  // published in the last two days, newest first, capped at 1,000 URLs
+  // (Google News sitemap spec). Only the publication timestamp counts —
+  // `updatedAt` never makes an old article "fresh" here, and dateless
+  // records fall back to their manifest date at midnight UTC, matching
+  // the RSS/sitemap date handling above. Rebuilt on every deploy, so the
+  // window always reflects build time.
+  const newsCutoff = Date.now() - 48 * 60 * 60 * 1000;
+  const newsArticles = [...manifest.articles]
+    .map((article) => ({ article, at: Date.parse(article.publishedAt ?? `${article.date}T00:00:00Z`) }))
+    .filter(({ at }) => Number.isFinite(at) && at >= newsCutoff)
+    .sort((a, b) => (b.at !== a.at ? b.at - a.at : a.article.title.localeCompare(b.article.title)))
+    .slice(0, 1000);
+  const newsSitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="https://www.google.com/schemas/sitemap-news/0.9">\n${newsArticles
+    .map(({ article, at }) =>
+      `  <url>\n    <loc>${siteOrigin}/articles/${article.slug}/</loc>\n    <news:news>\n      <news:publication>\n        <news:name>Orange Tomato</news:name>\n        <news:language>en</news:language>\n      </news:publication>\n      <news:publication_date>${new Date(at).toISOString()}</news:publication_date>\n    </news:news>\n  </url>`,
+    )
+    .join('\n')}\n</urlset>\n`;
+  writeFileSync(join(dist, 'news-sitemap.xml'), newsSitemap);
+
   // IndexNow submit-on-publish hook (A8 deferred follow-up, authorised 2026-12-04):
   // notify IndexNow (Bing etc.) of the just-written sitemap URLs right after the
   // sitemap write above. Best-effort only: discovery must never fail a build —

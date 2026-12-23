@@ -427,6 +427,33 @@ console.log('Verified max-image-preview:large, author.url, and dateModified disc
 
 console.log(`Verified sitemap (${locs.length} URLs) and robots.txt.`);
 
+// --- Google News sitemap (2026-12-23): rolling 48h window, newest first ---
+const newsSitemap = readFileSync(join(dist, 'news-sitemap.xml'), 'utf8');
+assert.match(newsSitemap, /xmlns:news="https:\/\/www\.google\.com\/schemas\/sitemap-news\/0\.9"/, 'news sitemap must declare the news namespace');
+assert.match(newsSitemap, /<news:name>Orange Tomato<\/news:name>/, 'news sitemap publication name');
+assert.match(newsSitemap, /<news:language>en<\/news:language>/, 'news sitemap publication language');
+const newsEntries = [...newsSitemap.matchAll(/<loc>https:\/\/orange-tomato\.com\/articles\/([^<]+)\/<\/loc>\s*<news:news>[\s\S]*?<news:publication_date>([^<]+)<\/news:publication_date>/g)]
+  .map((m) => ({ slug: m[1], at: Date.parse(m[2]) }));
+assert.ok(newsEntries.length <= 1000, 'news sitemap must stay within the 1,000-URL cap');
+const newsCutoffMs = Date.now() - 48 * 60 * 60 * 1000;
+const manifestBySlug = new Map(manifest.articles.map((entry) => [entry.slug, entry]));
+for (const entry of newsEntries) {
+  const record = manifestBySlug.get(entry.slug);
+  assert.ok(record, `news sitemap slug ${entry.slug} must be a live article`);
+  const expectedAt = Date.parse(record.publishedAt ?? `${record.date}T00:00:00Z`);
+  assert.equal(entry.at, expectedAt, `news sitemap date for ${entry.slug} must equal its publication timestamp`);
+  assert.ok(entry.at >= newsCutoffMs, `news sitemap entry ${entry.slug} must be inside the 48h window`);
+}
+for (let i = 1; i < newsEntries.length; i += 1) {
+  assert.ok(newsEntries[i - 1].at >= newsEntries[i].at, 'news sitemap must be newest-first');
+}
+const expectedNewsCount = manifest.articles.filter((entry) => {
+  const at = Date.parse(entry.publishedAt ?? `${entry.date}T00:00:00Z`);
+  return Number.isFinite(at) && at >= newsCutoffMs;
+}).length;
+assert.equal(newsEntries.length, expectedNewsCount, 'news sitemap must list exactly the articles inside the 48h window');
+console.log(`Verified news sitemap (${newsEntries.length} URLs in the 48h window).`);
+
 const rss = readFileSync(join(dist, 'rss.xml'), 'utf8');
 assert.match(rss, /^<\?xml version="1.0" encoding="UTF-8"\?>/, 'rss declaration');
 assert.match(rss, /<rss version="2.0">/, 'rss version');
