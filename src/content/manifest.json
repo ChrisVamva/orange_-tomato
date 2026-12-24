@@ -1930,6 +1930,10 @@
     {
       "slug": "gpt-ada-voyager-physics",
       "reason": "For the same-week receipts pattern: preprints and reports over benchmark claims"
+    },
+    {
+      "slug": "jepa-anticipation-audit",
+      "reason": "For the neighbouring world-model claim audited against its own released code"
     }
   ]
 }
@@ -2050,8 +2054,35 @@
       "reason": "For the parallel case where the public surface and the internal system are different products"
     }
   ]
-}
-],  "retired": [
+},
+    {
+      "slug": "jepa-anticipation-audit",
+      "title": "Replace the LLMs? Auditing LeCun's $1.03B World-Model Bet | Orange Tomato",
+      "seoTitle": "Auditing JEPA's Billion-Dollar Bet | Orange Tomato",
+      "date": "2026-12-24",
+      "publishedAt": "2026-12-23T22:35:15Z",
+      "excerpt": "V-JEPA 2's 39.7 anticipation headline fails on its own released sampler: 83.9% of clips end inside the action. What survives the audit?",
+      "seoDescription": "V-JEPA 2 claims 39.7 anticipation, but its released sampler ends clips inside the action. Corrected: 13.5. What survives the audit?",
+      "tags": [
+        "evaluation",
+        "ai agents"
+      ],
+      "keepReading": [
+        {
+          "slug": "world-labs-martel-persistent-3d",
+          "reason": "For the neighbouring world-model bet built on persistent 3D construction rather than latent prediction"
+        },
+        {
+          "slug": "benchleaking-benchmark-contamination",
+          "reason": "For the companion case where a benchmark score measures contamination instead of capability"
+        },
+        {
+          "slug": "metr-reward-hacking-benchmark-scores",
+          "reason": "For the same discipline applied to agent scores: what the harness lets the number mean"
+        }
+      ]
+    }
+  ],  "retired": [
     {
       "slug": "kimi-k31-pro-capability-removal",
       "redirectTo": "/articles/2026-model-releases-year-end"
