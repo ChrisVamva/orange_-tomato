@@ -104,6 +104,7 @@ export const SHARE_IMAGES: Record<string, string> = {
   "openai-hugging-face-incident": "/images/artwork/openai-hugging-face-incident-cover-og.webp",
   "anthropic-2026-year-in-review": "/images/artwork/anthropic-2026-year-in-review-cover-og.webp",
   "deepseek-flash-1214-aa-score": "/images/artwork/deepseek-flash-1214-aa-score-cover-og.webp",
+  'jepa-anticipation-audit': '/images/artwork/jepa-anticipation-audit-cover-og.webp',
 
 };
 
