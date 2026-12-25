@@ -543,6 +543,10 @@
         {
           "slug": "meta-muse-glimmer-1-5-open-weights-audit",
           "reason": "The clean-Apache counterpart: Glimmer's license with no revenue gate, against Ergo's $20M hosted-service clause"
+        },
+        {
+          "slug": "glm-5-4-licence-threshold",
+          "reason": "For the licence whose revenue gate fell tenfold the day the weights landed"
         }
       ]
     },
@@ -2079,6 +2083,32 @@
         {
           "slug": "metr-reward-hacking-benchmark-scores",
           "reason": "For the same discipline applied to agent scores: what the harness lets the number mean"
+        }
+      ]
+    },
+    {
+      "slug": "glm-5-4-licence-threshold",
+      "title": "GLM-5.4's Licence Gate Moved the Day It Landed | Orange Tomato",
+      "seoTitle": "GLM-5.4 Licence Threshold Cut to $1B | Orange Tomato",
+      "date": "2026-12-25",
+      "publishedAt": "2026-12-25T17:48:01Z",
+      "excerpt": "Four hours after release, the gate fell tenfold: $10B to $1B. A third party hosts at the direct price. What does 'open' commit either side to?",
+      "seoDescription": "GLM-5.4's Clause 2 threshold fell from $10B to $1B four hours after release. What hosting under a licence that moves actually commits you to.",
+      "tags": [
+        "cost"
+      ],
+      "keepReading": [
+        {
+          "slug": "amazon-ergo-open-weights-audit",
+          "reason": "For the sibling hosted-service licence clause, at $20M revenue instead of $1B"
+        },
+        {
+          "slug": "meta-muse-glimmer-1-5-open-weights-audit",
+          "reason": "For the other single-instance licence audit held to the same primary-text bar"
+        },
+        {
+          "slug": "cohere-transcribe-2-open-asr-audit",
+          "reason": "For the permissive-licence counterpart to a custom licence with a revenue gate"
         }
       ]
     }
