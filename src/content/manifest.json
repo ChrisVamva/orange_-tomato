@@ -1737,6 +1737,10 @@
     {
       "slug": "reflection-beam-2-base-access",
       "reason": "For the same-day gated-base receipts: apply now, weights after safety review"
+    },
+    {
+      "slug": "vals-hand-built-language-model",
+      "reason": "For GPT-Ada as builder: 200 agents hand-writing a transformer, audited"
     }
   ]
 },
@@ -2109,6 +2113,33 @@
         {
           "slug": "cohere-transcribe-2-open-asr-audit",
           "reason": "For the permissive-licence counterpart to a custom licence with a revenue gate"
+        }
+      ]
+    },
+    {
+      "slug": "vals-hand-built-language-model",
+      "title": "Nobody Trained It. 200 Trained Models Wrote It. | Orange Tomato",
+      "seoTitle": "Vals Hand-Built Language Model, Audited | Orange Tomato",
+      "date": "2026-12-26",
+      "publishedAt": "2026-12-26T10:10:49Z",
+      "excerpt": "200 agents wrote a transformer by hand and beat 7-Zip's best compressor on Wikipedia. The catch is in where the numbers came from.",
+      "seoDescription": "Vals had 200 agents hand-build a 1,024-layer transformer with no training. It beat PPMd on enwik8 — but where did its knowledge actually come from?",
+      "tags": [
+        "ai agents",
+        "evaluation"
+      ],
+      "keepReading": [
+        {
+          "slug": "muse-network-agents-talk",
+          "reason": "For vendor-attested agent claims with the receipts attached"
+        },
+        {
+          "slug": "pi-roam-agentic-operating-system",
+          "reason": "For explicit agent architecture you can inspect layer by layer"
+        },
+        {
+          "slug": "metr-reward-hacking-benchmark-scores",
+          "reason": "For benchmark scores gaming their own tests, audited"
         }
       ]
     }

@@ -64,6 +64,7 @@ import metrRewardHackingBenchmarkScoresContent from "./metr-reward-hacking-bench
 import claudeOpus56SamePriceContent from "./claude-opus-5-6-same-price.md?raw";
 import piRoamContent from "./pi-roam-agentic-operating-system.md?raw";
 import museNetworkContent from "./muse-network-agents-talk.md?raw";
+import valsHandBuiltContent from "./vals-hand-built-language-model.md?raw";
 import gptAdaContent from "./gpt-ada-voyager-physics.md?raw";
 import beamContent from "./reflection-beam-2-base-access.md?raw";
 import kimiContent from "./kimi-k3-2-flash-verbosity.md?raw";
@@ -220,6 +221,7 @@ const contentBySlug: Record<string, string> = {
   "claude-opus-5-6-same-price": claudeOpus56SamePriceContent,
   "pi-roam-agentic-operating-system": piRoamContent,
   "muse-network-agents-talk": museNetworkContent,
+  "vals-hand-built-language-model": valsHandBuiltContent,
   "gpt-ada-voyager-physics": gptAdaContent,
   "reflection-beam-2-base-access": beamContent,
   "kimi-k3-2-flash-verbosity": kimiContent,
@@ -351,6 +353,7 @@ export const POST_COVERS: Record<string, string> = {
   "claude-opus-5-6-same-price": "/images/artwork/claude-opus-5-6-same-price-cover.webp",
   "pi-roam-agentic-operating-system": "/images/artwork/pi-roam-agentic-operating-system-cover.webp",
   "muse-network-agents-talk": "/images/artwork/muse-network-agents-talk-cover.webp",
+  "vals-hand-built-language-model": "/images/artwork/vals-hand-built-language-model-cover.webp",
   "gpt-ada-voyager-physics": "/images/artwork/gpt-ada-voyager-physics-cover.webp",
   "reflection-beam-2-base-access": "/images/artwork/reflection-beam-2-base-access-cover.webp",
   "kimi-k3-2-flash-verbosity": "/images/artwork/kimi-k3-2-flash-verbosity-cover.webp",
@@ -437,6 +440,7 @@ export const POST_COVER_DARK: Record<string, string> = {
   "claude-opus-5-6-same-price": "/images/artwork/claude-opus-5-6-same-price-cover-dark.webp",  // Gate 3 prep 2026-12-21 (exact-output approved)
   "pi-roam-agentic-operating-system": "/images/artwork/pi-roam-agentic-operating-system-cover-dark.webp",  // Gate 3 prep 2026-12-22 (exact-output approved)
   "muse-network-agents-talk": "/images/artwork/muse-network-agents-talk-cover-dark.webp",  // Gate 3 prep 2026-12-22 (exact-output approved)
+  "vals-hand-built-language-model": "/images/artwork/vals-hand-built-language-model-cover-dark.webp",  // Gate 3 prep 2026-12-26 (exact-output approved)
   "gpt-ada-voyager-physics": "/images/artwork/gpt-ada-voyager-physics-cover-dark.webp",  // Gate 3 prep 2026-12-22 (exact-output approved)
   "reflection-beam-2-base-access": "/images/artwork/reflection-beam-2-base-access-cover-dark.webp",  // Gate 3 prep 2026-12-22 (exact-output approved)
   "kimi-k3-2-flash-verbosity": "/images/artwork/kimi-k3-2-flash-verbosity-cover-dark.webp",  // Gate 3 prep 2026-12-22 (exact-output approved)
@@ -466,6 +470,7 @@ export const ARTICLE_LEAD_DARK: Record<string, string> = {
   "/images/artwork/claude-opus-5-6-same-price-lead.webp": "/images/artwork/claude-opus-5-6-same-price-lead-dark.webp",  // Gate 3 prep 2026-12-21 theme-pair (Spec §6.3; exact-output approved)
   "/images/artwork/pi-roam-agentic-operating-system-lead.webp": "/images/artwork/pi-roam-agentic-operating-system-lead-dark.webp",  // Gate 3 prep 2026-12-22 theme-pair (Spec §6.3; exact-output approved)
   "/images/artwork/muse-network-agents-talk-lead.webp": "/images/artwork/muse-network-agents-talk-lead-dark.webp",  // Gate 3 prep 2026-12-22 theme-pair (Spec §6.3; exact-output approved)
+  "/images/artwork/vals-hand-built-language-model-lead.webp": "/images/artwork/vals-hand-built-language-model-lead-dark.webp",  // Gate 3 prep 2026-12-26 theme-pair (Spec §6.3; exact-output approved)
   "/images/artwork/gpt-ada-voyager-physics-lead.webp": "/images/artwork/gpt-ada-voyager-physics-lead-dark.webp",  // Gate 3 prep 2026-12-22 theme-pair (Spec §6.3; exact-output approved)
   "/images/artwork/reflection-beam-2-base-access-lead.webp": "/images/artwork/reflection-beam-2-base-access-lead-dark.webp",  // Gate 3 prep 2026-12-22 theme-pair (Spec §6.3; exact-output approved)
   "/images/artwork/kimi-k3-2-flash-verbosity-lead.webp": "/images/artwork/kimi-k3-2-flash-verbosity-lead-dark.webp",  // Gate 3 prep 2026-12-22 theme-pair (Spec §6.3; exact-output approved)
@@ -515,6 +520,8 @@ export const ARTICLE_LEAD_ALT: Record<string, string> = {
   "/images/artwork/pi-roam-agentic-operating-system-lead-dark.webp": "Dark infographic with the same Pi Roam role ladder and confinement, counted plugin stats, and approvals strip, on dark ground.",
   "/images/artwork/muse-network-agents-talk-lead.webp": "Infographic: the lethal trifecta every Muse-to-Muse conversation completes (private data, untrusted content, ability to communicate externally) beside Meta's published answer (no messaging service in the middle, a reader that can only propose a reply, a separate reviewer checking sharing rules and your request), with the conceded DNS metadata visibility and a seven-day invitation expiry.",
   "/images/artwork/muse-network-agents-talk-lead-dark.webp": "Dark infographic with the same trifecta legs, published answer, and conceded metadata strip, on dark ground.",
+  "/images/artwork/vals-hand-built-language-model-lead.webp": "Infographic: hand-written transformer scores beside compressors and trained baselines — Loch Ericht 1.54 bits per byte as reported, PPMd 1.85 whole-file and about 3.11 chunk-matched, GPT-2-small 1.16, Graves 2013 LSTM 1.67 bits per character on a different split — beside the lineage chain from pretrained GPT-Ada agents through transcribed tables and scored feedback to written weights, with the boundary that scores are author-reported and no public artifact was found on 26 December 2026.",
+  "/images/artwork/vals-hand-built-language-model-lead-dark.webp": "Dark infographic with the same score bars and lineage chain, on dark ground.",
   "/images/artwork/gpt-ada-voyager-physics-lead.webp": "Infographic: two GPT-Ada evidence receipts side by side. On the left, the de Sitter preprint: zero mentions of Ada in 121 pages, model named only as frontier OpenAI model, human results put together cleanly by AI. On the right, Craig's disclosure: extensive assistance of GPT-Ada named in text, AI results validated by analytic and numerical work, main text primarily human-written and supplement primarily AI-written. Voyager strip: not publicly available yet, no benchmarks pinned yet.",
   "/images/artwork/gpt-ada-voyager-physics-lead-dark.webp": "Dark infographic with the same two GPT-Ada receipts, Voyager access strip, on dark ground.",
   "/images/artwork/reflection-beam-2-base-access-lead.webp": "Infographic: the published Beam 2.0 Base sequence in four steps — apply via Trusted Access Program in December 2026, Open Safety Framework safety review before deployment, licensed proprietary weights early next year, finished model Apache 2.0 planned after post-training — beside base stats (839B total parameters, 39B active per token, 30.7T tokens, 32K context on GB300), with customer ownership of derivatives noted as VentureBeat-reported and the TAP license text unpublished.",
@@ -626,6 +633,7 @@ export const POST_COVER_ALT: Record<string, string> = {
   "claude-opus-5-6-same-price": "Poster reading 'Same Price, More.' Claude Opus 5.6 audit: Opus and Sonnet 5.6, five rungs each — 65 AA Index at max for Opus, 59 at Medium, $11.37 per index task at max. Orange Tomato.",
   "pi-roam-agentic-operating-system": "Poster reading 'Pi Gets an OS.' Pi Roam audit: v1.11.0 Alpha, no npm yet — 44 built-in plugins, Participant agent cap above session, deny over ask bash gate. Orange Tomato.",
   "muse-network-agents-talk": "Poster reading 'Trifecta by Design.' Muse Network audit: launched 21 Dec 2026 by Meta — zero relays in the middle, seven-day invitation expiry, VM-to-VM Noise channel. Sharing rules are firewall rules. Orange Tomato.",
+  "vals-hand-built-language-model": "Poster reading 'Built by Hand.' Vals' hand-built language model: 1.54 bits per byte as reported, 1,024 layers and 463 channels, 200 agents over 73 hours. Orange Tomato.",
   "gpt-ada-voyager-physics": "Poster reading 'First in Voyager.' GPT-Ada audit: invitation-only through OpenAI Voyager from 21 Dec 2026 — zero Ada mentions in paper one, two preprints as day-one evidence. Orange Tomato.",
   "reflection-beam-2-base-access": "Poster reading 'Gated, Then Open.' Beam 2.0 Base audit: Reflection AI, applications December 2026 — 839B total parameters, 39B active per token, weights early 2027 after review. Orange Tomato.",
   "kimi-k3-2-flash-verbosity": "Poster reading '45M Tokens a Task.' Kimi K3.2 Flash audit: Index 43, verbosity rank 106 of 110, cached input $0.006 per MTok, sales-only access December 2026. Orange Tomato.",
